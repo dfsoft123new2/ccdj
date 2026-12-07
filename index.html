@@ -382,6 +382,7 @@
     }
 
     .formula-line {
+      display: none;
       margin-top: 6px;
       font-family: var(--font-mono);
       font-size: 11px;
@@ -1243,6 +1244,291 @@
       display: flex;
     }
 
+    .star-panel {
+      width: 100%;
+      max-width: 700px;
+      gap: 0;
+    }
+
+    .star-upgrade-area {
+      width: 100%;
+    }
+
+    .star-header {
+      width: 100%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .star-view-tabs {
+      display: flex;
+      width: 100%;
+      margin-bottom: 24px;
+      gap: 1px;
+      border: 1.5px solid var(--ink-black);
+      background: var(--ink-black);
+      box-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .star-view-tab {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      border: 0;
+      padding: 8px 12px;
+      color: var(--ink-secondary);
+      background: var(--bg-card);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .star-view-tab:hover:not(.is-active) {
+      color: var(--ink-black);
+      background: #F2F2F2;
+    }
+
+    .star-view-tab.is-active {
+      color: var(--bg-card);
+      background: var(--ink-black);
+    }
+
+    .star-view {
+      display: none;
+      width: 100%;
+    }
+
+    .star-view.is-active {
+      display: block;
+    }
+
+    .star-view[hidden] {
+      display: none;
+    }
+
+    .star-title {
+      font-size: 21px;
+      font-weight: 750;
+    }
+
+    .star-subtitle {
+      margin-top: 6px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .star-counter {
+      margin-bottom: 24px;
+    }
+
+    .star-exchange-zone {
+      margin-bottom: 36px;
+    }
+
+    .star-exchange-btn {
+      max-width: 280px;
+    }
+
+    .star-exchange-btn:disabled {
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      border-color: var(--border-mid);
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .star-panel button:focus-visible {
+      outline: 2px solid var(--ink-black);
+      outline-offset: 3px;
+    }
+
+    .star-pool-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .star-pool-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .star-action {
+      min-width: 0;
+      padding: 16px 14px;
+      text-align: left;
+      color: var(--ink-black);
+      background: var(--bg-card);
+      border: 1px solid var(--ink-black);
+      border-radius: 2px;
+      box-shadow: 2px 2px 0 var(--ink-black);
+      cursor: pointer;
+    }
+
+    .star-action:disabled {
+      color: var(--ink-muted);
+      border-color: var(--border-mid);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .star-action:not(:disabled):hover {
+      color: var(--bg-card);
+      background: var(--ink-black);
+    }
+
+    .star-action-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .star-action-meta {
+      display: block;
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      opacity: 0.75;
+    }
+
+    .star-panel .stats-line {
+      flex-wrap: wrap;
+    }
+
+    .star-pools,
+    .star-slots,
+    .star-collection {
+      width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .star-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .star-section-head h3 {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .star-section-head span {
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .star-slot-list,
+    .star-item-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .star-item-list {
+      max-height: min(62vh, 620px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 2px 5px 6px 2px;
+    }
+
+    .star-slot,
+    .star-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+    }
+
+    .star-slot-info,
+    .star-item-info {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .star-slot.is-rare,
+    .star-item.is-rare {
+      border-color: #B28A27;
+    }
+
+    .star-slot.is-legendary,
+    .star-item.is-legendary {
+      border-color: #7C3AED;
+      box-shadow: 2px 2px 0 #7C3AED;
+    }
+
+    .star-item-name {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .star-item-meta,
+    .star-item-attrs {
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .star-small-btn {
+      flex: 0 0 auto;
+      min-width: 76px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 2px;
+      color: var(--ink-black);
+      background: var(--bg-card);
+      box-shadow: 2px 2px 0 var(--ink-black);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 0.1s var(--ease-snappy), box-shadow 0.12s var(--ease-snappy), background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .star-small-btn:not(:disabled):hover {
+      background: var(--ink-black);
+      color: var(--bg-card);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 rgba(10, 10, 10, 0.25);
+    }
+
+    .star-small-btn:not(:disabled):active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .star-small-btn:disabled {
+      color: var(--ink-muted);
+      border-color: var(--border-light);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .star-empty {
+      padding: 20px 8px;
+      color: var(--ink-muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
     /* 自动点击实时指示徽章 */
     .auto-pill-wrap {
       margin-top: 10px;
@@ -2089,6 +2375,10 @@
           </span>
           <span id="tab-dim-sub" class="layer-tab-sub">0 维度点</span>
         </button>
+        <button id="tab-star" class="layer-tab" type="button" role="tab" aria-selected="false">
+          <span class="layer-tab-title">04 星痕</span>
+          <span id="tab-star-sub" class="layer-tab-sub">0 星屑</span>
+        </button>
       </div>
     </nav>
 
@@ -2243,7 +2533,7 @@
                         <span class="upg-title">解锁等级</span>
                         <span id="upg4-lv" class="upg-level-badge">未解锁</span>
                       </div>
-                      <div class="upg-desc">开启等级系统，自解锁起累计点数升级（1,000 起步每级 ×2），提供 √等级 收益加成</div>
+                      <div class="upg-desc">开启等级系统，自解锁起累计点数升级，提升点数收益</div>
                       <div id="upg4-meta" class="upg-meta">初始 Lv.1 · 里程碑系统</div>
                     </div>
                     <div class="upg-cost-box">
@@ -2269,7 +2559,7 @@
                         <span class="upg-title">暴击升级</span>
                         <span id="upg5-lv" class="upg-level-badge">Lv.0 / 20</span>
                       </div>
-                      <div class="upg-desc">每次升级暴击率 +5%，触发暴击获得 5× 点数，此后价格 ×3（满级 20 级）</div>
+                      <div class="upg-desc">每次升级暴击率 +5%，暴击倍率可通过升级提升，此后价格 ×3（满级 20 级）</div>
                       <div id="upg5-meta" class="upg-meta">当前暴击率：0% → 5%（暴击 5×）</div>
                     </div>
                     <div class="upg-cost-box">
@@ -2295,7 +2585,7 @@
                         <span id="upg-rebirth-title" class="upg-title">解锁重生</span>
                         <span id="upg-rebirth-badge" class="upg-level-badge">第 1 层重置</span>
                       </div>
-                      <div class="upg-desc">清零当前点数、常规升级与等级，解锁重生点击器并永久增加重生点倍率 √(点数 / 1M)</div>
+                      <div class="upg-desc">清零当前点数、常规升级与等级，解锁重生点击器并永久增加重生点倍率</div>
                       <div id="upg-rebirth-meta" class="upg-meta">预计增加倍率：+1.00×（0.00× → 1.00×）</div>
                     </div>
                     <div class="upg-cost-box">
@@ -2347,7 +2637,7 @@
                         <span class="upg-title">解锁维度构筑</span>
                         <span id="upg-dim-badge" class="upg-level-badge">未解锁</span>
                       </div>
-                      <div class="upg-desc">开启几何矩阵合成系统（永久保留，不受重生清零），维度点提供 1 + 维度点^0.2 全局点数加成</div>
+                      <div class="upg-desc">开启几何矩阵合成系统（永久保留，不受重生清零），维度点提升全局点数收益</div>
                       <div id="upg-dim-meta" class="upg-meta">初始 2×2 矩阵 · 几何图元合成产点</div>
                     </div>
                     <div class="upg-cost-box">
@@ -2357,6 +2647,55 @@
                   </div>
                   <div class="upg-progress-bar">
                     <div id="upg-dim-progress" class="upg-progress-fill"></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div id="slot-upg-point-rebirth-bonus" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-point-rebirth-bonus" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">07</span>
+                        <span class="upg-title">重生点增幅点数</span>
+                        <span id="upg-point-rebirth-bonus-badge" class="upg-level-badge">未解锁</span>
+                      </div>
+                      <div class="upg-desc">解锁后，重生点提升点数收益</div>
+                      <div id="upg-point-rebirth-bonus-meta" class="upg-meta">当前点数倍率：×1</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">COST</div>
+                      <div class="upg-cost-val">1Qa</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="upg-point-rebirth-bonus-progress" class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 升级 08：暴击倍率 +1（1Sp 点数起步，每次价格 ×10） -->
+            <div id="slot-upg-8" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-8" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">08</span>
+                        <span class="upg-title">暴击倍率 +1</span>
+                        <span id="upg8-lv" class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每次升级使暴击倍率永久 +1</div>
+                      <div id="upg8-meta" class="upg-meta">当前暴击倍率：5× → 6×</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">COST</div>
+                      <div id="upg8-cost" class="upg-cost-val">1Sp</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar">
+                    <div id="upg8-progress" class="upg-progress-fill"></div>
                   </div>
                 </button>
               </div>
@@ -2379,7 +2718,7 @@
           <span class="stats-sep">/</span>
           重生 <strong id="rp-count-display">0</strong> 次
         </div>
-        <div id="rp-formula-line" class="formula-line"></div>
+        <div id="rp-formula-line" class="formula-line" aria-hidden="true"></div>
         <!-- 重生层自动点击与自动购买状态徽章（解锁维度点升级 DP1 / DP2 后显示） -->
         <div id="rb-auto-pill-wrap" class="auto-pill-wrap">
           <button id="rb-auto-status-pill" class="auto-pill" type="button" title="点击切换自动重生点击开关">
@@ -2415,7 +2754,7 @@
             <span id="portal-progress-badge" class="upg-level-badge">0 / 1M</span>
           </div>
           <div class="rebirth-portal-stats">
-            当前常规点数：<strong id="portal-points-val">0</strong> · 本次增量 √(点数/1M)：<strong id="portal-gain-val">+0×</strong><br />
+            当前常规点数：<strong id="portal-points-val">0</strong> · 本次倍率增加：<strong id="portal-gain-val">+0×</strong><br />
             当前重生倍率：<strong id="portal-cur-mult">×0</strong> → 重生后：<strong id="portal-next-mult">×0</strong><span id="portal-passive-rate"></span>
           </div>
           <button id="btn-trigger-rebirth" class="rebirth-action-btn" type="button" disabled>
@@ -2576,7 +2915,7 @@
                         <span class="upg-title">自动转化重生倍率</span>
                         <span id="rupg6-lv" class="upg-level-badge">未解锁</span>
                       </div>
-                      <div class="upg-desc">每秒自动获得当前可转换重生倍率（√(点数/1M)）的 1%，无需执行重生</div>
+                      <div class="upg-desc">每秒自动增加可获得的重生倍率，无需执行重生</div>
                       <div id="rupg6-meta" class="upg-meta">需当前点数达到 1M 以上产生可转换倍率</div>
                     </div>
                     <div class="upg-cost-box">
@@ -2587,6 +2926,73 @@
                   <div class="upg-progress-bar">
                     <div id="rupg6-progress" class="upg-progress-fill"></div>
                   </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-rupg-7" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">R7</span>
+                        <span class="upg-title">点数增幅重生点</span>
+                        <span id="rupg7-badge" class="upg-level-badge">未解锁</span>
+                      </div>
+                      <div class="upg-desc">解锁后，点数提升重生点收益</div>
+                      <div id="rupg7-meta" class="upg-meta">当前重生点倍率：×1</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">RP COST</div>
+                      <div class="upg-cost-val">1T</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="rupg7-progress" class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-rupg-8" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">R8</span>
+                        <span class="upg-title">重生点获取增幅</span>
+                        <span id="rupg8-lv" class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每级使重生点获取提升 1.5 倍</div>
+                      <div id="rupg8-meta" class="upg-meta">当前重生点获取：×1 → ×1.5</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">RP COST</div>
+                      <div id="rupg8-cost" class="upg-cost-val">1Sp</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="rupg8-progress" class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-star-unlock" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">S0</span>
+                        <span class="upg-title">解锁星痕系统</span>
+                        <span id="star-unlock-badge" class="upg-level-badge">未解锁</span>
+                      </div>
+                      <div class="upg-desc">开启星痕抽取与激活系统</div>
+                      <div id="star-unlock-meta" class="upg-meta">永久解锁星痕层</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div id="star-unlock-cost-label" class="upg-cost-label">RP COST</div>
+                      <div id="star-unlock-cost" class="upg-cost-val">1Qa</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="star-unlock-progress" class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -2617,7 +3023,7 @@
               <span id="dim-bonus-display" class="dim-ms-val">×1</span>
             </div>
             <div class="dim-ms-sub">
-              <span>公式：1 + 维度点^0.2</span>
+              <span>点数收益加成</span>
               <span>已激活</span>
             </div>
           </div>
@@ -2631,7 +3037,7 @@
               <span id="dim-rebirth-bonus-display" class="dim-ms-val">20,000 维度点解锁</span>
             </div>
             <div id="dim-rebirth-ms-sub" class="dim-ms-sub">
-              <span>公式：1 + 维度点^0.05（独立乘区）</span>
+              <span>重生点收益加成</span>
               <span id="dim-rebirth-ms-status">0 / 20,000</span>
             </div>
             <div class="dim-ms-progress-bar">
@@ -2648,7 +3054,7 @@
               <span id="dim-self-bonus-display" class="dim-ms-val">1M 维度点解锁</span>
             </div>
             <div class="dim-ms-sub">
-              <span>公式：1 + 0.2×lg(维度点)（维度点产出）</span>
+              <span>维度点产出加成</span>
               <span id="dim-self-ms-status">0 / 1M</span>
             </div>
             <div class="dim-ms-progress-bar">
@@ -2670,7 +3076,7 @@
         <div class="dim-gen-head">
           <div class="dim-gen-title">
             <span class="upg-index">GEN</span>
-            <span>构筑充能 · 每秒 +1 / 点击 +1</span>
+            <span>构筑充能 · 每秒 <strong id="dim-progress-rate">+10</strong> / 点击 +1</span>
           </div>
           <span id="dim-progress-text" class="dim-gen-status">0.0 / 100</span>
         </div>
@@ -2732,6 +3138,29 @@
                   </div>
                 </button>
               </div>
+            </div>
+          </div>
+
+          <div class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-dim-point-mult" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header">
+                      <span class="upg-index">D2</span>
+                      <span class="upg-title">维度点产出 ×2</span>
+                      <span id="dim-point-mult-lv" class="upg-level-badge">Lv.0</span>
+                    </div>
+                    <div class="upg-desc">维度点每秒产出翻倍，效果累乘；每次升级价格 ×100</div>
+                    <div id="dim-point-mult-meta" class="upg-meta">当前产出倍率：×1 → ×2</div>
+                  </div>
+                  <div class="upg-cost-box">
+                    <div class="upg-cost-label">PT COST</div>
+                    <div id="dim-point-mult-cost" class="upg-cost-val">10Qa</div>
+                  </div>
+                </div>
+                <div class="upg-progress-bar"><div id="dim-point-mult-progress" class="upg-progress-fill"></div></div>
+              </button>
             </div>
           </div>
 
@@ -2843,6 +3272,32 @@
                 </button>
               </div>
             </div>
+
+            <!-- DP5：构筑充能速度每级 +10/秒，1B 维度点起步，价格每级 ×10 -->
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-dp-5" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">DP5</span>
+                        <span class="upg-title">构筑充能加速</span>
+                        <span id="dp5-lv" class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每秒自动增加的充能进度 +10</div>
+                      <div id="dp5-meta" class="upg-meta">当前速度：10/秒 → 20/秒</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">DIM COST</div>
+                      <div id="dp5-cost" class="upg-cost-val">1B</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar">
+                    <div id="dp5-progress" class="upg-progress-fill"></div>
+                  </div>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- 已解锁维度图鉴 -->
@@ -2854,6 +3309,86 @@
           </div>
         </div>
       </section>
+    </div>
+
+    <!-- ======================== 面板 04：星痕 ======================== -->
+    <div id="panel-star" class="tab-panel star-panel" role="tabpanel" aria-labelledby="tab-star">
+      <header class="star-header">
+        <h2 class="star-title">星痕</h2>
+        <p class="star-subtitle">消耗点数兑换星屑，抽取星痕并激活增益。强度保留两位小数；9.00 起为稀有，9.90 起为传说。</p>
+      </header>
+      <nav class="star-view-tabs" role="tablist" aria-label="星痕视图">
+        <button id="star-system-tab" class="star-view-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="star-system-view">星痕系统</button>
+        <button id="star-collection-tab" class="star-view-tab" type="button" role="tab" aria-selected="false" aria-controls="star-collection-view">星痕收藏 <span id="star-view-collection-count">0</span></button>
+      </nav>
+      <div id="star-system-view" class="star-view is-active" role="tabpanel" aria-labelledby="star-system-tab">
+      <section class="counter-section star-counter" aria-live="polite">
+        <div class="points-label">STAR DUST · 星屑</div>
+        <div id="star-dust-display" class="points-display">0</div>
+      </section>
+      <section class="click-zone star-exchange-zone">
+        <button id="star-exchange-btn" class="main-click-btn star-exchange-btn" type="button" aria-label="消耗 1Qa 点数兑换 1 星屑">
+          <span class="btn-title">兑换星屑</span>
+          <span class="btn-sub">消耗 1Qa 点数 · 获得 1 星屑</span>
+        </button>
+      </section>
+      <section class="star-pools" aria-labelledby="star-pools-title">
+        <div class="star-section-head">
+          <h3 id="star-pools-title">星池</h3>
+          <span>抽取星痕</span>
+        </div>
+        <div class="star-pool-list">
+        <button id="star-pool-basic-btn" class="star-action" type="button">
+          <span class="star-action-title">基础星池 · 10 星屑</span>
+          <span class="star-action-meta">强度 0.01–6.00</span>
+        </button>
+        <button id="star-pool-advanced-btn" class="star-action" type="button">
+          <span class="star-action-title">高阶星池 · 300 星屑</span>
+          <span class="star-action-meta">强度 3.00–10.00</span>
+        </button>
+        </div>
+      </section>
+      <section class="star-slots" aria-labelledby="star-slots-title">
+        <div class="star-section-head">
+          <h3 id="star-slots-title">装备槽</h3>
+          <span id="star-slots-count">0 / 1 已装备</span>
+        </div>
+        <div id="star-slot-list" class="star-slot-list"></div>
+      </section>
+      <section class="star-upgrade-area" aria-labelledby="star-upgrade-heading">
+        <div class="section-divider"><span id="star-upgrade-heading">UPGRADES · 升级</span></div>
+        <div class="upgrade-slot is-visible">
+          <div class="upgrade-slot-inner">
+            <button id="star-slot-upgrade-btn" class="upgrade-card" type="button" disabled>
+              <div class="upg-row">
+                <div class="upg-main">
+                  <div class="upg-header">
+                    <span class="upg-index">S1</span>
+                    <span id="star-slot-upgrade-title" class="upg-title">扩展星痕槽</span>
+                    <span class="upg-level-badge">星痕升级</span>
+                  </div>
+                  <div class="upg-desc">扩展一个星痕激活槽位</div>
+                  <div id="star-slot-upgrade-meta" class="upg-meta">当前槽位 1/8</div>
+                </div>
+                <div class="upg-cost-box">
+                  <div class="upg-cost-label">DUST COST</div>
+                  <div class="upg-cost-val">星屑</div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div id="star-collection-view" class="star-view" role="tabpanel" aria-labelledby="star-collection-tab" hidden>
+        <section class="star-collection" aria-labelledby="star-collection-title">
+          <div class="star-section-head">
+            <h3 id="star-collection-title">星痕收藏</h3>
+            <span id="star-collection-count">0 枚</span>
+          </div>
+          <div id="star-item-list" class="star-item-list"></div>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -2890,7 +3425,7 @@
           <span id="rmodal-points" class="rebirth-summary-val">1M</span>
         </div>
         <div class="rebirth-summary-row">
-          <span class="rebirth-summary-label">本次倍率增量 √(点数/1M)</span>
+          <span class="rebirth-summary-label">本次重生倍率增加</span>
           <span id="rmodal-gain" class="rebirth-summary-val">+1.00×</span>
         </div>
         <div class="rebirth-summary-row">
@@ -2993,23 +3528,36 @@
         getUpg5Cost(lv) { return 100000 * Math.pow(3, lv); },
         getUpg6Cost(lv) { return 1e9 * Math.pow(1000, lv); },
         getUpg6RebirthMult(lv) { return Math.pow(2, Math.max(0, Math.floor(lv || 0))); },
+        getUpg8Cost(lv) { return 1e24 * Math.pow(10, Math.max(0, Math.floor(lv || 0))); },
 
         /** 维度构筑常量与公式 */
         DIM_UNLOCK_COST: 1e10,
+        POINT_REBIRTH_BONUS_COST: 1e15,
+        REBIRTH_POINT_BONUS_COST: 1e12,
+        STAR_SYSTEM_UNLOCK_COST: 1e15,
         DIM_PROGRESS_MAX: 100,
         DIM_REBIRTH_BONUS_THRESHOLD: 20000,
         DIM_SELF_BONUS_THRESHOLD: 1000000,
         DIM_GRID_COSTS: { 2: 1e12, 3: 1e18 },
+        DIM_POINT_MULT_COST: 1e16,
+        STAR_EXCHANGE_COST: 1e15,
+        STAR_BASIC_COST: 10,
+        STAR_ADVANCED_COST: 300,
+        STAR_SLOT_COSTS: [15, 40, 100, 300, 1000, 4000, 20000],
 
         getDimGridUpgradeCost(curSize) {
           return this.DIM_GRID_COSTS[curSize] || Infinity;
         },
+
+        getDimPointMultCost(level) { return this.DIM_POINT_MULT_COST * Math.pow(100, Math.max(0, Math.floor(level || 0))); },
+        getDimPointMult(level) { return Math.pow(2, Math.max(0, Math.floor(level || 0))); },
 
         /** 维度点升级价格公式 */
         getDimAutoRebirthCost(lv) { return 10000 * Math.pow(5, lv); },
         getDimAutoRebirthBuyCost() { return 1000000; },
         getDimAutoMergeCost() { return 5000000; },
         getDimSpawnTierCost(lv) { return 1e7 * Math.pow(100, lv); },
+        getDimProgressCost(lv) { return 1e9 * Math.pow(10, Math.max(0, Math.floor(lv || 0))); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
         getDimTierProduction(tier) {
@@ -3026,12 +3574,12 @@
           return 1 + Math.pow(pts, 0.2);
         },
 
-        /** 维度点提供的第 2 个里程碑加成（20,000 维度点自动解锁）：重生点倍率 ×(1 + 维度点^0.05) */
+        /** 维度点提供的第 2 个里程碑加成（20,000 维度点自动解锁）：重生点倍率 ×(1 + 维度点^0.1) */
         getDimRebirthBonus(dimPoints, unlocked) {
           if (!unlocked) return 1;
           const pts = Math.max(0, Number(dimPoints) || 0);
           if (pts <= 0) return 1;
-          return 1 + Math.pow(pts, 0.05);
+          return 1 + Math.pow(pts, 0.1);
         },
 
         /** 维度点提供的第 3 个里程碑加成（100 万维度点自动解锁）：维度点倍率 ×(1 + 0.2×lg维度点) */
@@ -3042,10 +3590,21 @@
           return 1 + 0.2 * Math.log10(pts);
         },
 
+        getPointRebirthBonus(rebirthPoints, unlocked) {
+          const pts = Math.max(1, Number(rebirthPoints) || 0);
+          return unlocked ? 1 + 0.15 * Math.log10(pts) : 1;
+        },
+
+        getRebirthPointBonus(points, unlocked) {
+          const pts = Math.max(1, Number(points) || 0);
+          return unlocked ? 1 + 0.1 * Math.log10(pts) : 1;
+        },
+
         /** 暴击系统常量与暴击率计算（每级 +5%，满级 20 级 = 100%，暴击 5 倍收益） */
         UPG5_MAX_LEVEL: 20,
         CRIT_RATE_PER_LEVEL: 0.05,
         CRIT_MULTIPLIER: 5,
+        getCritMultiplier(lv) { return this.CRIT_MULTIPLIER + Math.max(0, Math.floor(lv || 0)); },
 
         /** 重生层核心常量与价格公式 */
         REBIRTH_THRESHOLD: 1000000,
@@ -3059,6 +3618,8 @@
         getRebirthUpg2Cost(lv) { return 100 * Math.pow(10, lv); },
         getRebirthUpg3Cost(lv) { return 1000 * Math.pow(5, lv); },
         getRebirthUpg4Cost(lv) { return 100000 * Math.pow(5, lv); },
+        getRebirthUpg8Cost(lv) { return 1e24 * Math.pow(20, Math.max(0, Math.floor(lv || 0))); },
+        getRebirthUpg8Mult(lv) { return Math.pow(1.5, Math.max(0, Math.floor(lv || 0))); },
         getRebirthUpg5Cost()   { return 1000000; },
         getRebirthUpg6Cost()   { return 1e9; },
         REBIRTH_PASSIVE_MULT_RATE: 0.01,
@@ -3658,12 +4219,14 @@
           upg3Level: 0,
           upg5Level: 0,
           upg6Level: 0, // 1B 起步，每次点击重生点 ×2（独立乘区），价格 ×1000
+          upg8Level: 0, // 1Sp 起步，每级暴击倍率 +1，价格 ×10
           upg1Unlocked: false,
           upg2Unlocked: false,
           upg3Unlocked: false,
           upg4Unlocked: false,
           upg5Unlocked: false,
           upg6Unlocked: false,
+          upg8Unlocked: false,
           levelUnlocked: false,
           level: 1,
           levelPoints: 0, // 自解锁等级起累计获得点数（重生时重置）
@@ -3677,20 +4240,26 @@
           rebirthUpg2Level: 0, // 点数获取翻倍（100 起步 ×10）
           rebirthUpg3Level: 0, // 自动点击每秒 +1 次（1000 起步 ×5）
           rebirthUpg4Level: 0, // 重生点倍率 +0.5×（10万起步 ×5，独立乘区）
+          rebirthUpg8Level: 0,
           rebirthAutoBuyUnlocked: false, // 100万重生点解锁自动一键购买点击升级
           rebirthPassiveMultUnlocked: false, // 1B 重生点解锁每秒获得 1% 可转换重生倍率
+          pointRebirthBonusUnlocked: false,
+          rebirthPointBonusUnlocked: false,
           autoClickEnabled: true,
           autoBuyEnabled: true,
           // 维度构筑系统状态（10B 点数永久解锁，不受重生清零）
           dimUnlockCardVisible: false,
+          pointRebirthBonusCardVisible: false,
           dimUnlocked: false,
           dimPoints: 0,
+          dimPointMultLevel: 0,
           dimRebirthBonusUnlocked: false, // 20,000 维度点里程碑自动解锁
           dimSelfBonusUnlocked: false, // 100 万维度点里程碑自动解锁（维度点倍率）
           dimAutoRebirthLevel: 0, // 1W 维度点起步，每秒自动点 1 次重生点击器，价格 ×5
           dimAutoRebirthBuyUnlocked: false, // 100W 维度点解锁自动一键购买重生升级
           dimAutoMergeUnlocked: false, // 5M 维度点解锁自动合成图元
           dimSpawnTierLevel: 0, // 1000W 维度点起步，每次获得图元阶数 +1，价格 ×100
+          dimProgressLevel: 0, // 1B 维度点起步，每级构筑充能速度 +10/秒，价格 ×10
           autoRebirthClickEnabled: true,
           autoRebirthBuyEnabled: true,
           autoMergeEnabled: true,
@@ -3698,6 +4267,13 @@
           dimGridSize: 2, // 初始 2×2，1T 升级至 3×3，1Qi 升级至 4×4
           dimGrid: [0, 0, 0, 0],
           dimMaxTier: 0,
+          starSystemUnlocked: false,
+          starUnlockPurchased: false,
+          starDust: 0,
+          starMarks: [],
+          starEquippedIds: [],
+          starSlotCount: 1,
+          starNextId: 1,
           activeTab: "normal",
           soundEnabled: true
         };
@@ -3712,10 +4288,13 @@
         const multExp = Math.pow(1.5, state.upg3Level);
         const levelBonus = MathEngine.getLevelBonus(state.level, state.levelUnlocked);
         const rebirthPointMult = MathEngine.getRebirthPointMult(state.rebirthUpg2Level);
+        const pointRebirthBonus = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
         const dimBonus = MathEngine.getDimPointBonus(state.dimPoints, state.dimUnlocked);
+        const starBonus = getStarBonus("points");
         const critChance = MathEngine.getCritChance(state.upg5Level);
-        const total = base * multAdd * multExp * levelBonus * rebirthPointMult * dimBonus;
-        return { base, multAdd, multExp, levelBonus, rebirthPointMult, dimBonus, critChance, total };
+        const critMultiplier = MathEngine.getCritMultiplier(state.upg8Level);
+        const total = base * multAdd * multExp * levelBonus * rebirthPointMult * dimBonus * pointRebirthBonus * starBonus;
+        return { base, multAdd, multExp, levelBonus, rebirthPointMult, dimBonus, pointRebirthBonus, starBonus, critChance, critMultiplier, total };
       }
 
       /** 计算当前每次重生点击的精确收益分解 */
@@ -3723,14 +4302,56 @@
         const base = 1 + state.rebirthUpg1Level;
         const multFromRebirth = Math.max(0, state.rebirthMult);
         const multFromUpg = 1 + 0.5 * state.rebirthUpg4Level;
+        const multFromR8 = MathEngine.getRebirthUpg8Mult(state.rebirthUpg8Level);
         const multFromPointsUpg = MathEngine.getUpg6RebirthMult(state.upg6Level);
         const multFromDim = MathEngine.getDimRebirthBonus(
           state.dimPoints,
           state.dimUnlocked && state.dimRebirthBonusUnlocked
         );
-        const mult = MathEngine.clean(multFromRebirth * multFromUpg * multFromPointsUpg * multFromDim);
+        const multFromPoints = MathEngine.getRebirthPointBonus(state.points, state.rebirthPointBonusUnlocked);
+        const multFromStars = getStarBonus("rebirthPoints");
+        const mult = MathEngine.clean(multFromRebirth * multFromUpg * multFromR8 * multFromPointsUpg * multFromDim * multFromPoints * multFromStars);
         const total = MathEngine.clean(base * mult);
-        return { base, multFromRebirth, multFromUpg, multFromPointsUpg, multFromDim, mult, total };
+        return { base, multFromRebirth, multFromUpg, multFromR8, multFromPointsUpg, multFromDim, multFromPoints, multFromStars, mult, total };
+      }
+
+      function getStarBonus(stat) {
+        if (!state.starSystemUnlocked) return 1;
+        let bonus = 1;
+        for (const id of state.starEquippedIds) {
+          const mark = state.starMarks.find((item) => item.id === id);
+          if (!mark) continue;
+          for (const attr of mark.attributes) {
+            if (attr === stat) bonus *= 1 + Math.pow(mark.strengthHundredths / 100, stat === "points" ? 0.8 : stat === "rebirthPoints" ? 0.6 : 0.4);
+          }
+        }
+        return Number.isFinite(bonus) ? bonus : 1;
+      }
+
+      function getStarRarity(strengthHundredths) {
+        if (strengthHundredths >= 990) return "legendary";
+        if (strengthHundredths >= 900) return "rare";
+        return "common";
+      }
+
+      function normalizeStarAttributes(attributes, rarity) {
+        const allAttributes = ["points", "rebirthPoints", "dimPoints"];
+        const validAttributes = new Set(allAttributes);
+        const normalized = Array.isArray(attributes)
+          ? [...new Set(attributes.filter((attr) => validAttributes.has(attr)))]
+          : [];
+        if (rarity === "legendary") {
+          for (const attr of allAttributes) {
+            if (!normalized.includes(attr)) normalized.push(attr);
+          }
+          return normalized;
+        }
+        const count = rarity === "rare" ? 2 : 1;
+        for (const attr of allAttributes) {
+          if (normalized.length >= count) break;
+          if (!normalized.includes(attr)) normalized.push(attr);
+        }
+        return normalized.slice(0, count);
       }
 
       /** 计算维度构筑当前矩阵基础秒产（未乘以 M3 维度点倍率） */
@@ -3752,7 +4373,7 @@
           state.dimPoints,
           state.dimUnlocked && state.dimSelfBonusUnlocked
         );
-        return MathEngine.clean(base * selfMult);
+        return MathEngine.clean(base * selfMult * MathEngine.getDimPointMult(state.dimPointMultLevel) * getStarBonus("dimPoints"));
       }
 
       /** 将矩阵中所有低于当前初阶的非空图元自动提升至当前初阶，避免卡死格子 */
@@ -3787,6 +4408,7 @@
         }
         state.upg5Level = Math.max(0, Math.min(MathEngine.UPG5_MAX_LEVEL, Math.floor(state.upg5Level || 0)));
         state.upg6Level = Math.max(0, Math.floor(state.upg6Level || 0));
+        state.upg8Level = Math.max(0, Math.floor(state.upg8Level || 0));
 
         if (state.totalClicks >= 10 || state.upg1Level > 0 || state.rebirthUnlocked || state.dimUnlocked) {
           state.upg1Unlocked = true;
@@ -3809,8 +4431,14 @@
         if (state.maxPoints + EPS >= 1e9 || state.upg6Level > 0) {
           state.upg6Unlocked = true;
         }
+        if (state.maxPoints + EPS >= 1e24 || state.upg8Level > 0) {
+          state.upg8Unlocked = true;
+        }
         if (state.maxPoints + EPS >= MathEngine.DIM_UNLOCK_COST || state.dimUnlocked) {
           state.dimUnlockCardVisible = true;
+        }
+        if (state.maxPoints + EPS >= MathEngine.POINT_REBIRTH_BONUS_COST || state.pointRebirthBonusUnlocked) {
+          state.pointRebirthBonusCardVisible = true;
         }
         if (state.dimUnlocked && state.dimPoints + EPS >= MathEngine.DIM_REBIRTH_BONUS_THRESHOLD) {
           state.dimRebirthBonusUnlocked = true;
@@ -3818,6 +4446,7 @@
         if (state.dimUnlocked && state.dimPoints + EPS >= MathEngine.DIM_SELF_BONUS_THRESHOLD) {
           state.dimSelfBonusUnlocked = true;
         }
+        state.starSystemUnlocked = Boolean(state.starSystemUnlocked && state.starUnlockPurchased);
         if (state.dimUnlocked && state.dimSpawnTierLevel > 0) {
           promoteLowDimTiles();
         }
@@ -3832,6 +4461,9 @@
           state.activeTab = "normal";
         }
         if (state.activeTab === "dimension" && !state.dimUnlocked) {
+          state.activeTab = "normal";
+        }
+        if (state.activeTab === "star" && !state.starSystemUnlocked) {
           state.activeTab = "normal";
         }
       }
@@ -3861,24 +4493,63 @@
         base.upg3Level = Math.floor(safeNum(raw.upg3Level, 0));
         base.upg5Level = Math.min(MathEngine.UPG5_MAX_LEVEL, Math.floor(safeNum(raw.upg5Level, 0)));
         base.upg6Level = Math.floor(safeNum(raw.upg6Level, 0));
+        base.upg8Level = Math.floor(safeNum(raw.upg8Level, 0));
 
         base.rebirthUnlocked = Boolean(raw.rebirthUnlocked);
         base.rebirthCount = Math.floor(safeNum(raw.rebirthCount, base.rebirthUnlocked ? 1 : 0));
         base.rebirthPoints = safeNum(raw.rebirthPoints, 0);
+        base.starUnlockPurchased = Boolean(raw.starUnlockPurchased);
+        base.starSystemUnlocked = Boolean(raw.starSystemUnlocked && base.starUnlockPurchased);
+        base.starDust = Math.floor(safeNum(raw.starDust, 0));
+        base.starSlotCount = Math.min(MathEngine.STAR_SLOT_COSTS.length + 1, Math.max(1, Math.floor(safeNum(raw.starSlotCount, 1))));
+        const validAttributes = new Set(["points", "rebirthPoints", "dimPoints"]);
+        base.starMarks = Array.isArray(raw.starMarks)
+          ? raw.starMarks.filter((mark) => mark && Number.isSafeInteger(mark.id) && mark.id > 0)
+            .map((mark) => {
+              const strengthHundredths = Math.min(1000, Math.max(1, Math.floor(safeNum(mark.strengthHundredths, 1))));
+              const rarity = getStarRarity(strengthHundredths);
+              const attributes = normalizeStarAttributes(mark.attributes, rarity);
+              return {
+                id: mark.id,
+                strengthHundredths,
+                rarity,
+                rare: rarity !== "common",
+                attributes
+              };
+            }).slice(0, 10000)
+          : [];
+        const markIds = new Set(base.starMarks.map((mark) => mark.id));
+        base.starEquippedIds = Array.isArray(raw.starEquippedIds)
+          ? [...new Set(raw.starEquippedIds.filter((id) => Number.isSafeInteger(id) && markIds.has(id)))].slice(0, base.starSlotCount)
+          : [];
+        base.starEquippedIds.sort((a, b) => {
+          const strengthA = base.starMarks.find((mark) => mark.id === a)?.strengthHundredths || 0;
+          const strengthB = base.starMarks.find((mark) => mark.id === b)?.strengthHundredths || 0;
+          return strengthB - strengthA || a - b;
+        });
+        base.starNextId = Math.max(
+          Math.floor(safeNum(raw.starNextId, 1)),
+          base.starMarks.reduce((maxId, mark) => Math.max(maxId, mark.id + 1), 1)
+        );
         base.rebirthMult = safeNum(raw.rebirthMult, base.rebirthUnlocked ? 1 : 0);
         base.rebirthUpg1Level = Math.floor(safeNum(raw.rebirthUpg1Level, 0));
         base.rebirthUpg2Level = Math.floor(safeNum(raw.rebirthUpg2Level, 0));
         base.rebirthUpg3Level = Math.floor(safeNum(raw.rebirthUpg3Level, 0));
         base.rebirthUpg4Level = Math.floor(safeNum(raw.rebirthUpg4Level, 0));
+        base.rebirthUpg8Level = Math.floor(safeNum(raw.rebirthUpg8Level, 0));
         base.rebirthAutoBuyUnlocked = Boolean(raw.rebirthAutoBuyUnlocked);
         base.rebirthPassiveMultUnlocked = Boolean(raw.rebirthPassiveMultUnlocked);
+        base.pointRebirthBonusUnlocked = Boolean(raw.pointRebirthBonusUnlocked);
+        base.rebirthPointBonusUnlocked = Boolean(raw.rebirthPointBonusUnlocked);
         base.autoClickEnabled = raw.autoClickEnabled !== undefined ? Boolean(raw.autoClickEnabled) : true;
         base.autoBuyEnabled = raw.autoBuyEnabled !== undefined ? Boolean(raw.autoBuyEnabled) : true;
 
         // 维度构筑状态恢复与矩阵尺寸校验
         base.dimUnlocked = Boolean(raw.dimUnlocked);
         base.dimUnlockCardVisible = Boolean(raw.dimUnlockCardVisible || base.maxPoints >= MathEngine.DIM_UNLOCK_COST || base.dimUnlocked);
+        base.pointRebirthBonusCardVisible = Boolean(raw.pointRebirthBonusCardVisible || base.maxPoints >= MathEngine.POINT_REBIRTH_BONUS_COST || base.pointRebirthBonusUnlocked);
         base.dimPoints = safeNum(raw.dimPoints, 0);
+        base.dimPointMultLevel = Math.floor(safeNum(raw.dimPointMultLevel, 0));
         base.dimRebirthBonusUnlocked = Boolean(
           raw.dimRebirthBonusUnlocked ||
           (base.dimUnlocked && base.dimPoints + EPS >= MathEngine.DIM_REBIRTH_BONUS_THRESHOLD)
@@ -3891,6 +4562,7 @@
         base.dimAutoRebirthBuyUnlocked = Boolean(raw.dimAutoRebirthBuyUnlocked);
         base.dimAutoMergeUnlocked = Boolean(raw.dimAutoMergeUnlocked);
         base.dimSpawnTierLevel = Math.floor(safeNum(raw.dimSpawnTierLevel, 0));
+        base.dimProgressLevel = Math.max(0, Math.floor(safeNum(raw.dimProgressLevel, 0)));
         base.autoRebirthClickEnabled = raw.autoRebirthClickEnabled !== undefined ? Boolean(raw.autoRebirthClickEnabled) : true;
         base.autoRebirthBuyEnabled = raw.autoRebirthBuyEnabled !== undefined ? Boolean(raw.autoRebirthBuyEnabled) : true;
         base.autoMergeEnabled = raw.autoMergeEnabled !== undefined ? Boolean(raw.autoMergeEnabled) : true;
@@ -3913,6 +4585,8 @@
           base.activeTab = "rebirth";
         } else if (raw.activeTab === "dimension" && base.dimUnlocked) {
           base.activeTab = "dimension";
+        } else if (raw.activeTab === "star" && base.starSystemUnlocked) {
+          base.activeTab = "star";
         } else {
           base.activeTab = "normal";
         }
@@ -3923,6 +4597,7 @@
         base.upg4Unlocked = Boolean(raw.upg4Unlocked || base.maxPoints >= 10000 || raw.levelUnlocked);
         base.upg5Unlocked = Boolean(raw.upg5Unlocked || base.maxPoints >= 100000 || base.upg5Level > 0);
         base.upg6Unlocked = Boolean(raw.upg6Unlocked || base.maxPoints >= 1e9 || base.upg6Level > 0);
+        base.upg8Unlocked = Boolean(raw.upg8Unlocked || base.maxPoints >= 1e24 || base.upg8Level > 0);
         base.rebirthPortalUnlocked = Boolean(raw.rebirthPortalUnlocked || base.maxPoints >= MathEngine.REBIRTH_THRESHOLD || base.rebirthUnlocked);
 
         base.levelUnlocked = Boolean(raw.levelUnlocked);
@@ -5030,9 +5705,29 @@
         dom.tabDimension = document.getElementById("tab-dimension");
         dom.tabDimDot = document.getElementById("tab-dim-dot");
         dom.tabDimSub = document.getElementById("tab-dim-sub");
+        dom.tabStar = document.getElementById("tab-star");
+        dom.tabStarSub = document.getElementById("tab-star-sub");
         dom.panelNormal = document.getElementById("panel-normal");
         dom.panelRebirth = document.getElementById("panel-rebirth");
         dom.panelDimension = document.getElementById("panel-dimension");
+        dom.panelStar = document.getElementById("panel-star");
+        dom.starDustDisplay = document.getElementById("star-dust-display");
+        dom.starExchangeBtn = document.getElementById("star-exchange-btn");
+        dom.starPoolBasicBtn = document.getElementById("star-pool-basic-btn");
+        dom.starPoolAdvancedBtn = document.getElementById("star-pool-advanced-btn");
+        dom.starSlotUpgradeBtn = document.getElementById("star-slot-upgrade-btn");
+        dom.starSlotUpgradeTitle = document.getElementById("star-slot-upgrade-title");
+        dom.starSlotUpgradeMeta = document.getElementById("star-slot-upgrade-meta");
+        dom.starSlotUpgradeCost = dom.starSlotUpgradeBtn.querySelector(".upg-cost-val");
+        dom.starSlotsCount = document.getElementById("star-slots-count");
+        dom.starSlotList = document.getElementById("star-slot-list");
+        dom.starCollectionCount = document.getElementById("star-collection-count");
+        dom.starViewCollectionCount = document.getElementById("star-view-collection-count");
+        dom.starItemList = document.getElementById("star-item-list");
+        dom.starSystemTab = document.getElementById("star-system-tab");
+        dom.starCollectionTab = document.getElementById("star-collection-tab");
+        dom.starSystemView = document.getElementById("star-system-view");
+        dom.starCollectionView = document.getElementById("star-collection-view");
 
         // 等级进度条
         dom.levelBarWrapper = document.getElementById("level-bar-wrapper");
@@ -5109,6 +5804,12 @@
         dom.upg6Meta = document.getElementById("upg6-meta");
         dom.upg6Cost = document.getElementById("upg6-cost");
         dom.upg6Progress = document.getElementById("upg6-progress");
+        dom.slot8 = document.getElementById("slot-upg-8");
+        dom.card8 = document.getElementById("card-upg-8");
+        dom.upg8Lv = document.getElementById("upg8-lv");
+        dom.upg8Meta = document.getElementById("upg8-meta");
+        dom.upg8Cost = document.getElementById("upg8-cost");
+        dom.upg8Progress = document.getElementById("upg8-progress");
 
         dom.slotDim = document.getElementById("slot-upg-dim");
         dom.cardDim = document.getElementById("card-upg-dim");
@@ -5117,6 +5818,11 @@
         dom.upgDimCostLabel = document.getElementById("upg-dim-cost-label");
         dom.upgDimCost = document.getElementById("upg-dim-cost");
         dom.upgDimProgress = document.getElementById("upg-dim-progress");
+        dom.slotPointRebirthBonus = document.getElementById("slot-upg-point-rebirth-bonus");
+        dom.cardPointRebirthBonus = document.getElementById("card-upg-point-rebirth-bonus");
+        dom.pointRebirthBonusBadge = document.getElementById("upg-point-rebirth-bonus-badge");
+        dom.pointRebirthBonusMeta = document.getElementById("upg-point-rebirth-bonus-meta");
+        dom.pointRebirthBonusProgress = document.getElementById("upg-point-rebirth-bonus-progress");
 
         // 重生面板与重生升级 R1 ~ R5
         dom.rpDisplay = document.getElementById("rp-display");
@@ -5177,6 +5883,21 @@
         dom.rupg6CostLabel = document.getElementById("rupg6-cost-label");
         dom.rupg6Cost = document.getElementById("rupg6-cost");
         dom.rupg6Progress = document.getElementById("rupg6-progress");
+        dom.cardR7 = document.getElementById("card-rupg-7");
+        dom.rupg7Badge = document.getElementById("rupg7-badge");
+        dom.rupg7Meta = document.getElementById("rupg7-meta");
+        dom.rupg7Progress = document.getElementById("rupg7-progress");
+        dom.cardR8 = document.getElementById("card-rupg-8");
+        dom.rupg8Lv = document.getElementById("rupg8-lv");
+        dom.rupg8Meta = document.getElementById("rupg8-meta");
+        dom.rupg8Cost = document.getElementById("rupg8-cost");
+        dom.rupg8Progress = document.getElementById("rupg8-progress");
+        dom.cardStarUnlock = document.getElementById("card-star-unlock");
+        dom.starUnlockBadge = document.getElementById("star-unlock-badge");
+        dom.starUnlockMeta = document.getElementById("star-unlock-meta");
+        dom.starUnlockCostLabel = document.getElementById("star-unlock-cost-label");
+        dom.starUnlockCost = document.getElementById("star-unlock-cost");
+        dom.starUnlockProgress = document.getElementById("star-unlock-progress");
 
         // 维度构筑面板
         dom.dimPointsDisplay = document.getElementById("dim-points-display");
@@ -5198,6 +5919,7 @@
         dom.dimAutoMergePillText = document.getElementById("dim-auto-merge-pill-text");
         dom.dimProgressText = document.getElementById("dim-progress-text");
         dom.dimProgressFill = document.getElementById("dim-progress-fill");
+        dom.dimProgressRate = document.getElementById("dim-progress-rate");
         dom.dimClickBtn = document.getElementById("dim-click-btn");
         dom.dimClickSub = document.getElementById("dim-click-sub");
         dom.dimOccupancyText = document.getElementById("dim-occupancy-text");
@@ -5213,6 +5935,11 @@
         dom.dimGridCostLabel = document.getElementById("dim-grid-cost-label");
         dom.dimGridCost = document.getElementById("dim-grid-cost");
         dom.dimGridProgress = document.getElementById("dim-grid-progress");
+        dom.cardDimPointMult = document.getElementById("card-dim-point-mult");
+        dom.dimPointMultLv = document.getElementById("dim-point-mult-lv");
+        dom.dimPointMultMeta = document.getElementById("dim-point-mult-meta");
+        dom.dimPointMultCost = document.getElementById("dim-point-mult-cost");
+        dom.dimPointMultProgress = document.getElementById("dim-point-mult-progress");
         dom.cardDp1 = document.getElementById("card-dp-1");
         dom.dp1Lv = document.getElementById("dp1-lv");
         dom.dp1Meta = document.getElementById("dp1-meta");
@@ -5235,6 +5962,11 @@
         dom.dp3Meta = document.getElementById("dp3-meta");
         dom.dp3Cost = document.getElementById("dp3-cost");
         dom.dp3Progress = document.getElementById("dp3-progress");
+        dom.cardDp5 = document.getElementById("card-dp-5");
+        dom.dp5Lv = document.getElementById("dp5-lv");
+        dom.dp5Meta = document.getElementById("dp5-meta");
+        dom.dp5Cost = document.getElementById("dp5-cost");
+        dom.dp5Progress = document.getElementById("dp5-progress");
         dom.dimCodexWrap = document.getElementById("dim-codex-wrap");
         dom.dimCodexGrid = document.getElementById("dim-codex-grid");
 
@@ -5362,7 +6094,7 @@
         const canRebirthNow = state.points + EPS >= MathEngine.REBIRTH_THRESHOLD;
         const pendingMultGain = MathEngine.getRebirthMultGain(state.points);
         const rebirthRatio = Math.min(1, state.points / MathEngine.REBIRTH_THRESHOLD);
-        const hasMultiLayer = state.rebirthUnlocked || state.dimUnlocked;
+        const hasMultiLayer = state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
 
@@ -5370,21 +6102,26 @@
         setClass(dom.layerTabsWrap, "is-visible", hasMultiLayer);
         setClass(dom.tabRebirth, "is-unlocked", state.rebirthUnlocked);
         setClass(dom.tabDimension, "is-unlocked", state.dimUnlocked);
+        setClass(dom.tabStar, "is-unlocked", state.starSystemUnlocked);
 
         const activeTab = state.activeTab;
         const isNormalTab = activeTab === "normal";
         const isRebirthTab = state.rebirthUnlocked && activeTab === "rebirth";
         const isDimTab = state.dimUnlocked && activeTab === "dimension";
+        const isStarTab = state.starSystemUnlocked && activeTab === "star";
 
         setClass(dom.tabNormal, "is-active", isNormalTab);
         setClass(dom.tabRebirth, "is-active", isRebirthTab);
         setClass(dom.tabDimension, "is-active", isDimTab);
+        setClass(dom.tabStar, "is-active", isStarTab);
         dom.tabNormal.setAttribute("aria-selected", String(isNormalTab));
         dom.tabRebirth.setAttribute("aria-selected", String(isRebirthTab));
         dom.tabDimension.setAttribute("aria-selected", String(isDimTab));
+        dom.tabStar.setAttribute("aria-selected", String(isStarTab));
         setClass(dom.panelNormal, "is-active", isNormalTab);
         setClass(dom.panelRebirth, "is-active", isRebirthTab);
         setClass(dom.panelDimension, "is-active", isDimTab);
+        setClass(dom.panelStar, "is-active", isStarTab);
 
         if (hasMultiLayer) {
           setText(dom.tabNormalSub, `${MathEngine.format(state.points, 1)} 点数`);
@@ -5398,6 +6135,9 @@
           const dimFull = !state.dimGrid.includes(0) && state.dimProgress + EPS >= MathEngine.DIM_PROGRESS_MAX;
           setText(dom.tabDimSub, `${MathEngine.format(state.dimPoints, 1)} (+${MathEngine.format(dimRate, 1)}/s)`);
           setClass(dom.tabDimDot, "is-visible", dimFull);
+        }
+        if (state.starSystemUnlocked) {
+          setText(dom.tabStarSub, `${MathEngine.format(state.starDust, 0)} 星屑`);
         }
 
         // 仅在多层级解锁状态变化时更新按键提示 DOM，杜绝每次点击重建 HTML 子树
@@ -5423,7 +6163,10 @@
             state.upg3Level > 0 ||
             state.levelUnlocked ||
             state.upg5Level > 0 ||
+            state.upg8Level > 0 ||
             state.rebirthUpg2Level > 0 ||
+            state.pointRebirthBonusUnlocked ||
+            (state.starSystemUnlocked && gain.starBonus > 1) ||
             (state.dimUnlocked && state.dimPoints > 0)
           ) {
             parts.push(`基础 ${MathEngine.format(gain.base, 0)}`);
@@ -5442,8 +6185,14 @@
             if (state.dimUnlocked && state.dimPoints > 0) {
               parts.push(`×维度${MathEngine.formatMult(gain.dimBonus, 2)}`);
             }
+            if (state.pointRebirthBonusUnlocked) {
+              parts.push(`×重生点${MathEngine.formatMult(gain.pointRebirthBonus, 2)}`);
+            }
+            if (state.starSystemUnlocked && gain.starBonus > 1) {
+              parts.push(`×星痕${MathEngine.formatMult(gain.starBonus, 2)}`);
+            }
             if (state.upg5Level > 0) {
-              parts.push(`暴击 ${Math.round(gain.critChance * 100)}%(5×)`);
+              parts.push(`暴击 ${Math.round(gain.critChance * 100)}%(${gain.critMultiplier}×)`);
             }
           }
           setText(dom.formulaLine, parts.join(" "));
@@ -5499,6 +6248,7 @@
             state.upg4Unlocked ||
             state.upg5Unlocked ||
             state.upg6Unlocked ||
+            state.upg8Unlocked ||
             state.dimUnlockCardVisible ||
             state.rebirthPortalUnlocked;
           setClass(dom.upgradesWrapper, "is-open", anyUpgradeVisible);
@@ -5577,7 +6327,7 @@
               setClass(dom.card5, "is-affordable", false);
               setClass(dom.card5, "is-purchased", true);
               setText(dom.upg5Lv, `MAX · ${MathEngine.UPG5_MAX_LEVEL}/${MathEngine.UPG5_MAX_LEVEL}`);
-              setText(dom.upg5Meta, `暴击率已达上限：100%（每次必暴 ${MathEngine.CRIT_MULTIPLIER}×）`);
+              setText(dom.upg5Meta, `暴击率已达上限：100%（每次必暴 ${MathEngine.getCritMultiplier(state.upg8Level)}×）`);
               setText(dom.upg5CostLabel, "STATUS");
               setText(dom.upg5Cost, "MAX");
             } else {
@@ -5588,7 +6338,7 @@
               setClass(dom.card5, "is-purchased", false);
               setClass(dom.card5, "is-affordable", canBuy5);
               setText(dom.upg5Lv, `Lv.${state.upg5Level} / ${MathEngine.UPG5_MAX_LEVEL}`);
-              setText(dom.upg5Meta, `当前暴击率：${curCritPct}% → ${nextCritPct}%（暴击 ${MathEngine.CRIT_MULTIPLIER}×）`);
+              setText(dom.upg5Meta, `当前暴击率：${curCritPct}% → ${nextCritPct}%（暴击 ${MathEngine.getCritMultiplier(state.upg8Level)}×）`);
               setText(dom.upg5CostLabel, "COST");
               setText(dom.upg5Cost, MathEngine.format(cost5, 0));
               setWidth(dom.upg5Progress, (Math.min(1, state.points / cost5) * 100).toFixed(1) + "%");
@@ -5608,8 +6358,8 @@
             );
             if (canRebirthNow) {
               const nextRebirthMult = MathEngine.clean(rpGain.multFromRebirth + pendingMultGain);
-              const nextEffectiveMult = MathEngine.clean(nextRebirthMult * rpGain.multFromUpg * rpGain.multFromDim);
-              const hasExtraMult = state.rebirthUpg4Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked);
+              const nextEffectiveMult = MathEngine.clean(nextRebirthMult * rpGain.multFromUpg * rpGain.multFromR8 * rpGain.multFromDim * rpGain.multFromPoints * rpGain.multFromStars);
+              const hasExtraMult = state.rebirthUpg4Level > 0 || state.rebirthUpg8Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked) || state.rebirthPointBonusUnlocked || rpGain.multFromStars > 1;
               setText(
                 dom.upgRebirthMeta,
                 hasExtraMult
@@ -5636,6 +6386,19 @@
             setText(dom.upg6Meta, `当前独立倍率：×${MathEngine.format(curUpg6Mult, 0)} → ×${MathEngine.format(nextUpg6Mult, 0)}`);
             setText(dom.upg6Cost, MathEngine.format(cost6, 0));
             setWidth(dom.upg6Progress, (Math.min(1, state.points / cost6) * 100).toFixed(1) + "%");
+          }
+
+          setClass(dom.slot8, "is-visible", state.upg8Unlocked);
+          if (state.upg8Unlocked) {
+            const cost8 = MathEngine.getUpg8Cost(state.upg8Level);
+            const canBuy8 = state.points + EPS >= cost8;
+            const currentCritMult = MathEngine.getCritMultiplier(state.upg8Level);
+            setDisabled(dom.card8, !canBuy8);
+            setClass(dom.card8, "is-affordable", canBuy8);
+            setText(dom.upg8Lv, `Lv.${state.upg8Level}`);
+            setText(dom.upg8Meta, `当前暴击倍率：${currentCritMult}× → ${currentCritMult + 1}×`);
+            setText(dom.upg8Cost, MathEngine.format(cost8, 0));
+            setWidth(dom.upg8Progress, (Math.min(1, state.points / cost8) * 100).toFixed(1) + "%");
           }
 
           // 里程碑 D0：10B 点数解锁维度构筑
@@ -5667,6 +6430,19 @@
               setWidth(dom.upgDimProgress, (Math.min(1, state.points / costDim) * 100).toFixed(1) + "%");
             }
           }
+
+          setClass(dom.slotPointRebirthBonus, "is-visible", state.pointRebirthBonusCardVisible);
+          if (state.pointRebirthBonusCardVisible) {
+            const canBuyBonus = !state.pointRebirthBonusUnlocked && state.points + EPS >= MathEngine.POINT_REBIRTH_BONUS_COST;
+            const bonusMult = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
+            setDisabled(dom.cardPointRebirthBonus, !canBuyBonus);
+            setClass(dom.cardPointRebirthBonus, "is-affordable", canBuyBonus);
+            setClass(dom.cardPointRebirthBonus, "is-purchased", state.pointRebirthBonusUnlocked);
+            setText(dom.pointRebirthBonusBadge, state.pointRebirthBonusUnlocked ? "已解锁" : "未解锁");
+            setText(dom.pointRebirthBonusMeta, `当前点数倍率：×${MathEngine.formatMult(bonusMult, 2)}`);
+            setText(dom.cardPointRebirthBonus.querySelector(".upg-cost-val"), state.pointRebirthBonusUnlocked ? "ACTIVE" : "1Qa");
+            setWidth(dom.pointRebirthBonusProgress, `${Math.min(100, state.points / MathEngine.POINT_REBIRTH_BONUS_COST * 100).toFixed(1)}%`);
+          }
         }
 
         // 4. 重生层 UI 仅在激活重生面板时刷新
@@ -5684,11 +6460,20 @@
           if (state.rebirthUpg4Level > 0) {
             rpFormulaParts.push(`R4倍率 ${MathEngine.formatMult(rpGain.multFromUpg, 1)}`);
           }
+          if (state.rebirthUpg8Level > 0) {
+            rpFormulaParts.push(`R8倍率 ${MathEngine.formatMult(rpGain.multFromR8, 2)}`);
+          }
           if (state.upg6Level > 0) {
             rpFormulaParts.push(`增幅倍率 ${MathEngine.format(rpGain.multFromPointsUpg, 0)}`);
           }
+          if (rpGain.multFromStars > 1) {
+            rpFormulaParts.push(`星痕倍率 ${MathEngine.formatMult(rpGain.multFromStars, 2)}`);
+          }
           if (state.dimUnlocked && state.dimRebirthBonusUnlocked) {
             rpFormulaParts.push(`维度倍率 ${MathEngine.formatMult(rpGain.multFromDim, 2)}`);
+          }
+          if (state.rebirthPointBonusUnlocked) {
+            rpFormulaParts.push(`点数倍率 ${MathEngine.formatMult(rpGain.multFromPoints, 2)}`);
           }
           setText(dom.rpFormulaLine, rpFormulaParts.join(" × "));
           setText(dom.rpBtnSubGain, `+${rpGainStr} REBIRTH PT`);
@@ -5723,8 +6508,8 @@
 
           // 再次重生门户卡片
           const nextRebirthPortalMult = MathEngine.clean(rpGain.multFromRebirth + pendingMultGain);
-          const nextEffectivePortalMult = MathEngine.clean(nextRebirthPortalMult * rpGain.multFromUpg * rpGain.multFromDim);
-          const hasPortalExtraMult = state.rebirthUpg4Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked);
+          const nextEffectivePortalMult = MathEngine.clean(nextRebirthPortalMult * rpGain.multFromUpg * rpGain.multFromR8 * rpGain.multFromDim * rpGain.multFromPoints);
+          const hasPortalExtraMult = state.rebirthUpg4Level > 0 || state.rebirthUpg8Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked) || state.rebirthPointBonusUnlocked;
           const passiveMultRate = pendingMultGain * MathEngine.REBIRTH_PASSIVE_MULT_RATE;
           setText(dom.portalProgressBadge, `${MathEngine.format(state.points, 1)} / 1M`);
           setText(dom.portalPointsVal, MathEngine.format(state.points, 1));
@@ -5789,7 +6574,7 @@
           const rCost4 = MathEngine.getRebirthUpg4Cost(state.rebirthUpg4Level);
           const canBuyR4 = state.rebirthPoints + EPS >= rCost4;
           const nextUpgMult = MathEngine.clean(rpGain.multFromUpg + 0.5);
-          const nextRpPerClick = MathEngine.clean(rpGain.base * rpGain.multFromRebirth * nextUpgMult * rpGain.multFromPointsUpg * rpGain.multFromDim);
+          const nextRpPerClick = MathEngine.clean(rpGain.base * rpGain.multFromRebirth * nextUpgMult * rpGain.multFromR8 * rpGain.multFromPointsUpg * rpGain.multFromDim * rpGain.multFromPoints * rpGain.multFromStars);
           setDisabled(dom.cardR4, !canBuyR4);
           setClass(dom.cardR4, "is-affordable", canBuyR4);
           setText(dom.rupg4Lv, "Lv." + state.rebirthUpg4Level);
@@ -5840,7 +6625,7 @@
             setText(
               dom.rupg6Meta,
               canRebirthNow
-                ? `运行中 · 每秒获得 +${MathEngine.formatMult(passiveMultRate, 3)}×（1% × ${MathEngine.formatMult(pendingMultGain, 2)}×）`
+                ? `运行中 · 每秒获得 +${MathEngine.formatMult(passiveMultRate, 3)}×`
                 : "运行中 · 常规点数达到 1M 后自动每秒转化 1% 可转换倍率"
             );
             setText(dom.rupg6CostLabel, "STATUS");
@@ -5856,12 +6641,42 @@
               dom.rupg6Meta,
               canRebirthNow
                 ? `当前可转换 +${MathEngine.formatMult(pendingMultGain, 2)}× · 解锁后每秒 +${MathEngine.formatMult(passiveMultRate, 3)}×`
-                : "需当前点数达到 1M 以上产生可转换倍率（√(点数/1M)）"
+                : "需当前点数达到 1M 以上产生可转换倍率"
             );
             setText(dom.rupg6CostLabel, "RP COST");
             setText(dom.rupg6Cost, MathEngine.format(rCost6, 0));
             setWidth(dom.rupg6Progress, (Math.min(1, state.rebirthPoints / rCost6) * 100).toFixed(1) + "%");
           }
+
+          const canBuyR7 = !state.rebirthPointBonusUnlocked && state.rebirthPoints + EPS >= MathEngine.REBIRTH_POINT_BONUS_COST;
+          const rbBonusMult = MathEngine.getRebirthPointBonus(state.points, state.rebirthPointBonusUnlocked);
+          setDisabled(dom.cardR7, !canBuyR7);
+          setClass(dom.cardR7, "is-affordable", canBuyR7);
+          setClass(dom.cardR7, "is-purchased", state.rebirthPointBonusUnlocked);
+          setText(dom.rupg7Badge, state.rebirthPointBonusUnlocked ? "已解锁" : "未解锁");
+          setText(dom.rupg7Meta, `当前重生点倍率：×${MathEngine.formatMult(rbBonusMult, 2)}`);
+          setText(dom.cardR7.querySelector(".upg-cost-val"), state.rebirthPointBonusUnlocked ? "ACTIVE" : "1T");
+          setWidth(dom.rupg7Progress, `${Math.min(100, state.rebirthPoints / MathEngine.REBIRTH_POINT_BONUS_COST * 100).toFixed(1)}%`);
+
+          const rCost8 = MathEngine.getRebirthUpg8Cost(state.rebirthUpg8Level);
+          const canBuyR8 = state.rebirthPoints + EPS >= rCost8;
+          const nextR8Mult = MathEngine.getRebirthUpg8Mult(state.rebirthUpg8Level + 1);
+          setDisabled(dom.cardR8, !canBuyR8);
+          setClass(dom.cardR8, "is-affordable", canBuyR8);
+          setText(dom.rupg8Lv, `Lv.${state.rebirthUpg8Level}`);
+          setText(dom.rupg8Meta, `当前重生点获取：×${MathEngine.formatMult(rpGain.multFromR8, 2)} → ×${MathEngine.formatMult(nextR8Mult, 2)}`);
+          setText(dom.rupg8Cost, MathEngine.format(rCost8, 0));
+          setWidth(dom.rupg8Progress, `${Math.min(100, state.rebirthPoints / rCost8 * 100).toFixed(1)}%`);
+
+          const canBuyStarUnlock = !state.starSystemUnlocked && state.rebirthPoints + EPS >= MathEngine.STAR_SYSTEM_UNLOCK_COST;
+          setDisabled(dom.cardStarUnlock, !canBuyStarUnlock);
+          setClass(dom.cardStarUnlock, "is-affordable", canBuyStarUnlock);
+          setClass(dom.cardStarUnlock, "is-purchased", state.starSystemUnlocked);
+          setText(dom.starUnlockBadge, state.starSystemUnlocked ? "已解锁" : "未解锁");
+          setText(dom.starUnlockMeta, state.starSystemUnlocked ? "星痕层已永久开放" : "购买后永久解锁星痕层");
+          setText(dom.starUnlockCostLabel, state.starSystemUnlocked ? "STATUS" : "RP COST");
+          setText(dom.starUnlockCost, state.starSystemUnlocked ? "ACTIVE" : MathEngine.format(MathEngine.STAR_SYSTEM_UNLOCK_COST, 0));
+          setWidth(dom.starUnlockProgress, `${state.starSystemUnlocked ? 100 : Math.min(100, state.rebirthPoints / MathEngine.STAR_SYSTEM_UNLOCK_COST * 100).toFixed(1)}%`);
         }
 
         // 5. 维度面板仅在激活维度面板时刷新
@@ -5876,7 +6691,7 @@
           setText(dom.dimSizeDisplay, `${state.dimGridSize}×${state.dimGridSize}`);
           setText(dom.dimBonusDisplay, "×" + MathEngine.formatMult(gain.dimBonus, 2));
 
-          // 维度里程碑 M2：20,000 维度点自动解锁重生点倍率 ×(1 + 维度点^0.05)
+          // 维度里程碑 M2：20,000 维度点自动解锁重生点倍率 ×(1 + 维度点^0.1)
           const dimRbUnlocked = state.dimRebirthBonusUnlocked;
           setClass(dom.dimRebirthMs, "is-locked", !dimRbUnlocked);
           if (dimRbUnlocked) {
@@ -5927,6 +6742,8 @@
           }
 
           const isFull = !state.dimGrid.includes(0);
+          const dimProgressRate = 10 + state.dimProgressLevel * 10;
+          setText(dom.dimProgressRate, `+${MathEngine.format(dimProgressRate, 0)}`);
           const spawnTier = 1 + state.dimSpawnTierLevel;
           const spawnInfo = DimArt.getInfo(spawnTier);
           const nextSpawnInfo = DimArt.getInfo(spawnTier + 1);
@@ -5984,6 +6801,19 @@
               `${(Math.min(1, state.points / gridCost) * 100).toFixed(1)}%`
             );
           }
+
+          const dimPointMultCost = MathEngine.getDimPointMultCost(state.dimPointMultLevel);
+          const canBuyDimPointMult = state.points + EPS >= dimPointMultCost;
+          const dimPointMult = MathEngine.getDimPointMult(state.dimPointMultLevel);
+          setDisabled(dom.cardDimPointMult, !canBuyDimPointMult);
+          setClass(dom.cardDimPointMult, "is-affordable", canBuyDimPointMult);
+          setText(dom.dimPointMultLv, `Lv.${state.dimPointMultLevel}`);
+          setText(
+            dom.dimPointMultMeta,
+            `当前产出倍率：×${MathEngine.formatMult(dimPointMult, 2)} → ×${MathEngine.formatMult(dimPointMult * 2, 2)}`
+          );
+          setText(dom.dimPointMultCost, MathEngine.format(dimPointMultCost, 0));
+          setWidth(dom.dimPointMultProgress, `${(Math.min(1, state.points / dimPointMultCost) * 100).toFixed(1)}%`);
 
           // 维度点升级 DP1：自动点击重生点击器（1W 维度点起步，每级 +1 次/秒，价格 ×5）
           const dp1Cost = MathEngine.getDimAutoRebirthCost(state.dimAutoRebirthLevel);
@@ -6073,10 +6903,22 @@
           setText(dom.dp3Cost, MathEngine.format(dp3Cost, 0));
           setWidth(dom.dp3Progress, `${(Math.min(1, state.dimPoints / dp3Cost) * 100).toFixed(1)}%`);
 
+          const dp5Cost = MathEngine.getDimProgressCost(state.dimProgressLevel);
+          const canBuyDp5 = state.dimPoints + EPS >= dp5Cost;
+          const currentProgressRate = 10 + state.dimProgressLevel * 10;
+          setDisabled(dom.cardDp5, !canBuyDp5);
+          setClass(dom.cardDp5, "is-affordable", canBuyDp5);
+          setText(dom.dp5Lv, `Lv.${state.dimProgressLevel}`);
+          setText(dom.dp5Meta, `当前速度：${MathEngine.format(currentProgressRate, 0)}/秒 → ${MathEngine.format(currentProgressRate + 10, 0)}/秒`);
+          setText(dom.dp5Cost, MathEngine.format(dp5Cost, 0));
+          setWidth(dom.dp5Progress, `${(Math.min(1, state.dimPoints / dp5Cost) * 100).toFixed(1)}%`);
+
           renderDimGrid();
           renderDimCodex();
           updateDimInspector();
         }
+
+        if (isStarTab) renderStarPanel();
       }
 
       /** 渲染单个格子内的完整信息结构（名称 + 等级 + 几何图形 + 秒产） */
@@ -6200,7 +7042,7 @@
       function performClick(clientX, clientY) {
         const gain = getGainBreakdown();
         const isCrit = gain.critChance > 0 && Math.random() < gain.critChance;
-        const finalGain = isCrit ? gain.total * MathEngine.CRIT_MULTIPLIER : gain.total;
+        const finalGain = isCrit ? gain.total * gain.critMultiplier : gain.total;
 
         state.points += finalGain;
         state.totalPointsEarned += finalGain;
@@ -6272,15 +7114,17 @@
         const multExp = Math.pow(1.5, state.upg3Level);
         const rebirthPointMult = MathEngine.getRebirthPointMult(state.rebirthUpg2Level);
         const dimBonus = MathEngine.getDimPointBonus(state.dimPoints, state.dimUnlocked);
+        const pointRebirthBonus = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
         const critChance = MathEngine.getCritChance(state.upg5Level);
-        const nonLevelFactor = base * multAdd * multExp * rebirthPointMult * dimBonus;
+        const critMultiplier = MathEngine.getCritMultiplier(state.upg8Level);
+        const nonLevelFactor = base * multAdd * multExp * rebirthPointMult * dimBonus * pointRebirthBonus * getStarBonus("points");
         for (let i = 0; i < count; i++) {
           const levelBonus = MathEngine.getLevelBonus(state.level, state.levelUnlocked);
           const baseGain = nonLevelFactor * levelBonus;
           const isCrit =
             critChance > 0 &&
             (critChance >= 1 - EPS || Math.random() < critChance);
-          const gain = isCrit ? baseGain * MathEngine.CRIT_MULTIPLIER : baseGain;
+          const gain = isCrit ? baseGain * critMultiplier : baseGain;
 
           totalBatchGain += gain;
           lastClickGain = gain;
@@ -6347,6 +7191,7 @@
         if (rpInfo.total <= 0) return;
 
         state.rebirthPoints = MathEngine.clean(state.rebirthPoints + rpInfo.total);
+        syncMilestones();
         scheduleRender();
         scheduleSave(900);
 
@@ -6375,6 +7220,7 @@
 
         const batchGain = MathEngine.clean(rpInfo.total * count);
         state.rebirthPoints = MathEngine.clean(state.rebirthPoints + batchGain);
+        syncMilestones();
         scheduleRender();
         scheduleSave(1500);
 
@@ -6395,10 +7241,161 @@
         }
       }
 
+      function renderStarPanel() {
+        const equipped = new Set(state.starEquippedIds);
+        const attrs = { points: "点数", rebirthPoints: "重生点", dimPoints: "维度点" };
+        const formatMark = (mark) => {
+          const strength = mark.strengthHundredths / 100;
+          return mark.attributes.map((attr) => {
+            const exponent = attr === "points" ? 0.8 : attr === "rebirthPoints" ? 0.6 : 0.4;
+            const mult = 1 + Math.pow(strength, exponent);
+            return `${attrs[attr]} ×${MathEngine.formatMult(mult, 2)}`;
+          }).join(" · ");
+        };
+
+        setText(dom.starDustDisplay, MathEngine.format(state.starDust, 0));
+        setDisabled(dom.starExchangeBtn, state.points + EPS < MathEngine.STAR_EXCHANGE_COST);
+        setDisabled(dom.starPoolBasicBtn, state.starDust < MathEngine.STAR_BASIC_COST);
+        setDisabled(dom.starPoolAdvancedBtn, state.starDust < MathEngine.STAR_ADVANCED_COST);
+        setText(dom.starViewCollectionCount, String(state.starMarks.length));
+
+        const nextSlotCost = MathEngine.STAR_SLOT_COSTS[state.starSlotCount - 1];
+        const maxStarSlots = MathEngine.STAR_SLOT_COSTS.length + 1;
+        const canExpand = Number.isFinite(nextSlotCost);
+        const canBuySlot = canExpand && state.starDust >= nextSlotCost;
+        setText(dom.starSlotUpgradeTitle, canExpand ? `扩展至 ${state.starSlotCount + 1} 槽` : "装备槽已满");
+        setText(dom.starSlotUpgradeMeta, canExpand ? `当前 ${state.starSlotCount}/${maxStarSlots} · 花费 ${MathEngine.format(nextSlotCost, 0)} 星屑` : `已达到槽位上限 ${maxStarSlots}/${maxStarSlots}`);
+        setText(dom.starSlotUpgradeCost, canExpand ? MathEngine.format(nextSlotCost, 0) : "MAX");
+        setClass(dom.starSlotUpgradeBtn, "is-affordable", canBuySlot);
+        setDisabled(dom.starSlotUpgradeBtn, !canBuySlot);
+
+        setText(dom.starSlotsCount, `${state.starEquippedIds.length} / ${state.starSlotCount} 已装备`);
+        const slotHtml = Array.from({ length: state.starSlotCount }, (_, index) => {
+          const id = state.starEquippedIds[index];
+          const mark = state.starMarks.find((item) => item.id === id);
+          if (!mark) return `<div class="star-slot"><span class="star-item-meta">槽位 ${index + 1} · 空</span><span class="star-item-meta">从收藏中装备星痕</span></div>`;
+          const rarityLabel = mark.rarity === "legendary" ? "传说" : mark.rarity === "rare" ? "稀有" : "普通";
+          const rarityClass = mark.rarity === "legendary" ? " is-legendary" : mark.rarity === "rare" ? " is-rare" : "";
+          return `<div class="star-slot${rarityClass}"><div class="star-slot-info"><strong class="star-item-name">槽位 ${index + 1} · ${rarityLabel}星痕 #${mark.id}</strong><span class="star-item-attrs">强度 ${(mark.strengthHundredths / 100).toFixed(2)} · ${formatMark(mark)}</span></div><button class="star-small-btn" type="button" data-star-unequip="${mark.id}" aria-label="卸下星痕 ${mark.id}">卸下</button></div>`;
+        }).join("");
+        if (dom.starSlotList.innerHTML !== slotHtml) dom.starSlotList.innerHTML = slotHtml;
+
+        setText(dom.starCollectionCount, `${state.starMarks.length} 枚`);
+        if (state.starMarks.length === 0) {
+          const emptyHtml = '<div class="star-empty">尚无星痕</div>';
+          if (dom.starItemList.innerHTML !== emptyHtml) dom.starItemList.innerHTML = emptyHtml;
+          return;
+        }
+        const itemHtml = state.starMarks.slice().sort((a, b) => b.strengthHundredths - a.strengthHundredths || a.id - b.id).map((mark) => {
+          const isEquipped = equipped.has(mark.id);
+          const attrsText = formatMark(mark);
+          const rarity = mark.rarity || getStarRarity(mark.strengthHundredths);
+          const rarityLabel = rarity === "legendary" ? "传说" : rarity === "rare" ? "稀有" : "普通";
+          const rarityClass = rarity === "legendary" ? " is-legendary" : rarity === "rare" ? " is-rare" : "";
+          return `<article class="star-item${rarityClass}"><div class="star-item-info"><strong class="star-item-name">${rarityLabel}星痕 #${mark.id}</strong><span class="star-item-meta">强度 ${(mark.strengthHundredths / 100).toFixed(2)}</span><span class="star-item-attrs">${attrsText}</span></div><button class="star-small-btn" type="button" data-star-toggle="${mark.id}" ${isEquipped || state.starEquippedIds.length >= state.starSlotCount ? "disabled" : ""}>${isEquipped ? "已装备" : "装备"}</button></article>`;
+        }).join("");
+        if (dom.starItemList.innerHTML !== itemHtml) {
+          dom.starItemList.innerHTML = itemHtml;
+          dom.starItemList.querySelectorAll("[data-star-toggle]").forEach((button) => {
+            button.addEventListener("pointerdown", (event) => {
+              if (event.button !== 0) return;
+              event.preventDefault();
+              toggleStarEquipment(Number(button.dataset.starToggle));
+            });
+            button.addEventListener("click", (event) => {
+              if (event.detail === 0) toggleStarEquipment(Number(button.dataset.starToggle));
+            });
+          });
+        }
+      }
+
+      function exchangeForStarDust() {
+        if (!state.starSystemUnlocked || state.points + EPS < MathEngine.STAR_EXCHANGE_COST) return;
+        state.points = MathEngine.clean(state.points - MathEngine.STAR_EXCHANGE_COST);
+        state.starDust += 1;
+        SoundEngine.playClick();
+        renderUI();
+        saveGame();
+      }
+
+      function drawStarMark(pool) {
+        if (!state.starSystemUnlocked) return;
+        const cost = pool === "basic" ? MathEngine.STAR_BASIC_COST : MathEngine.STAR_ADVANCED_COST;
+        if (state.starDust < cost) return;
+        state.starDust -= cost;
+        const min = pool === "basic" ? 1 : 300;
+        const max = pool === "basic" ? 600 : 1000;
+        const strengthHundredths = min + Math.floor(Math.random() * (max - min + 1));
+        const rarity = getStarRarity(strengthHundredths);
+        const attributes = ["points", "rebirthPoints", "dimPoints"];
+        for (let i = attributes.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [attributes[i], attributes[j]] = [attributes[j], attributes[i]];
+        }
+        const mark = {
+          id: state.starNextId++,
+          strengthHundredths,
+          rarity,
+          rare: rarity !== "common",
+          attributes: attributes.slice(0, rarity === "legendary" ? 3 : rarity === "rare" ? 2 : 1)
+        };
+        state.starMarks.push(mark);
+        SoundEngine.playDimSpawn();
+        renderUI();
+        saveGame();
+        const rarityLabel = rarity === "legendary" ? "传说" : rarity === "rare" ? "稀有" : "普通";
+        showToast(`${rarityLabel}星痕 · 强度 ${(strengthHundredths / 100).toFixed(2)}`);
+      }
+
+      function upgradeStarSlot() {
+        const cost = MathEngine.STAR_SLOT_COSTS[state.starSlotCount - 1];
+        if (!state.starSystemUnlocked || !Number.isFinite(cost) || state.starDust < cost) return;
+        state.starDust -= cost;
+        state.starSlotCount += 1;
+        SoundEngine.playUpgrade(3);
+        renderUI();
+        saveGame();
+        showToast(`装备槽扩展至 ${state.starSlotCount} 槽`);
+      }
+
+      function toggleStarEquipment(id, forceUnequip = false) {
+        if (!state.starSystemUnlocked || !state.starMarks.some((mark) => mark.id === id)) return;
+        const index = state.starEquippedIds.indexOf(id);
+        if (index >= 0) {
+          if (!forceUnequip) return;
+          state.starEquippedIds.splice(index, 1);
+        } else {
+          if (forceUnequip || state.starEquippedIds.length >= state.starSlotCount) return;
+          state.starEquippedIds.push(id);
+        }
+        state.starEquippedIds.sort((a, b) => {
+          const strengthA = state.starMarks.find((mark) => mark.id === a)?.strengthHundredths || 0;
+          const strengthB = state.starMarks.find((mark) => mark.id === b)?.strengthHundredths || 0;
+          return strengthB - strengthA || a - b;
+        });
+        SoundEngine.playUpgrade(forceUnequip ? 1 : 2);
+        renderUI();
+        saveGame();
+      }
+
+      function switchStarView(view) {
+        const showCollection = view === "collection";
+        setClass(dom.starSystemTab, "is-active", !showCollection);
+        setClass(dom.starCollectionTab, "is-active", showCollection);
+        dom.starSystemTab.setAttribute("aria-selected", String(!showCollection));
+        dom.starCollectionTab.setAttribute("aria-selected", String(showCollection));
+        dom.starSystemView.hidden = showCollection;
+        dom.starCollectionView.hidden = !showCollection;
+        setClass(dom.starSystemView, "is-active", !showCollection);
+        setClass(dom.starCollectionView, "is-active", showCollection);
+        SoundEngine.playClick();
+      }
+
       function switchTab(tabName) {
         let next = "normal";
         if (tabName === "rebirth" && state.rebirthUnlocked) next = "rebirth";
         else if (tabName === "dimension" && state.dimUnlocked) next = "dimension";
+        else if (tabName === "star" && state.starSystemUnlocked) next = "star";
 
         if (state.activeTab === next) return;
         state.activeTab = next;
@@ -6418,6 +7415,7 @@
         const tabs = ["normal"];
         if (state.rebirthUnlocked) tabs.push("rebirth");
         if (state.dimUnlocked) tabs.push("dimension");
+        if (state.starSystemUnlocked) tabs.push("star");
         if (tabs.length <= 1) return;
         const curIdx = tabs.indexOf(state.activeTab);
         const nextTab = tabs[(curIdx + 1) % tabs.length];
@@ -6565,6 +7563,20 @@
         FXEngine.spawnUpgradeBurst(dom.card6, 5);
       }
 
+      function buyUpgrade8() {
+        const cost = MathEngine.getUpg8Cost(state.upg8Level);
+        if (state.points + EPS < cost) return;
+        state.points = Math.max(0, MathEngine.clean(state.points - cost));
+        state.upg8Level += 1;
+        syncMilestones();
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.card8);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.card8, 5);
+        showToast(`暴击倍率提升至 ${MathEngine.getCritMultiplier(state.upg8Level)}×`);
+      }
+
       function buyUnlockDimension() {
         if (state.dimUnlocked) return;
         const cost = MathEngine.DIM_UNLOCK_COST;
@@ -6585,6 +7597,46 @@
         SoundEngine.playRebirth();
         FXEngine.spawnRebirthCelebration();
         showToast("维度构筑已解锁 · 欢迎进入几何矩阵");
+      }
+
+      function buyPointRebirthBonus() {
+        if (state.pointRebirthBonusUnlocked || state.points + EPS < MathEngine.POINT_REBIRTH_BONUS_COST) return;
+        state.points = Math.max(0, MathEngine.clean(state.points - MathEngine.POINT_REBIRTH_BONUS_COST));
+        state.pointRebirthBonusUnlocked = true;
+        state.pointRebirthBonusCardVisible = true;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardPointRebirthBonus);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardPointRebirthBonus, 5);
+        showToast("已解锁重生点加成点数");
+      }
+
+      function buyRebirthPointBonus() {
+        if (!state.rebirthUnlocked || state.rebirthPointBonusUnlocked || state.rebirthPoints + EPS < MathEngine.REBIRTH_POINT_BONUS_COST) return;
+        state.rebirthPoints = Math.max(0, MathEngine.clean(state.rebirthPoints - MathEngine.REBIRTH_POINT_BONUS_COST));
+        state.rebirthPointBonusUnlocked = true;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardR7);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardR7, 5);
+        showToast("已解锁点数加成重生点");
+      }
+
+      function buyStarSystemUnlock() {
+        if (!state.rebirthUnlocked || state.starSystemUnlocked || state.rebirthPoints + EPS < MathEngine.STAR_SYSTEM_UNLOCK_COST) return;
+        state.rebirthPoints = Math.max(0, MathEngine.clean(state.rebirthPoints - MathEngine.STAR_SYSTEM_UNLOCK_COST));
+        state.starUnlockPurchased = true;
+        state.starSystemUnlocked = true;
+        state.activeTab = "star";
+        syncMilestones();
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardStarUnlock);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardStarUnlock, 5);
+        showToast("星痕系统已解锁");
       }
 
       function buyDimGridUpgrade() {
@@ -6620,6 +7672,20 @@
         showToast(`矩阵已扩容至 ${newSize}×${newSize}（${newSize * newSize} 格）`);
       }
 
+      function buyDimPointMultiplier() {
+        if (!state.dimUnlocked) return;
+        const cost = MathEngine.getDimPointMultCost(state.dimPointMultLevel);
+        if (state.points + EPS < cost) return;
+        state.points = Math.max(0, MathEngine.clean(state.points - cost));
+        state.dimPointMultLevel += 1;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardDimPointMult);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardDimPointMult, 5);
+        showToast(`维度点产出提升至 ×${MathEngine.formatMult(MathEngine.getDimPointMult(state.dimPointMultLevel), 2)}`);
+      }
+
       /** 购买维度点升级 DP1：自动点击重生点击器 */
       function buyDimAutoRebirth() {
         if (!state.dimUnlocked) return;
@@ -6641,7 +7707,7 @@
         }
       }
 
-      /** 自动一键购买所有买得起的重生升级（R1~R6） */
+      /** 自动一键购买所有买得起的重生升级 */
       function runAutoBuyRebirthUpgrades() {
         if (
           !state.dimUnlocked ||
@@ -6700,6 +7766,20 @@
             }
           }
 
+          if (!state.rebirthPointBonusUnlocked) {
+            const rCost7 = MathEngine.REBIRTH_POINT_BONUS_COST;
+            if (state.rebirthPoints + EPS >= rCost7 && rCost7 < bestCost) {
+              bestType = 7;
+              bestCost = rCost7;
+            }
+          }
+
+          const rCost8 = MathEngine.getRebirthUpg8Cost(state.rebirthUpg8Level);
+          if (state.rebirthPoints + EPS >= rCost8 && rCost8 < bestCost) {
+            bestType = 8;
+            bestCost = rCost8;
+          }
+
           if (bestType === 0) break;
 
           state.rebirthPoints = Math.max(0, MathEngine.clean(state.rebirthPoints - bestCost));
@@ -6717,6 +7797,10 @@
             state.autoBuyEnabled = true;
           } else if (bestType === 6) {
             state.rebirthPassiveMultUnlocked = true;
+          } else if (bestType === 7) {
+            state.rebirthPointBonusUnlocked = true;
+          } else if (bestType === 8) {
+            state.rebirthUpg8Level += 1;
           }
           boughtAny = true;
         }
@@ -6892,6 +7976,21 @@
         );
       }
 
+      /** 购买维度点升级 DP5：构筑充能速度每级提升 10/秒 */
+      function buyDimProgress() {
+        if (!state.dimUnlocked) return;
+        const cost = MathEngine.getDimProgressCost(state.dimProgressLevel);
+        if (state.dimPoints + EPS < cost) return;
+        state.dimPoints = Math.max(0, MathEngine.clean(state.dimPoints - cost));
+        state.dimProgressLevel += 1;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardDp5);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardDp5, 5);
+        showToast(`构筑充能速度提升至 ${MathEngine.format(10 + state.dimProgressLevel * 10, 0)}/秒`);
+      }
+
       function buyUpgrade1() {
         const cost = MathEngine.getUpg1Cost(state.upg1Level);
         if (state.points + EPS < cost) return;
@@ -6960,7 +8059,7 @@
         SoundEngine.playUpgrade(5);
         FXEngine.spawnUpgradeBurst(dom.card5, 5);
         if (state.upg5Level >= MathEngine.UPG5_MAX_LEVEL) {
-          showToast("暴击升级已满级 · 100% 必暴 5×");
+          showToast(`暴击升级已满级 · 100% 必暴 ${MathEngine.getCritMultiplier(state.upg8Level)}×`);
         }
       }
 
@@ -7021,6 +8120,20 @@
         triggerCardPulse(dom.cardR4);
         SoundEngine.playUpgrade(4);
         FXEngine.spawnUpgradeBurst(dom.cardR4, 4);
+      }
+
+      function buyRebirthUpgrade8() {
+        if (!state.rebirthUnlocked) return;
+        const cost = MathEngine.getRebirthUpg8Cost(state.rebirthUpg8Level);
+        if (state.rebirthPoints + EPS < cost) return;
+        state.rebirthPoints = Math.max(0, MathEngine.clean(state.rebirthPoints - cost));
+        state.rebirthUpg8Level += 1;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardR8);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardR8, 5);
+        showToast(`重生点获取提升至 ×${MathEngine.formatMult(MathEngine.getRebirthUpg8Mult(state.rebirthUpg8Level), 2)}`);
       }
 
       /** 自动一键购买所有买得起的常规点击升级（01~05，不含重生 R0） */
@@ -7148,8 +8261,8 @@
         const gain = MathEngine.getRebirthMultGain(state.points);
         const rpInfo = getRebirthGainBreakdown();
         const nextRebirthMult = MathEngine.clean(rpInfo.multFromRebirth + gain);
-        const nextEffectiveMult = MathEngine.clean(nextRebirthMult * rpInfo.multFromUpg * rpInfo.multFromDim);
-        const hasExtraMult = state.rebirthUpg4Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked);
+        const nextEffectiveMult = MathEngine.clean(nextRebirthMult * rpInfo.multFromUpg * rpInfo.multFromR8 * rpInfo.multFromDim * rpInfo.multFromPoints * rpInfo.multFromStars);
+        const hasExtraMult = state.rebirthUpg4Level > 0 || state.rebirthUpg8Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked) || state.rebirthPointBonusUnlocked || rpInfo.multFromStars > 1;
         dom.rmodalPoints.textContent = MathEngine.format(state.points, 1);
         dom.rmodalGain.textContent = `+${MathEngine.formatMult(gain, 2)}×`;
         dom.rmodalTotal.textContent = hasExtraMult
@@ -7184,11 +8297,13 @@
         state.upg3Level = 0;
         state.upg5Level = 0;
         state.upg6Level = 0;
+        state.upg8Level = 0;
         state.upg2Unlocked = false;
         state.upg3Unlocked = false;
         state.upg4Unlocked = false;
         state.upg5Unlocked = false;
         state.upg6Unlocked = false;
+        state.upg8Unlocked = false;
         state.levelUnlocked = false;
         resetLevelLayerProgress();
 
@@ -7292,9 +8407,10 @@
             const hasEmpty = state.dimGrid.includes(0);
 
             if (hasEmpty || state.dimProgress < MathEngine.DIM_PROGRESS_MAX) {
+              const progressRate = 10 + state.dimProgressLevel * 10;
               state.dimProgress = Math.min(
-                hasEmpty ? state.dimProgress + dt : MathEngine.DIM_PROGRESS_MAX,
-                state.dimProgress + dt
+                hasEmpty ? state.dimProgress + dt * progressRate : MathEngine.DIM_PROGRESS_MAX,
+                state.dimProgress + dt * progressRate
               );
               if (state.dimProgress + EPS >= MathEngine.DIM_PROGRESS_MAX) {
                 checkDimAutoSpawn();
@@ -7634,7 +8750,20 @@
           switchTab("dimension");
           dom.tabDimension.blur();
         });
-
+        dom.tabStar.addEventListener("click", () => {
+          switchTab("star");
+          dom.tabStar.blur();
+        });
+        dom.starSystemTab.addEventListener("click", () => switchStarView("system"));
+        dom.starCollectionTab.addEventListener("click", () => switchStarView("collection"));
+        dom.starExchangeBtn.addEventListener("click", exchangeForStarDust);
+        dom.starPoolBasicBtn.addEventListener("click", () => drawStarMark("basic"));
+        dom.starPoolAdvancedBtn.addEventListener("click", () => drawStarMark("advanced"));
+        dom.starSlotUpgradeBtn.addEventListener("click", upgradeStarSlot);
+        dom.starSlotList.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-star-unequip]");
+          if (button) toggleStarEquipment(Number(button.dataset.starUnequip), true);
+        });
         // 自动点击开关徽章
         dom.autoStatusPill.addEventListener("click", () => {
           if (state.rebirthUpg3Level <= 0) return;
@@ -7685,12 +8814,16 @@
         bindCard(dom.card4, buyUpgrade4);
         bindCard(dom.card5, buyUpgrade5);
         bindCard(dom.card6, buyUpgrade6);
+        bindCard(dom.card8, buyUpgrade8);
         bindCard(dom.cardDim, buyUnlockDimension);
+        bindCard(dom.cardPointRebirthBonus, buyPointRebirthBonus);
         bindCard(dom.cardDimGrid, buyDimGridUpgrade);
+        bindCard(dom.cardDimPointMult, buyDimPointMultiplier);
         bindCard(dom.cardDp1, buyDimAutoRebirth);
         bindCard(dom.cardDp2, buyOrToggleDimAutoRebirthBuy);
         bindCard(dom.cardDpMerge, buyOrToggleDimAutoMerge);
         bindCard(dom.cardDp3, buyDimSpawnTier);
+        bindCard(dom.cardDp5, buyDimProgress);
         bindCard(dom.cardRebirth, openRebirthModal);
         bindCard(dom.btnTriggerRebirth, openRebirthModal);
         bindCard(dom.cardR1, buyRebirthUpgrade1);
@@ -7699,6 +8832,9 @@
         bindCard(dom.cardR4, buyRebirthUpgrade4);
         bindCard(dom.cardR5, buyOrToggleRebirthUpgrade5);
         bindCard(dom.cardR6, buyRebirthUpgrade6);
+        bindCard(dom.cardR7, buyRebirthPointBonus);
+        bindCard(dom.cardR8, buyRebirthUpgrade8);
+        bindCard(dom.cardStarUnlock, buyStarSystemUnlock);
 
         // 顶栏音效、重置与存档按钮
         dom.btnSound.addEventListener("click", () => {
@@ -7763,7 +8899,7 @@
           }
 
           // 解锁多层级后按 Tab 键快速循环切换
-          if (e.key === "Tab" && (state.rebirthUnlocked || state.dimUnlocked)) {
+          if (e.key === "Tab" && (state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked)) {
             e.preventDefault();
             if (e.repeat) return;
             cycleUnlockedTab();
@@ -7785,7 +8921,10 @@
           }
 
           isKeyboardPressed = true;
-          if (state.rebirthUnlocked && state.activeTab === "rebirth") {
+          if (state.starSystemUnlocked && state.activeTab === "star") {
+            isKeyboardPressed = false;
+            return;
+          } else if (state.rebirthUnlocked && state.activeTab === "rebirth") {
             dom.rebirthClickBtn.classList.add("is-pressed");
             performRebirthClick();
           } else if (state.dimUnlocked && state.activeTab === "dimension") {
