@@ -3859,7 +3859,8 @@
 
         formatGeometryOdds(probability) {
           const percent = probability * 100;
-          return `${percent < 0.0001 ? percent.toExponential(2) : Number(percent.toFixed(4))}%`;
+          if (probability < 1e-4) return `1/${this.format(Math.round(1 / probability), 0)}`;
+          return `${percent.toFixed(2)}%`;
         },
 
         /** 价格公式 */
