@@ -3857,6 +3857,11 @@
           return val.toFixed(maxDecimals).replace(/\.?0+$/, "");
         },
 
+        formatGeometryOdds(probability) {
+          const percent = probability * 100;
+          return `${percent < 0.0001 ? percent.toExponential(2) : Number(percent.toFixed(4))}%`;
+        },
+
         /** 价格公式 */
         getUpg1Cost(lv) { return 10 * Math.pow(2, lv); },
         getUpg2Cost(lv) { return 100 * Math.pow(5, lv); },
@@ -3903,22 +3908,41 @@
           return (1 + 0.5 * Math.max(0, Math.floor(luckLevel || 0))) * Math.pow(1.5, Math.max(0, Math.floor(luckBoostLevel || 0)));
         },
 
+        getGeometryOddsDistribution(luck) {
+          const maxTier = this.GEOMETRY_MAX_DRAW_TIER;
+          const odds = new Array(maxTier + 1).fill(0);
+          const multiplier = Number.isNaN(luck) ? 1 : Math.max(1, luck);
+          let remaining = 1;
+
+          // Apply luck from the rarest shape downward; the first tier that fills
+          // the remaining probability keeps only that remainder.
+          for (let tier = maxTier; tier >= 0; tier--) {
+            const baseOdds = tier === maxTier ? 2 ** -tier : 2 ** (-tier - 1);
+            const boostedOdds = baseOdds * multiplier;
+            if (boostedOdds >= remaining - 1e-14) {
+              odds[tier] = remaining;
+              break;
+            }
+            odds[tier] = boostedOdds;
+            remaining -= boostedOdds;
+            if (remaining <= 1e-14) break;
+          }
+
+          return odds;
+        },
+
         getGeometryOdds(shapeIndex, luck) {
           const tier = Math.max(0, Math.floor(shapeIndex || 0));
           if (tier > this.GEOMETRY_MAX_DRAW_TIER) return 0;
-          const baseWeight = 1 / Math.max(1, luck);
-          if (tier === this.GEOMETRY_MAX_DRAW_TIER) return this.getGeometryTail(tier, luck);
-          return 2 ** (-tier - 1) * (baseWeight + (1 - baseWeight) * tier);
-        },
-
-        getGeometryTail(tier, luck) {
-          return 2 ** -tier * (1 + (1 - 1 / Math.max(1, luck)) * tier);
+          return this.getGeometryOddsDistribution(luck)[tier];
         },
 
         sampleGeometryTier(luck, roll = Math.random()) {
-          const upperTail = 1 - roll;
-          for (let tier = 1; tier <= this.GEOMETRY_MAX_DRAW_TIER; tier++) {
-            if (upperTail > this.getGeometryTail(tier, luck)) return tier - 1;
+          const odds = this.getGeometryOddsDistribution(luck);
+          let cumulative = 0;
+          for (let tier = 0; tier < odds.length; tier++) {
+            cumulative += odds[tier];
+            if (roll < cumulative) return tier;
           }
           return this.GEOMETRY_MAX_DRAW_TIER;
         },
@@ -4888,10 +4912,11 @@
         if (dom.geometryOddsList._lastLuck !== luck || dom.geometryOddsList._lastTiers !== state.geometryDiscoveredTiers) {
           dom.geometryOddsList._lastLuck = luck;
           dom.geometryOddsList._lastTiers = state.geometryDiscoveredTiers;
+          const odds = MathEngine.getGeometryOddsDistribution(luck);
           const visibleTiers = [...new Set([0, 1, 2, 3, 4, ...state.geometryDiscoveredTiers])].filter((tier) => tier <= MathEngine.GEOMETRY_MAX_DRAW_TIER).sort((a, b) => a - b);
-          dom.geometryOddsList.innerHTML = visibleTiers.map((tier) => ({ tier, probability: MathEngine.getGeometryOdds(tier, luck) }))
+          dom.geometryOddsList.innerHTML = visibleTiers.map((tier) => ({ tier, probability: odds[tier] }))
             .filter(({ probability }) => probability > 0)
-            .map(({ tier, probability }) => `<div class="geometry-odds-item"><div class="geometry-odds-icon" aria-hidden="true">${geometryShapeSvg(tier)}${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value">${probability * 100 < 0.005 ? (probability * 100).toExponential(2) : (probability * 100).toFixed(2)}%</strong></div></div>`).join("");
+            .map(({ tier, probability }) => `<div class="geometry-odds-item"><div class="geometry-odds-icon" aria-hidden="true">${geometryShapeSvg(tier)}${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value">${MathEngine.formatGeometryOdds(probability)}</strong></div></div>`).join("");
         }
         const upgradesHtml = GEOMETRY_UPGRADES.map((upgrade, index) => {
           const level = state[upgrade.key] || 0;
