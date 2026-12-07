@@ -1138,7 +1138,7 @@
        ========================================================================== */
     .layer-tabs-wrap {
       width: 100%;
-      max-width: 460px;
+      max-width: 760px;
       margin: 0 auto 28px;
       display: none;
     }
@@ -1248,6 +1248,242 @@
       width: 100%;
       max-width: 700px;
       gap: 0;
+    }
+
+    .geometry-panel {
+      width: 100%;
+      max-width: 700px;
+      gap: 0;
+    }
+
+    .geometry-header {
+      width: 100%;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .geometry-counter {
+      margin-bottom: 24px;
+    }
+
+    .geometry-draw-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .geometry-result {
+      width: 100%;
+      min-height: 148px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      padding: 14px 0;
+      margin-top: 22px;
+      border-top: 1px solid var(--border-mid);
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .geometry-result-copy {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 4px 14px;
+      text-align: center;
+    }
+
+    .geometry-result-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-height: 20rem;
+      overflow: auto;
+      margin: 0;
+      padding: 0 4px;
+      list-style: none;
+    }
+
+    .geometry-result-list:empty { display: none; }
+
+    .geometry-result-item {
+      flex: 0 1 92px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .geometry-result-art {
+      width: 76px;
+      height: 76px;
+      position: relative;
+      color: var(--ink-black);
+      animation: geometryReveal 0.36s var(--ease-out-expo) both;
+    }
+
+    .geometry-result-art svg,
+    .geometry-odds-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .geometry-result-name {
+      color: var(--ink-black);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #geometry-result-name { font-size: 14px; }
+
+    .geometry-result-reward {
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .geometry-draw-btn {
+      max-width: 280px;
+    }
+
+    .geometry-draw-btn:disabled {
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      border-color: var(--border-mid);
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .geometry-draw-section button:focus-visible,
+    .geometry-upgrades button:focus-visible {
+      outline: 2px solid var(--ink-black);
+      outline-offset: 3px;
+    }
+
+    .geometry-odds-section,
+    .geometry-upgrades {
+      width: 100%;
+    }
+
+    .geometry-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .geometry-section-head h3 {
+      margin: 0;
+      color: var(--ink-black);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .geometry-section-head > span {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .geometry-odds-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+      margin-bottom: 32px;
+      border-top: 1px solid var(--border-mid);
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .geometry-odds-item {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 12px 8px;
+    }
+
+    .geometry-odds-item + .geometry-odds-item {
+      border-left: 1px solid var(--border-mid);
+    }
+
+    .geometry-odds-icon {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      color: var(--ink-black);
+    }
+
+    .geometry-tier-mark {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      background: var(--bg-card);
+      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .geometry-odds-icon .geometry-tier-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      font-size: 9px;
+    }
+
+    .geometry-odds-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .geometry-odds-name {
+      overflow: hidden;
+      color: var(--ink-secondary);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .geometry-odds-value {
+      color: var(--ink-black);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .geometry-point-upgrade-divider {
+      margin-top: 10px;
+    }
+
+    @keyframes geometryReveal {
+      from { opacity: 0; transform: scale(0.72) rotate(-12deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .geometry-result-art { animation: none; }
     }
 
     .star-upgrade-area {
@@ -2379,6 +2615,10 @@
           <span class="layer-tab-title">04 星痕</span>
           <span id="tab-star-sub" class="layer-tab-sub">0 星屑</span>
         </button>
+        <button id="tab-geometry" class="layer-tab" type="button" role="tab" aria-selected="false">
+          <span class="layer-tab-title">05 形谱</span>
+          <span id="tab-geometry-sub" class="layer-tab-sub">0 形元</span>
+        </button>
       </div>
     </nav>
 
@@ -2697,6 +2937,28 @@
                   <div class="upg-progress-bar">
                     <div id="upg8-progress" class="upg-progress-fill"></div>
                   </div>
+                </button>
+              </div>
+            </div>
+
+            <div id="slot-upg-geometry" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-geometry" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">G0</span>
+                        <span class="upg-title">解锁形谱</span>
+                        <span id="upg-geometry-badge" class="upg-level-badge">未解锁</span>
+                      </div>
+                      <div class="upg-desc">消耗 1UDc 点数，永久解锁形谱</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div id="upg-geometry-cost-label" class="upg-cost-label">COST</div>
+                      <div id="upg-geometry-cost" class="upg-cost-val">1UDc</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="upg-geometry-progress" class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -3315,7 +3577,6 @@
     <div id="panel-star" class="tab-panel star-panel" role="tabpanel" aria-labelledby="tab-star">
       <header class="star-header">
         <h2 class="star-title">星痕</h2>
-        <p class="star-subtitle">消耗点数兑换星屑，抽取星痕并激活增益。强度保留两位小数；9.00 起为稀有，9.90 起为传说。</p>
       </header>
       <nav class="star-view-tabs" role="tablist" aria-label="星痕视图">
         <button id="star-system-tab" class="star-view-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="star-system-view">星痕系统</button>
@@ -3390,6 +3651,68 @@
         </section>
       </div>
     </div>
+
+    <div id="panel-geometry" class="tab-panel geometry-panel" role="tabpanel" aria-labelledby="tab-geometry">
+      <header class="geometry-header">
+        <h2 class="star-title">形谱</h2>
+      </header>
+      <section class="counter-section geometry-counter" aria-live="polite">
+        <div class="points-label">SHAPE ESSENCE · 形元</div>
+        <div id="geometry-points-display" class="points-display">0</div>
+        <div class="stats-line">
+          幸运 <strong id="geometry-luck-display">×1</strong>
+          <span class="stats-sep">/</span>
+          每次抽取 <strong id="geometry-count-display">1</strong> 个
+        </div>
+      </section>
+      <section class="geometry-draw-section">
+        <button id="geometry-draw-btn" class="main-click-btn geometry-draw-btn" type="button" disabled>
+          <span class="btn-title">抽取形状</span>
+          <span id="geometry-draw-sub" class="btn-sub">每次抽取 1 个</span>
+        </button>
+        <div id="geometry-result" class="geometry-result">
+          <div class="geometry-result-copy" role="status" aria-atomic="true">
+            <strong id="geometry-result-name" class="geometry-result-name">尚未抽取</strong>
+            <span id="geometry-result-reward" class="geometry-result-reward"></span>
+          </div>
+          <ul class="geometry-result-list" id="geometry-result-list" aria-label="本次抽到的形状"></ul>
+        </div>
+      </section>
+      <section class="geometry-odds-section" aria-labelledby="geometry-odds-title">
+        <div class="geometry-section-head">
+          <h3 id="geometry-odds-title">当前概率</h3>
+          <span>形状越高阶，形元越多</span>
+        </div>
+        <div id="geometry-odds-list" class="geometry-odds-list"></div>
+      </section>
+      <section class="geometry-upgrades" aria-labelledby="geometry-upgrades-title">
+        <div class="section-divider"><span id="geometry-upgrades-title">UPGRADES · 形谱升级</span></div>
+        <div id="geometry-upgrade-list" class="upgrades-list"></div>
+        <div class="section-divider geometry-point-upgrade-divider"><span>POINT UPGRADE · 点数升级</span></div>
+        <div class="upgrade-slot is-visible">
+          <div class="upgrade-slot-inner">
+            <button id="geometry-shape-gain-upgrade" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+              <div class="upg-row">
+                <div class="upg-main">
+                  <div class="upg-header">
+                    <span class="upg-index">G8</span>
+                    <span class="upg-title">形元获取增幅</span>
+                    <span id="geometry-shape-gain-level" class="upg-level-badge">Lv.0</span>
+                  </div>
+                  <div class="upg-desc">形状抽取的形元获取提升</div>
+                  <div id="geometry-shape-gain-meta" class="upg-meta">当前倍率：×1 → ×1.5</div>
+                </div>
+                <div class="upg-cost-box">
+                  <div class="upg-cost-label">POINT COST</div>
+                  <div id="geometry-shape-gain-cost" class="upg-cost-val">100UDc</div>
+                </div>
+              </div>
+              <div class="upg-progress-bar"><div id="geometry-shape-gain-progress" class="upg-progress-fill"></div></div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- 拖拽图元悬浮残影 -->
@@ -3457,7 +3780,6 @@
       const MathEngine = {
         suffixes: (() => {
           const suffixes = [
-            { value: 1e33, symbol: "Dc" },
             { value: 1e30, symbol: "No" },
             { value: 1e27, symbol: "Oc" },
             { value: 1e24, symbol: "Sp" },
@@ -3504,10 +3826,11 @@
             const { value, symbol } = this.suffixes[i];
             if (val + EPS >= value) {
               const scaled = val / value;
-              const str = scaled >= 100
-                ? scaled.toFixed(1)
-                : scaled.toFixed(2);
-              return str.replace(/\.?0+$/, "") + symbol;
+              const rounded = Number(scaled.toFixed(scaled >= 100 ? 1 : 2));
+              // Every suffix is three powers of ten apart. Carry the rounded
+              // mantissa directly, without multiplying large floats again.
+              if (i > 0 && rounded >= 1000) return `1${this.suffixes[i - 1].symbol}`;
+              return `${rounded}${symbol}`;
             }
           }
 
@@ -3559,6 +3882,51 @@
         STAR_ADVANCED_COST: 300,
         STAR_SLOT_COSTS: [15, 40, 100, 300, 1000, 4000, 20000],
 
+        GEOMETRY_UNLOCK_COST: 1e36,
+        GEOMETRY_UPGRADE_BASE_COSTS: [100, 1000, 2000, 5000, 5000, 10000, 10000],
+        GEOMETRY_UPGRADE_GROWTH: [2, 10, 20, 30, 100, 200, 50],
+        GEOMETRY_SHAPE_GAIN_COST: 1e38,
+        GEOMETRY_SHAPE_GAIN_GROWTH: 50,
+        GEOMETRY_MAX_MULTI_LEVEL: 306,
+        GEOMETRY_MAX_DRAW_TIER: 63,
+
+        getGeometryUpgradeCost(type, level) {
+          const index = Math.max(0, Math.min(this.GEOMETRY_UPGRADE_BASE_COSTS.length - 1, Math.floor(type)));
+          return this.GEOMETRY_UPGRADE_BASE_COSTS[index] * Math.pow(this.GEOMETRY_UPGRADE_GROWTH[index], Math.max(0, Math.floor(level || 0)));
+        },
+
+        getGeometryShapeGainCost(level) {
+          return this.GEOMETRY_SHAPE_GAIN_COST * Math.pow(this.GEOMETRY_SHAPE_GAIN_GROWTH, Math.max(0, Math.floor(level || 0)));
+        },
+
+        getGeometryLuck(luckLevel, luckBoostLevel) {
+          return (1 + 0.5 * Math.max(0, Math.floor(luckLevel || 0))) * Math.pow(1.5, Math.max(0, Math.floor(luckBoostLevel || 0)));
+        },
+
+        getGeometryOdds(shapeIndex, luck) {
+          const tier = Math.max(0, Math.floor(shapeIndex || 0));
+          if (tier > this.GEOMETRY_MAX_DRAW_TIER) return 0;
+          const baseWeight = 1 / Math.max(1, luck);
+          if (tier === this.GEOMETRY_MAX_DRAW_TIER) return this.getGeometryTail(tier, luck);
+          return 2 ** (-tier - 1) * (baseWeight + (1 - baseWeight) * tier);
+        },
+
+        getGeometryTail(tier, luck) {
+          return 2 ** -tier * (1 + (1 - 1 / Math.max(1, luck)) * tier);
+        },
+
+        sampleGeometryTier(luck, roll = Math.random()) {
+          const upperTail = 1 - roll;
+          for (let tier = 1; tier <= this.GEOMETRY_MAX_DRAW_TIER; tier++) {
+            if (upperTail > this.getGeometryTail(tier, luck)) return tier - 1;
+          }
+          return this.GEOMETRY_MAX_DRAW_TIER;
+        },
+
+        getGeometryShapeReward(shapeIndex) {
+          return Math.pow(1.5, Math.max(0, Math.floor(shapeIndex || 0)));
+        },
+
         getDimGridUpgradeCost(curSize) {
           return this.DIM_GRID_COSTS[curSize] || Infinity;
         },
@@ -3596,12 +3964,12 @@
           return 1 + Math.pow(pts, 0.1);
         },
 
-        /** 维度点提供的第 3 个里程碑加成（100 万维度点自动解锁）：维度点倍率 ×(1 + 0.2×lg维度点) */
+        /** 维度点提供的第 3 个里程碑加成（100 万维度点自动解锁） */
         getDimSelfBonus(dimPoints, unlocked) {
           if (!unlocked) return 1;
           const pts = Math.max(0, Number(dimPoints) || 0);
-          if (pts <= 1) return 1;
-          return 1 + 0.2 * Math.log10(pts);
+          if (pts <= 0) return 1;
+          return 1 + Math.pow(pts, 0.05);
         },
 
         getPointRebirthBonus(rebirthPoints, unlocked) {
@@ -4223,7 +4591,7 @@
          ======================================================================== */
       function createDefaultState() {
         return {
-          version: 13,
+          version: 14,
           points: 0,
           maxPoints: 0,
           totalClicks: 0,
@@ -4288,6 +4656,20 @@
           starEquippedIds: [],
           starSlotCount: 1,
           starNextId: 1,
+          geometryUnlocked: false,
+          geometryUnlockPurchased: false,
+          geometryUnlockCardVisible: false,
+          geometryPoints: 0,
+          geometryLuckLevel: 0,
+          geometryMultiLevel: 0,
+          geometryPointMultLevel: 0,
+          geometryRebirthMultLevel: 0,
+          geometryGainMultLevel: 0,
+          geometryDimMultLevel: 0,
+          geometryLuckMultLevel: 0,
+          geometryShapeGainLevel: 0,
+          geometryLastDraws: [],
+          geometryDiscoveredTiers: [],
           activeTab: "normal",
           soundEnabled: true
         };
@@ -4305,10 +4687,11 @@
         const pointRebirthBonus = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
         const dimBonus = MathEngine.getDimPointBonus(state.dimPoints, state.dimUnlocked);
         const starBonus = getStarBonus("points");
+        const geometryBonus = Math.pow(100, state.geometryPointMultLevel || 0);
         const critChance = MathEngine.getCritChance(state.upg5Level);
         const critMultiplier = MathEngine.getCritMultiplier(state.upg8Level);
-        const total = base * multAdd * multExp * levelBonus * rebirthPointMult * dimBonus * pointRebirthBonus * starBonus;
-        return { base, multAdd, multExp, levelBonus, rebirthPointMult, dimBonus, pointRebirthBonus, starBonus, critChance, critMultiplier, total };
+        const total = base * multAdd * multExp * levelBonus * rebirthPointMult * dimBonus * pointRebirthBonus * starBonus * geometryBonus;
+        return { base, multAdd, multExp, levelBonus, rebirthPointMult, dimBonus, pointRebirthBonus, starBonus, geometryBonus, critChance, critMultiplier, total };
       }
 
       /** 计算当前每次重生点击的精确收益分解 */
@@ -4324,9 +4707,10 @@
         );
         const multFromPoints = MathEngine.getRebirthPointBonus(state.points, state.rebirthPointBonusUnlocked);
         const multFromStars = getStarBonus("rebirthPoints");
-        const mult = MathEngine.clean(multFromRebirth * multFromUpg * multFromR8 * multFromPointsUpg * multFromDim * multFromPoints * multFromStars);
+        const multFromGeometry = Math.pow(100, state.geometryRebirthMultLevel || 0);
+        const mult = MathEngine.clean(multFromRebirth * multFromUpg * multFromR8 * multFromPointsUpg * multFromDim * multFromPoints * multFromStars * multFromGeometry);
         const total = MathEngine.clean(base * mult);
-        return { base, multFromRebirth, multFromUpg, multFromR8, multFromPointsUpg, multFromDim, multFromPoints, multFromStars, mult, total };
+        return { base, multFromRebirth, multFromUpg, multFromR8, multFromPointsUpg, multFromDim, multFromPoints, multFromStars, multFromGeometry, mult, total };
       }
 
       function getStarBonus(stat) {
@@ -4340,6 +4724,193 @@
           }
         }
         return Number.isFinite(bonus) ? bonus : 1;
+      }
+
+      const GEOMETRY_UPGRADES = [
+        { key: "geometryLuckLevel", title: "幸运提升", desc: "更容易抽到高阶形状", base: 100, growth: 2, effect: (level) => `×${MathEngine.formatMult(MathEngine.getGeometryLuck(level, state.geometryLuckMultLevel), 2)}` },
+        { key: "geometryMultiLevel", title: "多重抽取", desc: "每次抽取额外获得一个形状", base: 1000, growth: 10, effect: (level) => `每次 ${level + 1} 个` },
+        { key: "geometryPointMultLevel", title: "点数增幅", desc: "点数获取 ×100", base: 2000, growth: 20, effect: (level) => `×${MathEngine.format(Math.pow(100, level), 0)}` },
+        { key: "geometryRebirthMultLevel", title: "重生点增幅", desc: "重生点获取 ×100", base: 5000, growth: 30, effect: (level) => `×${MathEngine.format(Math.pow(100, level), 0)}` },
+        { key: "geometryGainMultLevel", title: "形元增幅", desc: "形元获取 ×2", base: 5000, growth: 100, effect: (level) => `×${MathEngine.format(Math.pow(2, level), 0)}` },
+        { key: "geometryDimMultLevel", title: "维度点增幅", desc: "维度点获取 ×10", base: 10000, growth: 200, effect: (level) => `×${MathEngine.format(Math.pow(10, level), 0)}` },
+        { key: "geometryLuckMultLevel", title: "幸运倍率", desc: "幸运值 ×1.5", base: 10000, growth: 50, effect: (level) => `×${MathEngine.formatMult(Math.pow(1.5, level), 2)}` }
+      ];
+
+      function geometryPolygon(sides, isStar = false) {
+        const vertices = isStar ? sides * 2 : sides;
+        const points = Array.from({ length: vertices }, (_, index) => {
+          const angle = -Math.PI / 2 + index * Math.PI * 2 / vertices;
+          const radius = isStar && index % 2 ? 20 : 39;
+          return `${(50 + Math.cos(angle) * radius).toFixed(2)},${(50 + Math.sin(angle) * radius).toFixed(2)}`;
+        }).join(" ");
+        return `<polygon points="${points}"/>`;
+      }
+
+      const GEOMETRY_SHAPES = [
+        ["圆形", '<circle cx="50" cy="50" r="39"/>'],
+        ["三角形", geometryPolygon(3)],
+        ["正方形", '<rect x="15" y="15" width="70" height="70"/>'],
+        ["五角星", geometryPolygon(5, true)],
+        ["六角星", geometryPolygon(6, true)],
+        ["月牙", '<path d="M70 10 A42 42 0 1 0 70 90 Q18 50 70 10Z"/><path d="M77 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke-width="2"/>'],
+        ["菱形", '<polygon points="50,9 84,50 50,91 16,50"/>'],
+        ["六边形", geometryPolygon(6)],
+        ["八角星", geometryPolygon(8, true)],
+        ["花瓣", '<path d="M50 12C72 27 73 38 50 50C27 38 28 27 50 12ZM88 50C73 72 62 73 50 50C62 27 73 28 88 50ZM50 88C28 73 27 62 50 50C73 62 72 73 50 88ZM12 50C27 28 38 27 50 50C38 73 27 72 12 50Z" stroke-width="4"/>'],
+        ["双环", '<circle cx="39" cy="50" r="27"/><circle cx="61" cy="50" r="27"/>'],
+        ["六芒星", '<polygon points="50,10 85,70 15,70"/><polygon points="50,90 15,30 85,30"/>'],
+        ["闪光", '<path d="M50 8 60 38 91 24 68 50 92 75 61 63 50 94 39 63 8 76 32 50 9 25 40 38Z" stroke-width="4"/>'],
+        ["沙漏", '<path d="M23 13h54c0 17-9 25-22 37 13 12 22 20 22 37H23c0-17 9-25 22-37C32 38 23 30 23 13Z"/><path d="M31 77l19-14 19 14" stroke-width="3"/>'],
+        ["闪电", '<path d="M53 8 22 56h24l-4 36 36-51H53l8-33Z"/>'],
+        ["十字", '<path d="M37 12h26v25h25v26H63v25H37V63H12V37h25Z"/>'],
+        ["盾形", '<path d="M50 10c13 7 24 10 34 11v26c0 19-16 34-34 44-18-10-34-25-34-44V21c10-1 21-4 34-11Z"/><path d="M50 27v45M36 47h28" stroke-width="3"/>'],
+        ["螺旋", '<path d="M87 52C87 31 71 15 50 15S13 31 13 52s16 36 37 36c17 0 29-11 29-26 0-14-10-24-24-24-11 0-20 8-20 18 0 9 6 15 14 15 6 0 10-4 10-9" stroke-linecap="round"/>'],
+        ["蝶形", '<path d="M50 48C37 17 10 11 11 32c0 16 11 23 25 25-19 6-16 28-2 27 9-1 15-12 16-22 1 10 7 21 16 22 14 1 17-21-2-27 14-2 25-9 25-25 1-21-26-15-39 16Z"/>'],
+        ["水滴", '<path d="M50 9c-9 16-29 34-29 53a29 29 0 0 0 58 0C79 43 59 25 50 9Z"/><path d="M34 64c1 7 6 12 13 14" stroke-width="3" stroke-linecap="round"/>'],
+        ["王冠", '<path d="M21 77 10 29l23 16 17-24 17 24 23-16-11 48Z"/><path d="M23 67h54" stroke-width="3"/>'],
+        ["无穷环", '<path d="M50 50c-9-11-17-20-26-20a20 20 0 0 0 0 40c9 0 17-9 26-20s17-20 26-20a20 20 0 0 1 0 40c-9 0-17-9-26-20Z"/>'],
+        ["风车", '<path d="M52 48 61 12 85 34 57 50 89 60 67 85 51 57 40 89 15 67 44 51 12 41 34 16Z"/><circle cx="50" cy="50" r="5" stroke-width="3"/>'],
+        ["云朵", '<path d="M26 76a16 16 0 0 1-2-32 19 19 0 0 1 35-13 15 15 0 0 1 20 14 16 16 0 0 1-4 31Z"/>'],
+        ["锚形", '<circle cx="50" cy="19" r="9"/><path d="M50 28v57M34 41h32M14 60l9-10 9 10m36 0 9-10 9 10M23 51v9c0 14 12 24 27 25 15-1 27-11 27-25v-9" stroke-linecap="round"/>'],
+        ["棱晶", '<path d="M36 10h28l16 24-13 48-17 9-17-9-13-48Z"/><path d="M20 34h60M36 10l5 24 9 57 9-57 5-24" stroke-width="3"/>'],
+        ["三叶结", '<path d="M50 53c-3-13-21-18-21-30a21 21 0 0 1 42 0c0 12-18 17-21 30Zm0 0c-13-4-25 9-36 3a21 21 0 0 0 21 36c11-6 7-24 15-39Zm0 0c13-4 25 9 36 3a21 21 0 0 1-21 36c-11-6-7-24-15-39Z" stroke-width="4"/>'],
+        ["环行星", '<circle cx="50" cy="50" r="27"/><path d="M28 52c-12 9-18 18-15 23 5 8 25 1 45-12s34-29 29-37c-3-4-13-3-24 1" stroke-width="4" stroke-linecap="round"/>'],
+        ["铃铛", '<path d="M22 69c8-8 8-16 8-30a20 20 0 0 1 40 0c0 14 0 22 8 30l5 7H17Z"/><path d="M41 82a9 9 0 0 0 18 0"/>'],
+        ["眼睛", '<path d="M8 50Q50 7 92 50 50 93 8 50Z"/><circle cx="50" cy="50" r="15"/><circle cx="50" cy="50" r="5"/>'],
+        ["罗盘", '<circle cx="50" cy="50" r="39"/><path d="m62 27-7 21 17 7-21 7-7 17-7-21-17-7 21-7Z"/>'],
+        ["钥匙", '<circle cx="34" cy="37" r="20"/><circle cx="34" cy="37" r="8"/><path d="m49 51 37 37m-13-13 11-11m-22 0 11-11" stroke-linecap="round"/>'],
+        ["锁形", '<rect x="18" y="43" width="64" height="45" rx="5"/><path d="M31 43V31a19 19 0 0 1 38 0v12M50 59v14" stroke-linecap="round"/>'],
+        ["宝箱", '<path d="M14 40h72v46H14Z"/><path d="M11 27h78v18H11Zm31 0v18m16-18v18M42 59h16v13H42Z"/>'],
+        ["纸飞机", '<path d="m9 45 82-34-29 78-15-32Zm38 12 17-25" stroke-linejoin="round"/>'],
+        ["帆船", '<path d="M50 12v61M46 18 20 57h26Zm8 10 25 34H54ZM14 71h72l-12 15H27Z"/>'],
+        ["火焰", '<path d="M54 9c5 23-11 27-7 42 6-5 12-12 13-22 18 18 24 33 17 49a29 29 0 0 1-55-11c-4-16 7-31 20-43-2 15 2 21 7 24C49 34 62 29 54 9Z"/>'],
+        ["雪花", '<path d="M50 9v82M15 29l70 42M85 29 15 71M50 9l-8 10m8-10 8 10M50 91l-8-10m8 10 8-10M15 29l13 1m-13-1 4 12m66-12-13 1m13-1-4 12M15 71l13-1m-13 1 4-12m66 12-13-1m13 1-4-12" stroke-linecap="round"/>'],
+        ["沙漏环", '<circle cx="50" cy="50" r="39"/><path d="M31 25h38c0 11-8 17-19 25 11 8 19 14 19 25H31c0-11 8-17 19-25-11-8-19-14-19-25Z"/>'],
+        ["音符", '<path d="M58 66V17l27-6v49M58 32l27-6"/><ellipse cx="43" cy="70" rx="15" ry="10" transform="rotate(-18 43 70)"/><ellipse cx="70" cy="64" rx="15" ry="10" transform="rotate(-18 70 64)"/>'],
+        ["心形", '<path d="M50 84 18 54C-2 32 27 9 50 32 73 9 102 32 82 54Z"/>'],
+        ["面具", '<path d="M16 19h68v37c0 18-15 31-34 35-19-4-34-17-34-35Z"/><path d="M27 47h18l-3 12H30Zm28 0h18l-3 12H58ZM40 71h20"/>'],
+        ["骰子", '<rect x="14" y="14" width="72" height="72" rx="9"/><circle cx="33" cy="33" r="4"/><circle cx="67" cy="33" r="4"/><circle cx="50" cy="50" r="4"/><circle cx="33" cy="67" r="4"/><circle cx="67" cy="67" r="4"/>'],
+        ["棋盘", '<rect x="13" y="13" width="74" height="74"/><path d="M37 13v74m26-74v74M13 37h74M13 63h74"/><path d="M13 13h24v24H13Zm48 0h26v24H61ZM37 37h26v26H37Zm-24 26h24v24H13Zm48 0h26v24H61Z"/>'],
+        ["齿轮", '<path d="m42 10 16 0 4 12 10 5 11-5 8 14-9 8v12l9 8-8 14-11-5-10 5-4 12H42l-4-12-10-5-11 5-8-14 9-8V42l-9-8 8-14 11 5 10-5Z"/><circle cx="50" cy="50" r="16"/>'],
+        ["漩涡", '<path d="M50 50c0-11 17-13 19-2 3 17-22 26-38 15-21-15-8-48 17-52 32-6 56 25 43 55-13 31-56 38-80 16" stroke-linecap="round"/>'],
+        ["花环", '<circle cx="50" cy="50" r="31"/><path d="M50 10c8 7 8 14 0 20-8-6-8-13 0-20Zm40 40c-7 8-14 8-20 0 6-8 13-8 20 0ZM50 90c-8-7-8-14 0-20 8 6 8 13 0 20ZM10 50c7-8 14-8 20 0-6 8-13 8-20 0Z"/>'],
+        ["星盘", '<circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="24"/><path d="M50 8v84M8 50h84M20 20l60 60m0-60L20 80"/><circle cx="50" cy="50" r="8"/>'],
+        ["拱门", '<path d="M16 88V45a34 34 0 0 1 68 0v43M31 88V46a19 19 0 0 1 38 0v42M8 88h84"/>'],
+        ["迷宫", '<rect x="12" y="12" width="76" height="76"/><path d="M12 32h23v20h22V32h31M32 12v20m45 0v23H55v21H32V52H12m20 36V73h25V52h31m-22 0v24"/>']
+      ];
+
+      function getGeometryShape(tier) {
+        const loopSize = GEOMETRY_SHAPES.length;
+        const index = tier % loopSize;
+        const variant = 1 + Math.floor(tier / loopSize);
+        const [name, outline] = GEOMETRY_SHAPES[index];
+        return { name: variant === 1 ? name : `${name} ${variant}`, outline, variant };
+      }
+
+      function geometryShapeSvg(tier) {
+        const { name, outline, variant } = getGeometryShape(tier);
+        return `<svg viewBox="0 0 100 100" role="img" aria-label="${name}"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">${outline}</g></svg>`;
+      }
+
+      function geometryShapeMark(tier) {
+        const { variant } = getGeometryShape(tier);
+        return variant > 1 ? `<span class="geometry-tier-mark" aria-hidden="true">${variant}</span>` : "";
+      }
+
+      function drawGeometryShape() {
+        if (!state.geometryUnlocked) return;
+        const count = 1 + state.geometryMultiLevel;
+        const luck = MathEngine.getGeometryLuck(state.geometryLuckLevel, state.geometryLuckMultLevel);
+        const multiplier = 2 ** state.geometryGainMultLevel * 1.5 ** state.geometryShapeGainLevel;
+        const draws = [];
+        const discovered = new Set(state.geometryDiscoveredTiers);
+        let totalReward = 0;
+        for (let pull = 0; pull < count; pull++) {
+          const tier = MathEngine.sampleGeometryTier(luck);
+          const reward = MathEngine.getGeometryShapeReward(tier) * multiplier;
+          totalReward += reward;
+          discovered.add(tier);
+          draws.push({ tier, reward });
+        }
+        state.geometryPoints = MathEngine.clean(state.geometryPoints + totalReward);
+        if (discovered.size !== state.geometryDiscoveredTiers.length) state.geometryDiscoveredTiers = [...discovered];
+        state.geometryLastDraws = draws;
+        SoundEngine.playDimSpawn();
+        renderUI();
+        saveGame();
+      }
+
+      function buyGeometryUpgrade(key) {
+        if (!state.geometryUnlocked) return;
+        const upgrade = GEOMETRY_UPGRADES.find((item) => item.key === key);
+        if (!upgrade) return;
+        const level = state[key] || 0;
+        const cost = upgrade.base * Math.pow(upgrade.growth, level);
+        if (!Number.isFinite(cost) || state.geometryPoints + EPS < cost) return;
+        state.geometryPoints = MathEngine.clean(state.geometryPoints - cost);
+        state[key] = level + 1;
+        SoundEngine.playUpgrade(Math.min(6, level + 1));
+        renderUI();
+        saveGame();
+      }
+
+      function buyGeometryShapeGainUpgrade() {
+        const level = state.geometryShapeGainLevel;
+        const cost = MathEngine.getGeometryShapeGainCost(level);
+        if (!state.geometryUnlocked || !Number.isFinite(cost) || state.points + EPS < cost) return;
+        state.points = MathEngine.clean(state.points - cost);
+        state.geometryShapeGainLevel++;
+        SoundEngine.playUpgrade(6);
+        renderUI();
+        saveGame();
+      }
+
+      function renderGeometryPanel() {
+        const luck = MathEngine.getGeometryLuck(state.geometryLuckLevel, state.geometryLuckMultLevel);
+        const drawCount = state.geometryMultiLevel + 1;
+        setText(dom.geometryPointsDisplay, MathEngine.format(state.geometryPoints, 1));
+        setText(dom.geometryLuckDisplay, `×${MathEngine.formatMult(luck, 2)}`);
+        setText(dom.geometryCountDisplay, String(drawCount));
+        setText(dom.tabGeometrySub, `${MathEngine.format(state.geometryPoints, 1)} 形元`);
+        setDisabled(dom.geometryDrawBtn, !state.geometryUnlocked);
+        setText(dom.geometryDrawSub, `每次抽取 ${drawCount} 个`);
+        const draws = state.geometryLastDraws;
+        if (dom.geometryResultList._lastDraws !== draws) {
+          dom.geometryResultList._lastDraws = draws;
+          let reward = 0;
+          for (const draw of draws) {
+            reward += draw.reward;
+          }
+          dom.geometryResultList.innerHTML = draws.map(({ tier, reward }) => `<li class="geometry-result-item"><div class="geometry-result-art" aria-hidden="true">${geometryShapeSvg(tier)}${geometryShapeMark(tier)}</div><strong class="geometry-result-name">${getGeometryShape(tier).name}</strong><span class="geometry-result-reward">+${MathEngine.format(reward, 2)} 形元</span></li>`).join("");
+          setText(dom.geometryResultName, draws.length ? `本次抽取 · ${draws.length} 个` : "尚未抽取");
+          setText(dom.geometryResultReward, draws.length ? `获得 +${MathEngine.format(reward, 2)} 形元` : "");
+        }
+        if (dom.geometryOddsList._lastLuck !== luck || dom.geometryOddsList._lastTiers !== state.geometryDiscoveredTiers) {
+          dom.geometryOddsList._lastLuck = luck;
+          dom.geometryOddsList._lastTiers = state.geometryDiscoveredTiers;
+          const visibleTiers = [...new Set([0, 1, 2, 3, 4, ...state.geometryDiscoveredTiers])].filter((tier) => tier <= MathEngine.GEOMETRY_MAX_DRAW_TIER).sort((a, b) => a - b);
+          dom.geometryOddsList.innerHTML = visibleTiers.map((tier) => ({ tier, probability: MathEngine.getGeometryOdds(tier, luck) }))
+            .filter(({ probability }) => probability > 0)
+            .map(({ tier, probability }) => `<div class="geometry-odds-item"><div class="geometry-odds-icon" aria-hidden="true">${geometryShapeSvg(tier)}${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value">${probability * 100 < 0.005 ? (probability * 100).toExponential(2) : (probability * 100).toFixed(2)}%</strong></div></div>`).join("");
+        }
+        const upgradesHtml = GEOMETRY_UPGRADES.map((upgrade, index) => {
+          const level = state[upgrade.key] || 0;
+          const cost = upgrade.base * Math.pow(upgrade.growth, level);
+          const canBuy = Number.isFinite(cost) && state.geometryPoints + EPS >= cost;
+          return `<div class="upgrade-slot is-visible"><div class="upgrade-slot-inner"><button class="upgrade-card upgrade-card--tier6${canBuy ? " is-affordable" : ""}" type="button" data-geometry-upgrade="${upgrade.key}" ${canBuy ? "" : "disabled"}><div class="upg-row"><div class="upg-main"><div class="upg-header"><span class="upg-index">G${index + 1}</span><span class="upg-title">${upgrade.title}</span><span class="upg-level-badge">Lv.${level}</span></div><div class="upg-desc">${upgrade.desc}</div><div class="upg-meta">当前：${upgrade.effect(level)} → ${upgrade.effect(level + 1)}</div></div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div class="upg-cost-val">${MathEngine.format(cost, 0)}</div></div></div><div class="upg-progress-bar"><div class="upg-progress-fill" style="width:${Number.isFinite(cost) ? Math.min(100, state.geometryPoints / cost * 100).toFixed(1) : 0}%"></div></div></button></div></div>`;
+        }).join("");
+        if (dom.geometryUpgradeList._lastHTML !== upgradesHtml) {
+          dom.geometryUpgradeList._lastHTML = upgradesHtml;
+          dom.geometryUpgradeList.innerHTML = upgradesHtml;
+        }
+        const shapeCost = MathEngine.getGeometryShapeGainCost(state.geometryShapeGainLevel);
+        const shapeCanBuy = Number.isFinite(shapeCost) && state.points + EPS >= shapeCost;
+        setDisabled(dom.geometryShapeGainBtn, !shapeCanBuy);
+        setClass(dom.geometryShapeGainBtn, "is-affordable", shapeCanBuy);
+        setText(dom.geometryShapeGainLevel, `Lv.${state.geometryShapeGainLevel}`);
+        setText(dom.geometryShapeGainMeta, `当前：×${MathEngine.format(Math.pow(1.5, state.geometryShapeGainLevel), 2)} → ×${MathEngine.format(Math.pow(1.5, state.geometryShapeGainLevel + 1), 2)}`);
+        setText(dom.geometryShapeGainCost, MathEngine.format(shapeCost, 0));
+        setWidth(dom.geometryShapeGainProgress, `${Number.isFinite(shapeCost) ? Math.min(100, state.points / shapeCost * 100).toFixed(1) : 0}%`);
       }
 
       function getStarRarity(strengthHundredths) {
@@ -4387,7 +4958,7 @@
           state.dimPoints,
           state.dimUnlocked && state.dimSelfBonusUnlocked
         );
-        return MathEngine.clean(base * selfMult * MathEngine.getDimPointMult(state.dimPointMultLevel) * getStarBonus("dimPoints"));
+        return MathEngine.clean(base * selfMult * MathEngine.getDimPointMult(state.dimPointMultLevel) * getStarBonus("dimPoints") * Math.pow(10, state.geometryDimMultLevel || 0));
       }
 
       /** 将矩阵中所有低于当前初阶的非空图元自动提升至当前初阶，避免卡死格子 */
@@ -4461,6 +5032,10 @@
           state.dimSelfBonusUnlocked = true;
         }
         state.starSystemUnlocked = Boolean(state.starSystemUnlocked && state.starUnlockPurchased);
+        state.geometryUnlockPurchased = Boolean(state.geometryUnlockPurchased || state.geometryUnlocked);
+        state.geometryUnlockCardVisible = Boolean(state.geometryUnlockCardVisible || state.maxPoints + EPS >= MathEngine.GEOMETRY_UNLOCK_COST || state.geometryUnlockPurchased);
+        state.geometryUnlocked = state.geometryUnlockPurchased;
+        if (state.activeTab === "geometry" && !state.geometryUnlocked) state.activeTab = "normal";
         if (state.dimUnlocked && state.dimSpawnTierLevel > 0) {
           promoteLowDimTiles();
         }
@@ -4516,6 +5091,25 @@
         base.starSystemUnlocked = Boolean(raw.starSystemUnlocked && base.starUnlockPurchased);
         base.starDust = Math.floor(safeNum(raw.starDust, 0));
         base.starSlotCount = Math.min(MathEngine.STAR_SLOT_COSTS.length + 1, Math.max(1, Math.floor(safeNum(raw.starSlotCount, 1))));
+        base.geometryUnlockPurchased = Boolean(raw.geometryUnlockPurchased || raw.geometryUnlocked);
+        base.geometryUnlocked = base.geometryUnlockPurchased;
+        base.geometryUnlockCardVisible = Boolean(raw.geometryUnlockCardVisible || base.maxPoints + EPS >= MathEngine.GEOMETRY_UNLOCK_COST || base.geometryUnlockPurchased);
+        base.geometryPoints = safeNum(raw.geometryPoints, 0);
+        base.geometryLuckLevel = Math.floor(safeNum(raw.geometryLuckLevel, 0));
+        base.geometryMultiLevel = Math.min(MathEngine.GEOMETRY_MAX_MULTI_LEVEL, Math.floor(safeNum(raw.geometryMultiLevel, 0)));
+        base.geometryPointMultLevel = Math.floor(safeNum(raw.geometryPointMultLevel, 0));
+        base.geometryRebirthMultLevel = Math.floor(safeNum(raw.geometryRebirthMultLevel, 0));
+        base.geometryGainMultLevel = Math.floor(safeNum(raw.geometryGainMultLevel, 0));
+        base.geometryDimMultLevel = Math.floor(safeNum(raw.geometryDimMultLevel, 0));
+        base.geometryLuckMultLevel = Math.floor(safeNum(raw.geometryLuckMultLevel, 0));
+        base.geometryShapeGainLevel = Math.floor(safeNum(raw.geometryShapeGainLevel, 0));
+        const isGeometryTier = (tier) => Number.isSafeInteger(tier) && tier >= 0 && tier <= MathEngine.GEOMETRY_MAX_DRAW_TIER;
+        base.geometryLastDraws = Array.isArray(raw.geometryLastDraws) ? raw.geometryLastDraws
+          .slice(-(MathEngine.GEOMETRY_MAX_MULTI_LEVEL + 1))
+          .filter((draw) => draw && isGeometryTier(draw.tier))
+          .map((draw) => ({ tier: draw.tier, reward: safeNum(draw.reward, 0) })) : [];
+        const savedTiers = Array.isArray(raw.geometryDiscoveredTiers) ? raw.geometryDiscoveredTiers.filter(isGeometryTier) : [];
+        base.geometryDiscoveredTiers = [...new Set([...savedTiers, ...base.geometryLastDraws.map(({ tier }) => tier)])];
         const validAttributes = new Set(["points", "rebirthPoints", "dimPoints"]);
         base.starMarks = Array.isArray(raw.starMarks)
           ? raw.starMarks.filter((mark) => mark && Number.isSafeInteger(mark.id) && mark.id > 0)
@@ -4601,6 +5195,8 @@
           base.activeTab = "dimension";
         } else if (raw.activeTab === "star" && base.starSystemUnlocked) {
           base.activeTab = "star";
+        } else if (raw.activeTab === "geometry" && base.geometryUnlocked) {
+          base.activeTab = "geometry";
         } else {
           base.activeTab = "normal";
         }
@@ -5461,7 +6057,7 @@
           if (this.rafId !== null) return;
           this.lastTime = performance.now();
           const tick = (now) => {
-            const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+            const dt = Math.min(0.05, Math.max(0, (now - this.lastTime) / 1000));
             this.lastTime = now;
             this.updateAndDraw(dt);
 
@@ -5721,10 +6317,28 @@
         dom.tabDimSub = document.getElementById("tab-dim-sub");
         dom.tabStar = document.getElementById("tab-star");
         dom.tabStarSub = document.getElementById("tab-star-sub");
+        dom.tabGeometry = document.getElementById("tab-geometry");
+        dom.tabGeometrySub = document.getElementById("tab-geometry-sub");
         dom.panelNormal = document.getElementById("panel-normal");
         dom.panelRebirth = document.getElementById("panel-rebirth");
         dom.panelDimension = document.getElementById("panel-dimension");
         dom.panelStar = document.getElementById("panel-star");
+        dom.panelGeometry = document.getElementById("panel-geometry");
+        dom.geometryPointsDisplay = document.getElementById("geometry-points-display");
+        dom.geometryLuckDisplay = document.getElementById("geometry-luck-display");
+        dom.geometryCountDisplay = document.getElementById("geometry-count-display");
+        dom.geometryResultList = document.getElementById("geometry-result-list");
+        dom.geometryResultName = document.getElementById("geometry-result-name");
+        dom.geometryResultReward = document.getElementById("geometry-result-reward");
+        dom.geometryDrawBtn = document.getElementById("geometry-draw-btn");
+        dom.geometryDrawSub = document.getElementById("geometry-draw-sub");
+        dom.geometryOddsList = document.getElementById("geometry-odds-list");
+        dom.geometryUpgradeList = document.getElementById("geometry-upgrade-list");
+        dom.geometryShapeGainBtn = document.getElementById("geometry-shape-gain-upgrade");
+        dom.geometryShapeGainLevel = document.getElementById("geometry-shape-gain-level");
+        dom.geometryShapeGainMeta = document.getElementById("geometry-shape-gain-meta");
+        dom.geometryShapeGainCost = document.getElementById("geometry-shape-gain-cost");
+        dom.geometryShapeGainProgress = document.getElementById("geometry-shape-gain-progress");
         dom.starDustDisplay = document.getElementById("star-dust-display");
         dom.starExchangeBtn = document.getElementById("star-exchange-btn");
         dom.starPoolBasicBtn = document.getElementById("star-pool-basic-btn");
@@ -5824,6 +6438,13 @@
         dom.upg8Meta = document.getElementById("upg8-meta");
         dom.upg8Cost = document.getElementById("upg8-cost");
         dom.upg8Progress = document.getElementById("upg8-progress");
+
+        dom.slotGeometryUnlock = document.getElementById("slot-upg-geometry");
+        dom.cardGeometryUnlock = document.getElementById("card-upg-geometry");
+        dom.geometryUnlockBadge = document.getElementById("upg-geometry-badge");
+        dom.geometryUnlockCostLabel = document.getElementById("upg-geometry-cost-label");
+        dom.geometryUnlockCost = document.getElementById("upg-geometry-cost");
+        dom.geometryUnlockProgress = document.getElementById("upg-geometry-progress");
 
         dom.slotDim = document.getElementById("slot-upg-dim");
         dom.cardDim = document.getElementById("card-upg-dim");
@@ -6108,7 +6729,7 @@
         const canRebirthNow = state.points + EPS >= MathEngine.REBIRTH_THRESHOLD;
         const pendingMultGain = MathEngine.getRebirthMultGain(state.points);
         const rebirthRatio = Math.min(1, state.points / MathEngine.REBIRTH_THRESHOLD);
-        const hasMultiLayer = state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked;
+        const hasMultiLayer = state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
 
@@ -6117,25 +6738,30 @@
         setClass(dom.tabRebirth, "is-unlocked", state.rebirthUnlocked);
         setClass(dom.tabDimension, "is-unlocked", state.dimUnlocked);
         setClass(dom.tabStar, "is-unlocked", state.starSystemUnlocked);
+        setClass(dom.tabGeometry, "is-unlocked", state.geometryUnlocked);
 
         const activeTab = state.activeTab;
         const isNormalTab = activeTab === "normal";
         const isRebirthTab = state.rebirthUnlocked && activeTab === "rebirth";
         const isDimTab = state.dimUnlocked && activeTab === "dimension";
         const isStarTab = state.starSystemUnlocked && activeTab === "star";
+        const isGeometryTab = state.geometryUnlocked && activeTab === "geometry";
 
         setClass(dom.tabNormal, "is-active", isNormalTab);
         setClass(dom.tabRebirth, "is-active", isRebirthTab);
         setClass(dom.tabDimension, "is-active", isDimTab);
         setClass(dom.tabStar, "is-active", isStarTab);
+        setClass(dom.tabGeometry, "is-active", isGeometryTab);
         dom.tabNormal.setAttribute("aria-selected", String(isNormalTab));
         dom.tabRebirth.setAttribute("aria-selected", String(isRebirthTab));
         dom.tabDimension.setAttribute("aria-selected", String(isDimTab));
         dom.tabStar.setAttribute("aria-selected", String(isStarTab));
+        dom.tabGeometry.setAttribute("aria-selected", String(isGeometryTab));
         setClass(dom.panelNormal, "is-active", isNormalTab);
         setClass(dom.panelRebirth, "is-active", isRebirthTab);
         setClass(dom.panelDimension, "is-active", isDimTab);
         setClass(dom.panelStar, "is-active", isStarTab);
+        setClass(dom.panelGeometry, "is-active", isGeometryTab);
 
         if (hasMultiLayer) {
           setText(dom.tabNormalSub, `${MathEngine.format(state.points, 1)} 点数`);
@@ -6153,6 +6779,7 @@
         if (state.starSystemUnlocked) {
           setText(dom.tabStarSub, `${MathEngine.format(state.starDust, 0)} 星屑`);
         }
+        if (isGeometryTab) renderGeometryPanel();
 
         // 仅在多层级解锁状态变化时更新按键提示 DOM，杜绝每次点击重建 HTML 子树
         if (lastHintRebirthState !== hasMultiLayer) {
@@ -6264,6 +6891,7 @@
             state.upg6Unlocked ||
             state.upg8Unlocked ||
             state.dimUnlockCardVisible ||
+            state.geometryUnlockCardVisible ||
             state.rebirthPortalUnlocked;
           setClass(dom.upgradesWrapper, "is-open", anyUpgradeVisible);
 
@@ -6413,6 +7041,19 @@
             setText(dom.upg8Meta, `当前暴击倍率：${currentCritMult}× → ${currentCritMult + 1}×`);
             setText(dom.upg8Cost, MathEngine.format(cost8, 0));
             setWidth(dom.upg8Progress, (Math.min(1, state.points / cost8) * 100).toFixed(1) + "%");
+          }
+
+          setClass(dom.slotGeometryUnlock, "is-visible", state.geometryUnlockCardVisible);
+          if (state.geometryUnlockCardVisible) {
+            const cost = MathEngine.GEOMETRY_UNLOCK_COST;
+            const canBuy = !state.geometryUnlockPurchased && state.points + EPS >= cost;
+            setDisabled(dom.cardGeometryUnlock, !canBuy);
+            setClass(dom.cardGeometryUnlock, "is-affordable", canBuy);
+            setClass(dom.cardGeometryUnlock, "is-purchased", state.geometryUnlockPurchased);
+            setText(dom.geometryUnlockBadge, state.geometryUnlockPurchased ? "已解锁" : "未解锁");
+            setText(dom.geometryUnlockCostLabel, state.geometryUnlockPurchased ? "STATUS" : "COST");
+            setText(dom.geometryUnlockCost, state.geometryUnlockPurchased ? "ACTIVE" : MathEngine.format(cost, 0));
+            setWidth(dom.geometryUnlockProgress, `${state.geometryUnlockPurchased ? 100 : Math.min(100, state.points / cost * 100).toFixed(1)}%`);
           }
 
           // 里程碑 D0：10B 点数解锁维度构筑
@@ -6588,7 +7229,7 @@
           const rCost4 = MathEngine.getRebirthUpg4Cost(state.rebirthUpg4Level);
           const canBuyR4 = state.rebirthPoints + EPS >= rCost4;
           const nextUpgMult = MathEngine.clean(rpGain.multFromUpg + 0.5);
-          const nextRpPerClick = MathEngine.clean(rpGain.base * rpGain.multFromRebirth * nextUpgMult * rpGain.multFromR8 * rpGain.multFromPointsUpg * rpGain.multFromDim * rpGain.multFromPoints * rpGain.multFromStars);
+          const nextRpPerClick = MathEngine.clean(rpGain.base * rpGain.multFromRebirth * nextUpgMult * rpGain.multFromR8 * rpGain.multFromPointsUpg * rpGain.multFromDim * rpGain.multFromPoints * rpGain.multFromStars * rpGain.multFromGeometry);
           setDisabled(dom.cardR4, !canBuyR4);
           setClass(dom.cardR4, "is-affordable", canBuyR4);
           setText(dom.rupg4Lv, "Lv." + state.rebirthUpg4Level);
@@ -7131,7 +7772,7 @@
         const pointRebirthBonus = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
         const critChance = MathEngine.getCritChance(state.upg5Level);
         const critMultiplier = MathEngine.getCritMultiplier(state.upg8Level);
-        const nonLevelFactor = base * multAdd * multExp * rebirthPointMult * dimBonus * pointRebirthBonus * getStarBonus("points");
+        const nonLevelFactor = base * multAdd * multExp * rebirthPointMult * dimBonus * pointRebirthBonus * getStarBonus("points") * Math.pow(100, state.geometryPointMultLevel || 0);
         for (let i = 0; i < count; i++) {
           const levelBonus = MathEngine.getLevelBonus(state.level, state.levelUnlocked);
           const baseGain = nonLevelFactor * levelBonus;
@@ -7410,6 +8051,7 @@
         if (tabName === "rebirth" && state.rebirthUnlocked) next = "rebirth";
         else if (tabName === "dimension" && state.dimUnlocked) next = "dimension";
         else if (tabName === "star" && state.starSystemUnlocked) next = "star";
+        else if (tabName === "geometry" && state.geometryUnlocked) next = "geometry";
 
         if (state.activeTab === next) return;
         state.activeTab = next;
@@ -7430,6 +8072,7 @@
         if (state.rebirthUnlocked) tabs.push("rebirth");
         if (state.dimUnlocked) tabs.push("dimension");
         if (state.starSystemUnlocked) tabs.push("star");
+        if (state.geometryUnlocked) tabs.push("geometry");
         if (tabs.length <= 1) return;
         const curIdx = tabs.indexOf(state.activeTab);
         const nextTab = tabs[(curIdx + 1) % tabs.length];
@@ -7624,6 +8267,22 @@
         SoundEngine.playUpgrade(5);
         FXEngine.spawnUpgradeBurst(dom.cardPointRebirthBonus, 5);
         showToast("已解锁重生点加成点数");
+      }
+
+      function buyGeometryUnlock() {
+        const cost = MathEngine.GEOMETRY_UNLOCK_COST;
+        if (state.geometryUnlockPurchased || state.points + EPS < cost) return;
+        state.points = Math.max(0, MathEngine.clean(state.points - cost));
+        state.geometryUnlockPurchased = true;
+        state.geometryUnlocked = true;
+        state.geometryUnlockCardVisible = true;
+        syncMilestones();
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardGeometryUnlock);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardGeometryUnlock, 5);
+        showToast("形谱系统已解锁");
       }
 
       function buyRebirthPointBonus() {
@@ -8768,6 +9427,16 @@
           switchTab("star");
           dom.tabStar.blur();
         });
+        dom.tabGeometry.addEventListener("click", () => {
+          switchTab("geometry");
+          dom.tabGeometry.blur();
+        });
+        dom.geometryDrawBtn.addEventListener("click", drawGeometryShape);
+        dom.geometryUpgradeList.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-geometry-upgrade]");
+          if (button) buyGeometryUpgrade(button.dataset.geometryUpgrade);
+        });
+        dom.geometryShapeGainBtn.addEventListener("click", buyGeometryShapeGainUpgrade);
         dom.starSystemTab.addEventListener("click", () => switchStarView("system"));
         dom.starCollectionTab.addEventListener("click", () => switchStarView("collection"));
         dom.starExchangeBtn.addEventListener("click", exchangeForStarDust);
@@ -8829,6 +9498,7 @@
         bindCard(dom.card5, buyUpgrade5);
         bindCard(dom.card6, buyUpgrade6);
         bindCard(dom.card8, buyUpgrade8);
+        bindCard(dom.cardGeometryUnlock, buyGeometryUnlock);
         bindCard(dom.cardDim, buyUnlockDimension);
         bindCard(dom.cardPointRebirthBonus, buyPointRebirthBonus);
         bindCard(dom.cardDimGrid, buyDimGridUpgrade);
@@ -8913,7 +9583,7 @@
           }
 
           // 解锁多层级后按 Tab 键快速循环切换
-          if (e.key === "Tab" && (state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked)) {
+          if (e.key === "Tab" && (state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked)) {
             e.preventDefault();
             if (e.repeat) return;
             cycleUnlockedTab();
@@ -8936,6 +9606,9 @@
 
           isKeyboardPressed = true;
           if (state.starSystemUnlocked && state.activeTab === "star") {
+            isKeyboardPressed = false;
+            return;
+          } else if (state.geometryUnlocked && state.activeTab === "geometry") {
             isKeyboardPressed = false;
             return;
           } else if (state.rebirthUnlocked && state.activeTab === "rebirth") {
