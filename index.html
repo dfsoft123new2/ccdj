@@ -2656,6 +2656,13 @@
             </div>
           </div>
         </div>
+        <!-- 维度构筑自动合成快捷开关徽章（解锁 5M 自动合成图元后显示） -->
+        <div id="dim-auto-pill-wrap" class="auto-pill-wrap">
+          <button id="dim-auto-merge-pill" class="auto-pill" type="button" title="点击切换自动合成图元开关">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="dim-auto-merge-pill-text">AUTO MERGE · 自动合成（开）</span>
+          </button>
+        </div>
       </section>
 
       <!-- 充能进度条与点击推进区 -->
@@ -2785,14 +2792,40 @@
               </div>
             </div>
 
-            <!-- DP3：图元初阶 +1（1000W 维度点起步，每次获得图元阶数 +1，价格 ×100） -->
+            <!-- DP3：自动合成图元（5M 维度点一次性解锁，可开关） -->
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-dp-merge" class="upgrade-card upgrade-card--tier4" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">DP3</span>
+                        <span class="upg-title">自动合成图元</span>
+                        <span id="dp-merge-lv" class="upg-level-badge">未解锁</span>
+                      </div>
+                      <div class="upg-desc">自动寻找并合成矩阵中相同的几何图元（优先合成低阶），可随时开关</div>
+                      <div id="dp-merge-meta" class="upg-meta">拖拽图元时自动暂避，腾出空位立即衔接充能生成</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div id="dp-merge-cost-label" class="upg-cost-label">DIM COST</div>
+                      <div id="dp-merge-cost" class="upg-cost-val">5M</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar">
+                    <div id="dp-merge-progress" class="upg-progress-fill"></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- DP4：图元初阶 +1（1000W 维度点起步，每次获得图元阶数 +1，价格 ×100） -->
             <div class="upgrade-slot is-visible">
               <div class="upgrade-slot-inner">
                 <button id="card-dp-3" class="upgrade-card upgrade-card--tier6" type="button" disabled>
                   <div class="upg-row">
                     <div class="upg-main">
                       <div class="upg-header">
-                        <span class="upg-index">DP3</span>
+                        <span class="upg-index">DP4</span>
                         <span class="upg-title">图元初阶 +1</span>
                         <span id="dp3-lv" class="upg-level-badge">Lv.0</span>
                       </div>
@@ -2975,6 +3008,7 @@
         /** 维度点升级价格公式 */
         getDimAutoRebirthCost(lv) { return 10000 * Math.pow(5, lv); },
         getDimAutoRebirthBuyCost() { return 1000000; },
+        getDimAutoMergeCost() { return 5000000; },
         getDimSpawnTierCost(lv) { return 1e7 * Math.pow(100, lv); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
@@ -3614,7 +3648,7 @@
          ======================================================================== */
       function createDefaultState() {
         return {
-          version: 12,
+          version: 13,
           points: 0,
           maxPoints: 0,
           totalClicks: 0,
@@ -3655,9 +3689,11 @@
           dimSelfBonusUnlocked: false, // 100 万维度点里程碑自动解锁（维度点倍率）
           dimAutoRebirthLevel: 0, // 1W 维度点起步，每秒自动点 1 次重生点击器，价格 ×5
           dimAutoRebirthBuyUnlocked: false, // 100W 维度点解锁自动一键购买重生升级
+          dimAutoMergeUnlocked: false, // 5M 维度点解锁自动合成图元
           dimSpawnTierLevel: 0, // 1000W 维度点起步，每次获得图元阶数 +1，价格 ×100
           autoRebirthClickEnabled: true,
           autoRebirthBuyEnabled: true,
+          autoMergeEnabled: true,
           dimProgress: 0,
           dimGridSize: 2, // 初始 2×2，1T 升级至 3×3，1Qi 升级至 4×4
           dimGrid: [0, 0, 0, 0],
@@ -3825,9 +3861,11 @@
         );
         base.dimAutoRebirthLevel = Math.floor(safeNum(raw.dimAutoRebirthLevel, 0));
         base.dimAutoRebirthBuyUnlocked = Boolean(raw.dimAutoRebirthBuyUnlocked);
+        base.dimAutoMergeUnlocked = Boolean(raw.dimAutoMergeUnlocked);
         base.dimSpawnTierLevel = Math.floor(safeNum(raw.dimSpawnTierLevel, 0));
         base.autoRebirthClickEnabled = raw.autoRebirthClickEnabled !== undefined ? Boolean(raw.autoRebirthClickEnabled) : true;
         base.autoRebirthBuyEnabled = raw.autoRebirthBuyEnabled !== undefined ? Boolean(raw.autoRebirthBuyEnabled) : true;
+        base.autoMergeEnabled = raw.autoMergeEnabled !== undefined ? Boolean(raw.autoMergeEnabled) : true;
         base.dimProgress = Math.min(MathEngine.DIM_PROGRESS_MAX, safeNum(raw.dimProgress, 0));
         const rawSize = Math.floor(safeNum(raw.dimGridSize, 2));
         base.dimGridSize = rawSize === 4 ? 4 : (rawSize === 3 ? 3 : 2);
@@ -3969,6 +4007,7 @@
         lastClickSoundAt: 0,
         lastCritSoundAt: 0,
         lastRebirthSoundAt: 0,
+        lastDimMergeSoundAt: 0,
 
         ensureContext() {
           if (!state.soundEnabled) return null;
@@ -4211,11 +4250,11 @@
           });
         },
 
-        /** 维度构筑充能点击音效（清透极简脉冲） */
-        playDimClick() {
+        /** 几何图元合成音效（随阶数升高音高逐步上扬，带轻量防过载节流） */
+        playDimMerge(newTier = 2) {
           const perfNow = performance.now();
-          if (perfNow - this.lastClickSoundAt < 28) return;
-          this.lastClickSoundAt = perfNow;
+          if (perfNow - this.lastDimMergeSoundAt < 65) return;
+          this.lastDimMergeSoundAt = perfNow;
 
           const ctx = this.ensureContext();
           if (!ctx) return;
@@ -5121,6 +5160,9 @@
         dom.dimSelfBonusDisplay = document.getElementById("dim-self-bonus-display");
         dom.dimSelfMsStatus = document.getElementById("dim-self-ms-status");
         dom.dimSelfMsProgress = document.getElementById("dim-self-ms-progress");
+        dom.dimAutoPillWrap = document.getElementById("dim-auto-pill-wrap");
+        dom.dimAutoMergePill = document.getElementById("dim-auto-merge-pill");
+        dom.dimAutoMergePillText = document.getElementById("dim-auto-merge-pill-text");
         dom.dimProgressText = document.getElementById("dim-progress-text");
         dom.dimProgressFill = document.getElementById("dim-progress-fill");
         dom.dimClickBtn = document.getElementById("dim-click-btn");
@@ -5149,6 +5191,12 @@
         dom.dp2CostLabel = document.getElementById("dp2-cost-label");
         dom.dp2Cost = document.getElementById("dp2-cost");
         dom.dp2Progress = document.getElementById("dp2-progress");
+        dom.cardDpMerge = document.getElementById("card-dp-merge");
+        dom.dpMergeLv = document.getElementById("dp-merge-lv");
+        dom.dpMergeMeta = document.getElementById("dp-merge-meta");
+        dom.dpMergeCostLabel = document.getElementById("dp-merge-cost-label");
+        dom.dpMergeCost = document.getElementById("dp-merge-cost");
+        dom.dpMergeProgress = document.getElementById("dp-merge-progress");
         dom.cardDp3 = document.getElementById("card-dp-3");
         dom.dp3Lv = document.getElementById("dp3-lv");
         dom.dp3Meta = document.getElementById("dp3-meta");
@@ -5831,6 +5879,20 @@
             setWidth(dom.dimSelfMsProgress, `${(ms3Ratio * 100).toFixed(1)}%`);
           }
 
+          // 自动合成快捷状态徽章
+          const showAutoMergePill = state.dimAutoMergeUnlocked;
+          setClass(dom.dimAutoPillWrap, "is-visible", showAutoMergePill);
+          setClass(dom.dimAutoMergePill, "is-visible", showAutoMergePill);
+          if (showAutoMergePill) {
+            setClass(dom.dimAutoMergePill, "is-paused", !state.autoMergeEnabled);
+            setText(
+              dom.dimAutoMergePillText,
+              state.autoMergeEnabled
+                ? "AUTO MERGE · 自动合成（开）"
+                : "AUTO MERGE · 自动合成（关）"
+            );
+          }
+
           const isFull = !state.dimGrid.includes(0);
           const spawnTier = 1 + state.dimSpawnTierLevel;
           const spawnInfo = DimArt.getInfo(spawnTier);
@@ -5934,7 +5996,38 @@
             setWidth(dom.dp2Progress, `${(Math.min(1, state.dimPoints / dp2Cost) * 100).toFixed(1)}%`);
           }
 
-          // 维度点升级 DP3：每次获得的图元阶数 +1（1000W 维度点起步，价格 ×100）
+          // 维度点升级 DP3：自动合成图元（5M 维度点一次性解锁，可随时开关）
+          if (state.dimAutoMergeUnlocked) {
+            setDisabled(dom.cardDpMerge, false);
+            setClass(dom.cardDpMerge, "is-affordable", false);
+            setClass(dom.cardDpMerge, "is-purchased", !state.autoMergeEnabled);
+            setClass(dom.cardDpMerge, "is-toggleable", true);
+            setClass(dom.cardDpMerge, "is-toggle-on", state.autoMergeEnabled);
+            setText(dom.dpMergeLv, state.autoMergeEnabled ? "已开启" : "已暂停");
+            setText(
+              dom.dpMergeMeta,
+              state.autoMergeEnabled
+                ? "状态：运行中 · 自动合成相同几何图元（点击卡片暂停）"
+                : "状态：已暂停 · 点击卡片即可重新开启自动合成"
+            );
+            setText(dom.dpMergeCostLabel, "SWITCH");
+            setText(dom.dpMergeCost, state.autoMergeEnabled ? "ON" : "OFF");
+          } else {
+            const dpMergeCost = MathEngine.getDimAutoMergeCost();
+            const canBuyDpMerge = state.dimPoints + EPS >= dpMergeCost;
+            setDisabled(dom.cardDpMerge, !canBuyDpMerge);
+            setClass(dom.cardDpMerge, "is-purchased", false);
+            setClass(dom.cardDpMerge, "is-toggleable", false);
+            setClass(dom.cardDpMerge, "is-toggle-on", false);
+            setClass(dom.cardDpMerge, "is-affordable", canBuyDpMerge);
+            setText(dom.dpMergeLv, "未解锁");
+            setText(dom.dpMergeMeta, "拖拽图元时自动暂避，腾出空位立即衔接充能生成");
+            setText(dom.dpMergeCostLabel, "DIM COST");
+            setText(dom.dpMergeCost, MathEngine.format(dpMergeCost, 0));
+            setWidth(dom.dpMergeProgress, `${(Math.min(1, state.dimPoints / dpMergeCost) * 100).toFixed(1)}%`);
+          }
+
+          // 维度点升级 DP4：每次获得的图元阶数 +1（1000W 维度点起步，价格 ×100）
           const dp3Cost = MathEngine.getDimSpawnTierCost(state.dimSpawnTierLevel);
           const canBuyDp3 = state.dimPoints + EPS >= dp3Cost;
           setDisabled(dom.cardDp3, !canBuyDp3);
@@ -6637,7 +6730,113 @@
         showToast("已解锁自动购买重生升级 · 运行中");
       }
 
-      /** 购买维度点升级 DP3：每次获得的图元阶数 +1 */
+      /** 自动合成单步：优先寻找阶数最低的一对相同图元进行合成（拖拽时自动避让） */
+      function runAutoMergeStep() {
+        if (
+          !state.dimUnlocked ||
+          !state.dimAutoMergeUnlocked ||
+          !state.autoMergeEnabled ||
+          dimDrag.active
+        ) {
+          return false;
+        }
+
+        const firstSeenByTier = new Map();
+        let bestTier = Infinity;
+        let toIdx = -1;
+        let fromIdx = -1;
+
+        for (let i = 0; i < state.dimGrid.length; i++) {
+          const tier = state.dimGrid[i] || 0;
+          if (tier <= 0) continue;
+          if (firstSeenByTier.has(tier)) {
+            if (tier < bestTier) {
+              bestTier = tier;
+              toIdx = firstSeenByTier.get(tier);
+              fromIdx = i;
+            }
+          } else {
+            firstSeenByTier.set(tier, i);
+          }
+        }
+
+        if (toIdx === -1 || fromIdx === -1) return false;
+
+        const nextTier = bestTier + 1;
+        state.dimGrid[toIdx] = nextTier;
+        state.dimGrid[fromIdx] = 0;
+        if (dimSelectedIndex === fromIdx || dimSelectedIndex === toIdx) {
+          dimSelectedIndex = -1;
+        }
+        dimLastMergeIndex = toIdx;
+        dimGridDirty = true;
+
+        const discoveredNew = nextTier > state.dimMaxTier;
+        if (discoveredNew) {
+          state.dimMaxTier = nextTier;
+          dimCodexDirty = true;
+        }
+
+        // 腾出空位后，若充能已满 100 立即补发生成新图元
+        checkDimAutoSpawn();
+
+        scheduleRender();
+        scheduleSave(1200);
+
+        if (state.activeTab === "dimension") {
+          SoundEngine.playDimMerge(nextTier);
+          const targetCell = dom.dimGrid.querySelector(`.dim-cell[data-index="${toIdx}"]`);
+          if (targetCell) {
+            const rect = targetCell.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              FXEngine.spawnDimMerge(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, nextTier);
+            }
+          }
+        }
+
+        if (discoveredNew) {
+          const info = DimArt.getInfo(nextTier);
+          showToast(`构筑新维度：${info.name}（+${MathEngine.format(MathEngine.getDimTierProduction(nextTier), 0)}/s）`);
+        }
+
+        return true;
+      }
+
+      function toggleAutoMerge() {
+        if (!state.dimAutoMergeUnlocked) return;
+        state.autoMergeEnabled = !state.autoMergeEnabled;
+        if (state.autoMergeEnabled) {
+          runAutoMergeStep();
+        }
+        renderUI();
+        saveGame();
+        showToast(state.autoMergeEnabled ? "自动合成图元已开启" : "自动合成图元已暂停");
+      }
+
+      /** 购买或切换维度点升级 DP3：自动合成图元（5M 维度点一次性解锁） */
+      function buyOrToggleDimAutoMerge() {
+        if (!state.dimUnlocked) return;
+        if (state.dimAutoMergeUnlocked) {
+          toggleAutoMerge();
+          triggerCardPulse(dom.cardDpMerge);
+          if (state.soundEnabled) SoundEngine.playClick();
+          return;
+        }
+        const cost = MathEngine.getDimAutoMergeCost();
+        if (state.dimPoints + EPS < cost) return;
+        state.dimPoints = Math.max(0, MathEngine.clean(state.dimPoints - cost));
+        state.dimAutoMergeUnlocked = true;
+        state.autoMergeEnabled = true;
+        runAutoMergeStep();
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardDpMerge);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardDpMerge, 5);
+        showToast("已解锁自动合成图元 · 运行中");
+      }
+
+      /** 购买维度点升级 DP4：每次获得的图元阶数 +1 */
       function buyDimSpawnTier() {
         if (!state.dimUnlocked) return;
         const cost = MathEngine.getDimSpawnTierCost(state.dimSpawnTierLevel);
@@ -6971,6 +7170,7 @@
       let autoBuyAccum = 0;
       let autoRebirthClickAccum = 0;
       let autoRebirthBuyAccum = 0;
+      let autoMergeAccum = 0;
       let rebirthPassiveSaveAccum = 0;
       let dimPassiveSaveAccum = 0;
       let autoLastTime = 0;
@@ -7089,6 +7289,19 @@
                 scheduleSave(500);
               }
             }
+
+            // 维度点升级 DP3：自动合成相同几何图元
+            if (state.dimAutoMergeUnlocked && state.autoMergeEnabled) {
+              autoMergeAccum += dt;
+              if (autoMergeAccum >= 0.22) {
+                autoMergeAccum = 0;
+                runAutoMergeStep();
+              }
+            } else {
+              autoMergeAccum = 0;
+            }
+          } else {
+            autoMergeAccum = 0;
           }
 
           requestAnimationFrame(step);
@@ -7414,6 +7627,12 @@
           dom.rbAutoBuyPill.blur();
         });
 
+        // 维度构筑自动合成快捷开关徽章
+        dom.dimAutoMergePill.addEventListener("click", () => {
+          toggleAutoMerge();
+          dom.dimAutoMergePill.blur();
+        });
+
         // 升级按钮绑定（点击后自动释放焦点，防止残留焦点拦截 Space / Enter）
         const bindCard = (el, handler) => {
           el.addEventListener("click", () => {
@@ -7431,6 +7650,7 @@
         bindCard(dom.cardDimGrid, buyDimGridUpgrade);
         bindCard(dom.cardDp1, buyDimAutoRebirth);
         bindCard(dom.cardDp2, buyOrToggleDimAutoRebirthBuy);
+        bindCard(dom.cardDpMerge, buyOrToggleDimAutoMerge);
         bindCard(dom.cardDp3, buyDimSpawnTier);
         bindCard(dom.cardRebirth, openRebirthModal);
         bindCard(dom.btnTriggerRebirth, openRebirthModal);
