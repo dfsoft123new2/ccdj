@@ -2829,7 +2829,7 @@
                         <span class="upg-title">图元初阶 +1</span>
                         <span id="dp3-lv" class="upg-level-badge">Lv.0</span>
                       </div>
-                      <div class="upg-desc">每次充能满 100 获得的图元阶数永久 +1，此后价格 ×100</div>
+                      <div class="upg-desc">每次充能满 100 获得的图元阶数永久 +1，场上低于初阶的图元将自动同步提升，此后价格 ×100</div>
                       <div id="dp3-meta" class="upg-meta">当前生成：点 (Lv.1) → 线 (Lv.2)</div>
                     </div>
                     <div class="upg-cost-box">
@@ -3755,6 +3755,31 @@
         return MathEngine.clean(base * selfMult);
       }
 
+      /** 将矩阵中所有低于当前初阶的非空图元自动提升至当前初阶，避免卡死格子 */
+      function promoteLowDimTiles() {
+        if (!state.dimUnlocked || !Array.isArray(state.dimGrid)) return 0;
+        const minTier = 1 + state.dimSpawnTierLevel;
+        if (minTier <= 1) return 0;
+
+        let promotedCount = 0;
+        for (let i = 0; i < state.dimGrid.length; i++) {
+          const tier = state.dimGrid[i] || 0;
+          if (tier > 0 && tier < minTier) {
+            state.dimGrid[i] = minTier;
+            promotedCount++;
+          }
+        }
+
+        if (promotedCount > 0) {
+          if (state.dimMaxTier < minTier) {
+            state.dimMaxTier = minTier;
+            dimCodexDirty = true;
+          }
+          dimGridDirty = true;
+        }
+        return promotedCount;
+      }
+
       /** 校验并同步所有解锁标志与等级 */
       function syncMilestones() {
         if (state.points > state.maxPoints) {
@@ -3792,6 +3817,9 @@
         }
         if (state.dimUnlocked && state.dimPoints + EPS >= MathEngine.DIM_SELF_BONUS_THRESHOLD) {
           state.dimSelfBonusUnlocked = true;
+        }
+        if (state.dimUnlocked && state.dimSpawnTierLevel > 0) {
+          promoteLowDimTiles();
         }
         if (state.levelUnlocked) {
           const recalculated = MathEngine.computeLevelFromPoints(state.levelPoints);
@@ -4007,6 +4035,7 @@
         lastClickSoundAt: 0,
         lastCritSoundAt: 0,
         lastRebirthSoundAt: 0,
+        lastDimClickSoundAt: 0,
         lastDimMergeSoundAt: 0,
 
         ensureContext() {
@@ -4247,14 +4276,11 @@
             gain.connect(ctx.destination);
             osc.start(start);
             osc.stop(start + 0.48);
-          });
-        },
-
-        /** 几何图元合成音效（随阶数升高音高逐步上扬，带轻量防过载节流） */
-        playDimMerge(newTier = 2) {
+        /** 维度构筑点击推进音效 */
+        playDimClick() {
           const perfNow = performance.now();
-          if (perfNow - this.lastDimMergeSoundAt < 65) return;
-          this.lastDimMergeSoundAt = perfNow;
+          if (perfNow - this.lastDimClickSoundAt < 28) return;
+          this.lastDimClickSoundAt = perfNow;
 
           const ctx = this.ensureContext();
           if (!ctx) return;
@@ -4290,8 +4316,12 @@
           osc.stop(now + 0.12);
         },
 
-        /** 几何图元合成音效（随阶数升高音高逐步上扬） */
+        /** 几何图元合成音效（随阶数升高音高逐步上扬，带轻量防过载节流） */
         playDimMerge(newTier = 2) {
+          const perfNow = performance.now();
+          if (perfNow - this.lastDimMergeSoundAt < 65) return;
+          this.lastDimMergeSoundAt = perfNow;
+
           const ctx = this.ensureContext();
           if (!ctx) return;
           const now = ctx.currentTime;
@@ -6830,13 +6860,7 @@
         runAutoMergeStep();
         renderUI();
         saveGame();
-        triggerCardPulse(dom.cardDpMerge);
-        SoundEngine.playUpgrade(5);
-        FXEngine.spawnUpgradeBurst(dom.cardDpMerge, 5);
-        showToast("已解锁自动合成图元 · 运行中");
-      }
-
-      /** 购买维度点升级 DP4：每次获得的图元阶数 +1 */
+      /** 购买维度点升级 DP4：每次获得的图元阶数 +1，并自动提升场上所有低于新初阶的图元 */
       function buyDimSpawnTier() {
         if (!state.dimUnlocked) return;
         const cost = MathEngine.getDimSpawnTierCost(state.dimSpawnTierLevel);
@@ -6844,13 +6868,19 @@
         state.dimPoints = Math.max(0, MathEngine.clean(state.dimPoints - cost));
         state.dimSpawnTierLevel += 1;
         const nextTier = 1 + state.dimSpawnTierLevel;
-        renderUI();
+        dimSelectedIndex = -1;
+        const promotedCount = promoteLowDimTiles();
+        flushRender();
         saveGame();
         triggerCardPulse(dom.cardDp3);
         SoundEngine.playUpgrade(5);
         FXEngine.spawnUpgradeBurst(dom.cardDp3, 5);
         const info = DimArt.getInfo(nextTier);
-        showToast(`图元升阶 · 每次将生成「${info.name}」(Lv.${nextTier})`);
+        showToast(
+          promotedCount > 0
+            ? `图元升阶 · 生成「${info.name}」(Lv.${nextTier})，已同步提升 ${promotedCount} 个低阶图元`
+            : `图元升阶 · 每次将生成「${info.name}」(Lv.${nextTier})`
+        );
       }
 
       function buyUpgrade1() {
