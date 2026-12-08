@@ -4880,7 +4880,7 @@
           if (Number.isNaN(num) || num < 0) return "0";
           const val = this.clean(num);
           if (val === 0) return "0";
-          if (state?.numberFormat === "scientific") return this.formatScientific(Decimal.fromValue(val), maxDecimals);
+          if (state?.numberFormat === "scientific" && val >= 1e6) return this.formatScientific(Decimal.fromValue(val), maxDecimals);
 
           if (val >= 1e6) {
             const exponent = Math.floor(Math.log10(val) / 3) * 3;
@@ -4911,13 +4911,13 @@
         formatMult(num, maxDecimals = 2) {
           if (num instanceof Decimal) {
             if (!num.isFinite() || num.sign <= 0) return "1";
-            if (state?.numberFormat === "scientific") return this.formatScientific(num, maxDecimals);
+            if (state?.numberFormat === "scientific" && num.log10() >= 6) return this.formatScientific(num, maxDecimals);
             if (num.log10() >= 6) return this.formatBig(num, maxDecimals);
             num = num.toNumber();
           }
           if (!Number.isFinite(num)) return "1";
           const val = this.clean(num);
-          if (state?.numberFormat === "scientific") return this.formatScientific(Decimal.fromValue(val), maxDecimals);
+          if (state?.numberFormat === "scientific" && val >= 1e6) return this.formatScientific(Decimal.fromValue(val), maxDecimals);
           if (val >= 1e6) return this.format(val, 2);
           if (Math.abs(val - Math.round(val)) < 1e-6) {
             return Math.round(val).toLocaleString("en-US");
@@ -8438,9 +8438,10 @@
                   : `预计增加倍率：+${MathEngine.formatMult(pendingMultGain, 2)}×（×${MathEngine.formatMult(rpGain.multFromRebirth, 2)} → ×${MathEngine.formatMult(nextRebirthMult, 2)}）`
               );
             } else {
-              setText(dom.upgRebirthMeta, `需达到 1M 点数可执行重生（当前 ${MathEngine.format(state.points, 1)} / 1M）`);
+              const rebirthThreshold = MathEngine.format(MathEngine.REBIRTH_THRESHOLD, 0);
+              setText(dom.upgRebirthMeta, `需达到 ${rebirthThreshold} 点数可执行重生（当前 ${MathEngine.format(state.points, 1)} / ${rebirthThreshold}）`);
             }
-            setText(dom.upgRebirthCost, "1M");
+            setText(dom.upgRebirthCost, MathEngine.format(MathEngine.REBIRTH_THRESHOLD, 0));
             setWidth(dom.upgRebirthProgress, (rebirthRatio * 100).toFixed(1) + "%");
           }
 
@@ -8524,7 +8525,7 @@
               setText(dom.upgDimBadge, "未解锁");
               setText(dom.upgDimMeta, "初始 2×2 矩阵 · 几何图元合成产点");
               setText(dom.upgDimCostLabel, "COST");
-              setText(dom.upgDimCost, "10B");
+              setText(dom.upgDimCost, MathEngine.format(costDim, 0));
               setWidth(dom.upgDimProgress, (Math.min(1, state.points / costDim) * 100).toFixed(1) + "%");
             }
           }
@@ -8538,7 +8539,7 @@
             setClass(dom.cardPointRebirthBonus, "is-purchased", state.pointRebirthBonusUnlocked);
             setText(dom.pointRebirthBonusBadge, state.pointRebirthBonusUnlocked ? "已解锁" : "未解锁");
             setText(dom.pointRebirthBonusMeta, `当前点数倍率：×${MathEngine.formatMult(bonusMult, 2)}`);
-            setText(dom.cardPointRebirthBonus.querySelector(".upg-cost-val"), state.pointRebirthBonusUnlocked ? "ACTIVE" : "1Qa");
+            setText(dom.cardPointRebirthBonus.querySelector(".upg-cost-val"), state.pointRebirthBonusUnlocked ? "ACTIVE" : MathEngine.format(MathEngine.POINT_REBIRTH_BONUS_COST, 0));
             setWidth(dom.pointRebirthBonusProgress, `${Math.min(100, state.points / MathEngine.POINT_REBIRTH_BONUS_COST * 100).toFixed(1)}%`);
           }
         }
@@ -8609,7 +8610,7 @@
           const nextEffectivePortalMult = MathEngine.clean(nextRebirthPortalMult * rpGain.multFromUpg * rpGain.multFromR8 * rpGain.multFromDim * rpGain.multFromPoints);
           const hasPortalExtraMult = state.rebirthUpg4Level > 0 || state.rebirthUpg8Level > 0 || (state.dimUnlocked && state.dimRebirthBonusUnlocked) || state.rebirthPointBonusUnlocked;
           const passiveMultRate = pendingMultGain * MathEngine.REBIRTH_PASSIVE_MULT_RATE;
-          setText(dom.portalProgressBadge, `${MathEngine.format(state.points, 1)} / 1M`);
+          setText(dom.portalProgressBadge, `${MathEngine.format(state.points, 1)} / ${MathEngine.format(MathEngine.REBIRTH_THRESHOLD, 0)}`);
           setText(dom.portalPointsVal, MathEngine.format(state.points, 1));
           setText(dom.portalGainVal, `+${MathEngine.formatMult(pendingMultGain, 2)}×`);
           setText(dom.portalCurMult, `×${MathEngine.formatMult(rpGain.multFromRebirth, 2)}`);
@@ -8724,7 +8725,7 @@
               dom.rupg6Meta,
               canRebirthNow
                 ? `运行中 · 每秒获得 +${MathEngine.formatMult(passiveMultRate, 3)}×`
-                : "运行中 · 常规点数达到 1M 后自动每秒转化 1% 可转换倍率"
+                : `运行中 · 常规点数达到 ${MathEngine.format(MathEngine.REBIRTH_THRESHOLD, 0)} 后自动每秒转化 1% 可转换倍率`
             );
             setText(dom.rupg6CostLabel, "STATUS");
             setText(dom.rupg6Cost, "ACTIVE");
@@ -8739,7 +8740,7 @@
               dom.rupg6Meta,
               canRebirthNow
                 ? `当前可转换 +${MathEngine.formatMult(pendingMultGain, 2)}× · 解锁后每秒 +${MathEngine.formatMult(passiveMultRate, 3)}×`
-                : "需当前点数达到 1M 以上产生可转换倍率"
+                : `需当前点数达到 ${MathEngine.format(MathEngine.REBIRTH_THRESHOLD, 0)} 以上产生可转换倍率`
             );
             setText(dom.rupg6CostLabel, "RP COST");
             setText(dom.rupg6Cost, MathEngine.format(rCost6, 0));
@@ -8753,7 +8754,7 @@
           setClass(dom.cardR7, "is-purchased", state.rebirthPointBonusUnlocked);
           setText(dom.rupg7Badge, state.rebirthPointBonusUnlocked ? "已解锁" : "未解锁");
           setText(dom.rupg7Meta, `当前重生点倍率：×${MathEngine.formatMult(rbBonusMult, 2)}`);
-          setText(dom.cardR7.querySelector(".upg-cost-val"), state.rebirthPointBonusUnlocked ? "ACTIVE" : "1T");
+          setText(dom.cardR7.querySelector(".upg-cost-val"), state.rebirthPointBonusUnlocked ? "ACTIVE" : MathEngine.format(MathEngine.REBIRTH_POINT_BONUS_COST, 0));
           setWidth(dom.rupg7Progress, `${Math.min(100, state.rebirthPoints / MathEngine.REBIRTH_POINT_BONUS_COST * 100).toFixed(1)}%`);
 
           const rCost8 = MathEngine.getRebirthUpg8Cost(state.rebirthUpg8Level);
@@ -8817,7 +8818,7 @@
           } else {
             const ms3Ratio = Math.min(1, state.dimPoints / MathEngine.DIM_SELF_BONUS_THRESHOLD);
             setText(dom.dimSelfMsTag, "M3 · 里程碑");
-            setText(dom.dimSelfBonusDisplay, "1M 维度点解锁");
+            setText(dom.dimSelfBonusDisplay, `${MathEngine.format(MathEngine.DIM_SELF_BONUS_THRESHOLD, 0)} 维度点解锁`);
             setText(
               dom.dimSelfMsStatus,
               `${MathEngine.format(state.dimPoints, 0)} / ${MathEngine.format(MathEngine.DIM_SELF_BONUS_THRESHOLD, 0)}`
@@ -8890,7 +8891,7 @@
             );
             setText(
               dom.dimGridMeta,
-              nextSize === 3 ? "下一阶扩容：4×4（1Qi 点数）" : "矩阵最终阶扩容"
+              nextSize === 3 ? `下一阶扩容：4×4（${MathEngine.format(MathEngine.DIM_GRID_COSTS[3], 0)} 点数）` : "矩阵最终阶扩容"
             );
             setText(dom.dimGridCostLabel, "PT COST");
             setText(dom.dimGridCost, MathEngine.format(gridCost, 0));
