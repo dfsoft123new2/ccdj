@@ -4806,8 +4806,8 @@
         },
 
         suffixSets: {
-          ones: ["", "U", "D", "T", "Qd", "Qn", "Sx", "Sp", "Oc", "No"],
-          tens: ["", "De", "Vt", "Tg", "qg", "Qg", "sg", "Sg", "Og", "Ng"],
+          ones: ["", "U", "D", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No"],
+          tens: ["", "De", "Vt", "Tg", "Qag", "Qig", "Sxg", "Spg", "Og", "Ng"],
           hundreds: ["", "Ce", "Du", "Tr", "Qd", "Qn", "Se", "Si", "Ot", "Ni"],
           multipliers: [
             "", "Mi", "Mc", "Na", "Pi", "Fm", "At", "Zp", "Yc", "Xo", "Ve", "Me",
@@ -4846,8 +4846,8 @@
           let value = Math.floor(index);
           if (value < 0) return "";
           if (value === 0) return "T";
-          if (value === 1) return "Qd";
-          if (value === 2) return "Qn";
+          if (value === 1) return "Qa";
+          if (value === 2) return "Qi";
           if (value < 1000) return this.suffixPartOne(value);
 
           let result = "";
