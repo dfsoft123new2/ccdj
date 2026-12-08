@@ -996,6 +996,31 @@
       transform: translateY(0) scale(1);
     }
 
+    .settings-card { max-width: 460px; }
+    .settings-list { display: grid; gap: 8px; margin-top: 16px; }
+    .settings-row {
+      min-height: 46px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-paper);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .settings-row select {
+      max-width: 190px;
+      padding: 7px 28px 7px 9px;
+      border: 1px solid var(--border-mid);
+      border-radius: 2px;
+      background: var(--bg-card);
+      color: var(--ink-black);
+      font: inherit;
+    }
+    .settings-row .modal-btn { flex: 0 0 auto; min-width: 112px; }
+
     .modal-head {
       display: flex;
       align-items: center;
@@ -2850,9 +2875,7 @@
       </div>
       <div id="total-click-counter" class="total-click-counter" aria-live="polite">总点击 <strong id="total-click-count">1,133,126</strong></div>
       <div class="topbar-actions">
-        <button id="btn-save-modal" class="nav-btn" type="button">存档</button>
-        <button id="btn-sound" class="nav-btn" type="button">音效：开</button>
-        <button id="btn-reset" class="nav-btn" type="button">重置</button>
+        <button id="btn-settings" class="nav-btn" type="button" aria-haspopup="dialog">设置</button>
       </div>
     </div>
   </header>
@@ -2917,8 +2940,6 @@
         <div id="points-display" class="points-display">1.62DVg</div>
         <div class="stats-line">
           每次点击 <strong id="per-click-display">+15.05Vg</strong>
-          <span class="stats-sep">/</span>
-          累计点击 <strong id="clicks-display">1,069,787</strong> 次
         </div>
         <div id="formula-line" class="formula-line">基础 232 ×50 ×1.43B ×√227(15.07) ×重生2.36Sx ×维度2.7M ×重生点11.82 ×星痕7.98M 暴击 100%(50×)</div>
         <!-- 自动点击实时状态徽章（解锁 R3 后出现，可点击暂停/继续） -->
@@ -4677,6 +4698,27 @@
   <!-- 拖拽图元悬浮残影 -->
   <div id="dim-drag-ghost" class="dim-drag-ghost" aria-hidden="true"></div>
 
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <div class="modal-head">
+        <h2 id="settings-title" class="modal-title">设置 · SETTINGS</h2>
+        <button id="btn-close-settings" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="settings-list">
+        <div class="settings-row">
+          <span>计数法</span>
+          <select id="number-format-select" aria-label="计数法">
+            <option value="suffix">当前计数法</option>
+            <option value="scientific">科学计数法</option>
+          </select>
+        </div>
+        <div class="settings-row"><span>存档</span><button id="btn-save-modal" class="modal-btn modal-btn--secondary" type="button">存档管理</button></div>
+        <div class="settings-row"><span>音效</span><button id="btn-sound" class="modal-btn modal-btn--secondary" type="button">音效：开</button></div>
+        <div class="settings-row"><span>重置</span><button id="btn-reset" class="modal-btn modal-btn--secondary" type="button">重置</button></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 存档导出/导入弹窗 -->
   <div id="save-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
     <div class="modal-card">
@@ -4750,6 +4792,12 @@
           return Number.isFinite(number) ? Math.min(number, this.MAX_CURRENCY_VALUE) : this.MAX_CURRENCY_VALUE;
         },
 
+        exponentialCost(base, growth, level) {
+          const count = Math.max(0, Math.floor(level || 0));
+          const cost = base * Math.pow(growth, count);
+          return Number.isFinite(cost) ? cost : Decimal.fromValue(base).mul(Decimal.pow(growth, count));
+        },
+
         addCurrency(current, gain) {
           const balance = this.capCurrency(current);
           const amount = Number(gain);
@@ -4757,35 +4805,64 @@
           return this.capCurrency(balance + amount);
         },
 
-        suffixes: (() => {
-          const suffixes = [
-            { value: 1e30, symbol: "No" },
-            { value: 1e27, symbol: "Oc" },
-            { value: 1e24, symbol: "Sp" },
-            { value: 1e21, symbol: "Sx" },
-            { value: 1e18, symbol: "Qi" },
-            { value: 1e15, symbol: "Qa" },
-            { value: 1e12, symbol: "T" },
-            { value: 1e9, symbol: "B" },
-            { value: 1e6, symbol: "M" }
-          ];
-          const units = ["U", "D", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No"];
-          const tens = ["Dc", "Vg", "Tg", "Qag", "Qig", "Sxg", "Spg", "Og", "Ng", "Ce"];
+        suffixSets: {
+          ones: ["", "U", "D", "T", "Qd", "Qn", "Sx", "Sp", "Oc", "No"],
+          tens: ["", "De", "Vt", "Tg", "qg", "Qg", "sg", "Sg", "Og", "Ng"],
+          hundreds: ["", "Ce", "Du", "Tr", "Qd", "Qn", "Se", "Si", "Ot", "Ni"],
+          multipliers: [
+            "", "Mi", "Mc", "Na", "Pi", "Fm", "At", "Zp", "Yc", "Xo", "Ve", "Me",
+            "Due", "Tre", "Te", "Pt", "He", "Hp", "Oct", "En", "Ic", "Mei", "Dui", "Tri",
+            "Teti", "Pti", "Hei", "Hp", "Oci", "Eni", "Tra", "TeC", "MTc", "DTc", "TrTc",
+            "TeTc", "PeTc", "HTc", "HpT", "OcT", "EnT", "TetC", "MTetc", "DTetc", "TrTetc",
+            "TeTetc", "PeTetc", "HTetc", "HpTetc", "OcTetc", "EnTetc", "PcT", "MPcT", "DPcT",
+            "TPCt", "TePCt", "PePCt", "HePCt", "HpPct", "OcPct", "EnPct", "HCt", "MHcT", "DHcT",
+            "THCt", "TeHCt", "PeHCt", "HeHCt", "HpHct", "OcHct", "EnHct", "HpCt", "MHpcT", "DHpcT",
+            "THpCt", "TeHpCt", "PeHpCt", "HeHpCt", "HpHpct", "OcHpct", "EnHpct", "OCt", "MOcT",
+            "DOcT", "TOCt", "TeOCt", "PeOCt", "HeOCt", "HpOct", "OcOct", "EnOct", "Ent", "MEnT",
+            "DEnT", "TEnt", "TeEnt", "PeEnt", "HeEnt", "HpEnt", "OcEnt", "EnEnt", "Hect", "MeHect"
+          ]
+        },
 
-          for (let group = 0; group < tens.length; group++) {
-            const exponent = 33 + group * 30;
-            suffixes.push({ value: Math.pow(10, exponent), symbol: tens[group] });
-            const unitCount = group === tens.length - 1 ? 2 : units.length;
-            for (let unit = 0; unit < unitCount; unit++) {
-              suffixes.push({
-                value: Math.pow(10, exponent + (unit + 1) * 3),
-                symbol: units[unit] + tens[group]
-              });
-            }
+        suffixPartOne(index) {
+          const ones = this.suffixSets.ones;
+          const tens = this.suffixSets.tens;
+          const hundreds = this.suffixSets.hundreds;
+          let value = Math.max(0, Math.floor(index));
+          const one = value % 10;
+          value = Math.floor(value / 10);
+          const ten = value % 10;
+          const hundred = Math.floor(value / 10) % 10;
+          return `${ones[one]}${tens[ten]}${hundreds[hundred]}`;
+        },
+
+        suffixPartTwo(index) {
+          let value = Math.floor(index);
+          if (value > 0) value += 1;
+          if (value > 1000) value %= 1000;
+          return this.suffixPartOne(value);
+        },
+
+        getSuffixSymbol(index) {
+          let value = Math.floor(index);
+          if (value < 0) return "";
+          if (value === 0) return "T";
+          if (value === 1) return "Qd";
+          if (value === 2) return "Qn";
+          if (value < 1000) return this.suffixPartOne(value);
+
+          let result = "";
+          const multipliers = this.suffixSets.multipliers;
+          const highest = Math.floor(Math.log10(value) / 3);
+          for (let tier = highest; tier >= 0; tier--) {
+            const place = 10 ** (tier * 3);
+            if (value < place) continue;
+            result += this.suffixPartTwo(Math.floor(value / place) - 1);
+            if (tier < multipliers.length) result += multipliers[tier];
+            else result += `${this.suffixPartOne(tier - multipliers.length + 2)}MeHect`;
+            value %= place;
           }
-
-          return suffixes.sort((a, b) => b.value - a.value);
-        })(),
+          return result;
+        },
 
         /** 清理极小浮点尾差，避免出现 1.5000000000000002 */
         clean(n) {
@@ -4799,20 +4876,23 @@
         /** 格式化点数与价格 */
         format(num, maxDecimals = 1) {
           if (num instanceof Decimal) return this.formatBig(num, maxDecimals);
-          if (!Number.isFinite(num) || num < 0) return "0";
+          if (num === Infinity) return "∞";
+          if (Number.isNaN(num) || num < 0) return "0";
           const val = this.clean(num);
           if (val === 0) return "0";
+          if (state?.numberFormat === "scientific") return this.formatScientific(Decimal.fromValue(val), maxDecimals);
 
-          for (let i = 0; i < this.suffixes.length; i++) {
-            const { value, symbol } = this.suffixes[i];
-            if (val + EPS >= value) {
-              const scaled = val / value;
-              const rounded = Number(scaled.toFixed(scaled >= 100 ? 1 : 2));
-              // Every suffix is three powers of ten apart. Carry the rounded
-              // mantissa directly, without multiplying large floats again.
-              if (i > 0 && rounded >= 1000) return `1${this.suffixes[i - 1].symbol}`;
-              return `${rounded}${symbol}`;
+          if (val >= 1e6) {
+            const exponent = Math.floor(Math.log10(val) / 3) * 3;
+            const index = exponent / 3 - 1;
+            const scaled = val / Math.pow(10, exponent);
+            let rounded = Number(scaled.toFixed(scaled >= 100 ? 1 : 2));
+            let suffix = this.getSuffixSymbol(index);
+            if (rounded >= 1000) {
+              rounded = 1;
+              suffix = this.getSuffixSymbol(index + 1);
             }
+            return `${rounded}${suffix}`;
           }
 
           const isInt = Math.abs(val - Math.round(val)) < 1e-6;
@@ -4831,11 +4911,13 @@
         formatMult(num, maxDecimals = 2) {
           if (num instanceof Decimal) {
             if (!num.isFinite() || num.sign <= 0) return "1";
+            if (state?.numberFormat === "scientific") return this.formatScientific(num, maxDecimals);
             if (num.log10() >= 6) return this.formatBig(num, maxDecimals);
             num = num.toNumber();
           }
           if (!Number.isFinite(num)) return "1";
           const val = this.clean(num);
+          if (state?.numberFormat === "scientific") return this.formatScientific(Decimal.fromValue(val), maxDecimals);
           if (val >= 1e6) return this.format(val, 2);
           if (Math.abs(val - Math.round(val)) < 1e-6) {
             return Math.round(val).toLocaleString("en-US");
@@ -4859,22 +4941,31 @@
         formatBig(value, maxDecimals = 1) {
           const big = this.toBig(value);
           if (!big.isFinite() || big.sign <= 0) return "0";
+          if (state?.numberFormat === "scientific") return this.formatScientific(big, maxDecimals);
           const exponent = big.log10();
           if (exponent < 308) return this.format(big.toNumber(), maxDecimals);
-          for (const { value: suffixValue, symbol } of this.suffixes) {
-            const suffixExponent = Math.round(Math.log10(suffixValue));
-            if (exponent >= suffixExponent) {
-              const scaled = big.div(Decimal.pow(10, suffixExponent)).toNumber();
-              const rounded = Number(scaled.toFixed(scaled >= 100 ? 1 : 2));
-              if (rounded >= 1000) {
-                const next = this.suffixes.find((entry) => Math.round(Math.log10(entry.value)) === suffixExponent + 3);
-                if (next) return `1${next.symbol}`;
-              }
-              return `${rounded}${symbol}`;
+          if (exponent >= 6) {
+            const suffixExponent = Math.floor(exponent / 3) * 3;
+            const index = suffixExponent / 3 - 1;
+            const scaled = big.div(Decimal.pow(10, suffixExponent)).toNumber();
+            let rounded = Number(scaled.toFixed(scaled >= 100 ? 1 : 2));
+            let symbol = this.getSuffixSymbol(index);
+            if (rounded >= 1000) {
+              rounded = 1;
+              symbol = this.getSuffixSymbol(index + 1);
             }
+            return `${rounded}${symbol}`;
           }
           const mantissa = big.div(Decimal.pow(10, Math.floor(exponent))).toNumber();
           return `${Number(mantissa.toFixed(maxDecimals))}e${Math.floor(exponent)}`;
+        },
+
+        formatScientific(value, maxDecimals = 2) {
+          const big = this.toBig(value);
+          if (!big.isFinite() || big.sign <= 0) return "0";
+          const exponent = Math.floor(big.log10());
+          const mantissa = big.div(Decimal.pow(10, exponent)).toNumber();
+          return `${Number(mantissa.toFixed(maxDecimals))}e${exponent}`;
         },
 
         formatGeometryOdds(probability) {
@@ -4884,14 +4975,14 @@
         },
 
         /** 价格公式 */
-        getUpg1Cost(lv) { return 10 * Math.pow(2, lv); },
-        getUpg2Cost(lv) { return 100 * Math.pow(5, lv); },
-        getUpg3Cost(lv) { return 1000 * Math.pow(20, lv); },
+        getUpg1Cost(lv) { return this.exponentialCost(10, 2, lv); },
+        getUpg2Cost(lv) { return this.exponentialCost(100, 5, lv); },
+        getUpg3Cost(lv) { return this.exponentialCost(1000, 20, lv); },
         getUpg4Cost()   { return 10000; },
-        getUpg5Cost(lv) { return 100000 * Math.pow(3, lv); },
-        getUpg6Cost(lv) { return 1e9 * Math.pow(1000, lv); },
+        getUpg5Cost(lv) { return this.exponentialCost(100000, 3, lv); },
+        getUpg6Cost(lv) { return this.exponentialCost(1e9, 1000, lv); },
         getUpg6RebirthMult(lv) { return Math.pow(2, Math.max(0, Math.floor(lv || 0))); },
-        getUpg8Cost(lv) { return 1e24 * Math.pow(10, Math.max(0, Math.floor(lv || 0))); },
+        getUpg8Cost(lv) { return this.exponentialCost(1e24, 10, lv); },
         getUpg9Cost(lv) { return Decimal.pow(10, 213 + 30 * Math.max(0, Math.floor(lv || 0))); },
 
         /** 维度构筑常量与公式 */
@@ -4922,11 +5013,11 @@
 
         getGeometryUpgradeCost(type, level) {
           const index = Math.max(0, Math.min(this.GEOMETRY_UPGRADE_BASE_COSTS.length - 1, Math.floor(type)));
-          return this.GEOMETRY_UPGRADE_BASE_COSTS[index] * Math.pow(this.GEOMETRY_UPGRADE_GROWTH[index], Math.max(0, Math.floor(level || 0)));
+          return this.exponentialCost(this.GEOMETRY_UPGRADE_BASE_COSTS[index], this.GEOMETRY_UPGRADE_GROWTH[index], level);
         },
 
         getGeometryShapeGainCost(level) {
-          return this.GEOMETRY_SHAPE_GAIN_COST * Math.pow(this.GEOMETRY_SHAPE_GAIN_GROWTH, Math.max(0, Math.floor(level || 0)));
+          return this.exponentialCost(this.GEOMETRY_SHAPE_GAIN_COST, this.GEOMETRY_SHAPE_GAIN_GROWTH, level);
         },
 
         getDimPointGainCost(level) {
@@ -4983,15 +5074,15 @@
           return this.DIM_GRID_COSTS[curSize] || Infinity;
         },
 
-        getDimPointMultCost(level) { return this.DIM_POINT_MULT_COST * Math.pow(100, Math.max(0, Math.floor(level || 0))); },
+        getDimPointMultCost(level) { return this.exponentialCost(this.DIM_POINT_MULT_COST, 100, level); },
         getDimPointMult(level) { return Math.pow(2, Math.max(0, Math.floor(level || 0))); },
 
         /** 维度点升级价格公式 */
-        getDimAutoRebirthCost(lv) { return 10000 * Math.pow(5, lv); },
+        getDimAutoRebirthCost(lv) { return this.exponentialCost(10000, 5, lv); },
         getDimAutoRebirthBuyCost() { return 1000000; },
         getDimAutoMergeCost() { return 5000000; },
-        getDimSpawnTierCost(lv) { return 1e7 * Math.pow(100, lv); },
-        getDimProgressCost(lv) { return 1e9 * Math.pow(10, Math.max(0, Math.floor(lv || 0))); },
+        getDimSpawnTierCost(lv) { return this.exponentialCost(1e7, 100, lv); },
+        getDimProgressCost(lv) { return this.exponentialCost(1e9, 10, lv); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
         getDimTierProduction(tier) {
@@ -5048,11 +5139,11 @@
           return Math.sqrt(points / this.REBIRTH_THRESHOLD);
         },
 
-        getRebirthUpg1Cost(lv) { return 10 * Math.pow(2, lv); },
-        getRebirthUpg2Cost(lv) { return 100 * Math.pow(10, lv); },
-        getRebirthUpg3Cost(lv) { return 1000 * Math.pow(5, lv); },
-        getRebirthUpg4Cost(lv) { return 100000 * Math.pow(5, lv); },
-        getRebirthUpg8Cost(lv) { return 1e24 * Math.pow(20, Math.max(0, Math.floor(lv || 0))); },
+        getRebirthUpg1Cost(lv) { return this.exponentialCost(10, 2, lv); },
+        getRebirthUpg2Cost(lv) { return this.exponentialCost(100, 10, lv); },
+        getRebirthUpg3Cost(lv) { return this.exponentialCost(1000, 5, lv); },
+        getRebirthUpg4Cost(lv) { return this.exponentialCost(100000, 5, lv); },
+        getRebirthUpg8Cost(lv) { return this.exponentialCost(1e24, 20, lv); },
         getRebirthUpg8Mult(lv) { return Math.pow(1.5, Math.max(0, Math.floor(lv || 0))); },
         getRebirthUpg5Cost()   { return 1000000; },
         getRebirthUpg6Cost()   { return 1e9; },
@@ -5071,24 +5162,23 @@
          */
         getLevelThreshold(currentLevel) {
           const lv = Math.max(1, Math.floor(currentLevel));
-          return 1000 * Math.pow(2, lv - 1);
+          return Decimal.fromValue(1000).mul(Decimal.pow(2, lv - 1));
         },
 
         /** 上一级的起始累计阈值（用于进度条区间填充） */
         getPrevLevelThreshold(currentLevel) {
           const lv = Math.max(1, Math.floor(currentLevel));
-          if (lv <= 1) return 0;
-          return 1000 * Math.pow(2, lv - 2);
+          if (lv <= 1) return Decimal.dZero;
+          return this.getLevelThreshold(lv - 1);
         },
 
         /** 根据自解锁起累计点数计算准确等级 */
         computeLevelFromPoints(levelPoints) {
-          const pts = Math.max(0, Number(levelPoints) || 0);
-          let lv = 1;
-          while (pts + EPS >= this.getLevelThreshold(lv)) {
-            lv++;
-            if (lv > 10000) break;
-          }
+          const pts = this.toBig(levelPoints);
+          if (!pts.isFinite() || pts.sign <= 0) return 1;
+          let lv = Math.max(1, Math.min(10000, Math.floor((pts.log10() - 3) / Math.log10(2)) + 2));
+          while (lv > 1 && pts.lt(this.getLevelThreshold(lv - 1))) lv--;
+          while (lv < 10000 && pts.gte(this.getLevelThreshold(lv))) lv++;
           return lv;
         },
 
@@ -5171,7 +5261,7 @@
       }
 
       function getStarConstellationCost(upgrade, level = getStarConstellationLevel(upgrade.id)) {
-        return upgrade.cost * Math.pow(upgrade.growth, level);
+        return MathEngine.exponentialCost(upgrade.cost, upgrade.growth, level);
       }
 
       function recordStarDustMilestones() {
@@ -5204,11 +5294,11 @@
       }
 
       function getStarAutoDrawCost(level = state.starAutoDrawLevel) {
-        return 1e8 * Math.pow(2, level);
+        return MathEngine.exponentialCost(1e8, 2, level);
       }
 
       function getStarDustGainUpgradeCost(level = state.starDustGainLevel) {
-        return 1e12 * Math.pow(1000, level);
+        return MathEngine.exponentialCost(1e12, 1000, level);
       }
 
       function getStarExchange() {
@@ -5852,7 +5942,7 @@
           upg9Unlocked: false,
           levelUnlocked: false,
           level: 1,
-          levelPoints: 0, // 自解锁等级起累计获得点数（重生时重置）
+          levelPoints: Decimal.dZero, // 自解锁等级起累计获得点数（重生时重置）
           // 重生层状态
           rebirthPortalUnlocked: false,
           rebirthUnlocked: false,
@@ -5924,7 +6014,8 @@
           geometryLastDraws: [],
           geometryDiscoveredTiers: [],
           activeTab: "normal",
-          soundEnabled: true
+          soundEnabled: true,
+          numberFormat: "suffix"
         };
       }
 
@@ -6131,7 +6222,7 @@
         const upgrade = GEOMETRY_UPGRADES.find((item) => item.key === key);
         if (!upgrade) return;
         const level = state[key] || 0;
-        const cost = upgrade.getCost ? upgrade.getCost(level) : upgrade.base * Math.pow(upgrade.growth, level);
+        const cost = upgrade.getCost ? upgrade.getCost(level) : MathEngine.exponentialCost(upgrade.base, upgrade.growth, level);
         const costNumber = cost instanceof Decimal ? cost.toNumber() : cost;
         if (!Number.isFinite(costNumber) || state.geometryPoints < costNumber) return;
         state.geometryPoints = MathEngine.clean(state.geometryPoints - costNumber);
@@ -6190,7 +6281,7 @@
         GEOMETRY_UPGRADES.forEach((upgrade) => {
           const button = dom.geometryUpgradeList.querySelector(`[data-geometry-upgrade="${upgrade.key}"]`);
           const level = state[upgrade.key] || 0;
-          const cost = upgrade.getCost ? upgrade.getCost(level) : upgrade.base * Math.pow(upgrade.growth, level);
+          const cost = upgrade.getCost ? upgrade.getCost(level) : MathEngine.exponentialCost(upgrade.base, upgrade.growth, level);
           const costNumber = cost instanceof Decimal ? cost.toNumber() : cost;
           const canBuy = Number.isFinite(costNumber) && state.geometryPoints >= costNumber;
           setDisabled(button, !canBuy);
@@ -6349,7 +6440,7 @@
           state.level = Math.max(1, recalculated);
         } else {
           state.level = 1;
-          state.levelPoints = 0;
+          state.levelPoints = Decimal.dZero;
         }
         if (state.activeTab === "rebirth" && !state.rebirthUnlocked) {
           state.activeTab = "normal";
@@ -6365,7 +6456,7 @@
       /** 预留给重置层的独立等级累计重置接口 */
       function resetLevelLayerProgress() {
         state.level = 1;
-        state.levelPoints = 0;
+        state.levelPoints = Decimal.dZero;
       }
 
       /** 规范化导入或读取的存档数据，向后兼容旧版本 */
@@ -6548,17 +6639,23 @@
         base.rebirthPortalUnlocked = Boolean(raw.rebirthPortalUnlocked || base.maxPoints >= MathEngine.REBIRTH_THRESHOLD || base.rebirthUnlocked);
 
         base.levelUnlocked = Boolean(raw.levelUnlocked);
-        base.levelPoints = base.levelUnlocked ? safeNum(raw.levelPoints, 0) : 0;
+        base.levelPoints = base.levelUnlocked ? MathEngine.toBig(raw.levelPoints ?? 0) : Decimal.dZero;
+        if (!base.levelPoints.isFinite() || base.levelPoints.sign < 0) base.levelPoints = Decimal.dZero;
         base.level = base.levelUnlocked
           ? MathEngine.computeLevelFromPoints(base.levelPoints)
           : 1;
 
         base.soundEnabled = raw.soundEnabled !== undefined ? Boolean(raw.soundEnabled) : true;
+        base.numberFormat = raw.numberFormat === "scientific" ? "scientific" : "suffix";
         return base;
       }
 
+      function serializeStateForSave(source) {
+        return { ...source, levelPoints: MathEngine.serializeBig(source.levelPoints) };
+      }
+
       function encodeSaveCode(obj) {
-        const json = JSON.stringify(obj);
+        const json = JSON.stringify(serializeStateForSave(obj));
         const bytes = new TextEncoder().encode(json);
         let binary = "";
         for (let i = 0; i < bytes.length; i++) {
@@ -6588,7 +6685,7 @@
         saveTimer = null;
         hasPendingSave = false;
 
-        const serialized = JSON.stringify(state);
+        const serialized = JSON.stringify(serializeStateForSave(state));
         try {
           localStorage.setItem(SAVE_KEY, serialized);
         } catch (err) {
@@ -7741,7 +7838,6 @@
         // 常规点数与主按钮
         dom.pointsDisplay = document.getElementById("points-display");
         dom.perClickDisplay = document.getElementById("per-click-display");
-        dom.clicksDisplay = document.getElementById("clicks-display");
         dom.formulaLine = document.getElementById("formula-line");
         dom.autoPillWrap = document.getElementById("auto-pill-wrap");
         dom.autoStatusPill = document.getElementById("auto-status-pill");
@@ -7991,6 +8087,10 @@
 
         // 顶栏、弹窗与轻提示
         dom.btnSaveModal = document.getElementById("btn-save-modal");
+        dom.btnSettings = document.getElementById("btn-settings");
+        dom.settingsModal = document.getElementById("settings-modal");
+        dom.btnCloseSettings = document.getElementById("btn-close-settings");
+        dom.numberFormatSelect = document.getElementById("number-format-select");
         dom.btnSound = document.getElementById("btn-sound");
         dom.btnReset = document.getElementById("btn-reset");
         dom.saveModal = document.getElementById("save-modal");
@@ -8060,6 +8160,7 @@
         const hasMultiLayer = state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
+        if (dom.numberFormatSelect && dom.numberFormatSelect.value !== state.numberFormat) dom.numberFormatSelect.value = state.numberFormat;
         setText(dom.totalClickCount, state.totalClicks.toLocaleString("en-US"));
 
         // 0. 层级切换栏与面板激活状态
@@ -8123,7 +8224,6 @@
           const gainStr = MathEngine.format(gain.total, 2);
           setText(dom.pointsDisplay, MathEngine.format(state.points, 1));
           setText(dom.perClickDisplay, "+" + gainStr);
-          setText(dom.clicksDisplay, state.totalClicks.toLocaleString("en-US"));
           setText(dom.btnSubGain, `+${gainStr} ${Math.abs(gain.total - 1) < 1e-6 ? "POINT" : "POINTS"}`);
 
           // 收益组成公式提示
@@ -8201,12 +8301,12 @@
           if (state.levelUnlocked) {
             const prevTh = MathEngine.getPrevLevelThreshold(state.level);
             const nextTh = MathEngine.getLevelThreshold(state.level);
-            const span = Math.max(1, nextTh - prevTh);
-            const segProgress = Math.max(0, Math.min(1, (state.levelPoints - prevTh) / span));
+            const span = nextTh.sub(prevTh);
+            const segProgress = Math.max(0, Math.min(1, state.levelPoints.sub(prevTh).div(span).toNumber()));
 
             setText(dom.levelBadge, "LV." + state.level);
             setText(dom.levelBonusText, `加成 ×${gain.levelBonus.toFixed(2)}`);
-            setText(dom.levelProgressText, `${MathEngine.format(state.levelPoints, 1)} / ${MathEngine.format(nextTh, 0)}`);
+            setText(dom.levelProgressText, `${MathEngine.formatBig(state.levelPoints, 1)} / ${MathEngine.formatBig(nextTh, 0)}`);
             setWidth(dom.levelFill, (segProgress * 100).toFixed(1) + "%");
           }
 
@@ -9058,8 +9158,8 @@
 
         let leveledUp = false;
         if (state.levelUnlocked) {
-          state.levelPoints += finalGain;
-          while (state.levelPoints + EPS >= MathEngine.getLevelThreshold(state.level)) {
+          state.levelPoints = state.levelPoints.add(finalGain);
+          while (state.levelPoints.gte(MathEngine.getLevelThreshold(state.level))) {
             state.level += 1;
             leveledUp = true;
             if (state.level > 10000) break;
@@ -9069,7 +9169,7 @@
         state.points = MathEngine.clean(state.points);
         state.totalPointsEarned = MathEngine.clean(state.totalPointsEarned);
         if (state.levelUnlocked) {
-          state.levelPoints = MathEngine.clean(state.levelPoints);
+          state.levelPoints = MathEngine.toBig(state.levelPoints);
         }
         if (state.points > state.maxPoints) {
           state.maxPoints = state.points;
@@ -9143,8 +9243,8 @@
           state.points = MathEngine.addCurrency(state.points, gain);
           state.totalPointsEarned += gain;
           if (state.levelUnlocked) {
-            state.levelPoints += gain;
-            while (state.levelPoints + EPS >= MathEngine.getLevelThreshold(state.level)) {
+            state.levelPoints = state.levelPoints.add(gain);
+            while (state.levelPoints.gte(MathEngine.getLevelThreshold(state.level))) {
               state.level += 1;
               leveledUp = true;
               if (state.level > 10000) break;
@@ -9155,7 +9255,7 @@
         state.points = MathEngine.clean(state.points);
         state.totalPointsEarned = MathEngine.clean(state.totalPointsEarned);
         if (state.levelUnlocked) {
-          state.levelPoints = MathEngine.clean(state.levelPoints);
+          state.levelPoints = MathEngine.toBig(state.levelPoints);
         }
         if (state.points > state.maxPoints) {
           state.maxPoints = state.points;
@@ -9342,7 +9442,7 @@
         setText(card.description, upgrade.description);
         setText(card.status, !connected ? "需要先点亮相邻星点" : maxed ? "升级已生效" : !Number.isFinite(cost) ? "超出星屑容量" : canBuy ? "可购买" : "星屑不足");
         setText(card["cost-label"], maxed ? "STATUS" : "DUST COST");
-        setText(card.cost, maxed ? (upgrade.maxLevel === 1 ? "ACTIVE" : "MAX") : Number.isFinite(cost) ? MathEngine.format(cost, 2) : "—");
+        setText(card.cost, maxed ? (upgrade.maxLevel === 1 ? "ACTIVE" : "MAX") : MathEngine.format(cost, 2));
         setWidth(card.progress, `${maxed ? 100 : connected ? Math.min(100, state.starDust / cost * 100) : 0}%`);
         setClass(card.button, "is-affordable", canBuy);
         setClass(card.button, "is-purchased", maxed);
@@ -10918,8 +11018,10 @@
         dom.btnReset.classList.remove("is-danger-confirm");
 
         const keepSound = state.soundEnabled;
+        const keepNumberFormat = state.numberFormat;
         state = createDefaultState();
         state.soundEnabled = keepSound;
+        state.numberFormat = keepNumberFormat;
         dimSelectedIndex = -1;
         dimGridDirty = true;
         dimCodexDirty = true;
@@ -11283,7 +11385,19 @@
         bindCard(dom.cardR8, buyRebirthUpgrade8);
         bindCard(dom.cardStarUnlock, buyStarSystemUnlock);
 
-        // 顶栏音效、重置与存档按钮
+        // 设置面板
+        dom.btnSettings.addEventListener("click", () => dom.settingsModal.classList.add("is-open"));
+        dom.btnCloseSettings.addEventListener("click", () => dom.settingsModal.classList.remove("is-open"));
+        dom.settingsModal.addEventListener("click", (event) => {
+          if (event.target === dom.settingsModal) dom.settingsModal.classList.remove("is-open");
+        });
+        dom.numberFormatSelect.addEventListener("change", () => {
+          state.numberFormat = dom.numberFormatSelect.value === "scientific" ? "scientific" : "suffix";
+          renderUI();
+          saveGame();
+        });
+
+        // 设置内的音效、重置与存档按钮
         dom.btnSound.addEventListener("click", () => {
           state.soundEnabled = !state.soundEnabled;
           renderUI();
@@ -11327,6 +11441,13 @@
             if (e.key === "Escape") {
               e.preventDefault();
               closeSaveModal();
+            }
+            return;
+          }
+          if (dom.settingsModal.classList.contains("is-open")) {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              dom.settingsModal.classList.remove("is-open");
             }
             return;
           }
