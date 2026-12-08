@@ -364,17 +364,7 @@
       letter-spacing: -0.03em;
       color: var(--ink-black);
       font-variant-numeric: tabular-nums;
-      transition: transform 0.08s var(--ease-snappy);
-      will-change: transform;
-      word-break: break-all;
-    }
-
-    .points-display.bump {
-      transform: scale(1.045);
-    }
-
-    .points-display.crit-bump {
-      transform: scale(1.1);
+      white-space: nowrap;
     }
 
     .stats-line {
@@ -454,7 +444,6 @@
     }
 
     .main-click-btn:hover {
-      transform: translate(-1px, -1px);
       box-shadow: 7px 7px 0 var(--ink-black);
     }
 
@@ -618,12 +607,10 @@
     .upgrade-card.is-affordable:hover {
       background: var(--ink-black);
       color: var(--bg-card);
-      transform: translate(-1px, -1px);
       box-shadow: 5px 5px 0 rgba(10, 10, 10, 0.25);
     }
 
     .upgrade-card.is-affordable:active {
-      transform: translate(3px, 3px);
       box-shadow: 1px 1px 0 var(--ink-black);
     }
 
@@ -792,7 +779,6 @@
     .upgrade-card.is-toggleable.is-toggle-on:hover {
       background: var(--ink-black);
       color: var(--bg-card);
-      transform: translate(-1px, -1px);
       box-shadow: 5px 5px 0 rgba(10, 10, 10, 0.25);
     }
 
@@ -1102,7 +1088,6 @@
     }
 
     .modal-btn--primary:hover {
-      transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.28);
     }
 
@@ -1220,6 +1205,11 @@
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
       transition: color 0.16s ease;
+      line-height: 1.2;
+      min-height: 1.2em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .layer-tab.is-active .layer-tab-sub {
@@ -1811,14 +1801,8 @@
 
     .star-pool-list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .star-pool-list {
-        grid-template-columns: 1fr;
-      }
     }
 
     .star-action {
@@ -1969,7 +1953,6 @@
     .star-small-btn:not(:disabled):hover {
       background: var(--ink-black);
       color: var(--bg-card);
-      transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 rgba(10, 10, 10, 0.25);
     }
 
@@ -2087,7 +2070,6 @@
     }
 
     .rebirth-click-btn:hover {
-      transform: translate(-1px, -1px);
       box-shadow: 7px 7px 0 var(--ink-black), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5.5px var(--ink-black);
     }
 
@@ -2193,12 +2175,10 @@
     }
 
     .rebirth-action-btn.is-ready:hover {
-      transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.3);
     }
 
     .rebirth-action-btn.is-ready:active {
-      transform: translate(2px, 2px);
       box-shadow: 1px 1px 0 rgba(10, 10, 10, 0.25);
     }
 
@@ -2447,13 +2427,11 @@
     }
 
     .dim-click-btn:hover {
-      transform: translate(-1px, -1px);
       box-shadow: 5px 5px 0 var(--ink-black);
     }
 
     .dim-click-btn:active,
     .dim-click-btn.is-pressed {
-      transform: translate(3px, 3px);
       box-shadow: 1px 1px 0 var(--ink-black);
     }
 
@@ -6019,16 +5997,24 @@
             .filter(({ probability }) => probability > 0)
             .map(({ tier, probability }) => `<div class="geometry-odds-item"><div class="geometry-odds-icon" aria-hidden="true">${geometryShapeSvg(tier)}${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value">${MathEngine.formatGeometryOdds(probability)}</strong></div></div>`).join("");
         }
-        const upgradesHtml = GEOMETRY_UPGRADES.map((upgrade, index) => {
+        if (!dom.geometryUpgradeList._initialized) {
+          dom.geometryUpgradeList.innerHTML = GEOMETRY_UPGRADES.map((upgrade, index) =>
+            `<div class="upgrade-slot is-visible"><div class="upgrade-slot-inner"><button class="upgrade-card upgrade-card--tier6" type="button" data-geometry-upgrade="${upgrade.key}"><div class="upg-row"><div class="upg-main"><div class="upg-header"><span class="upg-index">G${index + 1}</span><span class="upg-title">${upgrade.title}</span><span class="upg-level-badge" data-geometry-level></span></div><div class="upg-desc">${upgrade.desc}</div><div class="upg-meta" data-geometry-effect></div></div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div class="upg-cost-val" data-geometry-cost></div></div></div><div class="upg-progress-bar"><div class="upg-progress-fill" data-geometry-progress></div></div></button></div></div>`
+          ).join("");
+          dom.geometryUpgradeList._initialized = true;
+        }
+        GEOMETRY_UPGRADES.forEach((upgrade) => {
+          const button = dom.geometryUpgradeList.querySelector(`[data-geometry-upgrade="${upgrade.key}"]`);
           const level = state[upgrade.key] || 0;
           const cost = upgrade.base * Math.pow(upgrade.growth, level);
           const canBuy = Number.isFinite(cost) && state.geometryPoints + EPS >= cost;
-          return `<div class="upgrade-slot is-visible"><div class="upgrade-slot-inner"><button class="upgrade-card upgrade-card--tier6${canBuy ? " is-affordable" : ""}" type="button" data-geometry-upgrade="${upgrade.key}" ${canBuy ? "" : "disabled"}><div class="upg-row"><div class="upg-main"><div class="upg-header"><span class="upg-index">G${index + 1}</span><span class="upg-title">${upgrade.title}</span><span class="upg-level-badge">Lv.${level}</span></div><div class="upg-desc">${upgrade.desc}</div><div class="upg-meta">当前：${upgrade.effect(level)} → ${upgrade.effect(level + 1)}</div></div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div class="upg-cost-val">${MathEngine.format(cost, 0)}</div></div></div><div class="upg-progress-bar"><div class="upg-progress-fill" style="width:${Number.isFinite(cost) ? Math.min(100, state.geometryPoints / cost * 100).toFixed(1) : 0}%"></div></div></button></div></div>`;
-        }).join("");
-        if (dom.geometryUpgradeList._lastHTML !== upgradesHtml) {
-          dom.geometryUpgradeList._lastHTML = upgradesHtml;
-          dom.geometryUpgradeList.innerHTML = upgradesHtml;
-        }
+          setDisabled(button, !canBuy);
+          setClass(button, "is-affordable", canBuy);
+          setText(button.querySelector("[data-geometry-level]"), `Lv.${level}`);
+          setText(button.querySelector("[data-geometry-effect]"), `当前：${upgrade.effect(level)} → ${upgrade.effect(level + 1)}`);
+          setText(button.querySelector("[data-geometry-cost]"), MathEngine.format(cost, 0));
+          setWidth(button.querySelector("[data-geometry-progress]"), `${Number.isFinite(cost) ? Math.min(100, state.geometryPoints / cost * 100).toFixed(1) : 0}%`);
+        });
         const shapeCost = MathEngine.getGeometryShapeGainCost(state.geometryShapeGainLevel);
         const shapeCanBuy = Number.isFinite(shapeCost) && state.points + EPS >= shapeCost;
         setDisabled(dom.geometryShapeGainBtn, !shapeCanBuy);
@@ -7358,12 +7344,6 @@
          5. DOM 引用、差分更新助手与帧合并渲染引擎
          ======================================================================== */
       const dom = {};
-      let bumpTimer = null;
-      let rpBumpTimer = null;
-      let pointsAnim = null;
-      let rpAnim = null;
-      let lastPointsBumpTime = 0;
-      let lastRpBumpTime = 0;
       let levelFlashTimer = null;
       let resetConfirmTimer = null;
       let isResetConfirming = false;
@@ -7819,62 +7799,6 @@
         dom.btnCancelRebirth = document.getElementById("btn-cancel-rebirth");
         dom.btnConfirmRebirth = document.getElementById("btn-confirm-rebirth");
         dom.toast = document.getElementById("toast");
-      }
-
-      /** 主点数跳动反馈（纯 GPU 合成层动画，彻底消除 offsetWidth 强制同步回流） */
-      function triggerPointsBump(isCrit = false) {
-        const now = performance.now();
-        if (!isCrit && now - lastPointsBumpTime < 48) return;
-        lastPointsBumpTime = now;
-
-        if (typeof dom.pointsDisplay.animate === "function") {
-          if (pointsAnim) pointsAnim.cancel();
-          pointsAnim = dom.pointsDisplay.animate(
-            [
-              { transform: isCrit ? "scale(1.1)" : "scale(1.045)" },
-              { transform: "scale(1)" }
-            ],
-            {
-              duration: isCrit ? 150 : 95,
-              easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
-            }
-          );
-          return;
-        }
-
-        dom.pointsDisplay.classList.add(isCrit ? "crit-bump" : "bump");
-        clearTimeout(bumpTimer);
-        bumpTimer = setTimeout(() => {
-          dom.pointsDisplay.classList.remove("bump", "crit-bump");
-        }, isCrit ? 150 : 90);
-      }
-
-      /** 重生点数跳动反馈（纯 GPU 合成层动画） */
-      function triggerRpBump() {
-        const now = performance.now();
-        if (now - lastRpBumpTime < 48) return;
-        lastRpBumpTime = now;
-
-        if (typeof dom.rpDisplay.animate === "function") {
-          if (rpAnim) rpAnim.cancel();
-          rpAnim = dom.rpDisplay.animate(
-            [
-              { transform: "scale(1.045)" },
-              { transform: "scale(1)" }
-            ],
-            {
-              duration: 95,
-              easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
-            }
-          );
-          return;
-        }
-
-        dom.rpDisplay.classList.add("bump");
-        clearTimeout(rpBumpTimer);
-        rpBumpTimer = setTimeout(() => {
-          dom.rpDisplay.classList.remove("bump");
-        }, 95);
       }
 
       /** 等级提升反色闪动反馈 */
@@ -8934,7 +8858,6 @@
           }
         }
 
-        triggerPointsBump(isCrit);
         if (isCrit) {
           SoundEngine.playCrit();
           if (typeof fxX === "number") {
@@ -9063,7 +8986,6 @@
           }
         }
 
-        triggerRpBump();
         SoundEngine.playRebirthClick();
         if (typeof fxX === "number") {
           FXEngine.spawnRebirthClick(fxX, fxY, MathEngine.format(rpInfo.total, 2));
@@ -9544,7 +9466,7 @@
         switchTab(nextTab);
       }
       /** 检查并执行进度满 100 时的自动生成图元（满格不生成、不扣进度） */
-      function checkDimAutoSpawn() {
+      function checkDimAutoSpawn(silent = false) {
         if (!state.dimUnlocked) return false;
         let spawnedAny = false;
         const spawnTier = 1 + state.dimSpawnTierLevel;
@@ -9566,7 +9488,7 @@
           spawnedAny = true;
         }
 
-        if (spawnedAny) {
+        if (spawnedAny && !silent) {
           if (state.activeTab === "dimension") {
             SoundEngine.playDimSpawn();
           }
@@ -9986,7 +9908,7 @@
         showToast("已解锁自动购买重生升级 · 运行中");
       }
 
-      /** 自动合成单步：优先寻找阶数最低的一对相同图元进行合成（拖拽时自动避让） */
+      /** 自动合成一批：从低阶开始连续合并可合并图元，批次受棋盘与现有充能限制。 */
       function runAutoMergeStep() {
         if (
           !state.dimUnlocked ||
@@ -9997,64 +9919,65 @@
           return false;
         }
 
-        const firstSeenByTier = new Map();
-        let bestTier = Infinity;
-        let toIdx = -1;
-        let fromIdx = -1;
+        const maxOps = state.dimGrid.length + Math.floor(state.dimProgress / MathEngine.DIM_PROGRESS_MAX) + 1;
+        let mergeCount = 0;
+        let lastTier = 0;
+        let lastIndex = -1;
+        let highestDiscovered = 0;
 
-        for (let i = 0; i < state.dimGrid.length; i++) {
-          const tier = state.dimGrid[i] || 0;
-          if (tier <= 0) continue;
-          if (firstSeenByTier.has(tier)) {
-            if (tier < bestTier) {
-              bestTier = tier;
-              toIdx = firstSeenByTier.get(tier);
-              fromIdx = i;
-            }
-          } else {
-            firstSeenByTier.set(tier, i);
+        while (mergeCount < maxOps) {
+          const firstSeenByTier = new Map();
+          let bestTier = Infinity;
+          let toIdx = -1;
+          let fromIdx = -1;
+          for (let i = 0; i < state.dimGrid.length; i++) {
+            const tier = state.dimGrid[i] || 0;
+            if (tier <= 0) continue;
+            if (firstSeenByTier.has(tier)) {
+              if (tier < bestTier) {
+                bestTier = tier;
+                toIdx = firstSeenByTier.get(tier);
+                fromIdx = i;
+              }
+            } else firstSeenByTier.set(tier, i);
           }
+          if (toIdx < 0) break;
+
+          lastTier = bestTier + 1;
+          lastIndex = toIdx;
+          state.dimGrid[toIdx] = lastTier;
+          state.dimGrid[fromIdx] = 0;
+          if (dimSelectedIndex === fromIdx || dimSelectedIndex === toIdx) dimSelectedIndex = -1;
+          dimLastMergeIndex = toIdx;
+          dimGridDirty = true;
+          mergeCount++;
+
+          if (lastTier > state.dimMaxTier) {
+            state.dimMaxTier = lastTier;
+            dimCodexDirty = true;
+            highestDiscovered = lastTier;
+          }
+          checkDimAutoSpawn(true);
         }
 
-        if (toIdx === -1 || fromIdx === -1) return false;
-
-        const nextTier = bestTier + 1;
-        state.dimGrid[toIdx] = nextTier;
-        state.dimGrid[fromIdx] = 0;
-        if (dimSelectedIndex === fromIdx || dimSelectedIndex === toIdx) {
-          dimSelectedIndex = -1;
-        }
-        dimLastMergeIndex = toIdx;
-        dimGridDirty = true;
-
-        const discoveredNew = nextTier > state.dimMaxTier;
-        if (discoveredNew) {
-          state.dimMaxTier = nextTier;
-          dimCodexDirty = true;
-        }
-
-        // 腾出空位后，若充能已满 100 立即补发生成新图元
-        checkDimAutoSpawn();
-
+        if (!mergeCount) return false;
         scheduleRender();
         scheduleSave(1200);
 
         if (state.activeTab === "dimension") {
-          SoundEngine.playDimMerge(nextTier);
-          const targetCell = dom.dimGrid.querySelector(`.dim-cell[data-index="${toIdx}"]`);
+          SoundEngine.playDimMerge(lastTier);
+          const targetCell = dom.dimGrid.querySelector(`.dim-cell[data-index="${lastIndex}"]`);
           if (targetCell) {
             const rect = targetCell.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
-              FXEngine.spawnDimMerge(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, nextTier);
+              FXEngine.spawnDimMerge(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, lastTier);
             }
           }
         }
-
-        if (discoveredNew) {
-          const info = DimArt.getInfo(nextTier);
-          showToast(`构筑新维度：${info.name}（+${MathEngine.format(MathEngine.getDimTierProduction(nextTier), 0)}/s）`);
+        if (highestDiscovered) {
+          const info = DimArt.getInfo(highestDiscovered);
+          showToast(`构筑新维度：${info.name}（+${MathEngine.format(MathEngine.getDimTierProduction(highestDiscovered), 0)}/s）`);
         }
-
         return true;
       }
 
