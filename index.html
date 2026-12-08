@@ -4845,9 +4845,9 @@
         getSuffixSymbol(index) {
           let value = Math.floor(index);
           if (value < 0) return "";
-          if (value === 0) return "T";
-          if (value === 1) return "Qa";
-          if (value === 2) return "Qi";
+          if (value === 0) return "";
+          if (value === 1) return "M";
+          if (value === 2) return "B";
           if (value < 1000) return this.suffixPartOne(value);
 
           let result = "";
