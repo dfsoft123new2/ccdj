@@ -2055,6 +2055,27 @@
       animation: dotPulse 1s ease-in-out infinite;
     }
 
+    .star-automation-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 6px 0;
+    }
+
+    .star-automation-row[hidden],
+    #star-auto-draw-controls[hidden] {
+      display: none;
+    }
+
+    .star-auto-rate {
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
     /* 重生点击器（瑞士双框高阶几何造型） */
     .rebirth-click-btn {
       box-shadow: 6px 6px 0 var(--ink-black), inset 0 0 0 4px var(--bg-card), inset 0 0 0 5.5px var(--ink-black);
@@ -4343,8 +4364,23 @@
           <h3>星痕自动化</h3>
           <span id="star-auto-equip-status">自动装备已开启</span>
         </div>
+        <div id="star-auto-exchange-row" class="star-automation-row" hidden>
+          <button id="star-auto-exchange-toggle" class="auto-pill is-visible" type="button" aria-pressed="true" title="切换星屑自动兑换">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="star-auto-exchange-toggle-text">自动兑换（开）</span>
+          </button>
+          <span id="star-auto-exchange-rate" class="star-auto-rate">1 次/秒</span>
+        </div>
+        <div id="star-auto-geometry-row" class="star-automation-row" hidden>
+          <button id="star-auto-geometry-toggle" class="auto-pill is-visible" type="button" aria-pressed="true" title="切换形元自动抽取">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="star-auto-geometry-toggle-text">自动抽取形元（开）</span>
+          </button>
+          <span id="star-auto-geometry-rate" class="star-auto-rate">1 次/秒</span>
+        </div>
+        <div id="star-auto-draw-controls">
         <div class="star-automation-row">
-          <button id="star-auto-draw-toggle" class="auto-pill is-visible is-toggle-on" type="button" aria-pressed="true">
+          <button id="star-auto-draw-toggle" class="auto-pill is-visible" type="button" aria-pressed="true" title="切换星痕自动抽取">
             <span class="auto-dot" aria-hidden="true"></span>
             <span id="star-auto-draw-toggle-text">自动抽取（开）</span>
           </button>
@@ -4361,6 +4397,7 @@
               <div class="upg-progress-bar"><div id="star-auto-draw-progress" class="upg-progress-fill"></div></div>
             </button>
           </div>
+        </div>
         </div>
       </section>
       <section class="star-slots" aria-labelledby="star-slots-title">
@@ -4938,7 +4975,7 @@
         { id: "inner-3", title: "自动兑换加速", description: "自动兑换次数倍率 +0.5，最多 4 级", cost: 100000, growth: 5, maxLevel: 4 },
         { id: "inner-4", title: "星屑获取翻倍", description: "星屑获取量与兑换点数消耗 ×2", cost: 500000, growth: 1, maxLevel: 1 },
         { id: "inner-5", title: "自动抽取形状", description: "每秒自动抽取形状 +1 次", cost: 20000, growth: 2 },
-        { id: "inner-6", title: "星痕效果增幅", description: "全部星痕效果倍率 +0.05", cost: 50000, growth: 1 },
+        { id: "inner-6", title: "星痕效果增幅", description: "全部星痕效果倍率 +0.05", cost: 50000, growth: 20 },
         { id: "inner-7", title: "形元获取翻倍", description: "形元获取量 ×2", cost: 100000, growth: 10 },
         { id: "outer-0", title: "兑换基数提升", description: "每次兑换基础星屑 +50，点数消耗同步增加", cost: 1000000, growth: 1, maxLevel: 1 },
         { id: "outer-1", title: "点数增幅", description: "点数获取 ×10", cost: 250000, growth: 20 },
@@ -5714,6 +5751,8 @@
           starDustPeak: 0,
           starDustMilestones: [],
           starDustGainLevel: 0,
+          starAutoExchangeEnabled: true,
+          starAutoGeometryEnabled: true,
           starAutoDrawLevel: 0,
           starAutoDrawEnabled: true,
           starMarks: [],
@@ -6196,6 +6235,8 @@
           ? [...new Set(raw.starDustMilestones.filter((id) => Number.isInteger(id) && id >= 1 && id <= STAR_DUST_MILESTONES.length))]
           : [];
         base.starDustGainLevel = Math.floor(safeNum(raw.starDustGainLevel, 0));
+        base.starAutoExchangeEnabled = raw.starAutoExchangeEnabled !== undefined ? Boolean(raw.starAutoExchangeEnabled) : true;
+        base.starAutoGeometryEnabled = raw.starAutoGeometryEnabled !== undefined ? Boolean(raw.starAutoGeometryEnabled) : true;
         base.starAutoDrawLevel = Math.floor(safeNum(raw.starAutoDrawLevel, 0));
         base.starAutoDrawEnabled = raw.starAutoDrawEnabled !== undefined ? Boolean(raw.starAutoDrawEnabled) : true;
         for (const milestone of STAR_DUST_MILESTONES) {
@@ -7466,6 +7507,16 @@
         dom.geometryConstellationProgress = document.getElementById("geometry-constellation-progress");
         dom.starDustDisplay = document.getElementById("star-dust-display");
         dom.starAutomation = document.getElementById("star-automation");
+        dom.starAutoExchangeRow = document.getElementById("star-auto-exchange-row");
+        dom.starAutoExchangeToggle = document.getElementById("star-auto-exchange-toggle");
+        dom.starAutoExchangeToggleText = document.getElementById("star-auto-exchange-toggle-text");
+        dom.starAutoExchangeRate = document.getElementById("star-auto-exchange-rate");
+        dom.starAutoGeometryRow = document.getElementById("star-auto-geometry-row");
+        dom.starAutoGeometryToggle = document.getElementById("star-auto-geometry-toggle");
+        dom.starAutoGeometryToggleText = document.getElementById("star-auto-geometry-toggle-text");
+        dom.starAutoGeometryRate = document.getElementById("star-auto-geometry-rate");
+        dom.starAutoDrawControls = document.getElementById("star-auto-draw-controls");
+        dom.starAutoEquipStatus = document.getElementById("star-auto-equip-status");
         dom.starAutoDrawToggle = document.getElementById("star-auto-draw-toggle");
         dom.starAutoDrawToggleText = document.getElementById("star-auto-draw-toggle-text");
         dom.starAutoDrawRate = document.getElementById("star-auto-draw-rate");
@@ -9174,8 +9225,24 @@
           `${STAR_ATTRIBUTES[attr].label} ×${MathEngine.formatMult(getStarAttributeMultiplier(mark, attr), 2)}`).join(" · ");
         setText(dom.starDustDisplay, MathEngine.format(state.starDust, 4));
         const automationUnlocked = (state.starDustMilestones || []).includes(2);
-        dom.starAutomation.hidden = !automationUnlocked;
-        setClass(dom.starAutoDrawToggle, "is-toggle-on", state.starAutoDrawEnabled);
+        const exchangeRate = getStarConstellationLevel("inner-0") * getConstellationRateMult("inner-3");
+        const geometryRate = getStarConstellationLevel("inner-5");
+        const exchangeUnlocked = exchangeRate > 0;
+        const geometryAutoUnlocked = geometryRate > 0 && state.geometryUnlocked;
+        dom.starAutomation.hidden = !automationUnlocked && !exchangeUnlocked && !geometryAutoUnlocked;
+        dom.starAutoExchangeRow.hidden = !exchangeUnlocked;
+        setClass(dom.starAutoExchangeToggle, "is-paused", !state.starAutoExchangeEnabled);
+        dom.starAutoExchangeToggle.setAttribute("aria-pressed", String(state.starAutoExchangeEnabled));
+        setText(dom.starAutoExchangeToggleText, `自动兑换（${state.starAutoExchangeEnabled ? "开" : "关"}）`);
+        setText(dom.starAutoExchangeRate, `${MathEngine.format(exchangeRate, 2)} 次/秒`);
+        dom.starAutoGeometryRow.hidden = !geometryAutoUnlocked;
+        setClass(dom.starAutoGeometryToggle, "is-paused", !state.starAutoGeometryEnabled);
+        dom.starAutoGeometryToggle.setAttribute("aria-pressed", String(state.starAutoGeometryEnabled));
+        setText(dom.starAutoGeometryToggleText, `自动抽取形元（${state.starAutoGeometryEnabled ? "开" : "关"}）`);
+        setText(dom.starAutoGeometryRate, `${MathEngine.format(geometryRate, 2)} 次/秒`);
+        dom.starAutoEquipStatus.hidden = !automationUnlocked;
+        dom.starAutoDrawControls.hidden = !automationUnlocked;
+        setClass(dom.starAutoDrawToggle, "is-paused", !state.starAutoDrawEnabled);
         dom.starAutoDrawToggle.setAttribute("aria-pressed", String(state.starAutoDrawEnabled));
         setText(dom.starAutoDrawToggleText, `自动抽取（${state.starAutoDrawEnabled ? "开" : "关"}）`);
         const autoRate = 1 + (state.starAutoDrawLevel || 0);
@@ -10464,7 +10531,7 @@
           }
 
           const exchangeRate = getStarConstellationLevel("inner-0") * getConstellationRateMult("inner-3");
-          if (state.starSystemUnlocked && exchangeRate > 0) {
+          if (state.starSystemUnlocked && exchangeRate > 0 && state.starAutoExchangeEnabled) {
             autoStarExchangeAccum += dt * exchangeRate;
             const exchanges = Math.floor(autoStarExchangeAccum);
             if (exchanges > 0) {
@@ -10495,7 +10562,7 @@
           } else autoStarDrawAccum = 0;
 
           const geometryRate = getStarConstellationLevel("inner-5");
-          if (state.geometryUnlocked && geometryRate > 0) {
+          if (state.geometryUnlocked && geometryRate > 0 && state.starAutoGeometryEnabled) {
             autoGeometryAccum += dt * geometryRate;
             const clicks = Math.floor(autoGeometryAccum);
             if (clicks > 0) {
@@ -10895,9 +10962,22 @@
         dom.starPoolBasicBtn.addEventListener("click", () => drawStarMark("basic"));
         dom.starPoolAdvancedBtn.addEventListener("click", () => drawStarMark("advanced"));
         dom.starPoolTranscendentBtn.addEventListener("click", () => drawStarMark("transcendent"));
+        dom.starAutoExchangeToggle.addEventListener("click", () => {
+          state.starAutoExchangeEnabled = !state.starAutoExchangeEnabled;
+          autoStarExchangeAccum = 0;
+          renderUI();
+          saveGame();
+        });
+        dom.starAutoGeometryToggle.addEventListener("click", () => {
+          state.starAutoGeometryEnabled = !state.starAutoGeometryEnabled;
+          autoGeometryAccum = 0;
+          renderUI();
+          saveGame();
+        });
         dom.starAutoDrawToggle.addEventListener("click", () => {
           if (!state.starDustMilestones.includes(2)) return;
           state.starAutoDrawEnabled = !state.starAutoDrawEnabled;
+          autoStarDrawAccum = 0;
           renderUI();
           saveGame();
         });
