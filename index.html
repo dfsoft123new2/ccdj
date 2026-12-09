@@ -342,9 +342,8 @@
 
     .level-fill {
       height: 100%;
-      width: 0%;
       background: var(--ink-black);
-      transition: width 0.22s var(--ease-out-expo), background-color 0.18s ease;
+      transition: transform 0.22s var(--ease-out-expo), background-color 0.18s ease;
     }
 
     .points-label {
@@ -951,9 +950,8 @@
 
     .upg-progress-fill {
       height: 100%;
-      width: 0%;
       background: var(--ink-black);
-      transition: width 0.18s var(--ease-out-expo), background-color 0.16s ease;
+      transition: transform 0.18s var(--ease-out-expo), background-color 0.16s ease;
     }
 
     /* ==========================================================================
@@ -2420,9 +2418,8 @@
 
     .dim-ms-progress-fill {
       height: 100%;
-      width: 0%;
       background: var(--ink-black);
-      transition: width 0.2s var(--ease-out-expo);
+      transition: transform 0.2s var(--ease-out-expo);
     }
 
     .dim-gen-card {
@@ -2495,9 +2492,11 @@
 
     .dim-progress-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
       background: var(--ink-black);
-      transition: width 0.08s linear;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.08s linear;
     }
 
     .dim-click-btn {
@@ -3472,7 +3471,7 @@
     .reactor-btn-fill {
       height: 100%;
       background: var(--ink-black);
-      transition: width 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .reactor-action-btn.is-affordable .reactor-btn-bar {
@@ -3569,7 +3568,7 @@
       font: 600 12px var(--font-mono);
     }
     .mastery-meter { height: 6px; margin-top: 7px; background: #e9e9e9; }
-    .mastery-meter > span { display: block; width: 0; height: 100%; background: var(--ink-black); }
+    .mastery-meter > span { height: 100%; background: var(--ink-black); }
     .mastery-allocation-head { margin: 0 0 8px; font-size: 15px; }
     .mastery-attributes {
       display: grid;
@@ -3587,6 +3586,7 @@
       background: var(--bg-card);
     }
     .mastery-attribute.has-points { border-color: var(--ink-black); box-shadow: 2px 2px 0 var(--ink-black); }
+    .mastery-attribute[hidden] { display: none; }
     .mastery-attribute-head {
       display: flex;
       justify-content: space-between;
@@ -3757,7 +3757,14 @@
       background: #e5e5e5;
       overflow: hidden;
     }
-    .time-track-meter > span { display: block; height: 100%; width: 0; background: var(--time-accent); }
+    .time-track-meter > span { height: 100%; background: var(--time-accent); }
+    .level-fill, .upg-progress-fill, .dim-ms-progress-fill, .reactor-btn-fill,
+    .mastery-meter > span, .time-track-meter > span {
+      display: block;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
     .time-track-meter::after {
       content: "";
       position: absolute;
@@ -3893,7 +3900,7 @@
                 <span id="level-progress-text" class="level-progress-text">57.99DVg / 107.8DVg</span>
               </div>
               <div class="level-track">
-                <div id="level-fill" class="level-fill" style="width: 7.6%;"></div>
+                <div id="level-fill" class="level-fill" style="transform: scaleX(0.076);"></div>
               </div>
             </div>
           </div>
@@ -3970,7 +3977,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="upg1-progress" class="upg-progress-fill" style="width: 4.7%;"></div>
+                    <div id="upg1-progress" class="upg-progress-fill" style="transform: scaleX(0.047);"></div>
                   </div>
                 </button>
               </div>
@@ -3996,7 +4003,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="upg2-progress" class="upg-progress-fill" style="width: 5.1%;"></div>
+                    <div id="upg2-progress" class="upg-progress-fill" style="transform: scaleX(0.051);"></div>
                   </div>
                 </button>
               </div>
@@ -4022,7 +4029,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="upg3-progress" class="upg-progress-fill" style="width: 3.6%;"></div>
+                    <div id="upg3-progress" class="upg-progress-fill" style="transform: scaleX(0.036000000000000004);"></div>
                   </div>
                 </button>
               </div>
@@ -4100,7 +4107,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="upg-rebirth-progress" class="upg-progress-fill" style="width: 100%;"></div>
+                    <div id="upg-rebirth-progress" class="upg-progress-fill" style="transform: scaleX(1);"></div>
                   </div>
                 </button>
               </div>
@@ -4126,7 +4133,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="upg6-progress" class="upg-progress-fill" style="width: 0.2%;"></div>
+                    <div id="upg6-progress" class="upg-progress-fill" style="transform: scaleX(0.002);"></div>
                   </div>
                 </button>
               </div>
@@ -4176,7 +4183,7 @@
                       <div class="upg-cost-val">ACTIVE</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="upg-point-rebirth-bonus-progress" class="upg-progress-fill" style="width: 100%;"></div></div>
+                  <div class="upg-progress-bar"><div id="upg-point-rebirth-bonus-progress" class="upg-progress-fill" style="transform: scaleX(1);"></div></div>
                 </button>
               </div>
             </div>
@@ -4201,7 +4208,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="upg8-progress" class="upg-progress-fill" style="width: 100%;"></div>
+                    <div id="upg8-progress" class="upg-progress-fill" style="transform: scaleX(1);"></div>
                   </div>
                 </button>
               </div>
@@ -4225,7 +4232,7 @@
                       <div id="upg9-cost" class="upg-cost-val">1Spg</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="upg9-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                  <div class="upg-progress-bar"><div id="upg9-progress" class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -4247,7 +4254,7 @@
                       <div id="upg-geometry-cost" class="upg-cost-val">ACTIVE</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="upg-geometry-progress" class="upg-progress-fill" style="width: 100%;"></div></div>
+                  <div class="upg-progress-bar"><div id="upg-geometry-progress" class="upg-progress-fill" style="transform: scaleX(1);"></div></div>
                 </button>
               </div>
             </div>
@@ -4310,7 +4317,7 @@
           </div>
           <button id="btn-trigger-rebirth" class="rebirth-action-btn is-ready" type="button">执行重生 · 重生点倍率 +44.68No×</button>
           <div class="upg-progress-bar">
-            <div id="portal-progress-fill" class="upg-progress-fill" style="width: 100%;"></div>
+            <div id="portal-progress-fill" class="upg-progress-fill" style="transform: scaleX(1);"></div>
           </div>
         </div>
       </section>
@@ -4343,7 +4350,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="rupg1-progress" class="upg-progress-fill" style="width: 22.1%;"></div>
+                    <div id="rupg1-progress" class="upg-progress-fill" style="transform: scaleX(0.221);"></div>
                   </div>
                 </button>
               </div>
@@ -4369,7 +4376,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="rupg2-progress" class="upg-progress-fill" style="width: 19.5%;"></div>
+                    <div id="rupg2-progress" class="upg-progress-fill" style="transform: scaleX(0.195);"></div>
                   </div>
                 </button>
               </div>
@@ -4395,7 +4402,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="rupg3-progress" class="upg-progress-fill" style="width: 24.7%;"></div>
+                    <div id="rupg3-progress" class="upg-progress-fill" style="transform: scaleX(0.247);"></div>
                   </div>
                 </button>
               </div>
@@ -4421,7 +4428,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="rupg4-progress" class="upg-progress-fill" style="width: 6.2%;"></div>
+                    <div id="rupg4-progress" class="upg-progress-fill" style="transform: scaleX(0.062);"></div>
                   </div>
                 </button>
               </div>
@@ -4497,7 +4504,7 @@
                       <div class="upg-cost-val">ACTIVE</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="rupg7-progress" class="upg-progress-fill" style="width: 100%;"></div></div>
+                  <div class="upg-progress-bar"><div id="rupg7-progress" class="upg-progress-fill" style="transform: scaleX(1);"></div></div>
                 </button>
               </div>
             </div>
@@ -4519,7 +4526,7 @@
                       <div id="rupg8-cost" class="upg-cost-val">27.49TVg</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="rupg8-progress" class="upg-progress-fill" style="width: 7.1%;"></div></div>
+                  <div class="upg-progress-bar"><div id="rupg8-progress" class="upg-progress-fill" style="transform: scaleX(0.071);"></div></div>
                 </button>
               </div>
             </div>
@@ -4541,7 +4548,7 @@
                       <div id="star-unlock-cost" class="upg-cost-val">ACTIVE</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="star-unlock-progress" class="upg-progress-fill" style="width: 100%;"></div></div>
+                  <div class="upg-progress-bar"><div id="star-unlock-progress" class="upg-progress-fill" style="transform: scaleX(1);"></div></div>
                 </button>
               </div>
             </div>
@@ -4631,7 +4638,7 @@
         </div>
         <div class="dim-progress-track">
           <div class="dim-progress-ticks" aria-hidden="true"></div>
-          <div id="dim-progress-fill" class="dim-progress-fill" style="width: 30.8%;"></div>
+          <div id="dim-progress-fill" class="dim-progress-fill" style="transform: scaleX(0.308);"></div>
         </div>
         <button id="dim-click-btn" class="main-click-btn dim-click-btn" type="button" aria-label="推进维度构筑进度">
           <span class="btn-title">◈ 构筑推进</span>
@@ -4680,7 +4687,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="dim-grid-progress" class="upg-progress-fill" style="width: 0%;"></div>
+                    <div id="dim-grid-progress" class="upg-progress-fill"></div>
                   </div>
                 </button>
               </div>
@@ -4705,7 +4712,7 @@
                     <div id="dim-point-mult-cost" class="upg-cost-val">1TVg</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="dim-point-mult-progress" class="upg-progress-fill" style="width: 0.1%;"></div></div>
+                <div class="upg-progress-bar"><div id="dim-point-mult-progress" class="upg-progress-fill" style="transform: scaleX(0.001);"></div></div>
               </button>
             </div>
           </div>
@@ -4735,7 +4742,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="dp1-progress" class="upg-progress-fill" style="width: 3.1%;"></div>
+                    <div id="dp1-progress" class="upg-progress-fill" style="transform: scaleX(0.031);"></div>
                   </div>
                 </button>
               </div>
@@ -4813,7 +4820,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="dp3-progress" class="upg-progress-fill" style="width: 6.9%;"></div>
+                    <div id="dp3-progress" class="upg-progress-fill" style="transform: scaleX(0.069);"></div>
                   </div>
                 </button>
               </div>
@@ -4839,7 +4846,7 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar">
-                    <div id="dp5-progress" class="upg-progress-fill" style="width: 6.9%;"></div>
+                    <div id="dp5-progress" class="upg-progress-fill" style="transform: scaleX(0.069);"></div>
                   </div>
                 </button>
               </div>
@@ -4862,7 +4869,7 @@
                       <div id="dp6-cost" class="upg-cost-val">1Tg</div>
                     </div>
                   </div>
-                  <div class="upg-progress-bar"><div id="dp6-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                  <div class="upg-progress-bar"><div id="dp6-progress" class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -5159,7 +5166,7 @@
                   <div id="geometry-shape-gain-cost" class="upg-cost-val">19.07DVg</div>
                 </div>
               </div>
-              <div class="upg-progress-bar"><div id="geometry-shape-gain-progress" class="upg-progress-fill" style="width: 81.2%;"></div></div>
+              <div class="upg-progress-bar"><div id="geometry-shape-gain-progress" class="upg-progress-fill" style="transform: scaleX(0.812);"></div></div>
             </button>
           </div>
         </div>
@@ -5181,7 +5188,7 @@
                   <div id="geometry-constellation-cost" class="upg-cost-val">1T</div>
                 </div>
               </div>
-              <div class="upg-progress-bar"><div id="geometry-constellation-progress" class="upg-progress-fill" style="width: 47.3%;"></div></div>
+              <div class="upg-progress-bar"><div id="geometry-constellation-progress" class="upg-progress-fill" style="transform: scaleX(0.473);"></div></div>
             </button>
           </div>
         </div>
@@ -5293,7 +5300,7 @@
                     <div id="c1-cost" class="upg-cost-val">10</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c1-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c1-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5317,7 +5324,7 @@
                     <div id="c2-cost" class="upg-cost-val">100</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c2-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c2-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5341,7 +5348,7 @@
                     <div id="c3-cost" class="upg-cost-val">200</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c3-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c3-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5365,7 +5372,7 @@
                     <div id="c4-cost" class="upg-cost-val">1,000</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c4-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c4-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5389,7 +5396,7 @@
                     <div id="c5-cost" class="upg-cost-val">10K</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c5-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c5-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5413,7 +5420,7 @@
                     <div id="c6-cost" class="upg-cost-val">1M</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c6-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c6-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5437,7 +5444,7 @@
                     <div id="c-autobuy-cost" class="upg-cost-val">10M</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c-autobuy-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c-autobuy-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5461,7 +5468,7 @@
                     <div id="c-free-cost" class="upg-cost-val">100M</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c-free-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c-free-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5485,7 +5492,7 @@
                     <div id="c9-cost" class="upg-cost-val">1B</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c9-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c9-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5531,7 +5538,7 @@
                     <div id="c7-cost" class="upg-cost-val">1T</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c7-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c7-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5555,7 +5562,7 @@
                     <div id="c8-cost" class="upg-cost-val">100Qi</div>
                   </div>
                 </div>
-                <div class="upg-progress-bar"><div id="c8-progress" class="upg-progress-fill" style="width: 0%;"></div></div>
+                <div class="upg-progress-bar"><div id="c8-progress" class="upg-progress-fill"></div></div>
               </button>
             </div>
           </div>
@@ -5688,6 +5695,8 @@
       const SAVE_DB_SLOT = location.protocol === "file:" ? location.pathname : SAVE_KEY;
       const SYNC_SAVE_LIMIT = 2_000_000;
       const exponentialPriceCache = new Map();
+      const dimTierProductionCache = new Map();
+      let geometryLuckCache;
       const integerFormatter = new Intl.NumberFormat("en-US");
 
       const MathEngine = {
@@ -5695,7 +5704,7 @@
         MAX_CURRENCY_DECIMAL: Decimal.dNumberMax,
 
         isDecimalFinite(d) {
-          return d instanceof Decimal && d.isFinite() && !d.isNan();
+          return d instanceof Decimal && d.isFinite();
         },
 
         /** 大数运算入口，兼容旧存档普通数值、字符串、Decimal 与 { __bigDecimal } 序列化对象。 */
@@ -5762,6 +5771,7 @@
 
         /** 安全解析非负有限大数（无硬上限） */
         toSafeBig(value, fallback = Decimal.dZero) {
+          if (value instanceof Decimal && value.sign >= 0 && value.isFinite()) return value;
           const fb = this.toBig(fallback, Decimal.dZero);
           const parsed = this.toBig(value, fb);
           if (!this.isDecimalFinite(parsed) || parsed.sign < 0) return fb;
@@ -5818,8 +5828,10 @@
           const amount = this.toBig(gain, Decimal.dZero);
           if (amount.isNan() || amount.sign <= 0) return balance;
           if (!amount.isFinite()) return breakCap ? balance : this.MAX_CURRENCY_DECIMAL;
-          if (!breakCap) return this.capCurrency(balance.add(amount), false);
-          const rawBefore = this.invSoftcapAboveCap(balance);
+          const cap = this.MAX_CURRENCY_DECIMAL;
+          if (!breakCap) return balance === cap ? cap : this.capCurrency(balance.add(amount), false);
+          // balance is already nonnegative and finite; repeat the same soft-cap round trip without reparsing it.
+          const rawBefore = balance.lte(cap) ? balance : cap.mul(balance.div(cap).sqr());
           const rawAfter = rawBefore.add(amount);
           return this.softcapAboveCap(rawAfter);
         },
@@ -6141,9 +6153,12 @@
         },
 
         getGeometryLuck(luckLevel, luckBoostLevel, collapseLuckLevel = 0) {
-          return Decimal.fromValue(1 + 0.5 * Math.max(0, Math.floor(luckLevel || 0)))
+          if (geometryLuckCache && geometryLuckCache.level === luckLevel && geometryLuckCache.boost === luckBoostLevel && geometryLuckCache.collapse === collapseLuckLevel) return geometryLuckCache.value;
+          const value = Decimal.fromValue(1 + 0.5 * Math.max(0, Math.floor(luckLevel || 0)))
             .mul(Decimal.pow(1.5, Math.max(0, Math.floor(luckBoostLevel || 0))))
             .mul(Decimal.pow(10, Math.max(0, Math.floor(collapseLuckLevel || 0))));
+          geometryLuckCache = { level: luckLevel, boost: luckBoostLevel, collapse: collapseLuckLevel, value };
+          return value;
         },
 
         getGeometryOddsDistribution(luck) {
@@ -6215,7 +6230,13 @@
         getDimTierProduction(tier) {
           const t = Math.floor(tier || 0);
           if (t < 1) return Decimal.dZero;
-          return Decimal.pow(3, t - 1);
+          let rate = dimTierProductionCache.get(t);
+          if (!rate) {
+            if (dimTierProductionCache.size >= 256) dimTierProductionCache.clear();
+            rate = Decimal.pow(3, t - 1);
+            dimTierProductionCache.set(t, rate);
+          }
+          return rate;
         },
 
         /** 维度点提供的第 1 个全局点数加成 = 1 + 维度点^0.2 */
@@ -6563,11 +6584,17 @@
 
         getSVG(tier) {
           const t = Math.max(1, Math.floor(tier || 1));
-          if (this.cache.has(t)) return this.cache.get(t);
-          const inner = this.buildBody(t);
+          const artTier = this.getArtTier(t);
+          if (this.cache.has(artTier)) return this.cache.get(artTier);
+          const inner = this.buildBody(artTier);
           const svg = `<svg class="dim-tile-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
-          this.cache.set(t, svg);
+          this.cache.set(artTier, svg);
           return svg;
+        },
+
+        getArtTier(tier) {
+          // After the 50 custom outlines, polygon and frame cycles repeat together every 30 tiers.
+          return tier <= 50 ? tier : 51 + (tier - 51) % 30;
         },
 
         buildBody(t) {
@@ -7132,7 +7159,7 @@
           if (remaining.lt(seconds)) continue;
           const count = remaining.div(seconds).floor();
           if (count.gte(1e6)) return `${MathEngine.formatScientific(count, 2)} ${unit}`;
-          parts.push(`${count.toNumber().toLocaleString("en-US")} ${unit}`);
+          parts.push(`${integerFormatter.format(count.toNumber())} ${unit}`);
           if (compact || parts.length === 2) break;
           remaining = remaining.sub(count.mul(seconds));
         }
@@ -7173,9 +7200,17 @@
       const MASTERY_ATTRIBUTES = Object.freeze({
         points: "点数", rebirthPoints: "重生点", dimPoints: "维度点",
         starDust: "星屑", geometryPoints: "形元", collapsePoints: "坍缩点",
-        collapseEnergy: "坍缩能量", timeMultiplier: "时间倍率", timeCollection: "时间收集倍率"
+        // Keep the existing save key so previously assigned points carry over.
+        collapseEnergy: "发动机生产倍率", timeMultiplier: "时间倍率", timeCollection: "时间收集倍率",
+        autoClickSpeed: "全局自动点击速度"
       });
       const MASTERY_KEYS = Object.keys(MASTERY_ATTRIBUTES);
+      const MASTERY_AUTO_CLICK_THRESHOLD = 10_000_000;
+      const MASTERY_LAYER_UNLOCKS = Object.freeze({
+        rebirthPoints: "rebirthUnlocked", dimPoints: "dimUnlocked", starDust: "starSystemUnlocked",
+        geometryPoints: "geometryUnlocked", collapsePoints: "collapseUnlocked", collapseEnergy: "collapseEngineUnlocked",
+        timeMultiplier: "timeUnlocked", timeCollection: "timeUnlocked"
+      });
       // The total click counter is a Number. Exact decimal thresholds avoid log rounding at powers of ten.
       const MASTERY_THRESHOLDS = Array.from({ length: 304 }, (_, i) => Number(`1e${i + 5}`));
       const masteryMultipliers = [Decimal.dOne];
@@ -7209,7 +7244,13 @@
 
       function getMasteryBonus(key) {
         const points = state.masteryAllocations[key];
-        return masteryMultipliers[points] ??= Decimal.fromValue(1 + Math.sqrt(points));
+        return masteryMultipliers[points] ??= Decimal.fromValue(1 + points);
+      }
+
+      function isMasteryAttributeVisible(key) {
+        if (key === "points") return true;
+        if (key === "autoClickSpeed") return state.totalClicks >= MASTERY_AUTO_CLICK_THRESHOLD;
+        return Boolean(state[MASTERY_LAYER_UNLOCKS[key]]);
       }
 
       function createDefaultState() {
@@ -7354,6 +7395,7 @@
       let collapseBaseMultCache;
       let collapseEngineGlobalCache;
       const engineLevelMultipliers = new Map();
+      const engineProductionCache = [];
 
       /** 坍缩层全局倍率与发动机产率计算 */
       function getCollapseBaseCurrencyMult() {
@@ -7366,8 +7408,9 @@
         return value;
       }
 
-      function getCollapseAutoSpeedMult() {
-        return state.collapseAutoSpeedUnlocked ? 2 : 1;
+      function getAutoClickSpeedMult(preCollapse = false) {
+        const mastery = getMasteryBonus("autoClickSpeed").toNumber();
+        return preCollapse && state.collapseAutoSpeedUnlocked ? mastery * 2 : mastery;
       }
 
       function getCollapseEnergyMult() {
@@ -7387,7 +7430,11 @@
       function getCollapseEngineGlobalMult() {
         const collapseLevel = Math.max(0, Math.floor(state.collapseEngineBoostLevel || 0));
         const level = collapseLevel + state.timeUpgrades[4].level;
-        if (collapseEngineGlobalCache?.level !== level) collapseEngineGlobalCache = { level, value: Decimal.pow(2, level) };
+        const mastery = getMasteryBonus("collapseEnergy");
+        if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery) {
+          const boost = Decimal.pow(2, level);
+          collapseEngineGlobalCache = { level, mastery, value: mastery === Decimal.dOne ? boost : boost.mul(mastery) };
+        }
         return collapseEngineGlobalCache.value;
       }
 
@@ -7395,10 +7442,18 @@
         if (!state.collapseEngineUnlocked || !Array.isArray(state.collapseEngines)) return Decimal.dZero;
         const eng = state.collapseEngines[tier - 1];
         if (!eng || !eng.unlocked || eng.level <= 0) return Decimal.dZero;
+        return getEngineRate(tier - 1, eng, globalMult ?? getCollapseEngineGlobalMult());
+      }
+
+      function getEngineRate(index, eng, boost) {
+        const entry = engineProductionCache[index] ??= {};
+        if (entry.count === eng.count && entry.level === eng.level && entry.boost === boost) return entry.rate;
         const production = MathEngine.toSafeBig(eng.count, Decimal.dZero)
-          .mul(getCollapseEngineLevelMultiplier(eng.level))
-          .mul(globalMult ?? getCollapseEngineGlobalMult());
-        return tier === 1 ? production.mul(getMasteryBonus("collapseEnergy")) : production;
+          .mul(getCollapseEngineLevelMultiplier(eng.level)).mul(boost);
+        entry.count = eng.count;
+        entry.level = eng.level;
+        entry.boost = boost;
+        return entry.rate = production;
       }
 
       function getCollapsePointSelfMult(balance) {
@@ -7481,7 +7536,7 @@
       function getStarMarkIndex() {
         const marks = state.starMarks;
         if (starMarkIndex?.source === marks) return starMarkIndex;
-        starMarkIndex = { source: marks, byId: new Map(marks.map((mark) => [mark.id, mark])) };
+        starMarkIndex = { source: marks, revision: 0, byId: new Map(marks.map((mark) => [mark.id, mark])) };
         return starMarkIndex;
       }
 
@@ -7508,7 +7563,7 @@
       function getStarBonus(stat) {
         if (!state.starSystemUnlocked || !state.starEquippedIds.length) return Decimal.dOne;
         const index = getStarMarkIndex();
-        const ids = state.starEquippedIds.join(',');
+        const ids = state.starEquippedIds;
         const boostLevel = getStarConstellationLevel("inner-6");
         if (starBonusCache?.index !== index || starBonusCache.ids !== ids || starBonusCache.boostLevel !== boostLevel) {
           starBonusCache = { index, ids, boostLevel, bonuses: Object.create(null) };
@@ -7606,11 +7661,6 @@
         return { name: variant === 1 ? name : `${name} ${variant}`, outline, variant };
       }
 
-      function geometryShapeSvg(tier) {
-        const { name, outline, variant } = getGeometryShape(tier);
-        return `<svg viewBox="0 0 100 100" role="img" aria-label="${name}"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">${outline}</g></svg>`;
-      }
-
       function geometryShapeMark(tier) {
         const { variant } = getGeometryShape(tier);
         return variant > 1 ? `<span class="geometry-tier-mark" aria-hidden="true">${variant}</span>` : "";
@@ -7625,17 +7675,44 @@
       const geometryTierRewards = [];
       let geometryDistribution;
       const geometryReceived = new Uint32Array(MathEngine.GEOMETRY_MAX_DRAW_TIER + 1);
-      const geometryReceivedRecent = new Uint8Array(geometryReceived.length);
       const geometrySeen = new Uint8Array(geometryReceived.length);
       const geometryResultsByTier = new Array(geometryReceived.length);
+      const geometryPayoutByTier = new Array(geometryReceived.length);
+      const GEOMETRY_BUCKET_COUNT = 1024;
+      let geometryPayoutMultiplier;
       let geometrySeenSource;
 
       function getGeometryDistribution(luck) {
-        if (geometryDistribution?.luck.eq(luck)) return geometryDistribution;
+        if (geometryDistribution?.luck === luck || geometryDistribution?.luck.eq(luck)) return geometryDistribution;
         const odds = MathEngine.getGeometryOddsDistribution(luck);
         let sum = 0;
         const cumulative = odds.map(probability => sum += probability);
-        return geometryDistribution = { luck, odds, cumulative, firstTier: odds.findIndex(probability => probability > 0) };
+        const firstTier = odds.findIndex(probability => probability > 0);
+        const buckets = new Uint8Array(GEOMETRY_BUCKET_COUNT + 1);
+        const lastTier = cumulative.length - 1;
+        // The prefix table only narrows the search; the original boundaries choose the exact tier.
+        let tier = firstTier;
+        for (let i = 0; i < GEOMETRY_BUCKET_COUNT; i++) {
+          while (tier < lastTier && i / GEOMETRY_BUCKET_COUNT >= cumulative[tier]) tier++;
+          buckets[i] = tier;
+        }
+        buckets[GEOMETRY_BUCKET_COUNT] = lastTier;
+        return geometryDistribution = { luck, odds, cumulative, firstTier, buckets };
+      }
+
+      function pickGeometryTier(roll, buckets, cumulative, lastTier) {
+        const bucket = (roll * GEOMETRY_BUCKET_COUNT) | 0;
+        let tier = buckets[bucket];
+        if (tier < lastTier && roll >= cumulative[tier]) {
+          let hi = buckets[bucket + 1];
+          tier++;
+          while (tier < hi) {
+            const mid = (tier + hi) >>> 1;
+            if (roll < cumulative[mid]) hi = mid;
+            else tier = mid + 1;
+          }
+        }
+        return tier;
       }
 
       function drawGeometryShapeBatch(clicks) {
@@ -7650,50 +7727,50 @@
           .mul(getStarDustMilestoneMultiplier("geometryPoints"))
           .mul(getCollapseBaseCurrencyMult())
           .mul(getMasteryBonus("geometryPoints"));
-        const { cumulative, firstTier } = getGeometryDistribution(luck);
+        const { cumulative, firstTier, buckets } = getGeometryDistribution(luck);
         const draws = new Array(count);
         const received = geometryReceived;
         received.fill(0);
-        geometryReceivedRecent.fill(0);
         const seen = geometrySeen;
         if (geometrySeenSource !== state.geometryDiscoveredTiers) {
           seen.fill(0);
           for (const tier of state.geometryDiscoveredTiers) seen[tier] = 1;
         }
         let discovered = state.geometryDiscoveredTiers;
-        const pulls = count * triggerCount;
-        const lastDrawStart = pulls - count;
+        const beforeLast = count * triggerCount - count;
         const lastTier = cumulative.length - 1;
-        for (let pull = 0; pull < pulls; pull++) {
-          const roll = Math.random();
-          let tier = firstTier;
-          if (tier < lastTier && roll >= cumulative[tier]) {
-            let hi = lastTier;
-            tier++;
-            while (tier < hi) {
-              const mid = (tier + hi) >>> 1;
-              if (roll < cumulative[mid]) hi = mid;
-              else tier = mid + 1;
-            }
-          }
+        // Earlier pulls only contribute payout counts and first-time discoveries.
+        for (let i = 0; i < beforeLast; i++) {
+          const tier = pickGeometryTier(Math.random(), buckets, cumulative, lastTier);
           received[tier]++;
           if (!seen[tier]) {
             seen[tier] = 1;
             if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
             discovered.push(tier);
           }
-          if (pull >= lastDrawStart) {
-            draws[pull - lastDrawStart] = tier;
-            geometryReceivedRecent[tier] = 1;
+        }
+        for (let i = 0; i < count; i++) {
+          const tier = pickGeometryTier(Math.random(), buckets, cumulative, lastTier);
+          draws[i] = tier;
+          received[tier]++;
+          if (!seen[tier]) {
+            seen[tier] = 1;
+            if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
+            discovered.push(tier);
           }
         }
         // Keep every independent roll, but settle the identical rewards for a tier together.
         let totalReward = Decimal.dZero;
         const resultsByTier = geometryResultsByTier;
+        if (!geometryPayoutMultiplier?.eq(multiplier)) {
+          geometryPayoutMultiplier = multiplier;
+          geometryPayoutByTier.fill(undefined);
+        }
         for (let tier = firstTier; tier <= lastTier; tier++) {
           if (received[tier] === 0) continue;
-          const reward = MathEngine.getGeometryShapeReward(tier).mul(multiplier);
-          if (geometryReceivedRecent[tier]) {
+          let reward = geometryPayoutByTier[tier];
+          if (!reward) {
+            reward = geometryPayoutByTier[tier] = MathEngine.getGeometryShapeReward(tier).mul(multiplier);
             const previous = resultsByTier[tier];
             if (!previous || !reward.eq(previous.reward)) resultsByTier[tier] = { tier, reward };
           }
@@ -7886,7 +7963,6 @@
 
       function renderGeometryPanel() {
         const luck = MathEngine.getGeometryLuck(state.geometryLuckLevel, state.geometryLuckMultLevel, state.collapseUpg5Level);
-        const luckKey = luck.toString();
         const drawCount = state.geometryMultiLevel + 1;
         setText(dom.geometryPointsDisplay, MathEngine.format(state.geometryPoints, 1));
         setText(dom.geometryLuckDisplay, `×${MathEngine.formatMult(luck, 2)}`);
@@ -7895,15 +7971,36 @@
         setText(dom.geometryDrawSub, `每次抽取 ${drawCount} 个`);
         const draws = state.geometryLastDraws;
         renderGeometryResults(draws);
-        if (dom.geometryOddsList._lastLuck !== luckKey || dom.geometryOddsList._lastTiers !== state.geometryDiscoveredTiers || dom.geometryOddsList._format !== state.numberFormat) {
-          dom.geometryOddsList._lastLuck = luckKey;
+        if (!dom.geometryOddsList._lastLuck?.eq(luck) || dom.geometryOddsList._lastTiers !== state.geometryDiscoveredTiers || dom.geometryOddsList._format !== state.numberFormat) {
+          dom.geometryOddsList._lastLuck = luck;
           dom.geometryOddsList._lastTiers = state.geometryDiscoveredTiers;
           dom.geometryOddsList._format = state.numberFormat;
           const { odds } = getGeometryDistribution(luck);
-          const visibleTiers = [...new Set([0, 1, 2, 3, 4, ...state.geometryDiscoveredTiers])].filter((tier) => tier <= MathEngine.GEOMETRY_MAX_DRAW_TIER).sort((a, b) => a - b);
-          dom.geometryOddsList.innerHTML = visibleTiers.map((tier) => ({ tier, probability: odds[tier] }))
-            .filter(({ probability }) => probability > 0)
-            .map(({ tier, probability }) => `<div class="geometry-odds-item"><div class="geometry-odds-icon" aria-hidden="true">${geometryShapeSvg(tier)}${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value">${MathEngine.formatGeometryOdds(probability)}</strong></div></div>`).join("");
+          const list = dom.geometryOddsList;
+          const rows = list._rows ??= [];
+          const visible = list._layout ??= [];
+          const discovered = new Set(state.geometryDiscoveredTiers);
+          const next = [];
+          for (let tier = 0; tier < odds.length; tier++) {
+            if (odds[tier] <= 0 || (tier >= 5 && !discovered.has(tier))) continue;
+            let row = rows[tier];
+            if (!row) {
+              const item = document.createElement("div");
+              item.className = "geometry-odds-item";
+              item.innerHTML = `<div class="geometry-odds-icon" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="${getGeometryResultArtId(tier)}"></use></svg>${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value"></strong></div>`;
+              row = rows[tier] = { item, value: item.lastElementChild.lastElementChild };
+            }
+            if (row.probability !== odds[tier] || row.format !== state.numberFormat) {
+              row.probability = odds[tier];
+              row.format = state.numberFormat;
+              setText(row.value, MathEngine.formatGeometryOdds(odds[tier]));
+            }
+            next.push(row.item);
+          }
+          if (next.length !== visible.length || next.some((item, i) => item !== visible[i])) {
+            list.replaceChildren(...next);
+            list._layout = next;
+          }
         }
         if (!dom.geometryUpgradeList._initialized) {
           dom.geometryUpgradeList.innerHTML = GEOMETRY_UPGRADES.map((upgrade, index) =>
@@ -7923,16 +8020,18 @@
           const canBuy = MathEngine.canAfford(state.geometryPoints, cost);
           setDisabled(button, !canBuy);
           setClass(button, "is-affordable", canBuy);
-          const effectKey = upgrade.key === "geometryLuckLevel" ? luckKey : "";
-          if (card.level !== level || card.format !== state.numberFormat || card.effectKey !== effectKey) {
+          const boostLevel = upgrade.key === "geometryLuckLevel" ? state.geometryLuckMultLevel : 0;
+          const collapseLuck = upgrade.key === "geometryLuckLevel" ? state.collapseUpg5Level : 0;
+          if (card.level !== level || card.format !== state.numberFormat || card.boostLevel !== boostLevel || card.collapseLuck !== collapseLuck) {
             card.level = level;
             card.format = state.numberFormat;
-            card.effectKey = effectKey;
+            card.boostLevel = boostLevel;
+            card.collapseLuck = collapseLuck;
             setText(card.levelText, `Lv.${level}`);
             setText(card.effect, `当前：${upgrade.effect(level)} → ${upgrade.effect(level + 1)}`);
             setText(card.costText, MathEngine.formatBig(cost, 0));
           }
-          setWidth(card.progress, `${(MathEngine.progressRatio(state.geometryPoints, cost) * 100).toFixed(1)}%`);
+          setProgressFill(card.progress, `${(MathEngine.progressRatio(state.geometryPoints, cost) * 100).toFixed(1)}%`);
         });
         const shapeCost = MathEngine.getGeometryShapeGainCost(state.geometryShapeGainLevel);
         const shapeCanBuy = MathEngine.canAfford(state.points, shapeCost);
@@ -7941,7 +8040,7 @@
         setText(dom.geometryShapeGainLevel, `Lv.${state.geometryShapeGainLevel}`);
         setText(dom.geometryShapeGainMeta, `当前：×${MathEngine.format(Decimal.pow(1.5, state.geometryShapeGainLevel), 2)} → ×${MathEngine.format(Decimal.pow(1.5, state.geometryShapeGainLevel + 1), 2)}`);
         setText(dom.geometryShapeGainCost, MathEngine.format(shapeCost, 0));
-        setWidth(dom.geometryShapeGainProgress, `${(MathEngine.progressRatio(state.points, shapeCost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.geometryShapeGainProgress, `${(MathEngine.progressRatio(state.points, shapeCost) * 100).toFixed(1)}%`);
         const constellationCost = MathEngine.STAR_CONSTELLATION_UNLOCK_COST;
         const canBuyConstellation = state.starSystemUnlocked && !state.starConstellationUnlocked && MathEngine.canAfford(state.geometryPoints, constellationCost);
         setDisabled(dom.geometryConstellationUpgrade, !canBuyConstellation);
@@ -7951,7 +8050,7 @@
         setText(dom.geometryConstellationMeta, state.starConstellationUnlocked ? "星痕升级已永久解锁" : "解锁星痕系统的子玩法「星宿」");
         setText(dom.geometryConstellationCostLabel, state.starConstellationUnlocked ? "STATUS" : "SHAPE COST");
         setText(dom.geometryConstellationCost, state.starConstellationUnlocked ? "ACTIVE" : MathEngine.format(constellationCost, 0));
-        setWidth(dom.geometryConstellationProgress, `${state.starConstellationUnlocked ? 100 : (MathEngine.progressRatio(state.geometryPoints, constellationCost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.geometryConstellationProgress, `${state.starConstellationUnlocked ? 100 : (MathEngine.progressRatio(state.geometryPoints, constellationCost) * 100).toFixed(1)}%`);
       }
 
       function getStarRarity(strengthHundredths) {
@@ -9443,11 +9542,13 @@
         },
 
         boundInk(x, y, rx, ry = rx) {
+          if (x + rx <= 0 || x - rx >= this.width || y + ry <= 0 || y - ry >= this.height) return false;
           const ink = this.ink;
           ink.left = Math.min(ink.left, x - rx);
           ink.top = Math.min(ink.top, y - ry);
           ink.right = Math.max(ink.right, x + rx);
           ink.bottom = Math.max(ink.bottom, y + ry);
+          return true;
         },
 
         updateAndDraw(dt) {
@@ -9482,7 +9583,7 @@
             const eased = 1 - Math.pow(1 - t, 3);
             const curRadius = r.radius + (r.maxRadius - r.radius) * eased;
             const alpha = (1 - t) * 0.42;
-            this.boundInk(r.x, r.y, curRadius + r.lineWidth + 2);
+            if (!this.boundInk(r.x, r.y, curRadius + r.lineWidth + 2)) continue;
 
             ctx.globalAlpha = alpha;
             ctx.lineWidth = r.lineWidth;
@@ -9510,7 +9611,7 @@
 
             const alpha = 1 - t * t;
             const s = p.size * (1 - t * 0.35);
-            this.boundInk(p.x, p.y, s + 3);
+            if (!this.boundInk(p.x, p.y, s + 3)) continue;
             const cos = Math.cos(p.rot) * dpr;
             const sin = Math.sin(p.rot) * dpr;
             ctx.globalAlpha = alpha;
@@ -9550,7 +9651,7 @@
               f.vy *= dragFloat;
 
               const clampedAlpha = Math.max(0, t < 0.2 ? t * 5 : 1 - (t - 0.2) * 1.25);
-              this.boundInk(f.x, f.y, f.inkX, f.inkY);
+              if (!this.boundInk(f.x, f.y, f.inkX, f.inkY)) continue;
 
               if (f.size !== lastFontSize) {
                 ctx.font = `700 ${f.size}px "JetBrains Mono", monospace`;
@@ -9630,6 +9731,12 @@
           el._lastWidth = value;
           el.style.width = value;
         }
+      }
+
+      function setProgressFill(el, percent) {
+        if (el._fillPercent === percent) return;
+        el._fillPercent = percent;
+        el.style.transform = `scaleX(${Number.parseFloat(percent) / 100})`;
       }
 
       function setDisabled(el, value) {
@@ -10258,7 +10365,7 @@
         const previous = MASTERY_THRESHOLDS[earned - 1];
         const progress = next ? ((state.totalClicks - previous) / (next - previous)) * 100 : 100;
         setText(dom.masteryNext, next ? `${MathEngine.format(next, 0)} 次点击 · +1 精通点` : "已达当前最高里程碑");
-        setWidth(dom.masteryMeter.firstElementChild, `${progress.toFixed(2)}%`);
+        setProgressFill(dom.masteryMeter.firstElementChild, `${progress.toFixed(2)}%`);
         setAttribute(dom.masteryMeter, "aria-valuenow", progress.toFixed(2));
 
         if (!dom.masteryRows) {
@@ -10280,18 +10387,25 @@
         }
         for (let i = 0; i < MASTERY_KEYS.length; i++) {
           const key = MASTERY_KEYS[i];
+          const entry = dom.masteryRows[i];
+          const hidden = !isMasteryAttributeVisible(key);
+          if (entry.row.hidden !== hidden) entry.row.hidden = hidden;
+          if (hidden) continue;
           const points = state.masteryAllocations[key];
-          const { row, mult, amount, minus, plus } = dom.masteryRows[i];
-          setClass(row, "has-points", points > 0);
-          setText(mult, `×${MathEngine.formatMult(getMasteryBonus(key), 3)}`);
-          setText(amount, String(points));
-          setDisabled(minus, points <= 0);
-          setDisabled(plus, available <= 0);
+          if (entry.points !== points || entry.format !== state.numberFormat) {
+            entry.points = points;
+            entry.format = state.numberFormat;
+            setClass(entry.row, "has-points", points > 0);
+            setText(entry.mult, `×${MathEngine.formatMult(getMasteryBonus(key), 3)}`);
+            setText(entry.amount, String(points));
+            setDisabled(entry.minus, points <= 0);
+          }
+          setDisabled(entry.plus, available <= 0);
         }
       }
 
       function adjustMasteryAllocation(key, delta) {
-        if (!Object.hasOwn(MASTERY_ATTRIBUTES, key)) return;
+        if (!Object.hasOwn(MASTERY_ATTRIBUTES, key) || !isMasteryAttributeVisible(key)) return;
         if (delta === 1) {
           if (getAvailableMasteryPoints() <= 0) return;
         } else if (delta !== -1 || state.masteryAllocations[key] <= 0) {
@@ -10304,6 +10418,46 @@
       }
 
       /** 主渲染函数：通过差分更新将当前状态高效映射至界面 */
+      function setTabCurrency(el, amount, decimals, unit, rate) {
+        if (el._format === state.numberFormat && el._amount?.eq(amount) && (rate ? el._rate?.eq(rate) : !el._rate)) return;
+        el._format = state.numberFormat;
+        el._amount = amount;
+        el._rate = rate;
+        setText(el, rate ? `${MathEngine.format(amount, decimals)} (+${MathEngine.format(rate, decimals)}/s)`
+          : `${MathEngine.format(amount, decimals)} ${unit}`);
+      }
+
+      let renderedTab;
+      let renderedUnlockMask = -1;
+
+      function renderLayerNavigation(activeTab, masteryUnlocked) {
+        const unlockMask = (masteryUnlocked ? 1 : 0) | (state.rebirthUnlocked ? 2 : 0) |
+          (state.dimUnlocked ? 4 : 0) | (state.starSystemUnlocked ? 8 : 0) | (state.geometryUnlocked ? 16 : 0) |
+          (state.collapseUnlocked ? 32 : 0) | (state.timeUnlocked ? 64 : 0);
+        if (renderedUnlockMask === unlockMask && renderedTab === activeTab) return;
+        renderedUnlockMask = unlockMask;
+        renderedTab = activeTab;
+        setClass(dom.layerTabsWrap, "is-visible", (unlockMask & 63) !== 0);
+        setClass(dom.layerTabs, "has-mastery", masteryUnlocked);
+        setClass(dom.layerTabs, "has-time", state.timeUnlocked);
+        for (const [key, tab, panel, unlocked] of [
+          ["normal", dom.tabNormal, dom.panelNormal, true],
+          ["mastery", dom.tabMastery, dom.panelMastery, masteryUnlocked],
+          ["rebirth", dom.tabRebirth, dom.panelRebirth, state.rebirthUnlocked],
+          ["dimension", dom.tabDimension, dom.panelDimension, state.dimUnlocked],
+          ["star", dom.tabStar, dom.panelStar, state.starSystemUnlocked],
+          ["geometry", dom.tabGeometry, dom.panelGeometry, state.geometryUnlocked],
+          ["collapse", dom.tabCollapse, dom.panelCollapse, state.collapseUnlocked],
+          ["time", dom.tabTime, dom.panelTime, state.timeUnlocked]
+        ]) {
+          const selected = unlocked && key === activeTab;
+          if (key !== "normal") setClass(tab, "is-unlocked", unlocked);
+          setClass(tab, "is-active", selected);
+          setAttribute(tab, "aria-selected", String(selected));
+          setClass(panel, "is-active", selected);
+        }
+      }
+
       function renderUI() {
         cancelScheduledRender();
         startAutoClickLoop();
@@ -10319,19 +10473,8 @@
           setText(dom.totalClickCount, integerFormatter.format(state.totalClicks));
         }
 
-        // 0. 层级切换栏与面板激活状态
-        setClass(dom.layerTabsWrap, "is-visible", hasMultiLayer);
-        setClass(dom.layerTabs, "has-mastery", masteryUnlocked);
-        setClass(dom.tabMastery, "is-unlocked", masteryUnlocked);
-        setClass(dom.tabRebirth, "is-unlocked", state.rebirthUnlocked);
-        setClass(dom.tabDimension, "is-unlocked", state.dimUnlocked);
-        setClass(dom.tabStar, "is-unlocked", state.starSystemUnlocked);
-        setClass(dom.tabGeometry, "is-unlocked", state.geometryUnlocked);
-        setClass(dom.tabCollapse, "is-unlocked", state.collapseUnlocked);
-        setClass(dom.tabTime, "is-unlocked", state.timeUnlocked);
-        setClass(dom.layerTabs, "has-time", state.timeUnlocked);
-
         const activeTab = state.activeTab;
+        renderLayerNavigation(activeTab, masteryUnlocked);
         const isMasteryTab = masteryUnlocked && activeTab === "mastery";
         const isNormalTab = activeTab === "normal";
         const isRebirthTab = state.rebirthUnlocked && activeTab === "rebirth";
@@ -10341,33 +10484,8 @@
         const isCollapseTab = state.collapseUnlocked && activeTab === "collapse";
         const isTimeTab = state.timeUnlocked && activeTab === "time";
 
-        setClass(dom.tabNormal, "is-active", isNormalTab);
-        setClass(dom.tabMastery, "is-active", isMasteryTab);
-        setClass(dom.tabRebirth, "is-active", isRebirthTab);
-        setClass(dom.tabDimension, "is-active", isDimTab);
-        setClass(dom.tabStar, "is-active", isStarTab);
-        setClass(dom.tabGeometry, "is-active", isGeometryTab);
-        setClass(dom.tabCollapse, "is-active", isCollapseTab);
-        setClass(dom.tabTime, "is-active", isTimeTab);
-        setAttribute(dom.tabNormal, "aria-selected", String(isNormalTab));
-        setAttribute(dom.tabMastery, "aria-selected", String(isMasteryTab));
-        setAttribute(dom.tabRebirth, "aria-selected", String(isRebirthTab));
-        setAttribute(dom.tabDimension, "aria-selected", String(isDimTab));
-        setAttribute(dom.tabStar, "aria-selected", String(isStarTab));
-        setAttribute(dom.tabGeometry, "aria-selected", String(isGeometryTab));
-        setAttribute(dom.tabCollapse, "aria-selected", String(isCollapseTab));
-        setAttribute(dom.tabTime, "aria-selected", String(isTimeTab));
-        setClass(dom.panelNormal, "is-active", isNormalTab);
-        setClass(dom.panelMastery, "is-active", isMasteryTab);
-        setClass(dom.panelRebirth, "is-active", isRebirthTab);
-        setClass(dom.panelDimension, "is-active", isDimTab);
-        setClass(dom.panelStar, "is-active", isStarTab);
-        setClass(dom.panelGeometry, "is-active", isGeometryTab);
-        setClass(dom.panelCollapse, "is-active", isCollapseTab);
-        setClass(dom.panelTime, "is-active", isTimeTab);
-
         if (hasMultiLayer) {
-          setText(dom.tabNormalSub, `${MathEngine.format(state.points, 1)} 点数`);
+          setTabCurrency(dom.tabNormalSub, state.points, 1, "点数");
         }
         if (masteryUnlocked) {
           const earned = getEarnedMasteryPoints();
@@ -10376,25 +10494,28 @@
           if (isMasteryTab) renderMasteryPanel(earned, available);
         }
         if (state.rebirthUnlocked) {
-          setText(dom.tabRebirthSub, `${MathEngine.format(state.rebirthPoints, 1)} 重生点`);
+          setTabCurrency(dom.tabRebirthSub, state.rebirthPoints, 1, "重生点");
           setClass(dom.tabRebirthDot, "is-visible", canRebirthNow);
         }
         const dimRate = state.dimUnlocked ? getDimTotalRate() : Decimal.dZero;
         if (state.dimUnlocked) {
           const dimFull = !state.dimGrid.includes(0) && state.dimProgress + EPS >= MathEngine.DIM_PROGRESS_MAX;
-          setText(dom.tabDimSub, `${MathEngine.format(state.dimPoints, 1)} (+${MathEngine.format(dimRate, 1)}/s)`);
+          setTabCurrency(dom.tabDimSub, state.dimPoints, 1, "", dimRate);
           setClass(dom.tabDimDot, "is-visible", dimFull);
         }
         if (state.starSystemUnlocked) {
-          setText(dom.tabStarSub, `${MathEngine.format(state.starDust, 0)} 星屑`);
+          setTabCurrency(dom.tabStarSub, state.starDust, 0, "星屑");
         }
         if (state.geometryUnlocked) {
-          setText(dom.tabGeometrySub, `${MathEngine.format(state.geometryPoints, 1)} 形元`);
+          setTabCurrency(dom.tabGeometrySub, state.geometryPoints, 1, "形元");
         }
         if (state.collapseUnlocked) {
-          setText(dom.tabCollapseSub, `${MathEngine.format(state.collapsePoints, 1)} 坍缩点`);
+          setTabCurrency(dom.tabCollapseSub, state.collapsePoints, 1, "坍缩点");
         }
-        if (state.timeUnlocked) setText(dom.tabTimeSub, formatDuration(state.timeSeconds, true));
+        if (state.timeUnlocked && !dom.tabTimeSub._seconds?.eq(state.timeSeconds)) {
+          dom.tabTimeSub._seconds = state.timeSeconds;
+          setText(dom.tabTimeSub, formatDuration(state.timeSeconds, true));
+        }
         if (isGeometryTab) renderGeometryPanel();
         if (isCollapseTab) renderCollapsePanel();
         if (isTimeTab) renderTimePanel();
@@ -10458,7 +10579,7 @@
           setText(dom.formulaLine, parts.join(" "));
 
           // 自动点击与自动购买状态徽章
-          const autoRate = state.rebirthUpg3Level * getConstellationRateMult("outer-6") * getCollapseAutoSpeedMult();
+          const autoRate = state.rebirthUpg3Level * getConstellationRateMult("outer-6") * getAutoClickSpeedMult(true);
           const showAutoClickPill = autoRate > 0;
           const showAutoBuyPill = state.rebirthAutoBuyUnlocked;
           setClass(dom.autoPillWrap, "is-visible", showAutoClickPill || showAutoBuyPill);
@@ -10491,7 +10612,7 @@
 
           // 2. 等级进度条
           setClass(dom.levelBarWrapper, "is-open", state.levelUnlocked);
-          dom.levelBarWrapper.setAttribute("aria-hidden", String(!state.levelUnlocked));
+          setAttribute(dom.levelBarWrapper, "aria-hidden", String(!state.levelUnlocked));
           if (state.levelUnlocked) {
             const prevTh = MathEngine.getPrevLevelThreshold(state.level);
             const nextTh = MathEngine.getLevelThreshold(state.level);
@@ -10501,7 +10622,7 @@
             setText(dom.levelBadge, "LV." + MathEngine.format(state.level, 0));
             setText(dom.levelBonusText, `加成 ×${MathEngine.formatMult(gain.levelBonus, 2)}`);
             setText(dom.levelProgressText, `${MathEngine.formatBig(state.levelPoints, 1)} / ${MathEngine.formatBig(nextTh, 0)}`);
-            setWidth(dom.levelFill, (segProgress * 100).toFixed(1) + "%");
+            setProgressFill(dom.levelFill, (segProgress * 100).toFixed(1) + "%");
           }
 
           // 3. 常规升级列表整体展开控制
@@ -10529,7 +10650,7 @@
             setText(dom.upg1Lv, "Lv." + state.upg1Level);
             setText(dom.upg1Meta, `当前基础：${MathEngine.format(gain.base, 0)} → ${MathEngine.format(gain.base.add(1), 0)}`);
             setText(dom.upg1Cost, MathEngine.format(cost1, 0));
-            setWidth(dom.upg1Progress, (MathEngine.progressRatio(state.points, cost1) * 100).toFixed(1) + "%");
+            setProgressFill(dom.upg1Progress, (MathEngine.progressRatio(state.points, cost1) * 100).toFixed(1) + "%");
           }
 
           // 升级 02：收益倍率 +0.5×
@@ -10542,7 +10663,7 @@
             setText(dom.upg2Lv, "Lv." + state.upg2Level);
             setText(dom.upg2Meta, `当前倍率：×${MathEngine.formatMult(gain.multAdd, 1)} → ×${MathEngine.formatMult(gain.multAdd.add(0.5), 1)}`);
             setText(dom.upg2Cost, MathEngine.format(cost2, 0));
-            setWidth(dom.upg2Progress, (MathEngine.progressRatio(state.points, cost2) * 100).toFixed(1) + "%");
+            setProgressFill(dom.upg2Progress, (MathEngine.progressRatio(state.points, cost2) * 100).toFixed(1) + "%");
           }
 
           // 升级 03：收益累乘 ×1.5
@@ -10555,7 +10676,7 @@
             setText(dom.upg3Lv, "Lv." + state.upg3Level);
             setText(dom.upg3Meta, `当前累乘：×${MathEngine.formatMult(gain.multExp, 2)} → ×${MathEngine.formatMult(gain.multExp.mul(1.5), 2)}`);
             setText(dom.upg3Cost, MathEngine.format(cost3, 0));
-            setWidth(dom.upg3Progress, (MathEngine.progressRatio(state.points, cost3) * 100).toFixed(1) + "%");
+            setProgressFill(dom.upg3Progress, (MathEngine.progressRatio(state.points, cost3) * 100).toFixed(1) + "%");
           }
 
           // 升级 04：解锁等级（一次性）
@@ -10579,7 +10700,7 @@
               setText(dom.upg4Meta, "初始 LV.1 · 里程碑系统");
               setText(dom.upg4CostLabel, "COST");
               setText(dom.upg4Cost, MathEngine.format(cost4, 0));
-              setWidth(dom.upg4Progress, (MathEngine.progressRatio(state.points, cost4) * 100).toFixed(1) + "%");
+              setProgressFill(dom.upg4Progress, (MathEngine.progressRatio(state.points, cost4) * 100).toFixed(1) + "%");
             }
           }
 
@@ -10607,7 +10728,7 @@
               setText(dom.upg5Meta, `当前暴击率：${curCritPct}% → ${nextCritPct}%（暴击 ${formatEffectiveCritMultiplier()}×）`);
               setText(dom.upg5CostLabel, "COST");
               setText(dom.upg5Cost, MathEngine.format(cost5, 0));
-              setWidth(dom.upg5Progress, (MathEngine.progressRatio(state.points, cost5) * 100).toFixed(1) + "%");
+              setProgressFill(dom.upg5Progress, (MathEngine.progressRatio(state.points, cost5) * 100).toFixed(1) + "%");
             }
           }
 
@@ -10648,7 +10769,7 @@
               setText(dom.upgRebirthMeta, `需达到 ${rebirthThreshold} 点数可执行重生（当前 ${MathEngine.format(state.points, 1)} / ${rebirthThreshold}）`);
             }
             setText(dom.upgRebirthCost, MathEngine.format(MathEngine.REBIRTH_THRESHOLD, 0));
-            setWidth(dom.upgRebirthProgress, (MathEngine.progressRatio(state.points, MathEngine.REBIRTH_THRESHOLD) * 100).toFixed(1) + "%");
+            setProgressFill(dom.upgRebirthProgress, (MathEngine.progressRatio(state.points, MathEngine.REBIRTH_THRESHOLD) * 100).toFixed(1) + "%");
           }
 
           // 升级 06：1B 点数起步，每次点击重生点 ×2（独立乘区），价格 ×1000
@@ -10663,7 +10784,7 @@
             setText(dom.upg6Lv, "Lv." + state.upg6Level);
             setText(dom.upg6Meta, `当前独立倍率：×${MathEngine.format(curUpg6Mult, 0)} → ×${MathEngine.format(nextUpg6Mult, 0)}`);
             setText(dom.upg6Cost, MathEngine.format(cost6, 0));
-            setWidth(dom.upg6Progress, (MathEngine.progressRatio(state.points, cost6) * 100).toFixed(1) + "%");
+            setProgressFill(dom.upg6Progress, (MathEngine.progressRatio(state.points, cost6) * 100).toFixed(1) + "%");
           }
 
           setClass(dom.slot8, "is-visible", state.upg8Unlocked);
@@ -10675,7 +10796,7 @@
             setText(dom.upg8Lv, `Lv.${state.upg8Level}`);
             setText(dom.upg8Meta, `当前暴击倍率：${formatEffectiveCritMultiplier()}× → ${formatEffectiveCritMultiplier(state.upg8Level + 1)}×`);
             setText(dom.upg8Cost, MathEngine.format(cost8, 0));
-            setWidth(dom.upg8Progress, (MathEngine.progressRatio(state.points, cost8) * 100).toFixed(1) + "%");
+            setProgressFill(dom.upg8Progress, (MathEngine.progressRatio(state.points, cost8) * 100).toFixed(1) + "%");
           }
 
           setClass(dom.slot9, "is-visible", state.upg9Unlocked);
@@ -10689,7 +10810,7 @@
             setText(dom.upg9Lv, `Lv.${state.upg9Level}`);
             setText(dom.upg9Meta, `当前指数：${state.upg9Level + 1} · 暴击倍率：${formatEffectiveCritMultiplier()}× → ${nextCritMultiplier}×`);
             setText(dom.upg9Cost, MathEngine.formatBig(cost9, 0));
-            setWidth(dom.upg9Progress, `${(MathEngine.progressRatio(state.points, cost9) * 100).toFixed(1)}%`);
+            setProgressFill(dom.upg9Progress, `${(MathEngine.progressRatio(state.points, cost9) * 100).toFixed(1)}%`);
           }
 
           setClass(dom.slotGeometryUnlock, "is-visible", state.geometryUnlockCardVisible);
@@ -10702,7 +10823,7 @@
             setText(dom.geometryUnlockBadge, state.geometryUnlockPurchased ? "已解锁" : "未解锁");
             setText(dom.geometryUnlockCostLabel, state.geometryUnlockPurchased ? "STATUS" : "COST");
             setText(dom.geometryUnlockCost, state.geometryUnlockPurchased ? "ACTIVE" : MathEngine.format(cost, 0));
-            setWidth(dom.geometryUnlockProgress, `${state.geometryUnlockPurchased ? 100 : (MathEngine.progressRatio(state.points, cost) * 100).toFixed(1)}%`);
+            setProgressFill(dom.geometryUnlockProgress, `${state.geometryUnlockPurchased ? 100 : (MathEngine.progressRatio(state.points, cost) * 100).toFixed(1)}%`);
           }
 
           // 里程碑 D0：10B 点数解锁维度构筑
@@ -10731,7 +10852,7 @@
               setText(dom.upgDimMeta, "初始 2×2 矩阵 · 几何图元合成产点");
               setText(dom.upgDimCostLabel, "COST");
               setText(dom.upgDimCost, MathEngine.format(costDim, 0));
-              setWidth(dom.upgDimProgress, (MathEngine.progressRatio(state.points, costDim) * 100).toFixed(1) + "%");
+              setProgressFill(dom.upgDimProgress, (MathEngine.progressRatio(state.points, costDim) * 100).toFixed(1) + "%");
             }
           }
 
@@ -10745,7 +10866,7 @@
             setText(dom.pointRebirthBonusBadge, state.pointRebirthBonusUnlocked ? "已解锁" : "未解锁");
             setText(dom.pointRebirthBonusMeta, `当前点数倍率：×${MathEngine.formatMult(bonusMult, 2)}`);
             setText(dom.cardPointRebirthBonus.querySelector(".upg-cost-val"), state.pointRebirthBonusUnlocked ? "ACTIVE" : MathEngine.format(MathEngine.POINT_REBIRTH_BONUS_COST, 0));
-            setWidth(dom.pointRebirthBonusProgress, `${(MathEngine.progressRatio(state.points, MathEngine.POINT_REBIRTH_BONUS_COST) * 100).toFixed(1)}%`);
+            setProgressFill(dom.pointRebirthBonusProgress, `${(MathEngine.progressRatio(state.points, MathEngine.POINT_REBIRTH_BONUS_COST) * 100).toFixed(1)}%`);
           }
         }
 
@@ -10786,7 +10907,7 @@
           setText(dom.rpBtnSubGain, `+${rpGainStr} REBIRTH PT`);
 
           // 重生层自动点击与自动购买状态徽章（来自维度点升级 DP1 / DP2，坍缩后保留并直接生效）
-          const rbAutoRate = state.dimAutoRebirthLevel * getConstellationRateMult("outer-7") * getCollapseAutoSpeedMult();
+          const rbAutoRate = state.dimAutoRebirthLevel * getConstellationRateMult("outer-7") * getAutoClickSpeedMult(true);
           const showRbAutoClickPill = rbAutoRate > 0;
           const showRbAutoBuyPill = state.dimAutoRebirthBuyUnlocked;
           setClass(dom.rbAutoPillWrap, "is-visible", showRbAutoClickPill || showRbAutoBuyPill);
@@ -10843,7 +10964,7 @@
               ? ` · 自动转化 +${MathEngine.formatMult(passiveMultRate, 3)}×/s`
               : ""
           );
-          setWidth(dom.portalProgressFill, (rebirthRatio * 100).toFixed(1) + "%");
+          setProgressFill(dom.portalProgressFill, (rebirthRatio * 100).toFixed(1) + "%");
 
           setDisabled(dom.btnTriggerRebirth, !canRebirthNow);
           setClass(dom.btnTriggerRebirth, "is-ready", canRebirthNow);
@@ -10863,7 +10984,7 @@
           setText(dom.rupg1Lv, "Lv." + state.rebirthUpg1Level);
           setText(dom.rupg1Meta, `当前基础：${MathEngine.format(rpGain.base, 0)} → ${MathEngine.format(rpGain.base.add(1), 0)}（每次实际 +${MathEngine.format(rpGain.base.add(1).mul(rpGain.mult), 2)}）`);
           setText(dom.rupg1Cost, MathEngine.format(rCost1, 0));
-          setWidth(dom.rupg1Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost1) * 100).toFixed(1) + "%");
+          setProgressFill(dom.rupg1Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost1) * 100).toFixed(1) + "%");
 
           // R2：点数获取翻倍
           const rCost2 = MathEngine.getRebirthUpg2Cost(state.rebirthUpg2Level);
@@ -10875,7 +10996,7 @@
           setText(dom.rupg2Lv, "Lv." + state.rebirthUpg2Level);
           setText(dom.rupg2Meta, `当前点数倍率：×${MathEngine.format(curPtMult, 0)} → ×${MathEngine.format(nextPtMult, 0)}`);
           setText(dom.rupg2Cost, MathEngine.format(rCost2, 0));
-          setWidth(dom.rupg2Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost2) * 100).toFixed(1) + "%");
+          setProgressFill(dom.rupg2Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost2) * 100).toFixed(1) + "%");
 
           // R3：自动点击
           const rCost3 = MathEngine.getRebirthUpg3Cost(state.rebirthUpg3Level);
@@ -10883,10 +11004,10 @@
           setDisabled(dom.cardR3, !canBuyR3);
           setClass(dom.cardR3, "is-affordable", canBuyR3);
           setText(dom.rupg3Lv, state.rebirthUpg3Level === 0 ? "未解锁" : `Lv.${state.rebirthUpg3Level}`);
-          const r3Mult = getConstellationRateMult("outer-6") * getCollapseAutoSpeedMult();
+          const r3Mult = getConstellationRateMult("outer-6") * getAutoClickSpeedMult(true);
           setText(dom.rupg3Meta, `当前速度：${state.rebirthUpg3Level * r3Mult} 次/秒 → ${(state.rebirthUpg3Level + 1) * r3Mult} 次/秒`);
           setText(dom.rupg3Cost, MathEngine.format(rCost3, 0));
-          setWidth(dom.rupg3Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost3) * 100).toFixed(1) + "%");
+          setProgressFill(dom.rupg3Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost3) * 100).toFixed(1) + "%");
 
           // R4：重生点倍率 +0.5×（独立乘区）
           const rCost4 = MathEngine.getRebirthUpg4Cost(state.rebirthUpg4Level);
@@ -10901,7 +11022,7 @@
             `当前独立倍率：×${MathEngine.formatMult(rpGain.multFromUpg, 1)} → ×${MathEngine.formatMult(nextUpgMult, 1)}（每次实际 +${MathEngine.format(nextRpPerClick, 2)}）`
           );
           setText(dom.rupg4Cost, MathEngine.format(rCost4, 0));
-          setWidth(dom.rupg4Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost4) * 100).toFixed(1) + "%");
+          setProgressFill(dom.rupg4Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost4) * 100).toFixed(1) + "%");
 
           // R5：自动一键购买点击升级（一次性解锁，解锁后可直接点击切换开关）
           if (state.rebirthAutoBuyUnlocked) {
@@ -10931,7 +11052,7 @@
             setText(dom.rupg5Meta, "包含：基础点数、倍率、累乘、等级解锁、暴击升级");
             setText(dom.rupg5CostLabel, "RP COST");
             setText(dom.rupg5Cost, MathEngine.format(rCost5, 0));
-            setWidth(dom.rupg5Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost5) * 100).toFixed(1) + "%");
+            setProgressFill(dom.rupg5Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost5) * 100).toFixed(1) + "%");
           }
 
           // R6：自动转化重生倍率（1B 重生点解锁，每秒获得 1% 可转换重生倍率）
@@ -10963,7 +11084,7 @@
             );
             setText(dom.rupg6CostLabel, "RP COST");
             setText(dom.rupg6Cost, MathEngine.format(rCost6, 0));
-            setWidth(dom.rupg6Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost6) * 100).toFixed(1) + "%");
+            setProgressFill(dom.rupg6Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost6) * 100).toFixed(1) + "%");
           }
 
           const canBuyR7 = !state.rebirthPointBonusUnlocked && MathEngine.canAfford(state.rebirthPoints, MathEngine.REBIRTH_POINT_BONUS_COST);
@@ -10974,7 +11095,7 @@
           setText(dom.rupg7Badge, state.rebirthPointBonusUnlocked ? "已解锁" : "未解锁");
           setText(dom.rupg7Meta, `当前重生点倍率：×${MathEngine.formatMult(rbBonusMult, 2)}`);
           setText(dom.cardR7.querySelector(".upg-cost-val"), state.rebirthPointBonusUnlocked ? "ACTIVE" : MathEngine.format(MathEngine.REBIRTH_POINT_BONUS_COST, 0));
-          setWidth(dom.rupg7Progress, `${(MathEngine.progressRatio(state.rebirthPoints, MathEngine.REBIRTH_POINT_BONUS_COST) * 100).toFixed(1)}%`);
+          setProgressFill(dom.rupg7Progress, `${(MathEngine.progressRatio(state.rebirthPoints, MathEngine.REBIRTH_POINT_BONUS_COST) * 100).toFixed(1)}%`);
 
           const rCost8 = MathEngine.getRebirthUpg8Cost(state.rebirthUpg8Level);
           const canBuyR8 = MathEngine.canAfford(state.rebirthPoints, rCost8);
@@ -10984,7 +11105,7 @@
           setText(dom.rupg8Lv, `Lv.${state.rebirthUpg8Level}`);
           setText(dom.rupg8Meta, `当前重生点获取：×${MathEngine.formatMult(rpGain.multFromR8, 2)} → ×${MathEngine.formatMult(nextR8Mult, 2)}`);
           setText(dom.rupg8Cost, MathEngine.format(rCost8, 0));
-          setWidth(dom.rupg8Progress, `${(MathEngine.progressRatio(state.rebirthPoints, rCost8) * 100).toFixed(1)}%`);
+          setProgressFill(dom.rupg8Progress, `${(MathEngine.progressRatio(state.rebirthPoints, rCost8) * 100).toFixed(1)}%`);
 
           const canBuyStarUnlock = !state.starSystemUnlocked && MathEngine.canAfford(state.rebirthPoints, MathEngine.STAR_SYSTEM_UNLOCK_COST);
           setDisabled(dom.cardStarUnlock, !canBuyStarUnlock);
@@ -10994,7 +11115,7 @@
           setText(dom.starUnlockMeta, state.starSystemUnlocked ? "星痕层已永久开放" : "购买后永久解锁星痕层");
           setText(dom.starUnlockCostLabel, state.starSystemUnlocked ? "STATUS" : "RP COST");
           setText(dom.starUnlockCost, state.starSystemUnlocked ? "ACTIVE" : MathEngine.format(MathEngine.STAR_SYSTEM_UNLOCK_COST, 0));
-          setWidth(dom.starUnlockProgress, `${state.starSystemUnlocked ? 100 : (MathEngine.progressRatio(state.rebirthPoints, MathEngine.STAR_SYSTEM_UNLOCK_COST) * 100).toFixed(1)}%`);
+          setProgressFill(dom.starUnlockProgress, `${state.starSystemUnlocked ? 100 : (MathEngine.progressRatio(state.rebirthPoints, MathEngine.STAR_SYSTEM_UNLOCK_COST) * 100).toFixed(1)}%`);
         }
 
         // 5. 维度面板仅在激活维度面板时刷新
@@ -11023,7 +11144,7 @@
               dom.dimRebirthMsStatus,
               `${MathEngine.format(state.dimPoints, 0)} / ${MathEngine.format(MathEngine.DIM_REBIRTH_BONUS_THRESHOLD, 0)}`
             );
-            setWidth(dom.dimRebirthMsProgress, `${(msRatio * 100).toFixed(1)}%`);
+            setProgressFill(dom.dimRebirthMsProgress, `${(msRatio * 100).toFixed(1)}%`);
           }
 
           // 维度里程碑 M3：100 万维度点自动解锁维度点倍率
@@ -11041,7 +11162,7 @@
               dom.dimSelfMsStatus,
               `${MathEngine.format(state.dimPoints, 0)} / ${MathEngine.format(MathEngine.DIM_SELF_BONUS_THRESHOLD, 0)}`
             );
-            setWidth(dom.dimSelfMsProgress, `${(ms3Ratio * 100).toFixed(1)}%`);
+            setProgressFill(dom.dimSelfMsProgress, `${(ms3Ratio * 100).toFixed(1)}%`);
           }
 
           // 自动合成快捷状态徽章
@@ -11074,10 +11195,11 @@
               ? "满格 · 待生成"
               : `${state.dimProgress.toFixed(1)} / ${MathEngine.DIM_PROGRESS_MAX}`
           );
-          setWidth(
-            dom.dimProgressFill,
-            `${Math.min(100, (state.dimProgress / MathEngine.DIM_PROGRESS_MAX) * 100).toFixed(1)}%`
-          );
+          const progress = Math.round(Math.min(1, state.dimProgress / MathEngine.DIM_PROGRESS_MAX) * 1000) / 1000;
+          if (dom.dimProgressFill._scale !== progress) {
+            dom.dimProgressFill._scale = progress;
+            dom.dimProgressFill.style.transform = `scaleX(${progress})`;
+          }
 
           const occupied = state.dimGrid.filter((t) => t > 0).length;
           setText(dom.dimOccupancyText, `${occupied} / ${state.dimGrid.length} 格`);
@@ -11094,7 +11216,7 @@
             setText(dom.dimGridMeta, "空间已拓展至当前维度极限");
             setText(dom.dimGridCostLabel, "STATUS");
             setText(dom.dimGridCost, "MAX");
-            setWidth(dom.dimGridProgress, "100%");
+            setProgressFill(dom.dimGridProgress, "100%");
           } else {
             const nextSize = state.dimGridSize + 1;
             const gridCost = MathEngine.getDimGridUpgradeCost(state.dimGridSize);
@@ -11116,7 +11238,7 @@
             );
             setText(dom.dimGridCostLabel, "PT COST");
             setText(dom.dimGridCost, MathEngine.format(gridCost, 0));
-            setWidth(
+            setProgressFill(
               dom.dimGridProgress,
               `${(MathEngine.progressRatio(state.points, gridCost) * 100).toFixed(1)}%`
             );
@@ -11133,7 +11255,7 @@
             `当前产出倍率：×${MathEngine.formatMult(dimPointMult, 2)} → ×${MathEngine.formatMult(dimPointMult.mul(2), 2)}`
           );
           setText(dom.dimPointMultCost, MathEngine.format(dimPointMultCost, 0));
-          setWidth(dom.dimPointMultProgress, `${(MathEngine.progressRatio(state.points, dimPointMultCost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.dimPointMultProgress, `${(MathEngine.progressRatio(state.points, dimPointMultCost) * 100).toFixed(1)}%`);
 
           // 维度点升级 DP1：自动点击重生点击器（1W 维度点起步，每级 +1 次/秒，价格 ×5）
           const dp1Cost = MathEngine.getDimAutoRebirthCost(state.dimAutoRebirthLevel);
@@ -11141,13 +11263,13 @@
           setDisabled(dom.cardDp1, !canBuyDp1);
           setClass(dom.cardDp1, "is-affordable", canBuyDp1);
           setText(dom.dp1Lv, state.dimAutoRebirthLevel === 0 ? "未解锁" : `Lv.${state.dimAutoRebirthLevel}`);
-          const dp1Mult = getConstellationRateMult("outer-7") * getCollapseAutoSpeedMult();
+          const dp1Mult = getConstellationRateMult("outer-7") * getAutoClickSpeedMult(true);
           setText(
             dom.dp1Meta,
             `当前速度：${state.dimAutoRebirthLevel * dp1Mult} 次/秒 → ${(state.dimAutoRebirthLevel + 1) * dp1Mult} 次/秒`
           );
           setText(dom.dp1Cost, MathEngine.format(dp1Cost, 0));
-          setWidth(dom.dp1Progress, `${(MathEngine.progressRatio(state.dimPoints, dp1Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.dp1Progress, `${(MathEngine.progressRatio(state.dimPoints, dp1Cost) * 100).toFixed(1)}%`);
 
           // 维度点升级 DP2：自动一键购买重生升级（100W 维度点一次性解锁，解锁后可直接点击开关）
           if (state.dimAutoRebirthBuyUnlocked) {
@@ -11177,7 +11299,7 @@
             setText(dom.dp2Meta, "包含：重生基础、点数翻倍、自动点击、独立倍率、自动购买、自动转化");
             setText(dom.dp2CostLabel, "DIM COST");
             setText(dom.dp2Cost, MathEngine.format(dp2Cost, 0));
-            setWidth(dom.dp2Progress, `${(MathEngine.progressRatio(state.dimPoints, dp2Cost) * 100).toFixed(1)}%`);
+            setProgressFill(dom.dp2Progress, `${(MathEngine.progressRatio(state.dimPoints, dp2Cost) * 100).toFixed(1)}%`);
           }
 
           // 维度点升级 DP3：自动合成图元（5M 维度点一次性解锁，可随时开关）
@@ -11208,7 +11330,7 @@
             setText(dom.dpMergeMeta, "拖拽图元时自动暂避，腾出空位立即衔接充能生成");
             setText(dom.dpMergeCostLabel, "DIM COST");
             setText(dom.dpMergeCost, MathEngine.format(dpMergeCost, 0));
-            setWidth(dom.dpMergeProgress, `${(MathEngine.progressRatio(state.dimPoints, dpMergeCost) * 100).toFixed(1)}%`);
+            setProgressFill(dom.dpMergeProgress, `${(MathEngine.progressRatio(state.dimPoints, dpMergeCost) * 100).toFixed(1)}%`);
           }
 
           // 维度点升级 DP4：每次获得的图元阶数 +1（1000W 维度点起步，价格 ×100）
@@ -11222,7 +11344,7 @@
             `当前生成：${spawnInfo.name} (Lv.${spawnTier}) → ${nextSpawnInfo.name} (Lv.${spawnTier + 1})`
           );
           setText(dom.dp3Cost, MathEngine.format(dp3Cost, 0));
-          setWidth(dom.dp3Progress, `${(MathEngine.progressRatio(state.dimPoints, dp3Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.dp3Progress, `${(MathEngine.progressRatio(state.dimPoints, dp3Cost) * 100).toFixed(1)}%`);
 
           const dp5Cost = MathEngine.getDimProgressCost(state.dimProgressLevel);
           const canBuyDp5 = MathEngine.canAfford(state.dimPoints, dp5Cost);
@@ -11232,7 +11354,7 @@
           setText(dom.dp5Lv, `Lv.${state.dimProgressLevel}`);
           setText(dom.dp5Meta, `当前速度：${MathEngine.format(currentProgressRate, 0)}/秒 → ${MathEngine.format(getDimProgressRate(state.dimProgressLevel + 1), 0)}/秒`);
           setText(dom.dp5Cost, MathEngine.format(dp5Cost, 0));
-          setWidth(dom.dp5Progress, `${(MathEngine.progressRatio(state.dimPoints, dp5Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.dp5Progress, `${(MathEngine.progressRatio(state.dimPoints, dp5Cost) * 100).toFixed(1)}%`);
 
           const dp6Cost = MathEngine.getDimPointGainCost(state.dimPointGainLevel);
           const canBuyDp6 = MathEngine.canAfford(state.dimPoints, dp6Cost);
@@ -11241,7 +11363,7 @@
           setText(dom.dp6Lv, `Lv.${state.dimPointGainLevel}`);
           setText(dom.dp6Meta, `当前点数收益：×${MathEngine.formatBig(Decimal.pow(10, state.dimPointGainLevel), 0)} → ×${MathEngine.formatBig(Decimal.pow(10, state.dimPointGainLevel + 1), 0)}`);
           setText(dom.dp6Cost, MathEngine.formatBig(dp6Cost, 0));
-          setWidth(dom.dp6Progress, `${(MathEngine.progressRatio(state.dimPoints, dp6Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.dp6Progress, `${(MathEngine.progressRatio(state.dimPoints, dp6Cost) * 100).toFixed(1)}%`);
 
           const dp7Level = state.dimAutoCollapseLevel;
           const dp7Cost = MathEngine.getDimAutoCollapseCost(dp7Level);
@@ -11249,10 +11371,11 @@
           setDisabled(dom.cardDp7, !canBuyDp7);
           setClass(dom.cardDp7, "is-affordable", canBuyDp7);
           setText(dom.dp7Lv, `Lv.${dp7Level}`);
-          const dp7Rate = `${MathEngine.format(dp7Level, 0)} → ${MathEngine.format(dp7Level + 1, 0)} 次/秒`;
+          const dp7Mult = getAutoClickSpeedMult();
+          const dp7Rate = `${MathEngine.format(dp7Level * dp7Mult, 0)} → ${MathEngine.format((dp7Level + 1) * dp7Mult, 0)} 次/秒`;
           setText(dom.dp7Meta, `${state.collapseUnlocked ? "点击速度" : "坍缩解锁后生效"}：${dp7Rate}`);
           setText(dom.dp7Cost, MathEngine.formatBig(dp7Cost, 0));
-          setWidth(dom.dp7Progress, `${(MathEngine.progressRatio(state.dimPoints, dp7Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.dp7Progress, `${(MathEngine.progressRatio(state.dimPoints, dp7Cost) * 100).toFixed(1)}%`);
 
           renderDimGrid();
           renderDimCodex();
@@ -11266,7 +11389,6 @@
       function renderDimCellContent(tier, shared = false) {
         if (!tier || tier <= 0) return "";
         const info = DimArt.getInfo(tier);
-        const rate = MathEngine.getDimTierProduction(tier);
         return `
           <div class="dim-cell-top">
             <span class="dim-cell-name">${info.name}</span>
@@ -11275,14 +11397,31 @@
           <div class="dim-cell-icon-wrap">
             ${shared ? '<svg class="dim-tile-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><use></use></svg>' : DimArt.getSVG(tier)}
           </div>
-          <div class="dim-cell-rate">+${MathEngine.format(rate, 0)}/s</div>
+          <div class="dim-cell-rate">${formatDimTierRate(tier)}</div>
         `;
       }
 
       const dimTileArt = new Map();
+      const dimTierRateLabels = new Map();
+      let dimTierRateNotation;
+
+      function formatDimTierRate(tier) {
+        if (dimTierRateNotation !== state.numberFormat) {
+          dimTierRateNotation = state.numberFormat;
+          dimTierRateLabels.clear();
+        }
+        let label = dimTierRateLabels.get(tier);
+        if (label === undefined) {
+          label = `+${MathEngine.format(MathEngine.getDimTierProduction(tier), 0)}/s`;
+          dimTierRateLabels.set(tier, label);
+        }
+        return label;
+      }
+
       function getDimTileArtId(tier) {
-        if (!dimTileArt.has(tier)) dimTileArt.set(tier, registerOutline(`dim-tile-outline-${tier}`, DimArt.buildBody(tier)));
-        return dimTileArt.get(tier);
+        const artTier = DimArt.getArtTier(tier);
+        if (!dimTileArt.has(artTier)) dimTileArt.set(artTier, registerOutline(`dim-tile-outline-${artTier}`, DimArt.buildBody(artTier)));
+        return dimTileArt.get(artTier);
       }
 
       function renderDimGrid() {
@@ -11310,19 +11449,23 @@
         const notation = state.numberFormat;
         const dragFrom = dimDrag.active && dimDrag.moved ? dimDrag.fromIndex : -1;
         const dragOver = dragFrom >= 0 ? dimDrag.overIndex : -1;
-        const visualKey = `${notation}:${dimSelectedIndex}:${dragFrom}:${dragOver}`;
-        if (!dimGridDirty && dom.dimGrid._visualKey === visualKey &&
+        const selTier = dimSelectedIndex >= 0 ? state.dimGrid[dimSelectedIndex] : 0;
+        const dragSourceTier = dragFrom >= 0 ? (state.dimGrid[dragFrom] || 0) : 0;
+        const visualKey = `${dimSelectedIndex}:${selTier}:${dragFrom}:${dragOver}:${dragSourceTier}`;
+        const interactionChanged = dom.dimGrid._visualKey !== visualKey;
+        const notationChanged = dom.dimGrid._notation !== notation;
+        if (!dimGridDirty && !interactionChanged && !notationChanged &&
           dimLastSpawnIndex < 0 && dimLastMergeIndex < 0 && dom.dimGrid._tiles === state.dimGrid) return;
         dom.dimGrid._visualKey = visualKey;
+        dom.dimGrid._notation = notation;
         dom.dimGrid._tiles = state.dimGrid;
-        const selTier = dimSelectedIndex >= 0 ? state.dimGrid[dimSelectedIndex] : 0;
-        const dragSourceTier = dimDrag.active ? (state.dimGrid[dimDrag.fromIndex] || 0) : 0;
 
         for (let i = 0; i < totalCells; i++) {
           const cell = dom.dimGrid.children[i];
           const tier = state.dimGrid[i] || 0;
 
           const tierChanged = cell._currentTier !== tier;
+          if (!tierChanged && !interactionChanged && !notationChanged && i !== dimLastSpawnIndex && i !== dimLastMergeIndex) continue;
           if (tierChanged) {
             if (cell._effect && i !== dimLastSpawnIndex && i !== dimLastMergeIndex) {
               delete cell.dataset.tileEffect;
@@ -11343,7 +11486,7 @@
             }
           }
           if (tier > 0 && (tierChanged || cell._notation !== notation)) {
-            setText(cell._rateLabel, `+${MathEngine.format(MathEngine.getDimTierProduction(tier), 0)}/s`);
+            setText(cell._rateLabel, formatDimTierRate(tier));
           }
           cell._notation = notation;
 
@@ -11353,10 +11496,10 @@
           const isMatch = dimSelectedIndex >= 0 && i !== dimSelectedIndex && tier === selTier && selTier > 0;
           setClass(cell, "is-match-target", isMatch);
 
-          const isDragSource = dimDrag.active && dimDrag.moved && i === dimDrag.fromIndex;
+          const isDragSource = i === dragFrom;
           setClass(cell, "is-dragging-source", isDragSource);
 
-          const isDropTarget = dimDrag.active && dimDrag.moved && i === dimDrag.overIndex && i !== dimDrag.fromIndex;
+          const isDropTarget = i === dragOver && i !== dragFrom;
           setClass(cell, "is-drop-hover", isDropTarget && (tier === 0 || tier !== dragSourceTier));
           setClass(cell, "is-drop-merge", isDropTarget && tier > 0 && tier === dragSourceTier);
 
@@ -11411,19 +11554,18 @@
         while (grid.children.length > maxTier) grid.lastElementChild.remove();
         if (notationChanged) {
           for (let i = 0; i < grid.children.length; i++) {
-            setText(grid.children[i].lastElementChild, `+${MathEngine.format(MathEngine.getDimTierProduction(i + 1), 0)}/s`);
+            setText(grid.children[i].lastElementChild, formatDimTierRate(i + 1));
           }
         }
 
         let html = "";
         for (let t = grid.children.length + 1; t <= maxTier; t++) {
           const info = DimArt.getInfo(t);
-          const rate = MathEngine.getDimTierProduction(t);
           html += `
             <div class="dim-codex-item">
-              ${DimArt.getSVG(t)}
+              <svg class="dim-tile-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><use href="${getDimTileArtId(t)}"></use></svg>
               <span class="dim-codex-name">${info.name} <span style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);font-weight:600;">Lv.${t}</span></span>
-              <span class="dim-codex-rate">+${MathEngine.format(rate, 0)}/s</span>
+              <span class="dim-codex-rate">${formatDimTierRate(t)}</span>
             </div>
           `;
         }
@@ -11488,11 +11630,17 @@
       function performAutoClickBatch(count) {
         if (!Number.isFinite(count) || count <= 0) return;
         addTotalClicks(count);
-        let totalBatchGain = Decimal.dZero;
+        const isNormalVisible = (!state.rebirthUnlocked && !state.collapseUnlocked) || state.activeTab === "normal";
+        let totalBatchGain = Decimal.dZero; // Only used by the visible floating text.
         let anyCrit = false;
         let leveledUp = false;
-        let lastClickGain = Decimal.dZero;
-        let lastClickCrit = false;
+        const breakCap = state.collapseBreakCapUnlocked;
+        const levelUnlocked = state.levelUnlocked;
+        let points = state.points;
+        let earned = state.totalPointsEarned;
+        let levelPoints = state.levelPoints;
+        const sharedTotal = levelUnlocked && (earned === levelPoints || earned.eq(levelPoints));
+        let level = state.level;
 
         const base = Decimal.fromValue(1 + state.upg1Level);
         const multAdd = Decimal.fromValue(1).add(Decimal.fromValue(0.5).mul(state.upg2Level));
@@ -11504,31 +11652,52 @@
         const critMultiplier = getEffectiveCritMultiplier();
         const nonLevelFactor = [base, multAdd, multExp, rebirthPointMult, dimBonus, pointRebirthBonus, getStarBonus("points"), Decimal.pow(100, state.geometryPointMultLevel || 0), Decimal.pow(10, state.dimPointGainLevel || 0), Decimal.pow(10, getStarConstellationLevel("outer-1")), getStarDustMilestoneMultiplier("points"), getCollapseBaseCurrencyMult(), getMasteryBonus("points")]
           .reduce((product, value) => product.mul(value), Decimal.dOne);
-        let baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(state.level, state.levelUnlocked));
+        let baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(level, levelUnlocked));
         let critGain;
+        let stablePointGains = 0;
         for (let i = 0; i < count; i++) {
           const isCrit =
             critChance > 0 &&
             (critChance >= 1 - EPS || Math.random() < critChance);
           const gain = isCrit ? (critGain ??= baseGain.mul(critMultiplier)) : baseGain;
 
-          totalBatchGain = totalBatchGain.add(gain);
-          lastClickGain = gain;
-          lastClickCrit = isCrit;
-          if (isCrit) anyCrit = true;
-
-          state.points = MathEngine.addCurrency(state.points, gain);
-          state.totalPointsEarned = MathEngine.toSafeBig(state.totalPointsEarned).add(gain);
-          if (state.levelUnlocked) {
-            const previousLevel = state.level;
-            state.levelPoints = MathEngine.toSafeBig(state.levelPoints).add(gain);
-            state.level = getComputedClickLevel(state.levelPoints);
-            if (!state.level.eq(previousLevel)) {
-              if (state.level.gt(previousLevel)) leveledUp = true;
-              baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(state.level, true));
-              critGain = undefined;
-            }
+          if (isNormalVisible) {
+            totalBatchGain = count > 1 ? totalBatchGain.add(gain) : gain;
+            anyCrit ||= isCrit;
           }
+
+          if (breakCap) {
+            const gainBit = isCrit ? 2 : 1;
+            if (!(stablePointGains & gainBit)) {
+              const nextPoints = MathEngine.addCurrency(points, gain, true);
+              // Reuse only an observed Decimal fixed point for this exact balance and gain.
+              if (nextPoints.eq(points)) stablePointGains |= gainBit;
+              else {
+                points = nextPoints;
+                stablePointGains = 0;
+              }
+            }
+          } else if (points !== MathEngine.MAX_CURRENCY_DECIMAL) {
+            points = MathEngine.addCurrency(points, gain, false);
+          }
+          earned = MathEngine.toSafeBig(earned).add(gain);
+          if (levelUnlocked) {
+            levelPoints = sharedTotal ? earned : MathEngine.toSafeBig(levelPoints).add(gain);
+            const nextLevel = getComputedClickLevel(levelPoints);
+            if (nextLevel !== level && !nextLevel.eq(level)) {
+              if (nextLevel.gt(level)) leveledUp = true;
+              baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(nextLevel, true));
+              critGain = undefined;
+              stablePointGains = 0;
+            }
+            level = nextLevel;
+          }
+        }
+        state.points = points;
+        state.totalPointsEarned = earned;
+        if (levelUnlocked) {
+          state.levelPoints = levelPoints;
+          state.level = level;
         }
 
         if (state.points.gt(state.maxPoints)) {
@@ -11539,7 +11708,6 @@
         scheduleRender();
         scheduleSave(1500);
 
-        const isNormalVisible = (!state.rebirthUnlocked && !state.collapseUnlocked) || state.activeTab === "normal";
         if (isNormalVisible) {
           const now = performance.now();
           if (now - lastAutoFxTime >= 160) {
@@ -11549,8 +11717,8 @@
               FXEngine.spawnAutoClickTick(
                 center.x,
                 center.y,
-                MathEngine.format(count > 1 ? totalBatchGain : lastClickGain, 2),
-                anyCrit || lastClickCrit
+                MathEngine.format(totalBatchGain, 2),
+                anyCrit
               );
             }
           }
@@ -11720,7 +11888,7 @@
         setText(card.status, !connected ? "需要先点亮相邻星点" : maxed ? "升级已生效" : exceedsCap ? "超出星屑容量" : canBuy ? "可购买" : "星屑不足");
         setText(card["cost-label"], maxed ? "STATUS" : "DUST COST");
         setText(card.cost, maxed ? (upgrade.maxLevel === 1 ? "ACTIVE" : "MAX") : MathEngine.format(cost, 2));
-        setWidth(card.progress, `${maxed ? 100 : connected ? (MathEngine.progressRatio(state.starDust, cost) * 100).toFixed(1) : 0}%`);
+        setProgressFill(card.progress, `${maxed ? 100 : connected ? (MathEngine.progressRatio(state.starDust, cost) * 100).toFixed(1) : 0}%`);
         setClass(card.button, "is-affordable", canBuy);
         setClass(card.button, "is-purchased", maxed);
         setDisabled(card.button, !canBuy);
@@ -11770,7 +11938,7 @@
         }
         setText(dom.starDustDisplay, MathEngine.format(state.starDust, 4));
         const automationUnlocked = (state.starDustMilestones || []).includes(2);
-        const autoSpeedMult = getCollapseAutoSpeedMult();
+        const autoSpeedMult = getAutoClickSpeedMult(true);
         const exchangeRate = getStarConstellationLevel("inner-0") * getConstellationRateMult("inner-3") * autoSpeedMult;
         const geometryRate = getStarConstellationLevel("inner-5") * autoSpeedMult;
         const exchangeUnlocked = exchangeRate > 0;
@@ -11804,7 +11972,7 @@
         setText(dom.starAutoDrawLevel, `Lv.${state.starAutoDrawLevel || 0}`);
         setText(dom.starAutoDrawMeta, `当前速度：${autoRate} 次/秒`);
         setText(dom.starAutoDrawCost, MathEngine.format(autoCost, 0));
-        setWidth(dom.starAutoDrawProgress, `${(MathEngine.progressRatio(state.starDust, autoCost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.starAutoDrawProgress, `${(MathEngine.progressRatio(state.starDust, autoCost) * 100).toFixed(1)}%`);
         setClass(dom.starAutoDrawUpgrade, "is-affordable", canBuyAutoDraw);
         setDisabled(dom.starAutoDrawUpgrade, !canBuyAutoDraw);
 
@@ -11813,7 +11981,7 @@
         setText(dom.starDustGainLevel, `Lv.${state.starDustGainLevel || 0}`);
         setText(dom.starDustGainMeta, `当前星屑获取倍率：×${MathEngine.formatMult(Decimal.pow(2, state.starDustGainLevel || 0), 2)}`);
         setText(dom.starDustGainCost, MathEngine.format(dustGainCost, 0));
-        setWidth(dom.starDustGainProgress, `${(MathEngine.progressRatio(state.geometryPoints, dustGainCost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.starDustGainProgress, `${(MathEngine.progressRatio(state.geometryPoints, dustGainCost) * 100).toFixed(1)}%`);
         setClass(dom.starDustGainUpgrade, "is-affordable", canBuyDustGain);
         setDisabled(dom.starDustGainUpgrade, !canBuyDustGain);
         const { cost, reward } = getStarExchange();
@@ -11837,9 +12005,15 @@
         setDisabled(dom.starSlotUpgradeBtn, !canBuySlot);
 
         setText(dom.starSlotsCount, `${state.starEquippedIds.length} / ${capacity} 已装备`);
-        const { byId } = getStarMarkIndex();
-        const equipped = state.starEquippedIds.map(id => byId.get(id));
+        const index = getStarMarkIndex();
+        const ids = state.starEquippedIds;
         const slotsKey = `${capacity}:${state.numberFormat}:${getStarConstellationLevel("inner-6")}`;
+        const slotList = dom.starSlotList;
+        if (slotList._index === index && slotList._revision === index.revision && slotList._ids === ids && slotList._key === slotsKey) return;
+        slotList._index = index;
+        slotList._revision = index.revision;
+        slotList._ids = ids;
+        const equipped = ids.map(id => index.byId.get(id));
         if (dom.starSlotList._key === slotsKey && equipped.length === dom.starSlotList._marks.length &&
           equipped.every((mark, i) => mark === dom.starSlotList._marks[i])) return;
         dom.starSlotList._key = slotsKey;
@@ -11889,6 +12063,11 @@
         }
         const equipped = state.starEquippedIds;
         const attrsKey = `${getStarConstellationLevel("inner-6")}:${state.numberFormat}`;
+        const index = getStarMarkIndex();
+        const layout = rows._layout;
+        if (layout?.index === index && layout.revision === index.revision && layout.first === first && layout.last === last &&
+          layout.equipped === equipped && layout.capacity === capacity && layout.attrsKey === attrsKey) return;
+        rows._layout = { index, revision: index.revision, first, last, equipped, capacity, attrsKey };
         let current = rows.firstElementChild;
         for (let i = first; i < last; i++) {
           const mark = state.starMarks[i];
@@ -12060,12 +12239,15 @@
         };
         const discarded = keepBestStarMark(state.starMarks, mark);
         if (discarded !== mark) {
-          const { byId } = getStarMarkIndex();
+          const index = getStarMarkIndex();
+          const { byId } = index;
+          index.revision++;
           byId.set(mark.id, mark);
           if (discarded) {
             byId.delete(discarded.id);
-            const equippedIndex = state.starEquippedIds.indexOf(discarded.id);
-            if (equippedIndex >= 0) state.starEquippedIds.splice(equippedIndex, 1);
+            if (state.starEquippedIds.includes(discarded.id)) {
+              state.starEquippedIds = state.starEquippedIds.filter(id => id !== discarded.id);
+            }
           }
         }
         return report ? { rarity, strengthHundredths, discarded: discarded === mark } : undefined;
@@ -12076,32 +12258,34 @@
         if (pool === "transcendent" && !getStarConstellationLevel("outer-2")) return 0;
         const [cost, min, max] = starPools[pool];
         let count = 0;
-        let result;
         const balance = state.starDust;
+        const fullPrice = requested * cost.mag;
         // Integer balances below MAX_SAFE_INTEGER can be debited once without rounding drift.
         if (balance.layer === 0 && Number.isSafeInteger(balance.mag) && balance.sign >= 0) {
           count = Math.min(requested, Math.floor(balance.mag / cost.mag));
-          if (count > 0) {
-            state.starDust = Decimal.fromValue(balance.mag - count * cost.mag);
-            for (let i = 0; i < count; i++) result = rollStarMark(min, max, !silent);
-          }
+          if (count > 0) state.starDust = Decimal.fromValue(balance.mag - count * cost.mag);
+        } else if (balance.layer === 0 && balance.sign > 0 && Number.isSafeInteger(fullPrice) && fullPrice <= balance.mag) {
+          // Integer debits of a nonnegative layer-zero fraction are exact while the full batch is affordable.
+          const remaining = balance.mag - fullPrice;
+          state.starDust = remaining < EPS ? Decimal.dZero : Decimal.fromValue(remaining);
+          count = requested;
         } else {
-          // Keep the original subtraction and affordability semantics for huge or fractional balances.
-          while (count < requested && MathEngine.canAfford(state.starDust, cost)) {
-            const before = state.starDust;
-            state.starDust = MathEngine.subCurrency(before, cost);
-            result = rollStarMark(min, max, !silent);
+          // Preserve per-draw rounding and affordability at Decimal and near-zero boundaries.
+          let remaining = balance;
+          while (count < requested && MathEngine.canAfford(remaining, cost)) {
+            const before = remaining;
+            remaining = MathEngine.subCurrency(before, cost);
             count++;
-            // Once the subtraction rounds back to the same balance, repeating it cannot change the result.
-            if (state.starDust.eq(before)) {
-              while (count < requested) {
-                result = rollStarMark(min, max, !silent);
-                count++;
-              }
+            if (remaining.eq(before)) {
+              count = requested;
+              break;
             }
           }
+          state.starDust = remaining;
         }
         if (!count) return 0;
+        let result;
+        for (let i = 0; i < count; i++) result = rollStarMark(min, max, !silent);
         addTotalClicks(count);
         if (state.starDustMilestones.includes(2)) autoEquipBestStars();
         if (!silent) {
@@ -12135,18 +12319,20 @@
         const { byId } = getStarMarkIndex();
         if (!byId.has(id)) return;
         const index = state.starEquippedIds.indexOf(id);
+        const equipped = state.starEquippedIds.slice();
         if (index >= 0) {
           if (!forceUnequip) return;
-          state.starEquippedIds.splice(index, 1);
+          equipped.splice(index, 1);
         } else {
-          if (forceUnequip || state.starEquippedIds.length >= getStarSlotCapacity()) return;
-          state.starEquippedIds.push(id);
+          if (forceUnequip || equipped.length >= getStarSlotCapacity()) return;
+          equipped.push(id);
         }
-        state.starEquippedIds.sort((a, b) => {
+        equipped.sort((a, b) => {
           const strengthA = byId.get(a)?.strengthHundredths || 0;
           const strengthB = byId.get(b)?.strengthHundredths || 0;
           return strengthB - strengthA || a - b;
         });
+        state.starEquippedIds = equipped;
         SoundEngine.playUpgrade(forceUnequip ? 1 : 2);
         renderUI();
         saveGame();
@@ -12332,6 +12518,34 @@
         showToast("已解锁 · 前 5 个页面升级不再消耗货币");
       }
 
+      // These two point upgrades have strictly increasing prices (×100 / ×50).
+      function buyLayerPointLevels(key, getCost) {
+        const limit = 60;
+        const level = state[key];
+        const first = getCost.call(MathEngine, level);
+        if (!MathEngine.canAfford(state.points, first)) return false;
+        state.points = MathEngine.spendUpgradeCurrency(state.points, first);
+        if (state.collapseFreePre5UpgradesUnlocked && Number.isSafeInteger(level + limit) && level >= 0) {
+          let min = 1;
+          let max = limit + 1;
+          while (min + 1 < max) {
+            const count = (min + max) >>> 1;
+            if (MathEngine.canAfford(state.points, getCost.call(MathEngine, level + count - 1))) min = count;
+            else max = count;
+          }
+          state[key] = level + min;
+        } else {
+          state[key] += 1;
+          for (let i = 1; i < limit; i++) {
+            const cost = getCost.call(MathEngine, state[key]);
+            if (!MathEngine.canAfford(state.points, cost)) break;
+            state.points = MathEngine.spendUpgradeCurrency(state.points, cost);
+            state[key] += 1;
+          }
+        }
+        return true;
+      }
+
       /** 自动购买维度构筑、形谱与星宿（含星痕）的全部可负担升级 */
       function runCollapseAutoBuyLayers() {
         if (!state.collapseUnlocked || !state.collapseAutoBuyLayersUnlocked || !state.collapseAutoBuyLayersEnabled) {
@@ -12353,41 +12567,35 @@
             boughtAny = true;
           }
 
-          for (let i = 0; i < 60; i++) {
-            const mCost = MathEngine.getDimPointMultCost(state.dimPointMultLevel);
-            if (!MathEngine.canAfford(state.points, mCost)) break;
-            state.points = MathEngine.spendUpgradeCurrency(state.points, mCost);
-            state.dimPointMultLevel += 1;
-            boughtAny = true;
-          }
+          if (buyLayerPointLevels("dimPointMultLevel", MathEngine.getDimPointMultCost)) boughtAny = true;
 
           for (let safety = 0; safety < 80; safety++) {
             let best = null;
             let bestCost = Decimal.dInf;
 
             const c1 = MathEngine.getDimAutoRebirthCost(state.dimAutoRebirthLevel);
-            if (MathEngine.canAfford(state.dimPoints, c1) && c1.lt(bestCost)) { best = "dp1"; bestCost = c1; }
+            if (c1.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c1)) { best = "dp1"; bestCost = c1; }
 
             if (!state.dimAutoRebirthBuyUnlocked) {
               const c2 = MathEngine.getDimAutoRebirthBuyCost();
-              if (MathEngine.canAfford(state.dimPoints, c2) && c2.lt(bestCost)) { best = "dp2"; bestCost = c2; }
+              if (c2.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c2)) { best = "dp2"; bestCost = c2; }
             }
             if (!state.dimAutoMergeUnlocked) {
               const c3 = MathEngine.getDimAutoMergeCost();
-              if (MathEngine.canAfford(state.dimPoints, c3) && c3.lt(bestCost)) { best = "dp3"; bestCost = c3; }
+              if (c3.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c3)) { best = "dp3"; bestCost = c3; }
             }
 
             const c4 = MathEngine.getDimSpawnTierCost(state.dimSpawnTierLevel);
-            if (MathEngine.canAfford(state.dimPoints, c4) && c4.lt(bestCost)) { best = "dp4"; bestCost = c4; }
+            if (c4.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c4)) { best = "dp4"; bestCost = c4; }
 
             const c5 = MathEngine.getDimProgressCost(state.dimProgressLevel);
-            if (MathEngine.canAfford(state.dimPoints, c5) && c5.lt(bestCost)) { best = "dp5"; bestCost = c5; }
+            if (c5.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c5)) { best = "dp5"; bestCost = c5; }
 
             const c6 = MathEngine.getDimPointGainCost(state.dimPointGainLevel);
-            if (MathEngine.canAfford(state.dimPoints, c6) && c6.lt(bestCost)) { best = "dp6"; bestCost = c6; }
+            if (c6.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c6)) { best = "dp6"; bestCost = c6; }
 
             const c7 = MathEngine.getDimAutoCollapseCost(state.dimAutoCollapseLevel);
-            if (MathEngine.canAfford(state.dimPoints, c7) && c7.lt(bestCost)) { best = "dp7"; bestCost = c7; }
+            if (c7.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c7)) { best = "dp7"; bestCost = c7; }
 
             if (!best) break;
             state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, bestCost);
@@ -12417,13 +12625,7 @@
 
         // 2. 形谱升级（点数升级 + 形元升级 + 星宿系统解锁 + S5 星屑获取倍率）
         if (state.geometryUnlocked) {
-          for (let i = 0; i < 60; i++) {
-            const sgCost = MathEngine.getGeometryShapeGainCost(state.geometryShapeGainLevel);
-            if (!MathEngine.canAfford(state.points, sgCost)) break;
-            state.points = MathEngine.spendUpgradeCurrency(state.points, sgCost);
-            state.geometryShapeGainLevel += 1;
-            boughtAny = true;
-          }
+          if (buyLayerPointLevels("geometryShapeGainLevel", MathEngine.getGeometryShapeGainCost)) boughtAny = true;
 
           if (state.starSystemUnlocked && !state.starConstellationUnlocked && MathEngine.canAfford(state.geometryPoints, MathEngine.STAR_CONSTELLATION_UNLOCK_COST)) {
             state.geometryPoints = MathEngine.spendUpgradeCurrency(state.geometryPoints, MathEngine.STAR_CONSTELLATION_UNLOCK_COST);
@@ -12439,7 +12641,7 @@
               const lv = state[upgrade.key] || 0;
               if (upgrade.key === "geometryMultiLevel" && lv >= MathEngine.GEOMETRY_MAX_MULTI_LEVEL) continue;
               const cost = upgrade.getCost ? upgrade.getCost(lv) : MathEngine.exponentialCost(upgrade.base, upgrade.growth, lv);
-              if (MathEngine.canAfford(state.geometryPoints, cost) && cost.lt(bestCost)) {
+              if (cost.lt(bestCost) && MathEngine.canAfford(state.geometryPoints, cost)) {
                 bestKey = upgrade.key;
                 bestCost = cost;
               }
@@ -12447,7 +12649,7 @@
 
             if (state.starSystemUnlocked) {
               const s5Cost = getStarDustGainUpgradeCost(state.starDustGainLevel);
-              if (MathEngine.canAfford(state.geometryPoints, s5Cost) && s5Cost.lt(bestCost)) {
+              if (s5Cost.lt(bestCost) && MathEngine.canAfford(state.geometryPoints, s5Cost)) {
                 bestKey = "starDustGainLevel";
                 bestCost = s5Cost;
               }
@@ -12468,36 +12670,39 @@
             boughtAny = true;
           }
 
+          const buyConstellation = state.starConstellationUnlocked && state.starConstellationCenterPurchased;
+          const buyDrawSpeed = state.starDustMilestones.includes(2);
+          let reachable;
           for (let safety = 0; safety < 80; safety++) {
             let bestAction = null;
             let bestCost = Decimal.dInf;
 
             // 星痕装备槽扩展
             const slotCost = MathEngine.STAR_SLOT_COSTS[state.starSlotCount - 1];
-            if (getStarSlotCapacity() === state.starSlotCount && slotCost instanceof Decimal && MathEngine.canAfford(state.starDust, slotCost) && slotCost.lt(bestCost)) {
-              bestAction = { type: "slot" };
+            if (getStarSlotCapacity() === state.starSlotCount && slotCost instanceof Decimal && slotCost.lt(bestCost) && MathEngine.canAfford(state.starDust, slotCost)) {
+              bestAction = "slot";
               bestCost = slotCost;
             }
 
             // S4 星痕自动抽取速度
-            if ((state.starDustMilestones || []).includes(2)) {
+            if (buyDrawSpeed) {
               const s4Cost = getStarAutoDrawCost(state.starAutoDrawLevel);
-              if (MathEngine.canAfford(state.starDust, s4Cost) && s4Cost.lt(bestCost)) {
-                bestAction = { type: "s4" };
+              if (s4Cost.lt(bestCost) && MathEngine.canAfford(state.starDust, s4Cost)) {
+                bestAction = "s4";
                 bestCost = s4Cost;
               }
             }
 
             // 星宿全部 20 个星图节点
-            if (state.starConstellationUnlocked && state.starConstellationCenterPurchased) {
-              const { reachable } = getReachableConstellationNodes();
+            if (buyConstellation) {
+              reachable ??= getReachableConstellationNodes().reachable;
               for (const upgrade of STAR_CONSTELLATION_UPGRADES) {
                 const lv = getStarConstellationLevel(upgrade.id);
                 if (lv >= (upgrade.maxLevel ?? Infinity)) continue;
                 if (lv === 0 && !reachable.has(upgrade.id)) continue;
                 const cost = getStarConstellationCost(upgrade, lv);
-                if (MathEngine.canAfford(state.starDust, cost) && cost.lt(bestCost)) {
-                  bestAction = { type: "constellation", id: upgrade.id };
+                if (cost.lt(bestCost) && MathEngine.canAfford(state.starDust, cost)) {
+                  bestAction = upgrade.id;
                   bestCost = cost;
                 }
               }
@@ -12505,14 +12710,16 @@
 
             if (!bestAction) break;
             state.starDust = MathEngine.spendUpgradeCurrency(state.starDust, bestCost);
-            if (bestAction.type === "slot") {
+            if (bestAction === "slot") {
               state.starSlotCount += 1;
-              if ((state.starDustMilestones || []).includes(2)) autoEquipBestStars();
-            } else if (bestAction.type === "s4") {
+              if (buyDrawSpeed) autoEquipBestStars();
+            } else if (bestAction === "s4") {
               state.starAutoDrawLevel += 1;
-            } else if (bestAction.type === "constellation") {
-              state.starConstellationNodeLevels[bestAction.id] = getStarConstellationLevel(bestAction.id) + 1;
-              if ((bestAction.id === "inner-2" || bestAction.id === "outer-8") && (state.starDustMilestones || []).includes(2)) {
+            } else {
+              const level = getStarConstellationLevel(bestAction);
+              state.starConstellationNodeLevels[bestAction] = level + 1;
+              if (level === 0) reachable = undefined;
+              if ((bestAction === "inner-2" || bestAction === "outer-8") && buyDrawSpeed) {
                 autoEquipBestStars();
               }
             }
@@ -12672,22 +12879,25 @@
         const multiplier = getTimeMultiplier();
         const hasTime = balance.gt(0);
         const clickGain = getTimeClickGain();
-        const clickDuration = formatDuration(clickGain);
-        const clickLabel = `收集 ${clickDuration}`;
-        setText(dom.timeClickGain, `＋${clickDuration.length > 10 ? formatDuration(clickGain, true) : clickDuration}`);
-        if (dom.timeClick.getAttribute("aria-label") !== clickLabel) {
-          dom.timeClick.setAttribute("aria-label", clickLabel);
-          dom.timeClick.title = clickLabel;
+        if (!dom.timeClickGain._duration?.eq(clickGain)) {
+          dom.timeClickGain._duration = clickGain;
+          const clickDuration = formatDuration(clickGain);
+          const clickLabel = `收集 ${clickDuration}`;
+          setText(dom.timeClickGain, `＋${clickDuration.length > 10 ? formatDuration(clickGain, true) : clickDuration}`);
+          setAttribute(dom.timeClick, "aria-label", clickLabel);
+          setAttribute(dom.timeClick, "title", clickLabel);
         }
-        setText(dom.timeBalance, formatDuration(balance));
+        setDurationText(dom.timeBalance, balance);
         setText(dom.timeMultiplier, `×${MathEngine.formatMult(multiplier)}`);
-        setText(dom.timeRate, formatDuration(active >= 0 && hasTime ? multiplier : Decimal.dZero));
+        setDurationText(dom.timeRate, active >= 0 && hasTime ? multiplier : Decimal.dZero);
         setText(dom.timeStatus, active < 0 ? "待机" : `T${active + 1} ${hasTime ? "计时中" : "等待秒数"}`);
         const seconds = balance.lt(Number.MAX_SAFE_INTEGER) ? balance.toNumber() : 0;
-        for (const { node, period } of dom.timeHands) {
-          const angle = (seconds % period) * 360 / period;
-          const transform = `rotate(${angle} 100 100)`;
-          if (node.getAttribute("transform") !== transform) node.setAttribute("transform", transform);
+        if (dom.timeHands._seconds !== seconds) {
+          dom.timeHands._seconds = seconds;
+          for (const { node, period } of dom.timeHands) {
+            const angle = (seconds % period) * 360 / period;
+            setAttribute(node, "transform", `rotate(${angle} 100 100)`);
+          }
         }
 
         for (const [index, upgrade] of state.timeUpgrades.entries()) {
@@ -12705,10 +12915,14 @@
           const remaining = Decimal.max(0, cost.sub(upgrade.progress));
           const percent = (MathEngine.progressRatio(upgrade.progress, cost) * 100).toFixed(1);
           setClass(row, "is-running", selected);
-          setWidth(fill, `${percent}%`);
+          setProgressFill(fill, `${percent}%`);
           if (meter.getAttribute("aria-valuenow") !== percent) meter.setAttribute("aria-valuenow", percent);
           setText(level, `Lv.${upgrade.level}`);
-          setText(progress, `${formatDuration(upgrade.progress)} / ${formatDuration(cost)}`);
+          if (track.durationCost !== cost) {
+            track.durationCost = cost;
+            track.durationCostText = formatDuration(cost);
+          }
+          setText(progress, `${formatDuration(upgrade.progress)} / ${track.durationCostText}`);
           setText(eta, `实际还需 ${formatDuration(remaining.div(multiplier))}`);
           if (button.getAttribute("aria-pressed") !== String(selected)) button.setAttribute("aria-pressed", String(selected));
           const action = selected ? "暂停" : upgrade.progress.gt(0) ? "继续" : "启动";
@@ -12717,6 +12931,12 @@
             button.setAttribute("aria-label", `${action} T${index + 1} ${TIME_UPGRADES[index].title}`);
           }
         }
+      }
+
+      function setDurationText(el, seconds) {
+        if (el._duration?.eq(seconds)) return;
+        el._duration = seconds;
+        setText(el, formatDuration(seconds));
       }
 
       function renderCollapsePanel() {
@@ -12739,7 +12959,7 @@
         setText(dom.collapseFormulaLine, fParts.join(" "));
         setClass(dom.collapseCapBadge, "is-visible", state.collapseBreakCapUnlocked);
 
-        const autoRate = state.dimAutoCollapseLevel;
+        const autoRate = state.dimAutoCollapseLevel * getAutoClickSpeedMult();
         const autoEnabled = state.autoCollapseClickEnabled;
         setClass(dom.collapseAutoPillWrap, "is-visible", autoRate > 0);
         if (autoRate > 0) {
@@ -12759,7 +12979,7 @@
         setText(dom.c1Lv, `Lv.${state.collapseUpg1Level}`);
         setText(dom.c1Meta, `当前基础：${1 + state.collapseUpg1Level} → ${2 + state.collapseUpg1Level}`);
         setText(dom.c1Cost, MathEngine.format(c1Cost, 2));
-        setWidth(dom.c1Progress, `${(MathEngine.progressRatio(cp, c1Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c1Progress, `${(MathEngine.progressRatio(cp, c1Cost) * 100).toFixed(1)}%`);
 
         // C2: 每次点击坍缩点 ×2（100 起步，×20）
         const c2Cost = MathEngine.getCollapseUpg2Cost(state.collapseUpg2Level);
@@ -12769,7 +12989,7 @@
         setText(dom.c2Lv, `Lv.${state.collapseUpg2Level}`);
         setText(dom.c2Meta, `当前倍率：×${MathEngine.formatMult(Decimal.pow(2, state.collapseUpg2Level), 0)} → ×${MathEngine.formatMult(Decimal.pow(2, state.collapseUpg2Level + 1), 0)}`);
         setText(dom.c2Cost, MathEngine.format(c2Cost, 2));
-        setWidth(dom.c2Progress, `${(MathEngine.progressRatio(cp, c2Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c2Progress, `${(MathEngine.progressRatio(cp, c2Cost) * 100).toFixed(1)}%`);
 
         // C3: 前五层基础货币每级翻倍（200 起步，价格 ×10）
         const c3Cost = MathEngine.getCollapseUpg3Cost(state.collapseUpg3Level);
@@ -12779,7 +12999,7 @@
         setText(dom.c3Lv, `Lv.${state.collapseUpg3Level}`);
         setText(dom.c3Meta, `当前倍率：×${MathEngine.formatMult(Decimal.pow(2, state.collapseUpg3Level), 0)} → ×${MathEngine.formatMult(Decimal.pow(2, state.collapseUpg3Level + 1), 0)}`);
         setText(dom.c3Cost, MathEngine.format(c3Cost, 2));
-        setWidth(dom.c3Progress, `${(MathEngine.progressRatio(cp, c3Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c3Progress, `${(MathEngine.progressRatio(cp, c3Cost) * 100).toFixed(1)}%`);
 
         // C4: 全局自动点击速度 ×2（1000，一次性）
         const c4Cost = MathEngine.getCollapseAutoSpeedCost();
@@ -12791,7 +13011,7 @@
         setText(dom.c4Meta, state.collapseAutoSpeedUnlocked ? "当前速度倍率：×2（已生效）" : "当前速度倍率：×1 → ×2");
         setText(dom.c4CostLabel, state.collapseAutoSpeedUnlocked ? "STATUS" : "COLLAPSE PT");
         setText(dom.c4Cost, state.collapseAutoSpeedUnlocked ? "ACTIVE" : MathEngine.format(c4Cost, 0));
-        setWidth(dom.c4Progress, `${state.collapseAutoSpeedUnlocked ? 100 : (MathEngine.progressRatio(cp, c4Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c4Progress, `${state.collapseAutoSpeedUnlocked ? 100 : (MathEngine.progressRatio(cp, c4Cost) * 100).toFixed(1)}%`);
 
         // C5: 形元幸运 ×10（10000 起步，×100）
         const c5Cost = MathEngine.getCollapseUpg5Cost(state.collapseUpg5Level);
@@ -12801,7 +13021,7 @@
         setText(dom.c5Lv, `Lv.${state.collapseUpg5Level}`);
         setText(dom.c5Meta, `当前幸运倍率：×${MathEngine.formatMult(Decimal.pow(10, state.collapseUpg5Level), 0)} → ×${MathEngine.formatMult(Decimal.pow(10, state.collapseUpg5Level + 1), 0)}`);
         setText(dom.c5Cost, MathEngine.format(c5Cost, 2));
-        setWidth(dom.c5Progress, `${(MathEngine.progressRatio(cp, c5Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c5Progress, `${(MathEngine.progressRatio(cp, c5Cost) * 100).toFixed(1)}%`);
 
         // C6: 解锁坍缩发动机（1e6，一次性）
         const c6Cost = MathEngine.getCollapseEngineUnlockCost();
@@ -12811,7 +13031,7 @@
           setDisabled(dom.cardC6, !canC6);
           setClass(dom.cardC6, "is-affordable", canC6);
           setText(dom.c6Cost, MathEngine.format(c6Cost, 0));
-          setWidth(dom.c6Progress, `${(MathEngine.progressRatio(cp, c6Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.c6Progress, `${(MathEngine.progressRatio(cp, c6Cost) * 100).toFixed(1)}%`);
         }
 
         // C7: 自动购买维度 / 形谱 / 星宿（1e7，一次性，解锁后可点击开关）
@@ -12826,7 +13046,7 @@
           setText(dom.cAutoBuyMeta, state.collapseAutoBuyLayersEnabled ? "正在自动购买维度构筑、形谱与星宿升级（点击暂停）" : "自动购买已暂停（点击恢复）");
           setText(dom.cAutoBuyCostLabel, "STATUS");
           setText(dom.cAutoBuyCost, state.collapseAutoBuyLayersEnabled ? "ON" : "OFF");
-          setWidth(dom.cAutoBuyProgress, "100%");
+          setProgressFill(dom.cAutoBuyProgress, "100%");
         } else {
           const canCAuto = MathEngine.canAfford(cp, cAutoCost);
           setDisabled(dom.cardCAutoBuy, !canCAuto);
@@ -12838,7 +13058,7 @@
           setText(dom.cAutoBuyMeta, "解锁后点击卡片可随时暂停或恢复");
           setText(dom.cAutoBuyCostLabel, "COLLAPSE PT");
           setText(dom.cAutoBuyCost, MathEngine.format(cAutoCost, 0));
-          setWidth(dom.cAutoBuyProgress, `${(MathEngine.progressRatio(cp, cAutoCost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.cAutoBuyProgress, `${(MathEngine.progressRatio(cp, cAutoCost) * 100).toFixed(1)}%`);
         }
 
         // C8: 前五层升级不再消耗货币（1e8，一次性）
@@ -12851,7 +13071,7 @@
         setText(dom.cFreeMeta, state.collapseFreePre5UpgradesUnlocked ? "已生效 · 购买前 5 个页面的升级不再扣除任何货币" : "仍需达到对应价格门槛，但购买后不扣除任何货币");
         setText(dom.cFreeCostLabel, state.collapseFreePre5UpgradesUnlocked ? "STATUS" : "COLLAPSE PT");
         setText(dom.cFreeCost, state.collapseFreePre5UpgradesUnlocked ? "ACTIVE" : MathEngine.format(cFreeCost, 0));
-        setWidth(dom.cFreeProgress, `${state.collapseFreePre5UpgradesUnlocked ? 100 : (MathEngine.progressRatio(cp, cFreeCost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.cFreeProgress, `${state.collapseFreePre5UpgradesUnlocked ? 100 : (MathEngine.progressRatio(cp, cFreeCost) * 100).toFixed(1)}%`);
 
         const selfUnlocked = state.collapsePointSelfBonusUnlocked;
         const c9Cost = MathEngine.getCollapsePointSelfBonusCost();
@@ -12863,7 +13083,7 @@
         setText(dom.c9Meta, `当前收益倍率：×${MathEngine.formatMult(gain.selfMult, 2)}`);
         setText(dom.c9CostLabel, selfUnlocked ? "STATUS" : "COLLAPSE PT");
         setText(dom.c9Cost, selfUnlocked ? "ACTIVE" : MathEngine.format(c9Cost, 0));
-        setWidth(dom.c9Progress, selfUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, c9Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c9Progress, selfUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, c9Cost) * 100).toFixed(1)}%`);
 
         // C10: 全部发动机产率 ×2（1T 起步，×1000，解锁发动机后显示）
         setClass(dom.slotC7, "is-visible", state.collapseEngineUnlocked);
@@ -12875,7 +13095,7 @@
           setText(dom.c7Lv, `Lv.${state.collapseEngineBoostLevel}`);
           setText(dom.c7Meta, `当前产率倍率：×${MathEngine.formatMult(Decimal.pow(2, state.collapseEngineBoostLevel), 0)} → ×${MathEngine.formatMult(Decimal.pow(2, state.collapseEngineBoostLevel + 1), 0)}`);
           setText(dom.c7Cost, MathEngine.format(c7Cost, 2));
-          setWidth(dom.c7Progress, `${(MathEngine.progressRatio(cp, c7Cost) * 100).toFixed(1)}%`);
+          setProgressFill(dom.c7Progress, `${(MathEngine.progressRatio(cp, c7Cost) * 100).toFixed(1)}%`);
         }
 
         // C11: 打破 e308 上限（1e20，一次性）
@@ -12888,7 +13108,7 @@
         setText(dom.c8Meta, state.collapseBreakCapUnlocked ? "当前状态：已打破 e308 硬上限，转为软上限" : "当前状态：基础货币受限于 e308 硬上限");
         setText(dom.c8CostLabel, state.collapseBreakCapUnlocked ? "STATUS" : "COLLAPSE PT");
         setText(dom.c8Cost, state.collapseBreakCapUnlocked ? "BROKEN" : MathEngine.format(c8Cost, 2));
-        setWidth(dom.c8Progress, `${state.collapseBreakCapUnlocked ? 100 : (MathEngine.progressRatio(cp, c8Cost) * 100).toFixed(1)}%`);
+        setProgressFill(dom.c8Progress, `${state.collapseBreakCapUnlocked ? 100 : (MathEngine.progressRatio(cp, c8Cost) * 100).toFixed(1)}%`);
 
         const canUnlockTime = !state.timeUnlocked && MathEngine.canAfford(cp, TIME_UNLOCK_COST);
         setDisabled(dom.cardT0, !canUnlockTime);
@@ -12897,7 +13117,7 @@
         setText(dom.t0Level, state.timeUnlocked ? "已解锁" : "未解锁");
         setText(dom.t0CostLabel, state.timeUnlocked ? "STATUS" : "COLLAPSE PT");
         setText(dom.t0Cost, state.timeUnlocked ? "ACTIVE" : MathEngine.format(TIME_UNLOCK_COST, 0));
-        setWidth(dom.t0Progress, state.timeUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, TIME_UNLOCK_COST) * 100).toFixed(1)}%`);
+        setProgressFill(dom.t0Progress, state.timeUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, TIME_UNLOCK_COST) * 100).toFixed(1)}%`);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -12911,7 +13131,7 @@
         setText(
           dom.collapseEnergyMultSub,
           engineBoost.gt(1)
-            ? `全阶产率 ×${MathEngine.formatMult(engineBoost, 0)}`
+            ? `全阶产率 ×${MathEngine.formatMult(engineBoost, 2)}`
             : "坍缩能量倍率生效中"
         );
 
@@ -12935,13 +13155,13 @@
           dom.collapseEngineList.innerHTML = visibleTiers.map(({ tier, mode }) => {
             const tierCode = `T${String(tier).padStart(2, "0")}`;
             if (mode === "unlock") {
-              return `<div class="reactor-row reactor-row--unlock" data-engine-row="${tier}"><div class="reactor-tier-cell"><div class="reactor-tier-emblem">${tierCode}</div><div class="reactor-tier-info"><div class="reactor-tier-top"><span class="reactor-tier-name">${tier} 阶坍缩发动机 · 待部署</span></div><div class="reactor-metric-sub">${tier - 1} 阶已达 Lv.10 · 解锁获得 1 台 Lv.1（产出 ${tier - 1} 阶发动机）</div></div></div><button class="reactor-action-btn" type="button" data-engine-action="unlock" data-engine-tier="${tier}"><span class="reactor-btn-top"><span>DEPLOY</span><span>UNLOCK</span></span><span class="reactor-btn-cost" data-eng-cost></span><span class="reactor-btn-bar"><span class="reactor-btn-fill" data-eng-progress style="width: 0%;"></span></span></button></div>`;
+              return `<div class="reactor-row reactor-row--unlock" data-engine-row="${tier}"><div class="reactor-tier-cell"><div class="reactor-tier-emblem">${tierCode}</div><div class="reactor-tier-info"><div class="reactor-tier-top"><span class="reactor-tier-name">${tier} 阶坍缩发动机 · 待部署</span></div><div class="reactor-metric-sub">${tier - 1} 阶已达 Lv.10 · 解锁获得 1 台 Lv.1（产出 ${tier - 1} 阶发动机）</div></div></div><button class="reactor-action-btn" type="button" data-engine-action="unlock" data-engine-tier="${tier}"><span class="reactor-btn-top"><span>DEPLOY</span><span>UNLOCK</span></span><span class="reactor-btn-cost" data-eng-cost></span><span class="reactor-btn-bar"><span class="reactor-btn-fill" data-eng-progress></span></span></button></div>`;
             }
             const prodTarget = tier === 1 ? "↓ 坍缩能量 / 秒" : `↓ ${tier - 1} 阶发动机 / 秒`;
             const pipsHtml = tier < MathEngine.COLLAPSE_MAX_ENGINE_TIER
               ? `<div class="reactor-pips" data-eng-pips>${Array.from({ length: 10 }, () => `<span class="reactor-pip"></span>`).join("")}<span class="reactor-pip-note" data-eng-pip-note></span></div>`
               : `<div class="reactor-metric-sub">最高阶奇点发动机</div>`;
-            return `<div class="reactor-row" data-engine-row="${tier}"><div class="reactor-tier-cell"><div class="reactor-tier-emblem">${tierCode}</div><div class="reactor-tier-info"><div class="reactor-tier-top"><span class="reactor-tier-name">${tier} 阶发动机</span><span class="reactor-tier-lv" data-eng-lv>Lv.1</span></div>${pipsHtml}</div></div><div class="reactor-metric"><strong class="reactor-metric-val" data-eng-count>1</strong><span class="reactor-metric-sub">UNITS</span></div><div class="reactor-metric"><strong class="reactor-metric-val" data-eng-prod>+1</strong><span class="reactor-metric-sub">${prodTarget}</span></div><button class="reactor-action-btn" type="button" data-engine-action="upgrade" data-engine-tier="${tier}"><span class="reactor-btn-top"><span data-eng-next>LV+1</span><span>×10^${tier}</span></span><span class="reactor-btn-cost" data-eng-cost></span><span class="reactor-btn-bar"><span class="reactor-btn-fill" data-eng-progress style="width: 0%;"></span></span></button></div>`;
+            return `<div class="reactor-row" data-engine-row="${tier}"><div class="reactor-tier-cell"><div class="reactor-tier-emblem">${tierCode}</div><div class="reactor-tier-info"><div class="reactor-tier-top"><span class="reactor-tier-name">${tier} 阶发动机</span><span class="reactor-tier-lv" data-eng-lv>Lv.1</span></div>${pipsHtml}</div></div><div class="reactor-metric"><strong class="reactor-metric-val" data-eng-count>1</strong><span class="reactor-metric-sub">UNITS</span></div><div class="reactor-metric"><strong class="reactor-metric-val" data-eng-prod>+1</strong><span class="reactor-metric-sub">${prodTarget}</span></div><button class="reactor-action-btn" type="button" data-engine-action="upgrade" data-engine-tier="${tier}"><span class="reactor-btn-top"><span data-eng-next>LV+1</span><span>×10^${tier}</span></span><span class="reactor-btn-cost" data-eng-cost></span><span class="reactor-btn-bar"><span class="reactor-btn-fill" data-eng-progress></span></span></button></div>`;
           }).join("");
           dom.collapseEngineRows = Array.from(dom.collapseEngineList.children, row => ({
             btn: row.querySelector("[data-engine-action]"), costEl: row.querySelector("[data-eng-cost]"),
@@ -12960,7 +13180,7 @@
             setDisabled(btn, !canBuy);
             setClass(btn, "is-affordable", canBuy);
             setText(costEl, `${MathEngine.format(cost, 2)} CP`);
-            setWidth(progEl, `${(MathEngine.progressRatio(cp, cost) * 100).toFixed(1)}%`);
+            setProgressFill(progEl, `${(MathEngine.progressRatio(cp, cost) * 100).toFixed(1)}%`);
           } else {
             const eng = engines[tier - 1];
             const cost = MathEngine.getCollapseEngineTierUpgradeCost(tier, eng.level);
@@ -12973,7 +13193,7 @@
             setText(prodEl, `+${MathEngine.format(prod, 2)}`);
             setText(nextEl, `Lv.${eng.level} → ${eng.level + 1}`);
             setText(costEl, `${MathEngine.format(cost, 2)} CP`);
-            setWidth(progEl, `${(MathEngine.progressRatio(cp, cost) * 100).toFixed(1)}%`);
+            setProgressFill(progEl, `${(MathEngine.progressRatio(cp, cost) * 100).toFixed(1)}%`);
             if (tier < MathEngine.COLLAPSE_MAX_ENGINE_TIER) {
               if (pipsWrap) {
                 const litCount = Math.min(10, eng.level);
@@ -13032,7 +13252,7 @@
         switchTab(nextTab);
       }
       /** 检查并执行进度满 100 时的自动生成图元（满格不生成、不扣进度） */
-      function checkDimAutoSpawn(silent = false) {
+      function checkDimAutoSpawn(silent = false, onSpawn) {
         if (!state.dimUnlocked) return false;
         let spawnedAny = false;
         const spawnTier = 1 + state.dimSpawnTierLevel;
@@ -13045,6 +13265,7 @@
           }
           state.dimProgress = Math.max(0, MathEngine.clean(state.dimProgress - MathEngine.DIM_PROGRESS_MAX));
           state.dimGrid[emptyIdx] = spawnTier;
+          onSpawn?.(spawnTier, emptyIdx);
           if (state.dimMaxTier < spawnTier) {
             state.dimMaxTier = spawnTier;
             dimCodexDirty = true;
@@ -13349,7 +13570,8 @@
         SoundEngine.playUpgrade(4);
         FXEngine.spawnUpgradeBurst(dom.cardDp1, 4);
         if (wasLocked) {
-          showToast("自动重生点击已解锁 · 1 次/秒");
+          const rate = getConstellationRateMult("outer-7") * getAutoClickSpeedMult(true);
+          showToast(`自动重生点击已解锁 · ${rate} 次/秒`);
         }
       }
 
@@ -13372,32 +13594,32 @@
           let bestCost = Decimal.dInf;
 
           const rCost1 = MathEngine.getRebirthUpg1Cost(state.rebirthUpg1Level);
-          if (MathEngine.canAfford(state.rebirthPoints, rCost1) && rCost1.lt(bestCost)) {
+          if (rCost1.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost1)) {
             bestType = 1;
             bestCost = rCost1;
           }
 
           const rCost2 = MathEngine.getRebirthUpg2Cost(state.rebirthUpg2Level);
-          if (MathEngine.canAfford(state.rebirthPoints, rCost2) && rCost2.lt(bestCost)) {
+          if (rCost2.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost2)) {
             bestType = 2;
             bestCost = rCost2;
           }
 
           const rCost3 = MathEngine.getRebirthUpg3Cost(state.rebirthUpg3Level);
-          if (MathEngine.canAfford(state.rebirthPoints, rCost3) && rCost3.lt(bestCost)) {
+          if (rCost3.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost3)) {
             bestType = 3;
             bestCost = rCost3;
           }
 
           const rCost4 = MathEngine.getRebirthUpg4Cost(state.rebirthUpg4Level);
-          if (MathEngine.canAfford(state.rebirthPoints, rCost4) && rCost4.lt(bestCost)) {
+          if (rCost4.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost4)) {
             bestType = 4;
             bestCost = rCost4;
           }
 
           if (!state.rebirthAutoBuyUnlocked) {
             const rCost5 = MathEngine.getRebirthUpg5Cost();
-            if (MathEngine.canAfford(state.rebirthPoints, rCost5) && rCost5.lt(bestCost)) {
+            if (rCost5.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost5)) {
               bestType = 5;
               bestCost = rCost5;
             }
@@ -13405,7 +13627,7 @@
 
           if (!state.rebirthPassiveMultUnlocked) {
             const rCost6 = MathEngine.getRebirthUpg6Cost();
-            if (MathEngine.canAfford(state.rebirthPoints, rCost6) && rCost6.lt(bestCost)) {
+            if (rCost6.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost6)) {
               bestType = 6;
               bestCost = rCost6;
             }
@@ -13413,14 +13635,14 @@
 
           if (!state.rebirthPointBonusUnlocked) {
             const rCost7 = MathEngine.REBIRTH_POINT_BONUS_COST;
-            if (MathEngine.canAfford(state.rebirthPoints, rCost7) && rCost7.lt(bestCost)) {
+            if (rCost7.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost7)) {
               bestType = 7;
               bestCost = rCost7;
             }
           }
 
           const rCost8 = MathEngine.getRebirthUpg8Cost(state.rebirthUpg8Level);
-          if (MathEngine.canAfford(state.rebirthPoints, rCost8) && rCost8.lt(bestCost)) {
+          if (rCost8.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, rCost8)) {
             bestType = 8;
             bestCost = rCost8;
           }
@@ -13503,34 +13725,43 @@
           return false;
         }
 
-        const maxOps = state.dimGrid.length + Math.floor(state.dimProgress / MathEngine.DIM_PROGRESS_MAX) + 1;
+        const grid = state.dimGrid;
+        const maxOps = grid.length + Math.floor(state.dimProgress / MathEngine.DIM_PROGRESS_MAX) + 1;
+        // A 5×5 board fits in one bitmask per tier; the first two bits keep the original tie order.
+        const tilesByTier = new Map();
+        const addTile = (tier, index) => tilesByTier.set(tier, (tilesByTier.get(tier) || 0) | (1 << index));
+        for (let i = 0; i < grid.length; i++) {
+          if (grid[i] > 0) addTile(grid[i], i);
+        }
         let mergeCount = 0;
         let lastTier = 0;
         let lastIndex = -1;
         let highestDiscovered = 0;
 
         while (mergeCount < maxOps) {
-          const firstSeenByTier = new Map();
           let bestTier = Infinity;
-          let toIdx = -1;
-          let fromIdx = -1;
-          for (let i = 0; i < state.dimGrid.length; i++) {
-            const tier = state.dimGrid[i] || 0;
-            if (tier <= 0) continue;
-            if (firstSeenByTier.has(tier)) {
-              if (tier < bestTier) {
-                bestTier = tier;
-                toIdx = firstSeenByTier.get(tier);
-                fromIdx = i;
-              }
-            } else firstSeenByTier.set(tier, i);
+          let matches = 0;
+          for (const [tier, mask] of tilesByTier) {
+            if (tier < bestTier && (mask & (mask - 1))) {
+              bestTier = tier;
+              matches = mask;
+            }
           }
-          if (toIdx < 0) break;
+          if (!matches) break;
+          const toBit = matches & -matches;
+          const remaining = matches ^ toBit;
+          const fromBit = remaining & -remaining;
+          const toIdx = 31 - Math.clz32(toBit);
+          const fromIdx = 31 - Math.clz32(fromBit);
+          const left = remaining ^ fromBit;
+          if (left) tilesByTier.set(bestTier, left);
+          else tilesByTier.delete(bestTier);
 
           lastTier = bestTier + 1;
           lastIndex = toIdx;
-          state.dimGrid[toIdx] = lastTier;
-          state.dimGrid[fromIdx] = 0;
+          grid[toIdx] = lastTier;
+          grid[fromIdx] = 0;
+          addTile(lastTier, toIdx);
           if (dimSelectedIndex === fromIdx || dimSelectedIndex === toIdx) dimSelectedIndex = -1;
           dimLastMergeIndex = toIdx;
           dimGridDirty = true;
@@ -13541,7 +13772,7 @@
             dimCodexDirty = true;
             highestDiscovered = lastTier;
           }
-          checkDimAutoSpawn(true);
+          checkDimAutoSpawn(true, addTile);
         }
 
         if (!mergeCount) return false;
@@ -13773,7 +14004,8 @@
         SoundEngine.playUpgrade(4);
         FXEngine.spawnUpgradeBurst(dom.cardR3, 4);
         if (wasLocked) {
-          showToast("自动点击已解锁 · 1 次/秒");
+          const rate = getConstellationRateMult("outer-6") * getAutoClickSpeedMult(true);
+          showToast(`自动点击已解锁 · ${rate} 次/秒`);
         }
       }
 
@@ -13872,45 +14104,45 @@
           let bestCost = Decimal.dInf;
 
           const cost1 = MathEngine.getUpg1Cost(state.upg1Level);
-          if (MathEngine.canAfford(state.points, cost1) && cost1.lt(bestCost)) {
+          if (cost1.lt(bestCost) && MathEngine.canAfford(state.points, cost1)) {
             bestType = 1;
             bestCost = cost1;
           }
 
           const cost2 = MathEngine.getUpg2Cost(state.upg2Level);
-          if (MathEngine.canAfford(state.points, cost2) && cost2.lt(bestCost)) {
+          if (cost2.lt(bestCost) && MathEngine.canAfford(state.points, cost2)) {
             bestType = 2;
             bestCost = cost2;
           }
 
           const cost3 = MathEngine.getUpg3Cost(state.upg3Level);
-          if (MathEngine.canAfford(state.points, cost3) && cost3.lt(bestCost)) {
+          if (cost3.lt(bestCost) && MathEngine.canAfford(state.points, cost3)) {
             bestType = 3;
             bestCost = cost3;
           }
 
           if (state.upg5Level < MathEngine.UPG5_MAX_LEVEL) {
             const cost5 = MathEngine.getUpg5Cost(state.upg5Level);
-            if (MathEngine.canAfford(state.points, cost5) && cost5.lt(bestCost)) {
+            if (cost5.lt(bestCost) && MathEngine.canAfford(state.points, cost5)) {
               bestType = 5;
               bestCost = cost5;
             }
           }
 
           const cost6 = MathEngine.getUpg6Cost(state.upg6Level);
-          if (MathEngine.canAfford(state.points, cost6) && cost6.lt(bestCost)) {
+          if (cost6.lt(bestCost) && MathEngine.canAfford(state.points, cost6)) {
             bestType = 6;
             bestCost = cost6;
           }
 
           const cost8 = MathEngine.getUpg8Cost(state.upg8Level);
-          if (MathEngine.canAfford(state.points, cost8) && cost8.lt(bestCost)) {
+          if (cost8.lt(bestCost) && MathEngine.canAfford(state.points, cost8)) {
             bestType = 8;
             bestCost = cost8;
           }
 
           const cost9 = MathEngine.getUpg9Cost(state.upg9Level);
-          if (MathEngine.canAfford(state.points, cost9) && cost9.lt(bestCost)) {
+          if (cost9.lt(bestCost) && MathEngine.canAfford(state.points, cost9)) {
             bestType = 9;
             bestCost = cost9;
           }
@@ -14169,7 +14401,7 @@
           autoCollapseClickAccum = 0;
           return;
         }
-        autoCollapseClickAccum += dt * state.dimAutoCollapseLevel;
+        autoCollapseClickAccum += dt * (state.dimAutoCollapseLevel * getAutoClickSpeedMult());
         const due = Math.floor(autoCollapseClickAccum);
         if (due <= 0) return;
         // C9 逐次结算时将大量积压分摊到后续帧，避免阻塞界面。
@@ -14182,12 +14414,13 @@
         if (dt <= 0 || !state.collapseUnlocked || !state.collapseEngineUnlocked) return false;
         const engines = state.collapseEngines;
         const boost = getCollapseEngineGlobalMult();
+        const elapsed = Decimal.fromValue(dt);
         let changed = false;
         // Each tier produces into a lower tier that has already settled for this frame.
         for (let i = 0; i < MathEngine.COLLAPSE_MAX_ENGINE_TIER; i++) {
           const eng = engines[i];
           if (!eng?.unlocked || eng.level <= 0) continue;
-          const prod = getCollapseEngineProduction(i + 1, boost).mul(dt);
+          const prod = getEngineRate(i, eng, boost).mul(elapsed);
           if (prod.sign <= 0) continue;
           if (i === 0) state.collapseEnergy = state.collapseEnergy.add(prod);
           else if (engines[i - 1]) engines[i - 1].count = engines[i - 1].count.add(prod);
@@ -14210,7 +14443,7 @@
             if (state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
             advanceAutoCollapseClicks(dt);
 
-            const autoSpeedMult = getCollapseAutoSpeedMult();
+            const autoSpeedMult = getAutoClickSpeedMult(true);
 
             const rate = state.rebirthUpg3Level * getConstellationRateMult("outer-6") * autoSpeedMult;
             if (rate > 0 && state.autoClickEnabled) {
@@ -15812,8 +16045,6 @@
          7. 事件绑定与无冲突键鼠触控处理
          ======================================================================== */
       function bindEvents() {
-        window.addEventListener("resize", invalidateBtnRectCache, { passive: true });
-        window.addEventListener("scroll", invalidateBtnRectCache, { passive: true });
         const scheduleCollectionRender = () => {
           if (starCollectionScrollFrame) return;
           starCollectionScrollFrame = requestAnimationFrame(() => {
