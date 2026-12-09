@@ -3513,6 +3513,159 @@
         font-size: 10px;
       }
     }
+    /* 07 / 时间：发条钟面与并列的计时轨道 */
+    .layer-tabs.has-time .layer-tab { flex-basis: 117px; }
+
+    .time-panel {
+      --time-accent: #a23713;
+      --time-active-paper: #fbf2ed;
+      max-width: 680px;
+      align-items: stretch;
+    }
+
+    .time-header, .time-workbench-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink-black);
+      padding: 0 0 9px;
+    }
+    .time-header h2 { margin: 0; font-size: 25px; line-height: 1.2; }
+    .time-header > span, .time-workbench-head > span {
+      font: 700 11px var(--font-mono);
+      color: var(--ink-secondary);
+    }
+
+    .time-instrument {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
+      padding: 22px 18px;
+      background-color: var(--bg-card);
+      background-image: radial-gradient(#d7d7d7 0.7px, transparent 0.7px);
+      background-size: 12px 12px;
+      border-bottom: 1px solid var(--border-mid);
+    }
+    .time-dial {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      color: var(--ink-black);
+      background: var(--bg-card);
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      padding: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 2px 3px 0 var(--ink-black);
+      transition: transform .13s var(--ease-snappy), box-shadow .13s ease;
+    }
+    .time-dial:hover { color: var(--time-accent); }
+    .time-dial:active, .time-dial.is-pressed { transform: translate(2px, 3px); box-shadow: none; }
+    .time-dial svg { display: block; width: 100%; height: 100%; }
+    .time-dial-label {
+      position: absolute;
+      inset: 65% 12% auto;
+      display: block;
+      line-height: 1.25;
+      text-align: center;
+      font: 700 12px var(--font-sans);
+    }
+    .time-dial-label strong { display: inline-block; color: var(--time-accent); }
+    .time-register {
+      background: var(--bg-card);
+      border-left: 2px solid var(--ink-black);
+      min-width: 0;
+      padding: 8px 0 8px 16px;
+    }
+    .time-register-label { color: var(--ink-secondary); font-weight: 700; font-size: 12px; }
+    .time-balance {
+      display: block;
+      min-height: 1.2em;
+      margin: 4px 0 12px;
+      font: 800 34px/1.14 var(--font-mono);
+      color: var(--ink-black);
+      overflow-wrap: anywhere;
+    }
+    .time-meters { display: flex; gap: 8px 18px; margin: 0; flex-wrap: wrap; }
+    .time-meters div { min-width: 74px; max-width: 100%; }
+    .time-meters dt { font-size: 11px; color: var(--ink-secondary); }
+    .time-meters dd { margin: 2px 0 0; font: 700 12px var(--font-mono); overflow-wrap: anywhere; }
+
+    .time-workbench { margin-top: 22px; }
+    .time-workbench-head h3 { margin: 0; font-size: 15px; }
+    .time-workbench-head > span { color: var(--time-accent); }
+    .time-upgrades { margin: 0; padding: 0; list-style: none; }
+    .time-track {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 103px);
+      align-items: center;
+      column-gap: 13px;
+      padding: 12px 9px 11px;
+      border-bottom: 1px solid var(--border-mid);
+      background: var(--bg-card);
+    }
+    .time-track.is-running { background: var(--time-active-paper); }
+    .time-track-index {
+      align-self: start;
+      margin-top: 1px;
+      font: 700 12px var(--font-mono);
+      color: var(--time-accent);
+    }
+    .time-track-content { display: grid; min-width: 0; gap: 5px; }
+    .time-track-title, .time-track-reading {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px 10px;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .time-track-title h4 { margin: 0; font-size: 13px; }
+    .time-track-level, .time-track-reading {
+      color: var(--ink-secondary);
+      font: 600 11px/1.25 var(--font-mono);
+      overflow-wrap: anywhere;
+    }
+    .time-track-meter {
+      position: relative;
+      height: 6px;
+      background: #e5e5e5;
+      overflow: hidden;
+    }
+    .time-track-meter > span { display: block; height: 100%; width: 0; background: var(--time-accent); }
+    .time-track-meter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 14px, #fafafa 14px 15px);
+      pointer-events: none;
+    }
+    .time-track-button {
+      min-height: 44px;
+      padding: 5px 8px;
+      border: 1px solid var(--ink-black);
+      background: transparent;
+      color: var(--ink-black);
+      font: 700 12px var(--font-sans);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .time-track-button:hover { background: var(--ink-black); color: var(--bg-card); }
+    .time-track-button[aria-pressed="true"] { background: var(--time-accent); border-color: var(--time-accent); color: #fff; }
+    .time-panel button:focus-visible { outline: 2px solid var(--time-accent); outline-offset: 3px; }
+
+    @media (max-width: 540px) {
+      .time-instrument { grid-template-columns: minmax(96px, 120px) minmax(0, 1fr); gap: 12px; padding: 15px 6px; }
+      .time-register { padding: 4px 0 4px 9px; }
+      .time-balance { font-size: 24px; }
+      .time-track { column-gap: 6px; padding-inline: 5px; grid-template-columns: auto minmax(0, 1fr) 72px; }
+      .time-track-button { padding-inline: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .time-dial { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -3572,6 +3725,10 @@
         <button id="tab-collapse" class="layer-tab tab-collapse-btn" type="button" role="tab" aria-selected="false">
           <span class="layer-tab-title">06 坍缩</span>
           <span id="tab-collapse-sub" class="layer-tab-sub">0 坍缩点</span>
+        </button>
+        <button id="tab-time" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-time">
+          <span class="layer-tab-title">07 时间</span>
+          <span id="tab-time-sub" class="layer-tab-sub">0 秒</span>
         </button>
       </div>
     </nav>
@@ -5667,6 +5824,28 @@
             </div>
           </div>
 
+          <div class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-t0" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header">
+                      <span class="upg-index">T0</span>
+                      <span class="upg-title">时间</span>
+                      <span id="t0-level" class="upg-level-badge">未解锁</span>
+                    </div>
+                    <div class="upg-desc">解锁第七层：时间</div>
+                  </div>
+                  <div class="upg-cost-box">
+                    <div id="t0-cost-label" class="upg-cost-label">COLLAPSE PT</div>
+                    <div id="t0-cost" class="upg-cost-val">1T</div>
+                  </div>
+                </div>
+                <div class="upg-progress-bar"><div id="t0-progress" class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
+
           <!-- C10: 全部发动机产率 ×2（1T起步，每次 ×1000） -->
           <div id="slot-c7" class="upgrade-slot">
             <div class="upgrade-slot-inner">
@@ -5715,6 +5894,36 @@
             </div>
           </div>
         </div>
+      </section>
+    </div>
+
+    <div id="panel-time" class="tab-panel time-panel" role="tabpanel" aria-labelledby="tab-time">
+      <header class="time-header"><h2>时间</h2><span>07 / TIME</span></header>
+      <section class="time-instrument" aria-label="时间点击器">
+        <button id="time-click" class="time-dial" type="button" aria-label="收集 1 秒">
+          <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="81" stroke="currentColor" pathLength="360" stroke-dasharray="1 5" stroke-width="5"/>
+            <circle cx="100" cy="100" r="80" stroke="currentColor" pathLength="360" stroke-dasharray="1.2 28.8" stroke-width="13"/>
+            <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-opacity=".19"/>
+            <path d="M100 93V60M100 93l24 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <g id="time-dial-hand"><path d="M100 93V34" stroke="var(--time-accent)" stroke-width="2"/><circle cx="100" cy="34" r="3" fill="var(--time-accent)"/></g>
+            <circle cx="100" cy="93" r="3" fill="currentColor"/>
+          </svg>
+          <span class="time-dial-label">收集 <strong>＋1 秒</strong></span>
+        </button>
+        <div class="time-register">
+          <span class="time-register-label">可用时间</span>
+          <output id="time-balance" class="time-balance" aria-live="off">0 秒</output>
+          <dl class="time-meters">
+            <div><dt>时间倍率</dt><dd id="time-multiplier">×1</dd></div>
+            <div><dt>每秒投入</dt><dd id="time-rate">0 秒</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="time-workbench" aria-labelledby="time-workbench-title">
+        <div class="time-workbench-head"><h3 id="time-workbench-title">计时升级</h3><span id="time-workbench-status" aria-live="polite">待机</span></div>
+        <ol id="time-upgrades" class="time-upgrades"></ol>
       </section>
     </div>
   </main>
@@ -5807,6 +6016,10 @@
       const EPS = 1e-9;
       const SAVE_KEY = "pure_click_save_v1";
       const WINDOW_NAME_PREFIX = "PURE_CLICK_SAVE::";
+      const SAVE_DB_NAME = "pure_click_saves";
+      const SAVE_DB_STORE = "snapshots";
+      const SAVE_DB_SLOT = location.protocol === "file:" ? location.pathname : SAVE_KEY;
+      const SYNC_SAVE_LIMIT = 2_000_000;
 
       const MathEngine = {
         MAX_CURRENCY_VALUE: Number.MAX_VALUE,
@@ -7186,6 +7399,50 @@
         }));
       }
 
+      const TIME_UNLOCK_COST = Decimal.fromValue(1e12);
+      const TIME_UPGRADES = [
+        { title: "校准钟摆", base: 60, growth: 2, effect: "时间倍率 +1" },
+        { title: "加速齿轮", base: 180, growth: 20, effect: "时间倍率 ×2" },
+        { title: "坍缩共振", base: 600, growth: 10, effect: "坍缩点获取 ×2" },
+        { title: "五层同步", base: 900, growth: 30, effect: "前五层货币获取 ×5" }
+      ];
+      const TIME_DAY = 86400;
+      const TIME_YEAR = TIME_DAY * 365;
+      const TIME_UNITS = [
+        [TIME_YEAR * 1e8, "亿年"], [TIME_YEAR * 1e4, "万年"], [TIME_YEAR * 1000, "千年"],
+        [TIME_YEAR * 100, "世纪"], [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
+        [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
+      ];
+
+      function formatDuration(value, compact = false) {
+        if (value.lte(0)) return "0 秒";
+        if (value.lt(1)) {
+          if (compact) return "不足 1 秒";
+          if (value.lt(0.01)) return "<0.01 秒";
+          return `${Math.floor(value.toNumber() * 100) / 100} 秒`;
+        }
+        let remaining = value.floor();
+        const parts = [];
+        for (const [seconds, unit] of TIME_UNITS) {
+          if (remaining.lt(seconds)) continue;
+          const count = remaining.div(seconds).floor();
+          if (count.gte(1e6)) return `${MathEngine.formatScientific(count, 2)} ${unit}`;
+          parts.push(`${count.toNumber().toLocaleString("en-US")} ${unit}`);
+          if (compact || parts.length === 2) break;
+          remaining = remaining.sub(count.mul(seconds));
+        }
+        return parts.join(" ");
+      }
+
+      function getTimeUpgradeCost(index, level = state.timeUpgrades[index].level) {
+        const { base, growth } = TIME_UPGRADES[index];
+        return MathEngine.exponentialCost(base, growth, level);
+      }
+
+      function getTimeMultiplier() {
+        return Decimal.fromValue(state.timeUpgrades[0].level).add(1).mul(Decimal.pow(2, state.timeUpgrades[1].level));
+      }
+
       function createDefaultState() {
         return {
           version: 17,
@@ -7299,6 +7556,10 @@
           collapseEngineBoostLevel: 0,
           collapseBreakCapUnlocked: false,
           collapseEngines: createDefaultCollapseEngines(),
+          timeUnlocked: false,
+          timeSeconds: Decimal.dZero,
+          timeUpgrades: TIME_UPGRADES.map(() => ({ level: 0, progress: Decimal.dZero })),
+          timeActiveUpgrade: -1,
           activeTab: "normal",
           soundEnabled: true,
           numberFormat: "suffix"
@@ -7319,7 +7580,9 @@
       /** 计算当前每次常规点击的精确收益分解（全大数无硬上限） */
       /** 坍缩层全局倍率与发动机产率计算 */
       function getCollapseBaseCurrencyMult() {
-        return Decimal.pow(2, Math.max(0, Math.floor(state.collapseUpg3Level || 0)));
+        const collapseMult = Decimal.pow(2, Math.max(0, Math.floor(state.collapseUpg3Level || 0)));
+        const timeLevel = state.timeUpgrades[3].level;
+        return timeLevel > 0 ? collapseMult.mul(Decimal.pow(5, timeLevel)) : collapseMult;
       }
 
       function getCollapseAutoSpeedMult() {
@@ -7359,8 +7622,9 @@
         const selfMult = state.collapsePointSelfBonusUnlocked && balance.gt(1)
           ? Decimal.dOne.add(balance.ln())
           : Decimal.dOne;
-        const total = base.mul(mult2).mul(energyMult).mul(selfMult);
-        return { base, mult2, energyMult, selfMult, total };
+        const timeMult = Decimal.pow(2, state.timeUpgrades[2].level);
+        const total = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult);
+        return { base, mult2, energyMult, selfMult, timeMult, total };
       }
 
       function getGainBreakdown() {
@@ -7870,6 +8134,9 @@
         if (state.activeTab === "collapse" && !state.collapseUnlocked) {
           state.activeTab = "normal";
         }
+        if (state.activeTab === "time" && !state.timeUnlocked) {
+          state.activeTab = "normal";
+        }
       }
 
       /** 预留给重置层的独立等级累计重置接口 */
@@ -8090,6 +8357,19 @@
           }
         }
 
+        base.timeUnlocked = Boolean(base.collapseUnlocked && raw.timeUnlocked);
+        if (base.timeUnlocked) {
+          base.timeSeconds = Decimal.max(0, MathEngine.toSafeBig(raw.timeSeconds));
+          for (const [index, upgrade] of base.timeUpgrades.entries()) {
+            const entry = raw.timeUpgrades?.[index];
+            upgrade.level = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(entry?.level)));
+            const progress = MathEngine.toSafeBig(entry?.progress);
+            if (progress.gt(0) && progress.lt(getTimeUpgradeCost(index, upgrade.level))) upgrade.progress = progress;
+          }
+          const active = raw.timeActiveUpgrade;
+          if (Number.isInteger(active) && active >= 0 && active < TIME_UPGRADES.length) base.timeActiveUpgrade = active;
+        }
+
         if (raw.activeTab === "rebirth" && base.rebirthUnlocked) {
           base.activeTab = "rebirth";
         } else if (raw.activeTab === "dimension" && base.dimUnlocked) {
@@ -8100,6 +8380,8 @@
           base.activeTab = "geometry";
         } else if (raw.activeTab === "collapse" && base.collapseUnlocked) {
           base.activeTab = "collapse";
+        } else if (raw.activeTab === "time" && base.timeUnlocked) {
+          base.activeTab = "time";
         } else {
           base.activeTab = "normal";
         }
@@ -8141,6 +8423,8 @@
           geometryPoints: MathEngine.serializeBig(source.geometryPoints),
           collapsePoints: MathEngine.serializeBig(source.collapsePoints),
           collapseEnergy: MathEngine.serializeBig(source.collapseEnergy),
+          timeSeconds: MathEngine.serializeBig(source.timeSeconds),
+          timeUpgrades: source.timeUpgrades.map(({ level, progress }) => ({ level, progress: MathEngine.serializeBig(progress) })),
           collapseEngines: Array.isArray(source.collapseEngines)
             ? source.collapseEngines.map((eng) => ({
                 unlocked: Boolean(eng && eng.unlocked),
@@ -8183,22 +8467,118 @@
         return JSON.parse(json);
       }
 
+      let saveDatabase = null;
+      let lastSaveWrittenAt = 0;
+      let saveWarningShown = false;
+
+      function isSaveSnapshot(data) {
+        return data && typeof data === "object" && Object.hasOwn(data, "points");
+      }
+
+      function parseSaveSnapshot(serialized) {
+        if (!serialized) return null;
+        try {
+          const data = JSON.parse(serialized);
+          return isSaveSnapshot(data) ? data : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function getSaveTimestamp(data) {
+        return Number.isSafeInteger(data?.saveWrittenAt) ? Math.max(0, data.saveWrittenAt) : 0;
+      }
+
+      function openSaveDatabase() {
+        return new Promise((resolve) => {
+          try {
+            const request = indexedDB.open(SAVE_DB_NAME, 1);
+            let blocked = false;
+            request.onupgradeneeded = () => request.result.createObjectStore(SAVE_DB_STORE);
+            request.onblocked = () => {
+              blocked = true;
+              resolve(null);
+            };
+            request.onsuccess = () => {
+              const database = request.result;
+              if (blocked) return database.close();
+              database.onversionchange = () => {
+                database.close();
+                if (saveDatabase === database) saveDatabase = null;
+              };
+              resolve(database);
+            };
+            request.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+
+      function readDatabaseSave() {
+        return new Promise((resolve) => {
+          if (!saveDatabase) return resolve(null);
+          try {
+            const request = saveDatabase.transaction(SAVE_DB_STORE).objectStore(SAVE_DB_STORE).get(SAVE_DB_SLOT);
+            request.onsuccess = () => resolve(request.result ?? null);
+            request.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+
+      function writeDatabaseSave(serialized) {
+        return new Promise((resolve) => {
+          if (!saveDatabase) return resolve(false);
+          try {
+            const transaction = saveDatabase.transaction(SAVE_DB_STORE, "readwrite");
+            transaction.oncomplete = () => resolve(true);
+            transaction.onabort = () => resolve(false);
+            transaction.objectStore(SAVE_DB_STORE).put(serialized, SAVE_DB_SLOT);
+          } catch {
+            resolve(false);
+          }
+        });
+      }
+
+      function writeLocalSave(serialized) {
+        try {
+          localStorage.setItem(SAVE_KEY, serialized);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
       function saveGame() {
         clearTimeout(saveTimer);
         saveTimer = null;
         hasPendingSave = false;
 
-        const serialized = JSON.stringify(serializeStateForSave(state));
-        try {
-          localStorage.setItem(SAVE_KEY, serialized);
-        } catch (err) {
-          // 忽略隐私模式或沙盒限制
+        const writtenAt = Math.max(Date.now(), lastSaveWrittenAt + 1);
+        lastSaveWrittenAt = writtenAt;
+        const serialized = JSON.stringify({ ...serializeStateForSave(state), saveWrittenAt: writtenAt });
+        const tryLocalFirst = serialized.length <= SYNC_SAVE_LIMIT;
+        if (tryLocalFirst && writeLocalSave(serialized)) {
+          saveWarningShown = false;
+          if (window.name.startsWith(WINDOW_NAME_PREFIX)) window.name = "";
+          return;
         }
+
+        // 保留同一标签页的同步快照，覆盖刷新打断数据库写入的情况。
         try {
           window.name = WINDOW_NAME_PREFIX + serialized;
-        } catch (err) {
-          // 忽略受限环境
-        }
+        } catch {}
+        void writeDatabaseSave(serialized).then((saved) => {
+          if (writtenAt !== lastSaveWrittenAt) return;
+          if (saved || (!tryLocalFirst && writeLocalSave(serialized))) {
+            saveWarningShown = false;
+          } else if (!saveWarningShown) {
+            saveWarningShown = true;
+            showToast("自动存档失败，请在设置中导出当前存档");
+          }
+        });
       }
 
       /** 高频点击节流存档：避免每次点击同步写入 localStorage 阻塞主线程 */
@@ -8222,31 +8602,33 @@
         }
       }
 
-      function loadGame() {
-        let loaded = null;
+      async function loadGame() {
+        let local = null;
+        let tab = null;
         try {
-          const fromStorage = localStorage.getItem(SAVE_KEY);
-          if (fromStorage) {
-            loaded = JSON.parse(fromStorage);
-          }
-        } catch (err) {
-          loaded = null;
+          local = localStorage.getItem(SAVE_KEY);
+        } catch {}
+        if (window.name.startsWith(WINDOW_NAME_PREFIX)) {
+          tab = window.name.slice(WINDOW_NAME_PREFIX.length);
         }
-
-        if (!loaded) {
-          try {
-            if (typeof window.name === "string" && window.name.startsWith(WINDOW_NAME_PREFIX)) {
-              loaded = JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length));
-            }
-          } catch (err) {
-            loaded = null;
-          }
-        }
+        saveDatabase = await openSaveDatabase();
+        const database = await readDatabaseSave();
+        const candidates = [...new Set([local, database, tab])].map((serialized) => ({ serialized, data: parseSaveSnapshot(serialized) }))
+          .filter(({ data }) => data);
+        // 旧版没有时间戳；以不受重生、坍缩影响的总点击数判断旧副本的先后。
+        candidates.sort(({ data: a }, { data: b }) => getSaveTimestamp(b) - getSaveTimestamp(a)
+          || (!getSaveTimestamp(a) ? (Number(b.totalClicks) || 0) - (Number(a.totalClicks) || 0) : 0));
+        const selected = candidates[0];
+        const loaded = selected?.data;
+        lastSaveWrittenAt = getSaveTimestamp(loaded);
 
         state = hydrateState(loaded);
         if (state.starDustMilestones.includes(2)) autoEquipBestStars();
         syncMilestones();
-        if (loaded) saveGame();
+        // 第一次迁移旧存档，或把未完成持久化的标签页快照补写到浏览器。
+        if (loaded && (!lastSaveWrittenAt || (selected.serialized === tab && tab !== local && tab !== database))) {
+          saveGame();
+        }
       }
 
       /* ========================================================================
@@ -9260,12 +9642,29 @@
         dom.tabGeometrySub = document.getElementById("tab-geometry-sub");
         dom.tabCollapse = document.getElementById("tab-collapse");
         dom.tabCollapseSub = document.getElementById("tab-collapse-sub");
+        dom.tabTime = document.getElementById("tab-time");
+        dom.tabTimeSub = document.getElementById("tab-time-sub");
+        dom.layerTabs = dom.tabTime.parentElement;
         dom.panelNormal = document.getElementById("panel-normal");
         dom.panelRebirth = document.getElementById("panel-rebirth");
         dom.panelDimension = document.getElementById("panel-dimension");
         dom.panelStar = document.getElementById("panel-star");
         dom.panelGeometry = document.getElementById("panel-geometry");
         dom.panelCollapse = document.getElementById("panel-collapse");
+        dom.panelTime = document.getElementById("panel-time");
+        dom.timeClick = document.getElementById("time-click");
+        dom.timeHand = document.getElementById("time-dial-hand");
+        dom.timeBalance = document.getElementById("time-balance");
+        dom.timeMultiplier = document.getElementById("time-multiplier");
+        dom.timeRate = document.getElementById("time-rate");
+        dom.timeStatus = document.getElementById("time-workbench-status");
+        dom.timeUpgrades = document.getElementById("time-upgrades");
+        dom.cardT0 = document.getElementById("card-t0");
+        dom.t0Level = document.getElementById("t0-level");
+        dom.t0Cost = document.getElementById("t0-cost");
+        dom.t0CostLabel = document.getElementById("t0-cost-label");
+        dom.t0Progress = document.getElementById("t0-progress");
+        initTimeTracks();
         dom.collapseTriggerWrap = document.getElementById("collapse-trigger-wrap");
         dom.btnCollapse = document.getElementById("btn-collapse");
         dom.collapseHeroEmblem = document.getElementById("collapse-hero-emblem");
@@ -9754,6 +10153,8 @@
         setClass(dom.tabStar, "is-unlocked", state.starSystemUnlocked);
         setClass(dom.tabGeometry, "is-unlocked", state.geometryUnlocked);
         setClass(dom.tabCollapse, "is-unlocked", state.collapseUnlocked);
+        setClass(dom.tabTime, "is-unlocked", state.timeUnlocked);
+        setClass(dom.layerTabs, "has-time", state.timeUnlocked);
 
         const activeTab = state.activeTab;
         const isNormalTab = activeTab === "normal";
@@ -9762,6 +10163,7 @@
         const isStarTab = state.starSystemUnlocked && activeTab === "star";
         const isGeometryTab = state.geometryUnlocked && activeTab === "geometry";
         const isCollapseTab = state.collapseUnlocked && activeTab === "collapse";
+        const isTimeTab = state.timeUnlocked && activeTab === "time";
 
         setClass(dom.tabNormal, "is-active", isNormalTab);
         setClass(dom.tabRebirth, "is-active", isRebirthTab);
@@ -9769,18 +10171,21 @@
         setClass(dom.tabStar, "is-active", isStarTab);
         setClass(dom.tabGeometry, "is-active", isGeometryTab);
         setClass(dom.tabCollapse, "is-active", isCollapseTab);
+        setClass(dom.tabTime, "is-active", isTimeTab);
         dom.tabNormal.setAttribute("aria-selected", String(isNormalTab));
         dom.tabRebirth.setAttribute("aria-selected", String(isRebirthTab));
         dom.tabDimension.setAttribute("aria-selected", String(isDimTab));
         dom.tabStar.setAttribute("aria-selected", String(isStarTab));
         dom.tabGeometry.setAttribute("aria-selected", String(isGeometryTab));
         dom.tabCollapse.setAttribute("aria-selected", String(isCollapseTab));
+        dom.tabTime.setAttribute("aria-selected", String(isTimeTab));
         setClass(dom.panelNormal, "is-active", isNormalTab);
         setClass(dom.panelRebirth, "is-active", isRebirthTab);
         setClass(dom.panelDimension, "is-active", isDimTab);
         setClass(dom.panelStar, "is-active", isStarTab);
         setClass(dom.panelGeometry, "is-active", isGeometryTab);
         setClass(dom.panelCollapse, "is-active", isCollapseTab);
+        setClass(dom.panelTime, "is-active", isTimeTab);
 
         if (hasMultiLayer) {
           setText(dom.tabNormalSub, `${MathEngine.format(state.points, 1)} 点数`);
@@ -9804,8 +10209,10 @@
         if (state.collapseUnlocked) {
           setText(dom.tabCollapseSub, `${MathEngine.format(state.collapsePoints, 1)} 坍缩点`);
         }
+        if (state.timeUnlocked) setText(dom.tabTimeSub, formatDuration(state.timeSeconds, true));
         if (isGeometryTab) renderGeometryPanel();
         if (isCollapseTab) renderCollapsePanel();
+        if (isTimeTab) renderTimePanel();
 
         // 仅在多层级解锁状态变化时更新按键提示 DOM，杜绝每次点击重建 HTML 子树
         if (lastHintRebirthState !== hasMultiLayer) {
@@ -11810,6 +12217,107 @@
         saveGame();
       }
 
+      function buyTimeUnlock() {
+        if (!state.collapseUnlocked || state.timeUnlocked || !MathEngine.canAfford(state.collapsePoints, TIME_UNLOCK_COST)) return;
+        state.collapsePoints = MathEngine.subBig(state.collapsePoints, TIME_UNLOCK_COST);
+        state.timeUnlocked = true;
+        switchTab("time");
+        SoundEngine.playUpgrade(6);
+        showToast("T0 · 时间已解锁");
+      }
+
+      function collectTimeSecond() {
+        if (!state.timeUnlocked || CollapseEngine.isPlaying) return;
+        state.timeSeconds = state.timeSeconds.add(1);
+        addTotalClicks();
+        SoundEngine.playClick();
+        scheduleRender();
+        scheduleSave();
+      }
+
+      function toggleTimeUpgrade(index) {
+        if (!state.timeUnlocked || !state.timeUpgrades[index]) return;
+        state.timeActiveUpgrade = state.timeActiveUpgrade === index ? -1 : index;
+        SoundEngine.playClick();
+        flushRender();
+        saveGame();
+      }
+
+      function advanceTimeUpgrade(dt) {
+        if (dt <= 0 || !state.timeUnlocked || state.timeActiveUpgrade < 0 || state.timeSeconds.lte(0)) return;
+        const index = state.timeActiveUpgrade;
+        const upgrade = state.timeUpgrades[index];
+        const cost = getTimeUpgradeCost(index);
+        const remaining = cost.sub(upgrade.progress);
+        const spend = Decimal.min(remaining, Decimal.min(state.timeSeconds, getTimeMultiplier().mul(dt)));
+        const progress = upgrade.progress.add(spend);
+        // Allow Decimal rounding at the exact threshold without buying the next level automatically.
+        const completed = spend.gte(remaining) || progress.gte(cost) || cost.sub(progress).lte(cost.mul(1e-12));
+        state.timeSeconds = Decimal.max(0, state.timeSeconds.sub(completed ? Decimal.min(remaining, state.timeSeconds) : spend));
+        if (completed) {
+          upgrade.level += 1;
+          upgrade.progress = Decimal.dZero;
+          state.timeActiveUpgrade = -1;
+          SoundEngine.playUpgrade(index + 2);
+          showToast(`T${index + 1} ${TIME_UPGRADES[index].title} · Lv.${upgrade.level}`);
+          saveGame();
+        } else {
+          upgrade.progress = progress;
+          scheduleSave(1200);
+        }
+        scheduleRender();
+      }
+
+      function initTimeTracks() {
+        dom.timeUpgrades.innerHTML = TIME_UPGRADES.map(({ title, effect }, index) => `
+          <li class="time-track">
+            <span class="time-track-index" aria-hidden="true">T${index + 1}</span>
+            <div class="time-track-content">
+              <div class="time-track-title"><h4>${title}</h4><span class="time-track-level"></span></div>
+              <div class="time-track-meter" role="progressbar" aria-label="${title}进度" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+              <div class="time-track-reading"><span data-time-effect>${effect}</span><span data-time-progress></span></div>
+            </div>
+            <button class="time-track-button" type="button" data-time-upgrade="${index}" aria-pressed="false">启动</button>
+          </li>`).join("");
+        dom.timeTracks = Array.from(dom.timeUpgrades.children, (row) => {
+          const meter = row.querySelector(".time-track-meter");
+          return { row, meter, fill: meter.firstElementChild, level: row.querySelector(".time-track-level"),
+            progress: row.querySelector("[data-time-progress]"), button: row.querySelector("[data-time-upgrade]") };
+        });
+      }
+
+      function renderTimePanel() {
+        const balance = state.timeSeconds;
+        const active = state.timeActiveUpgrade;
+        const multiplier = getTimeMultiplier();
+        const hasTime = balance.gt(0);
+        setText(dom.timeBalance, formatDuration(balance));
+        setText(dom.timeMultiplier, `×${MathEngine.formatMult(multiplier)}`);
+        setText(dom.timeRate, formatDuration(active >= 0 && hasTime ? multiplier : Decimal.dZero));
+        setText(dom.timeStatus, active < 0 ? "待机" : `T${active + 1} ${hasTime ? "计时中" : "等待秒数"}`);
+        const angle = (balance.lt(Number.MAX_SAFE_INTEGER) ? Math.floor(balance.toNumber()) % 60 : 0) * 6;
+        const handTransform = `rotate(${angle} 100 93)`;
+        if (dom.timeHand.getAttribute("transform") !== handTransform) dom.timeHand.setAttribute("transform", handTransform);
+
+        for (const [index, upgrade] of state.timeUpgrades.entries()) {
+          const { row, meter, fill, level, progress, button } = dom.timeTracks[index];
+          const selected = active === index;
+          const cost = getTimeUpgradeCost(index);
+          const percent = (MathEngine.progressRatio(upgrade.progress, cost) * 100).toFixed(1);
+          setClass(row, "is-running", selected);
+          setWidth(fill, `${percent}%`);
+          if (meter.getAttribute("aria-valuenow") !== percent) meter.setAttribute("aria-valuenow", percent);
+          setText(level, `Lv.${upgrade.level}`);
+          setText(progress, `${formatDuration(upgrade.progress)} / ${formatDuration(cost)}`);
+          if (button.getAttribute("aria-pressed") !== String(selected)) button.setAttribute("aria-pressed", String(selected));
+          const action = selected ? "暂停" : upgrade.progress.gt(0) ? "继续" : "启动";
+          if (button.textContent !== action || !button.hasAttribute("aria-label")) {
+            setText(button, action);
+            button.setAttribute("aria-label", `${action} T${index + 1} ${TIME_UPGRADES[index].title}`);
+          }
+        }
+      }
+
       function renderCollapsePanel() {
         if (!dom.collapsePointsDisplay) return;
         const cp = MathEngine.toSafeBig(state.collapsePoints, Decimal.dZero);
@@ -11821,10 +12329,11 @@
         setText(dom.collapseBtnSubGain, `+${gainStr} COLLAPSE PT`);
 
         const fParts = [];
-        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1)) {
+        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1)) {
           fParts.push(`基础 ${MathEngine.format(gain.base, 0)}`);
           if (state.collapseUpg2Level > 0) fParts.push(`×${MathEngine.formatMult(gain.mult2, 0)}`);
           if (gain.energyMult.gt(1)) fParts.push(`×能量${MathEngine.formatMult(gain.energyMult, 2)}`);
+          if (gain.timeMult.gt(1)) fParts.push(`×时间${MathEngine.formatMult(gain.timeMult, 2)}`);
         }
         setText(dom.collapseFormulaLine, fParts.join(" "));
         setClass(dom.collapseCapBadge, "is-visible", state.collapseBreakCapUnlocked);
@@ -11968,6 +12477,15 @@
         setText(dom.c8Cost, state.collapseBreakCapUnlocked ? "BROKEN" : MathEngine.format(c8Cost, 2));
         setWidth(dom.c8Progress, `${state.collapseBreakCapUnlocked ? 100 : (MathEngine.progressRatio(cp, c8Cost) * 100).toFixed(1)}%`);
 
+        const canUnlockTime = !state.timeUnlocked && MathEngine.canAfford(cp, TIME_UNLOCK_COST);
+        setDisabled(dom.cardT0, !canUnlockTime);
+        setClass(dom.cardT0, "is-affordable", canUnlockTime);
+        setClass(dom.cardT0, "is-purchased", state.timeUnlocked);
+        setText(dom.t0Level, state.timeUnlocked ? "已解锁" : "未解锁");
+        setText(dom.t0CostLabel, state.timeUnlocked ? "STATUS" : "COLLAPSE PT");
+        setText(dom.t0Cost, state.timeUnlocked ? "ACTIVE" : MathEngine.format(TIME_UNLOCK_COST, 0));
+        setWidth(dom.t0Progress, state.timeUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, TIME_UNLOCK_COST) * 100).toFixed(1)}%`);
+
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
         if (!state.collapseEngineUnlocked) return;
@@ -12068,6 +12586,7 @@
         else if (tabName === "star" && state.starSystemUnlocked) next = "star";
         else if (tabName === "geometry" && state.geometryUnlocked) next = "geometry";
         else if (tabName === "collapse" && state.collapseUnlocked) next = "collapse";
+        else if (tabName === "time" && state.timeUnlocked) next = "time";
 
         if (state.activeTab === next) return;
         state.activeTab = next;
@@ -12090,6 +12609,7 @@
         if (state.starSystemUnlocked) tabs.push("star");
         if (state.geometryUnlocked) tabs.push("geometry");
         if (state.collapseUnlocked) tabs.push("collapse");
+        if (state.timeUnlocked) tabs.push("time");
         if (tabs.length <= 1) return;
         const curIdx = tabs.indexOf(state.activeTab);
         const nextTab = tabs[(curIdx + 1) % tabs.length];
@@ -13173,8 +13693,6 @@
         autoStarDrawAccum = 0;
         autoGeometryAccum = 0;
         autoMergeAccum = 0;
-        rebirthPassiveSaveAccum = 0;
-        dimPassiveSaveAccum = 0;
         dimSelectedIndex = -1;
         dimHoverIndex = -1;
         dimGridDirty = true;
@@ -13198,9 +13716,6 @@
       let autoStarDrawAccum = 0;
       let autoGeometryAccum = 0;
       let autoMergeAccum = 0;
-      let rebirthPassiveSaveAccum = 0;
-      let dimPassiveSaveAccum = 0;
-      let collapsePassiveSaveAccum = 0;
       let autoLastTime = 0;
 
       function startAutoClickLoop() {
@@ -13213,6 +13728,8 @@
 
             // 坍缩全屏演出期间暂停后台自动点击与自动购买，演出结束立即无缝恢复
             if (CollapseEngine.isPlaying) return;
+
+            if (state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
 
             const autoSpeedMult = getCollapseAutoSpeedMult();
 
@@ -13350,11 +13867,7 @@
                   }
                 }
                 scheduleRender();
-                collapsePassiveSaveAccum += dt;
-                if (collapsePassiveSaveAccum >= 2.0) {
-                  collapsePassiveSaveAccum = 0;
-                  scheduleSave(500);
-                }
+                scheduleSave(2500);
               }
             }
 
@@ -13366,11 +13879,7 @@
                   convertibleMult.mul(MathEngine.REBIRTH_PASSIVE_MULT_RATE * dt)
                 );
                 scheduleRender();
-                rebirthPassiveSaveAccum += dt;
-                if (rebirthPassiveSaveAccum >= 3.0) {
-                  rebirthPassiveSaveAccum = 0;
-                  scheduleSave(500);
-                }
+                scheduleSave(3500);
               }
             }
 
@@ -13411,11 +13920,7 @@
 
               if (dimChanged) {
                 scheduleRender();
-                dimPassiveSaveAccum += dt;
-                if (dimPassiveSaveAccum >= 3.0) {
-                  dimPassiveSaveAccum = 0;
-                  scheduleSave(500);
-                }
+                scheduleSave(3500);
               }
 
               // 维度点升级 DP3：自动合成相同几何图元
@@ -15089,6 +15594,15 @@
           switchTab("collapse");
           dom.tabCollapse.blur();
         });
+        dom.tabTime.addEventListener("click", () => {
+          switchTab("time");
+          dom.timeClick.focus({ preventScroll: true });
+        });
+        dom.timeClick.addEventListener("click", collectTimeSecond);
+        dom.timeUpgrades.addEventListener("click", (event) => {
+          const button = event.target.closest("[data-time-upgrade]");
+          if (button) toggleTimeUpgrade(Number(button.dataset.timeUpgrade));
+        });
         dom.btnCollapse.addEventListener("pointerenter", () => CollapseEngine.setHover(true));
         dom.btnCollapse.addEventListener("pointerleave", () => CollapseEngine.setHover(false));
         dom.btnCollapse.addEventListener("click", () => {
@@ -15243,6 +15757,7 @@
         bindCard(dom.cardCAutoBuy, buyOrToggleCollapseAutoBuyLayers);
         bindCard(dom.cardCFree, buyCollapseFreePre5Upgrades);
         bindCard(dom.cardC9, buyCollapsePointSelfBonus);
+        bindCard(dom.cardT0, buyTimeUnlock);
         bindCard(dom.cardC7, buyCollapseEngineBoost);
         bindCard(dom.cardC8, buyCollapseBreakCap);
 
@@ -15343,7 +15858,8 @@
           }
 
           // 解锁多层级后按 Tab 键快速循环切换
-          if (e.key === "Tab" && (state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked)) {
+          const onTimeTab = state.timeUnlocked && state.activeTab === "time";
+          if (!onTimeTab && e.key === "Tab" && (state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked)) {
             e.preventDefault();
             if (e.repeat) return;
             cycleUnlockedTab();
@@ -15353,6 +15869,11 @@
           const isSpace = e.code === "Space" || e.key === " ";
           const isEnter = e.code === "Enter" || e.code === "NumpadEnter" || e.key === "Enter";
           if (!isSpace && !isEnter) return;
+
+          if (onTimeTab && active?.closest("button")) {
+            if (e.repeat) e.preventDefault();
+            return;
+          }
 
           // 阻止页面滚动或误触焦点按钮
           e.preventDefault();
@@ -15371,6 +15892,9 @@
           } else if (state.geometryUnlocked && state.activeTab === "geometry") {
             isKeyboardPressed = false;
             return;
+          } else if (onTimeTab) {
+            dom.timeClick.classList.add("is-pressed");
+            collectTimeSecond();
           } else if (state.collapseUnlocked && state.activeTab === "collapse") {
             dom.collapseClickBtn.classList.add("is-pressed");
             performCollapseClick();
@@ -15396,6 +15920,7 @@
           dom.rebirthClickBtn.classList.remove("is-pressed");
           dom.dimClickBtn.classList.remove("is-pressed");
           dom.collapseClickBtn.classList.remove("is-pressed");
+          dom.timeClick.classList.remove("is-pressed");
         });
 
         window.addEventListener("blur", () => {
@@ -15404,12 +15929,14 @@
           dom.rebirthClickBtn.classList.remove("is-pressed");
           dom.dimClickBtn.classList.remove("is-pressed");
           dom.collapseClickBtn.classList.remove("is-pressed");
+          dom.timeClick.classList.remove("is-pressed");
           flushPendingSave();
         });
 
         window.addEventListener("resize", invalidateBtnRectCache, { passive: true });
         window.addEventListener("scroll", invalidateBtnRectCache, { passive: true });
         window.addEventListener("beforeunload", flushPendingSave);
+        window.addEventListener("pagehide", flushPendingSave);
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) flushPendingSave();
         });
@@ -15418,11 +15945,11 @@
       /* ========================================================================
          8. 初始化启动入口
          ======================================================================== */
-      function initGame() {
+      async function initGame() {
         cacheDOM();
         FXEngine.init();
         CollapseEngine.init();
-        loadGame();
+        await loadGame();
         bindEvents();
         startAutoClickLoop();
         try {
