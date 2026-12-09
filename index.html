@@ -6378,6 +6378,7 @@
       const currencyCapReciprocal = Decimal.dNumberMax.recip();
       const lateResourceCap = Decimal.fromValue("1e10000");
       const lateResourceCapReciprocal = lateResourceCap.recip();
+      const lateResourceExponent = 0.5;
 
       const MathEngine = {
         MAX_CURRENCY_VALUE: Number.MAX_VALUE,
@@ -6474,12 +6475,12 @@
 
         softcapLateResource(value) {
           if (value.lte(lateResourceCap)) return value;
-          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(0.1));
+          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(lateResourceExponent));
         },
 
         invSoftcapLateResource(value) {
           if (value.lte(lateResourceCap)) return value;
-          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(10));
+          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(1 / lateResourceExponent));
         },
 
         /** 原本无 e308 上限的累计资源只进入第二段；余额先还原，避免每帧重复压缩。 */
