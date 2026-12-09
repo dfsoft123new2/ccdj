@@ -6101,6 +6101,34 @@
               </button>
             </div>
           </div>
+          <div id="slot-c13" class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-c13" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header"><span class="upg-index">C13</span><span class="upg-title">自动购买坍缩升级</span><span class="upg-level-badge">未解锁</span></div>
+                    <div class="upg-desc">自动购买坍缩升级、发动机解锁和各阶升级</div>
+                  </div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
+          <div id="slot-c14" class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-c14" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header"><span class="upg-index">C14</span><span class="upg-title">坍缩与时间升级零消耗</span><span class="upg-level-badge">未解锁</span></div>
+                    <div class="upg-desc">坍缩升级保留价格门槛但不扣点；时间升级保留计时进度但不扣秒数</div>
+                  </div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -6126,7 +6154,7 @@
           <output id="time-balance" class="time-balance" aria-live="off">0 秒</output>
           <dl class="time-meters">
             <div><dt>时间倍率</dt><dd id="time-multiplier">×1</dd></div>
-            <div><dt>每秒投入</dt><dd id="time-rate">0 秒</dd></div>
+            <div><dt id="time-rate-label">每秒投入</dt><dd id="time-rate">0 秒</dd></div>
           </dl>
         </div>
       </section>
@@ -7748,6 +7776,8 @@
 
       const TIME_UNLOCK_COST = Decimal.fromValue(1e12);
       const POLARITY_UNLOCK_COST = Decimal.fromValue("1e60");
+      const COLLAPSE_AUTO_BUY_COST = Decimal.fromValue("1e100");
+      const COLLAPSE_FREE_UPGRADES_COST = Decimal.fromValue("1e150");
       const TIME_DAY = 86400;
       const TIME_YEAR = TIME_DAY * 365;
       const TIME_HUI = TIME_YEAR * 10800;
@@ -8244,6 +8274,9 @@
           collapseEngineBoostLevel: 0,
           collapseBreakCapUnlocked: false,
           collapseTimeBoostLevel: 0,
+          collapseAutoBuyUpgradesUnlocked: false,
+          collapseAutoBuyUpgradesEnabled: true,
+          collapseFreeUpgradesUnlocked: false,
           collapseEngines: createDefaultCollapseEngines(),
           timeUnlocked: false,
           timeSeconds: Decimal.dZero,
@@ -9396,6 +9429,9 @@
         base.collapsePointSelfBonusUnlocked = Boolean(base.collapseUnlocked && raw.collapsePointSelfBonusUnlocked);
         base.collapseEngineBoostLevel = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseEngineBoostLevel, 0)) : 0;
         base.collapseTimeBoostLevel = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseTimeBoostLevel, 0)) : 0;
+        base.collapseAutoBuyUpgradesUnlocked = Boolean(base.collapseUnlocked && raw.collapseAutoBuyUpgradesUnlocked);
+        base.collapseAutoBuyUpgradesEnabled = raw.collapseAutoBuyUpgradesEnabled !== false;
+        base.collapseFreeUpgradesUnlocked = Boolean(base.collapseUnlocked && raw.collapseFreeUpgradesUnlocked);
         base.collapseEngines = createDefaultCollapseEngines();
         if (base.collapseEngineUnlocked) {
           const rawEngines = Array.isArray(raw.collapseEngines) ? raw.collapseEngines : [];
@@ -10933,6 +10969,7 @@
         dom.timeBalance = document.getElementById("time-balance");
         dom.timeMultiplier = document.getElementById("time-multiplier");
         dom.timeRate = document.getElementById("time-rate");
+        dom.timeRateLabel = document.getElementById("time-rate-label");
         dom.timeStatus = document.getElementById("time-workbench-status");
         dom.timeUpgrades = document.getElementById("time-upgrades");
         dom.cardT0 = document.getElementById("card-t0");
@@ -10946,6 +10983,8 @@
         dom.c12Cost = document.getElementById("c12-cost");
         dom.c12Progress = document.getElementById("c12-progress");
         dom.polarityUnlock = initPostCapBoostCard("slot-polarity-unlock", "card-polarity-unlock");
+        dom.collapseAutoBuyUpgrades = initPostCapBoostCard("slot-c13", "card-c13");
+        dom.collapseFreeUpgrades = initPostCapBoostCard("slot-c14", "card-c14");
         initTimeTracks();
         initPolarityUpgrades();
         dom.collapseTriggerWrap = document.getElementById("collapse-trigger-wrap");
@@ -13624,81 +13663,98 @@
         showToast(state.autoCollapseClickEnabled ? "自动坍缩点击已开启" : "自动坍缩点击已暂停");
       }
 
-      function buyCollapseUpgrade1() {
-        if (!state.collapseUnlocked) return;
-        const cost = MathEngine.getCollapseUpg1Cost(state.collapseUpg1Level);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        state.collapseUpg1Level += 1;
-        SoundEngine.playUpgrade(1);
-        flushRender();
-        saveGame();
+      function spendCollapseUpgrade(cost) {
+        if (!MathEngine.canAfford(state.collapsePoints, cost)) return false;
+        if (!state.collapseFreeUpgradesUnlocked) state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        return true;
       }
 
-      function buyCollapseUpgrade2() {
-        if (!state.collapseUnlocked) return;
-        const cost = MathEngine.getCollapseUpg2Cost(state.collapseUpg2Level);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        state.collapseUpg2Level += 1;
-        SoundEngine.playUpgrade(2);
-        flushRender();
-        saveGame();
+      function buyCollapseLevels(target, key, costAt, silent, soundTier) {
+        const start = target[key];
+        if (!Number.isSafeInteger(start + 1) || !spendCollapseUpgrade(costAt(start))) return false;
+        let bought = 1;
+        if (silent) {
+          const limit = Math.min(state.collapseFreeUpgradesUnlocked ? 128 : 16, Number.MAX_SAFE_INTEGER - start);
+          if (state.collapseFreeUpgradesUnlocked) {
+            // A fixed balance and increasing prices let us skip straight to the last affordable level in this batch.
+            let hi = limit + 1;
+            while (bought + 1 < hi) {
+              const count = (bought + hi) >>> 1;
+              if (MathEngine.canAfford(state.collapsePoints, costAt(start + count - 1))) bought = count;
+              else hi = count;
+            }
+          } else {
+            while (bought < limit && spendCollapseUpgrade(costAt(start + bought))) bought++;
+          }
+        }
+        target[key] = start + bought;
+        if (!silent) {
+          SoundEngine.playUpgrade(soundTier);
+          flushRender();
+          saveGame();
+        }
+        return true;
       }
 
-      function buyCollapseUpgrade3() {
-        if (!state.collapseUnlocked) return;
-        const cost = MathEngine.getCollapseUpg3Cost(state.collapseUpg3Level);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        state.collapseUpg3Level += 1;
-        SoundEngine.playUpgrade(3);
-        flushRender();
-        saveGame();
+      const collapseUpgrade1Cost = (level) => MathEngine.getCollapseUpg1Cost(level);
+      const collapseUpgrade2Cost = (level) => MathEngine.getCollapseUpg2Cost(level);
+      const collapseUpgrade3Cost = (level) => MathEngine.getCollapseUpg3Cost(level);
+      const collapseUpgrade5Cost = (level) => MathEngine.getCollapseUpg5Cost(level);
+      const collapseEngineBoostCost = (level) => MathEngine.getCollapseEngineBoostCost(level);
+      const collapseTimeBoostCost = (level) => MathEngine.getCollapseTimeBoostCost(level);
+      const collapseEngineTierCosts = Array.from({ length: MathEngine.COLLAPSE_MAX_ENGINE_TIER }, (_, index) =>
+        (level) => MathEngine.getCollapseEngineTierUpgradeCost(index + 1, level));
+
+      function buyCollapseUpgrade1(silent = false) {
+        return state.collapseUnlocked && buyCollapseLevels(state, "collapseUpg1Level", collapseUpgrade1Cost, silent, 1);
       }
 
-      function buyCollapseAutoSpeed() {
+      function buyCollapseUpgrade2(silent = false) {
+        return state.collapseUnlocked && buyCollapseLevels(state, "collapseUpg2Level", collapseUpgrade2Cost, silent, 2);
+      }
+
+      function buyCollapseUpgrade3(silent = false) {
+        return state.collapseUnlocked && buyCollapseLevels(state, "collapseUpg3Level", collapseUpgrade3Cost, silent, 3);
+      }
+
+      function buyCollapseAutoSpeed(silent = false) {
         if (!state.collapseUnlocked || state.collapseAutoSpeedUnlocked) return;
-        const cost = MathEngine.getCollapseAutoSpeedCost();
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapseAutoSpeedCost())) return;
         state.collapseAutoSpeedUnlocked = true;
-        SoundEngine.playLevelUp();
-        flushRender();
-        saveGame();
-        showToast("已解锁 · 坍缩前全部自动点击速度 ×2");
+        if (!silent) {
+          SoundEngine.playLevelUp();
+          flushRender();
+          saveGame();
+          showToast("已解锁 · 坍缩前全部自动点击速度 ×2");
+        }
+        return true;
       }
 
-      function buyCollapseUpgrade5() {
-        if (!state.collapseUnlocked) return;
-        const cost = MathEngine.getCollapseUpg5Cost(state.collapseUpg5Level);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        state.collapseUpg5Level += 1;
-        SoundEngine.playUpgrade(5);
-        flushRender();
-        saveGame();
+      function buyCollapseUpgrade5(silent = false) {
+        return state.collapseUnlocked && buyCollapseLevels(state, "collapseUpg5Level", collapseUpgrade5Cost, silent, 5);
       }
 
-      function buyCollapseEngineUnlock() {
+      function buyCollapseEngineUnlock(silent = false) {
         if (!state.collapseUnlocked || state.collapseEngineUnlocked) return;
-        const cost = MathEngine.getCollapseEngineUnlockCost();
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapseEngineUnlockCost())) return;
         state.collapseEngineUnlocked = true;
         if (!Array.isArray(state.collapseEngines) || state.collapseEngines.length !== MathEngine.COLLAPSE_MAX_ENGINE_TIER) {
           state.collapseEngines = createDefaultCollapseEngines();
         }
         state.collapseEngines[0] = { unlocked: true, count: Decimal.dOne, level: 1 };
-        SoundEngine.playLevelUp();
-        flushRender();
-        saveGame();
-        showToast("已解锁坍缩发动机 · 获得 1 台 1 阶坍缩发动机");
+        if (!silent) {
+          SoundEngine.playLevelUp();
+          flushRender();
+          saveGame();
+          showToast("已解锁坍缩发动机 · 获得 1 台 1 阶坍缩发动机");
+        }
+        return true;
       }
 
-      function buyOrToggleCollapseAutoBuyLayers() {
+      function buyOrToggleCollapseAutoBuyLayers(silent = false) {
         if (!state.collapseUnlocked) return;
         if (state.collapseAutoBuyLayersUnlocked) {
+          if (silent) return;
           state.collapseAutoBuyLayersEnabled = !state.collapseAutoBuyLayersEnabled;
           if (state.collapseAutoBuyLayersEnabled) runCollapseAutoBuyLayers();
           flushRender();
@@ -13706,11 +13762,10 @@
           showToast(state.collapseAutoBuyLayersEnabled ? "维度/形谱/星宿自动购买已开启" : "维度/形谱/星宿自动购买已暂停");
           return;
         }
-        const cost = MathEngine.getCollapseAutoBuyLayersCost();
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapseAutoBuyLayersCost())) return;
         state.collapseAutoBuyLayersUnlocked = true;
         state.collapseAutoBuyLayersEnabled = true;
+        if (silent) return true;
         runCollapseAutoBuyLayers();
         SoundEngine.playLevelUp();
         flushRender();
@@ -13718,16 +13773,17 @@
         showToast("已解锁 · 自动购买维度、形谱与星宿升级");
       }
 
-      function buyCollapseFreePre5Upgrades() {
+      function buyCollapseFreePre5Upgrades(silent = false) {
         if (!state.collapseUnlocked || state.collapseFreePre5UpgradesUnlocked) return;
-        const cost = MathEngine.getCollapseFreePre5UpgradesCost();
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapseFreePre5UpgradesCost())) return;
         state.collapseFreePre5UpgradesUnlocked = true;
-        SoundEngine.playRebirth();
-        flushRender();
-        saveGame();
-        showToast("已解锁 · 前 5 个页面升级不再消耗货币");
+        if (!silent) {
+          SoundEngine.playRebirth();
+          flushRender();
+          saveGame();
+          showToast("已解锁 · 前 5 个页面升级不再消耗货币");
+        }
+        return true;
       }
 
       // These two point upgrades have strictly increasing prices (×100 / ×50).
@@ -13999,52 +14055,41 @@
         return boughtAny;
       }
 
-      function buyCollapsePointSelfBonus() {
+      function buyCollapsePointSelfBonus(silent = false) {
         if (!state.collapseUnlocked || state.collapsePointSelfBonusUnlocked) return;
-        const cost = MathEngine.getCollapsePointSelfBonusCost();
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapsePointSelfBonusCost())) return;
         state.collapsePointSelfBonusUnlocked = true;
-        SoundEngine.playUpgrade(6);
-        flushRender();
-        saveGame();
+        if (!silent) {
+          SoundEngine.playUpgrade(6);
+          flushRender();
+          saveGame();
+        }
+        return true;
       }
 
-      function buyCollapseEngineBoost() {
-        if (!state.collapseUnlocked || !state.collapseEngineUnlocked) return;
-        const cost = MathEngine.getCollapseEngineBoostCost(state.collapseEngineBoostLevel);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        state.collapseEngineBoostLevel += 1;
-        SoundEngine.playUpgrade(6);
-        flushRender();
-        saveGame();
+      function buyCollapseEngineBoost(silent = false) {
+        return state.collapseUnlocked && state.collapseEngineUnlocked &&
+          buyCollapseLevels(state, "collapseEngineBoostLevel", collapseEngineBoostCost, silent, 6);
       }
 
-      function buyCollapseBreakCap() {
+      function buyCollapseBreakCap(silent = false) {
         if (!state.collapseUnlocked || state.collapseBreakCapUnlocked) return;
-        const cost = MathEngine.getCollapseBreakCapCost();
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapseBreakCapCost())) return;
         state.collapseBreakCapUnlocked = true;
-        SoundEngine.playRebirth();
-        flushRender();
-        saveGame();
-        showToast("e308 硬上限已打破 · 已转为软上限");
+        if (!silent) {
+          SoundEngine.playRebirth();
+          flushRender();
+          saveGame();
+          showToast("e308 硬上限已打破 · 已转为软上限");
+        }
+        return true;
       }
 
-      function buyCollapseTimeBoost() {
-        if (!state.collapseUnlocked) return;
-        const cost = MathEngine.getCollapseTimeBoostCost(state.collapseTimeBoostLevel);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        state.collapseTimeBoostLevel += 1;
-        SoundEngine.playUpgrade(6);
-        flushRender();
-        saveGame();
+      function buyCollapseTimeBoost(silent = false) {
+        return state.collapseUnlocked && buyCollapseLevels(state, "collapseTimeBoostLevel", collapseTimeBoostCost, silent, 6);
       }
 
-      function unlockCollapseEngineTier(tier) {
+      function unlockCollapseEngineTier(tier, silent = false) {
         const n = Math.floor(Number(tier));
         if (!state.collapseUnlocked || !state.collapseEngineUnlocked) return;
         if (!Number.isInteger(n) || n < 2 || n > MathEngine.COLLAPSE_MAX_ENGINE_TIER) return;
@@ -14052,48 +14097,100 @@
         const eng = state.collapseEngines[n - 1];
         if (!prevEng || !prevEng.unlocked || prevEng.level < MathEngine.COLLAPSE_ENGINE_UNLOCK_LEVEL_REQ) return;
         if (eng && eng.unlocked) return;
-        const cost = MathEngine.getCollapseEngineTierUnlockCost(n);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        if (!spendCollapseUpgrade(MathEngine.getCollapseEngineTierUnlockCost(n))) return;
         state.collapseEngines[n - 1] = { unlocked: true, count: Decimal.dOne, level: 1 };
-        SoundEngine.playLevelUp();
-        flushRender();
-        saveGame();
-        showToast(`已解锁 ${n} 阶坍缩发动机`);
+        if (!silent) {
+          SoundEngine.playLevelUp();
+          flushRender();
+          saveGame();
+          showToast(`已解锁 ${n} 阶坍缩发动机`);
+        }
+        return true;
       }
 
-      function upgradeCollapseEngineTier(tier) {
+      function upgradeCollapseEngineTier(tier, silent = false) {
         const n = Math.floor(Number(tier));
         if (!state.collapseUnlocked || !state.collapseEngineUnlocked) return;
         if (!Number.isInteger(n) || n < 1 || n > MathEngine.COLLAPSE_MAX_ENGINE_TIER) return;
         const eng = state.collapseEngines[n - 1];
         if (!eng || !eng.unlocked || eng.level < 1) return;
-        const cost = MathEngine.getCollapseEngineTierUpgradeCost(n, eng.level);
-        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
-        eng.level += 1;
-        SoundEngine.playUpgrade(Math.min(6, n));
-        flushRender();
-        saveGame();
+        return buyCollapseLevels(eng, "level", collapseEngineTierCosts[n - 1], silent, Math.min(6, n));
       }
 
-      function buyPolarityUnlock() {
-        if (!state.collapseUnlocked || state.polarityUnlocked || !MathEngine.canAfford(state.collapsePoints, POLARITY_UNLOCK_COST)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, POLARITY_UNLOCK_COST);
+      function buyPolarityUnlock(silent = false) {
+        if (!state.collapseUnlocked || state.polarityUnlocked || !spendCollapseUpgrade(POLARITY_UNLOCK_COST)) return;
         state.polarityUnlocked = true;
+        if (silent) return true;
         renderUnlockCard(dom.polarityUnlock, true, state.collapsePoints, POLARITY_UNLOCK_COST, "COLLAPSE PT", true);
         switchTab("polarity");
         SoundEngine.playUpgrade(6);
         showToast("P0 · 极性已解锁");
+        return true;
       }
 
-      function buyTimeUnlock() {
-        if (!state.collapseUnlocked || state.timeUnlocked || !MathEngine.canAfford(state.collapsePoints, TIME_UNLOCK_COST)) return;
-        state.collapsePoints = MathEngine.subBig(state.collapsePoints, TIME_UNLOCK_COST);
+      function buyTimeUnlock(silent = false) {
+        if (!state.collapseUnlocked || state.timeUnlocked || !spendCollapseUpgrade(TIME_UNLOCK_COST)) return;
         state.timeUnlocked = true;
+        if (silent) return true;
         switchTab("time");
         SoundEngine.playUpgrade(6);
         showToast("T0 · 时间已解锁");
+        return true;
+      }
+
+      function buyCollapseFreeUpgrades(silent = false) {
+        if (!state.collapseUnlocked || state.collapseFreeUpgradesUnlocked || !spendCollapseUpgrade(COLLAPSE_FREE_UPGRADES_COST)) return;
+        state.collapseFreeUpgradesUnlocked = true;
+        if (!silent) {
+          SoundEngine.playLevelUp();
+          flushRender();
+          saveGame();
+        }
+        return true;
+      }
+
+      const collapseAutoBuyCards = [buyCollapseFreeUpgrades, buyCollapseEngineUnlock, buyCollapseAutoSpeed,
+        buyOrToggleCollapseAutoBuyLayers, buyCollapseFreePre5Upgrades, buyCollapsePointSelfBonus,
+        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock];
+      const collapseAutoBuyRepeatables = [buyCollapseUpgrade1, buyCollapseUpgrade2, buyCollapseUpgrade3,
+        buyCollapseUpgrade5, buyCollapseEngineBoost, buyCollapseTimeBoost];
+
+      function isCollapseAutoBuyRunning() {
+        return state.collapseUnlocked && state.collapseAutoBuyUpgradesUnlocked && state.collapseAutoBuyUpgradesEnabled;
+      }
+
+      function runCollapseAutoBuyUpgrades() {
+        if (!isCollapseAutoBuyRunning() || CollapseEngine.isPlaying || state.collapsePoints.sign <= 0) return false;
+        let bought = false;
+        for (const buy of collapseAutoBuyCards) if (buy(true)) bought = true;
+        if (state.collapseEngineUnlocked) {
+          for (let tier = 1; tier <= MathEngine.COLLAPSE_MAX_ENGINE_TIER; tier++) {
+            if (tier > 1 && unlockCollapseEngineTier(tier, true)) bought = true;
+            if (upgradeCollapseEngineTier(tier, true)) bought = true;
+          }
+        }
+        for (const buy of collapseAutoBuyRepeatables) if (buy(true)) bought = true;
+        if (bought) {
+          scheduleRender();
+          scheduleSave(1200);
+        }
+        return bought;
+      }
+
+      function buyOrToggleCollapseAutoBuyUpgrades() {
+        if (!state.collapseUnlocked) return;
+        if (state.collapseAutoBuyUpgradesUnlocked) {
+          state.collapseAutoBuyUpgradesEnabled = !state.collapseAutoBuyUpgradesEnabled;
+        } else {
+          if (!spendCollapseUpgrade(COLLAPSE_AUTO_BUY_COST)) return;
+          state.collapseAutoBuyUpgradesUnlocked = true;
+          state.collapseAutoBuyUpgradesEnabled = true;
+          SoundEngine.playLevelUp();
+        }
+        autoCollapseUpgradesBuyAccum = 0;
+        runCollapseAutoBuyUpgrades();
+        flushRender();
+        saveGame();
       }
 
       function collectTimeSecond() {
@@ -14152,9 +14249,10 @@
       }
 
       function advanceTimeUpgrade(dt) {
-        if (dt <= 0 || !state.timeUnlocked || state.timeSeconds.sign <= 0) return;
+        const free = state.collapseFreeUpgradesUnlocked;
+        if (dt <= 0 || !state.timeUnlocked || (!free && state.timeSeconds.sign <= 0)) return;
         if (state.timeParallelUnlocked) {
-          if (state.timeActiveMask) advanceParallelTimeUpgrades(dt);
+          if (state.timeActiveMask) advanceParallelTimeUpgrades(dt, free);
           return;
         }
         const index = state.timeActiveUpgrade;
@@ -14162,11 +14260,12 @@
         const upgrade = state.timeUpgrades[index];
         const cost = getTimeUpgradeCost(index);
         const remaining = cost.sub(upgrade.progress);
-        const spend = Decimal.min(remaining, Decimal.min(state.timeSeconds, getTimeMultiplier().mul(dt)));
+        const available = getTimeMultiplier().mul(dt);
+        const spend = Decimal.min(remaining, free ? available : Decimal.min(state.timeSeconds, available));
         const progress = upgrade.progress.add(spend);
         // Allow Decimal rounding at the exact threshold without buying the next level automatically.
         const completed = spend.gte(remaining) || progress.gte(cost) || cost.sub(progress).lte(cost.mul(1e-12));
-        state.timeSeconds = Decimal.max(0, state.timeSeconds.sub(completed ? Decimal.min(remaining, state.timeSeconds) : spend));
+        if (!free) state.timeSeconds = Decimal.max(0, state.timeSeconds.sub(completed ? Decimal.min(remaining, state.timeSeconds) : spend));
         if (completed) {
           upgrade.level += 1;
           upgrade.progress = Decimal.dZero;
@@ -14186,7 +14285,7 @@
       let timeParallelDebt = Decimal.dZero;
       let timeParallelSource;
 
-      function advanceParallelTimeUpgrades(dt) {
+      function advanceParallelTimeUpgrades(dt, free) {
         if (timeParallelSource !== state) {
           timeParallelSource = state;
           timeParallelDebt = Decimal.dZero;
@@ -14196,11 +14295,11 @@
         const count = TIME_TASK_COUNTS[mask];
         let elapsed = timeParallelDebt.sign ? timeParallelDebt.add(dt) : Decimal.fromValue(dt);
         // Jump to completion events; refresh rates and prices only after a level changes.
-        for (let round = 0; round < 32 && elapsed.sign > 0 && state.timeSeconds.sign > 0; round++) {
+        for (let round = 0; round < 32 && elapsed.sign > 0 && (free || state.timeSeconds.sign > 0); round++) {
           const rate = getTimeMultiplier();
           const available = rate.mul(elapsed);
           const balance = state.timeSeconds;
-          const limited = available.mul(count).gte(balance);
+          const limited = !free && available.mul(count).gte(balance);
           const budget = limited ? balance.div(count) : available;
           let spend = budget;
           for (let bits = mask; bits; bits &= bits - 1) {
@@ -14223,8 +14322,8 @@
           }
           if (discountChanged) settleTimeDiscount();
           const reachedBudget = spend === budget || spend.eq(budget);
-          state.timeSeconds = reachedBudget && limited ? Decimal.dZero : Decimal.max(0, balance.sub(spend.mul(count)));
-          elapsed = reachedBudget || state.timeSeconds.sign <= 0 ? Decimal.dZero : elapsed.sub(spend.div(rate));
+          if (!free) state.timeSeconds = reachedBudget && limited ? Decimal.dZero : Decimal.max(0, balance.sub(spend.mul(count)));
+          elapsed = reachedBudget || (!free && state.timeSeconds.sign <= 0) ? Decimal.dZero : elapsed.sub(spend.div(rate));
         }
         timeParallelDebt = elapsed;
         scheduleRender();
@@ -14257,7 +14356,8 @@
         const mask = state.timeParallelUnlocked ? state.timeActiveMask : active < 0 ? 0 : 1 << active;
         const tasks = TIME_TASK_COUNTS[mask];
         const multiplier = getTimeMultiplier();
-        const hasTime = balance.gt(0);
+        const free = state.collapseFreeUpgradesUnlocked;
+        const canProgress = free || balance.gt(0);
         const clickGain = getTimeClickGain();
         if (!dom.timeClickGain._duration?.eq(clickGain)) {
           dom.timeClickGain._duration = clickGain;
@@ -14269,9 +14369,10 @@
         }
         setDurationText(dom.timeBalance, balance);
         setText(dom.timeMultiplier, `×${MathEngine.formatMult(multiplier)}`);
-        setDurationText(dom.timeRate, tasks && hasTime ? (tasks === 1 ? multiplier : multiplier.mul(tasks)) : Decimal.dZero);
-        setText(dom.timeStatus, state.timeParallelUnlocked ? (tasks ? `并行 ${tasks} 项${hasTime ? " · 自动续升" : " · 等待时间"}` : "并行待机")
-          : active < 0 ? "待机" : `T${active + 1} ${hasTime ? "计时中" : "等待秒数"}`);
+        setText(dom.timeRateLabel, free ? "每秒进度" : "每秒投入");
+        setDurationText(dom.timeRate, tasks && canProgress ? (tasks === 1 ? multiplier : multiplier.mul(tasks)) : Decimal.dZero);
+        setText(dom.timeStatus, state.timeParallelUnlocked ? (tasks ? `并行 ${tasks} 项${canProgress ? " · 自动续升" : " · 等待时间"}` : "并行待机")
+          : active < 0 ? "待机" : `T${active + 1} ${canProgress ? "计时中" : "等待秒数"}`);
         dom.timeAutoControls.hidden = state.timeAutoClickLevel === 0;
         if (!dom.timeAutoControls.hidden) {
           const enabled = state.timeAutoClickEnabled;
@@ -14930,6 +15031,24 @@
         setText(dom.t0Cost, state.timeUnlocked ? "ACTIVE" : MathEngine.format(TIME_UNLOCK_COST, 0));
         setProgressFill(dom.t0Progress, state.timeUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, TIME_UNLOCK_COST) * 100).toFixed(1)}%`);
         renderUnlockCard(dom.polarityUnlock, state.polarityUnlocked, cp, POLARITY_UNLOCK_COST, "COLLAPSE PT", true);
+        const autoCard = dom.collapseAutoBuyUpgrades;
+        const autoUpgrades = state.collapseAutoBuyUpgradesEnabled;
+        if (state.collapseAutoBuyUpgradesUnlocked) {
+          setDisabled(autoCard.button, false);
+          setClass(autoCard.button, "is-affordable", false);
+          setClass(autoCard.button, "is-purchased", !autoUpgrades);
+          setClass(autoCard.button, "is-toggle-on", autoUpgrades);
+          setAttribute(autoCard.button, "aria-pressed", String(autoUpgrades));
+          setText(autoCard.level, autoUpgrades ? "运行中" : "已暂停");
+          setText(autoCard.costLabel, "STATUS");
+          setText(autoCard.price, autoUpgrades ? "ON" : "OFF");
+          setProgressFill(autoCard.progress, "100%");
+        } else {
+          setClass(autoCard.button, "is-toggle-on", false);
+          if (autoCard.button.hasAttribute("aria-pressed")) autoCard.button.removeAttribute("aria-pressed");
+          renderUnlockCard(autoCard, false, cp, COLLAPSE_AUTO_BUY_COST, "COLLAPSE PT", true);
+        }
+        renderUnlockCard(dom.collapseFreeUpgrades, state.collapseFreeUpgradesUnlocked, cp, COLLAPSE_FREE_UPGRADES_COST, "COLLAPSE PT", true);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -16345,6 +16464,7 @@
       let autoPolarityClickAccum = 0;
       let autoRebirthBuyAccum = 0;
       let autoCollapseLayersBuyAccum = 0;
+      let autoCollapseUpgradesBuyAccum = 0;
       let autoStarExchangeAccum = 0;
       let autoStarDrawAccum = 0;
       let autoGeometryAccum = 0;
@@ -16380,9 +16500,9 @@
           (state.geometryUnlocked && state.starAutoGeometryEnabled && getStarConstellationLevel("inner-5") > 0) ||
           (state.collapseUnlocked && (state.collapseEngineUnlocked ||
             (state.autoCollapseClickEnabled && state.dimAutoCollapseLevel > 0) ||
-            (state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled))) ||
+            (state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled) || isCollapseAutoBuyRunning())) ||
           (state.timeUnlocked && ((state.timeAutoClickLevel > 0 && state.timeAutoClickEnabled) ||
-            ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && state.timeSeconds.sign > 0))) ||
+            ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && (state.collapseFreeUpgradesUnlocked || state.timeSeconds.sign > 0)))) ||
           (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0);
       }
 
@@ -16568,6 +16688,14 @@
         } else {
           autoCollapseLayersBuyAccum = 0;
         }
+
+        if (isCollapseAutoBuyRunning()) {
+          autoCollapseUpgradesBuyAccum += dt;
+          if (autoCollapseUpgradesBuyAccum >= 0.1) {
+            autoCollapseUpgradesBuyAccum = 0;
+            runCollapseAutoBuyUpgrades();
+          }
+        } else autoCollapseUpgradesBuyAccum = 0;
 
         // 坍缩发动机层级产出（第 n 阶生产数量×等级个第 n-1 阶发动机，第 1 阶生产坍缩能量）
         if (advanceCollapseEngine(dt)) {
@@ -18636,6 +18764,8 @@
         bindCard(dom.cardC7, buyCollapseEngineBoost);
         bindCard(dom.cardC8, buyCollapseBreakCap);
         bindCard(dom.cardC12, buyCollapseTimeBoost);
+        bindCard(dom.collapseAutoBuyUpgrades.button, buyOrToggleCollapseAutoBuyUpgrades);
+        bindCard(dom.collapseFreeUpgrades.button, buyCollapseFreeUpgrades);
 
         dom.collapseEngineList.addEventListener("click", (event) => {
           const btn = event.target.closest("[data-engine-action]");
@@ -18934,5 +19064,3 @@
 
 
 </body></html>
-
-                                                    
