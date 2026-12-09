@@ -4237,6 +4237,29 @@
               </div>
             </div>
 
+            <div id="slot-upg-10" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-10" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">10</span>
+                        <span class="upg-title">坍缩增幅</span>
+                        <span class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每级坍缩点获取翻倍</div>
+                      <div class="upg-meta">当前增幅：×1 → ×2</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">COST</div>
+                      <div class="upg-cost-val">1e333</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+
             <div id="slot-upg-geometry" class="upgrade-slot is-visible">
               <div class="upgrade-slot-inner">
                 <button id="card-upg-geometry" class="upgrade-card upgrade-card--tier6 is-purchased" type="button" disabled="">
@@ -4527,6 +4550,28 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar"><div id="rupg8-progress" class="upg-progress-fill" style="transform: scaleX(0.071);"></div></div>
+                </button>
+              </div>
+            </div>
+            <div id="slot-rupg-9" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-rupg-9" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">R9</span>
+                        <span class="upg-title">时间增幅</span>
+                        <span class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每级时间倍率和时间收集倍率翻倍</div>
+                      <div class="upg-meta">当前增幅：×1 → ×2</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">RP COST</div>
+                      <div class="upg-cost-val">1e333</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -6137,6 +6182,7 @@
         getUpg6RebirthMult(lv) { return Decimal.pow(2, Math.max(0, Math.floor(lv || 0))); },
         getUpg8Cost(lv) { return this.exponentialCost(1e24, 10, lv); },
         getUpg9Cost(lv) { return Decimal.pow(10, 213 + 30 * Math.max(0, Math.floor(lv || 0))); },
+        getPostCapBoostCost(lv) { return this.exponentialCost("1e333", 1e30, lv); },
 
         /** 维度构筑常量与公式 */
         DIM_UNLOCK_COST: Decimal.fromValue(1e10),
@@ -7167,7 +7213,7 @@
       const TIME_DAY = 86400;
       const TIME_YEAR = TIME_DAY * 365;
       const TIME_UNITS = [
-        [TIME_YEAR * 1e8, "亿年"], [TIME_YEAR * 1e4, "万年"], [TIME_YEAR * 1000, "千年"],
+        [TIME_YEAR * 129600, "元会"],
         [TIME_YEAR * 100, "世纪"], [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
         [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
       ];
@@ -7218,13 +7264,15 @@
         const geometry = state.geometryTimeMultLevel;
         const mastery = getMasteryBonus("timeMultiplier");
         const collapse = state.collapseTimeBoostLevel;
+        const rebirth = state.rebirthUpg9Level;
         if (timeMultiplierCache?.t1 === t1 && timeMultiplierCache.t2 === t2 && timeMultiplierCache.geometry === geometry &&
-            timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse) {
+            timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse && timeMultiplierCache.rebirth === rebirth) {
           return timeMultiplierCache.value;
         }
         const base = Decimal.fromValue(t1).add(1).mul(Decimal.pow(2, t2)).mul(getGeometryTimeMult(geometry)).mul(mastery);
-        const value = collapse > 0 ? base.mul(getCollapseTimeBoost(collapse)) : base;
-        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, value };
+        const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost(collapse)) : base;
+        const value = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
+        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, value };
         return value;
       }
 
@@ -7233,7 +7281,8 @@
           .mul(Decimal.fromValue(state.timeUpgrades[6].level).add(1))
           .mul(Decimal.pow(2, state.timeUpgrades[7].level))
           .mul(getMasteryBonus("timeCollection"));
-        return state.collapseTimeBoostLevel > 0 ? base.mul(getCollapseTimeBoost()) : base;
+        const baseWithCollapse = state.collapseTimeBoostLevel > 0 ? base.mul(getCollapseTimeBoost()) : base;
+        return state.rebirthUpg9Level > 0 ? baseWithCollapse.mul(Decimal.pow(2, state.rebirthUpg9Level)) : baseWithCollapse;
       }
 
       const MASTERY_ATTRIBUTES = Object.freeze({
@@ -7308,6 +7357,7 @@
           upg6Level: 0, // 1B 起步，每次点击重生点 ×2（独立乘区），价格 ×1000
           upg8Level: 0, // 1Sp 起步，每级暴击倍率 +1，价格 ×10
           upg9Level: 0,
+          upg10Level: 0,
           upg1Unlocked: false,
           upg2Unlocked: false,
           upg3Unlocked: false,
@@ -7330,6 +7380,7 @@
           rebirthUpg3Level: 0, // 自动点击每秒 +1 次（1000 起步 ×5）
           rebirthUpg4Level: 0, // 重生点倍率 +0.5×（10万起步 ×5，独立乘区）
           rebirthUpg8Level: 0,
+          rebirthUpg9Level: 0,
           rebirthAutoBuyUnlocked: false, // 100万重生点解锁自动一键购买点击升级
           rebirthPassiveMultUnlocked: false, // 1B 重生点解锁每秒获得 1% 可转换重生倍率
           pointRebirthBonusUnlocked: false,
@@ -7508,8 +7559,10 @@
         const selfMult = getCollapsePointSelfMult(balance);
         const timeMult = Decimal.pow(2, state.timeUpgrades[2].level);
         const masteryMult = getMasteryBonus("collapsePoints");
-        const total = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult).mul(masteryMult);
-        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, total };
+        const pointMult = state.upg10Level > 0 ? Decimal.pow(2, state.upg10Level) : Decimal.dOne;
+        const baseTotal = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult).mul(masteryMult);
+        const total = pointMult === Decimal.dOne ? baseTotal : baseTotal.mul(pointMult);
+        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, pointMult, total };
       }
 
       function getGainBreakdown() {
@@ -8364,6 +8417,7 @@
         base.upg6Level = Math.floor(safeNum(raw.upg6Level, 0));
         base.upg8Level = Math.floor(safeNum(raw.upg8Level, 0));
         base.upg9Level = Math.floor(safeNum(raw.upg9Level, raw.upg9Purchased ? 1 : 0));
+        base.upg10Level = base.collapseBreakCapUnlocked ? Math.floor(safeNum(raw.upg10Level, 0)) : 0;
 
         base.rebirthUnlocked = Boolean(raw.rebirthUnlocked);
         base.rebirthCount = Math.floor(safeNum(raw.rebirthCount, base.rebirthUnlocked ? 1 : 0));
@@ -8462,6 +8516,7 @@
         base.rebirthUpg3Level = Math.floor(safeNum(raw.rebirthUpg3Level, 0));
         base.rebirthUpg4Level = Math.floor(safeNum(raw.rebirthUpg4Level, 0));
         base.rebirthUpg8Level = Math.floor(safeNum(raw.rebirthUpg8Level, 0));
+        base.rebirthUpg9Level = base.collapseBreakCapUnlocked ? Math.floor(safeNum(raw.rebirthUpg9Level, 0)) : 0;
         base.rebirthAutoBuyUnlocked = Boolean(raw.rebirthAutoBuyUnlocked);
         base.rebirthPassiveMultUnlocked = Boolean(raw.rebirthPassiveMultUnlocked);
         base.pointRebirthBonusUnlocked = Boolean(raw.pointRebirthBonusUnlocked);
@@ -9839,6 +9894,26 @@
         }
       }
 
+      function initPostCapBoostCard(slotId, cardId) {
+        const slot = document.getElementById(slotId);
+        const button = document.getElementById(cardId);
+        return { slot, button, level: button.querySelector(".upg-level-badge"), meta: button.querySelector(".upg-meta"),
+          price: button.querySelector(".upg-cost-val"), progress: button.querySelector(".upg-progress-fill") };
+      }
+
+      function renderPostCapBoostCard(card, level, balance) {
+        setClass(card.slot, "is-visible", state.collapseBreakCapUnlocked);
+        if (!state.collapseBreakCapUnlocked) return;
+        const cost = MathEngine.getPostCapBoostCost(level);
+        const canBuy = MathEngine.canAfford(balance, cost);
+        setDisabled(card.button, !canBuy);
+        setClass(card.button, "is-affordable", canBuy);
+        setText(card.level, `Lv.${level}`);
+        setText(card.meta, `当前增幅：×${MathEngine.formatMult(Decimal.pow(2, level), 0)} → ×${MathEngine.formatMult(Decimal.pow(2, level + 1), 0)}`);
+        setText(card.price, MathEngine.formatBig(cost, 0));
+        setProgressFill(card.progress, `${(MathEngine.progressRatio(balance, cost) * 100).toFixed(1)}%`);
+      }
+
       function setAttribute(el, name, value) {
         if (el.getAttribute(name) !== value) el.setAttribute(name, value);
       }
@@ -10215,6 +10290,7 @@
         dom.upg9Meta = document.getElementById("upg9-meta");
         dom.upg9Cost = document.getElementById("upg9-cost");
         dom.upg9Progress = document.getElementById("upg9-progress");
+        dom.upg10 = initPostCapBoostCard("slot-upg-10", "card-upg-10");
 
         dom.slotGeometryUnlock = document.getElementById("slot-upg-geometry");
         dom.cardGeometryUnlock = document.getElementById("card-upg-geometry");
@@ -10304,6 +10380,7 @@
         dom.rupg8Meta = document.getElementById("rupg8-meta");
         dom.rupg8Cost = document.getElementById("rupg8-cost");
         dom.rupg8Progress = document.getElementById("rupg8-progress");
+        dom.rupg9 = initPostCapBoostCard("slot-rupg-9", "card-rupg-9");
         dom.cardStarUnlock = document.getElementById("card-star-unlock");
         dom.starUnlockBadge = document.getElementById("star-unlock-badge");
         dom.starUnlockMeta = document.getElementById("star-unlock-meta");
@@ -10734,6 +10811,7 @@
             state.upg6Unlocked ||
             state.upg8Unlocked ||
             state.upg9Unlocked ||
+            state.collapseBreakCapUnlocked ||
             state.dimUnlockCardVisible ||
             state.geometryUnlockCardVisible ||
             state.rebirthPortalUnlocked;
@@ -10911,6 +10989,8 @@
             setText(dom.upg9Cost, MathEngine.formatBig(cost9, 0));
             setProgressFill(dom.upg9Progress, `${(MathEngine.progressRatio(state.points, cost9) * 100).toFixed(1)}%`);
           }
+
+          renderPostCapBoostCard(dom.upg10, state.upg10Level, state.points);
 
           setClass(dom.slotGeometryUnlock, "is-visible", state.geometryUnlockCardVisible);
           if (state.geometryUnlockCardVisible) {
@@ -11205,6 +11285,7 @@
           setText(dom.rupg8Meta, `当前重生点获取：×${MathEngine.formatMult(rpGain.multFromR8, 2)} → ×${MathEngine.formatMult(nextR8Mult, 2)}`);
           setText(dom.rupg8Cost, MathEngine.format(rCost8, 0));
           setProgressFill(dom.rupg8Progress, `${(MathEngine.progressRatio(state.rebirthPoints, rCost8) * 100).toFixed(1)}%`);
+          renderPostCapBoostCard(dom.rupg9, state.rebirthUpg9Level, state.rebirthPoints);
 
           const canBuyStarUnlock = !state.starSystemUnlocked && MathEngine.canAfford(state.rebirthPoints, MathEngine.STAR_SYSTEM_UNLOCK_COST);
           setDisabled(dom.cardStarUnlock, !canBuyStarUnlock);
@@ -12493,7 +12574,7 @@
       }
 
       function performAutoCollapseClickBatch(count) {
-        const { base, mult2, energyMult, timeMult, masteryMult, total } = getCollapseGainBreakdown();
+        const { base, mult2, energyMult, timeMult, masteryMult, pointMult, total } = getCollapseGainBreakdown();
         const balance = MathEngine.toSafeBig(state.collapsePoints);
         if (count === 1 || !state.collapsePointSelfBonusUnlocked) {
           state.collapsePoints = balance.add(total.mul(count));
@@ -12502,7 +12583,8 @@
           const baseGain = base.mul(mult2).mul(energyMult);
           let updated = balance.add(total);
           for (let i = 1; i < count; i++) {
-            const next = updated.add(baseGain.mul(getCollapsePointSelfMult(updated)).mul(timeMult).mul(masteryMult));
+            const gain = baseGain.mul(getCollapsePointSelfMult(updated)).mul(timeMult).mul(masteryMult);
+            const next = updated.add(pointMult === Decimal.dOne ? gain : gain.mul(pointMult));
             if (next.eq(updated)) break;
             updated = next;
           }
@@ -13602,6 +13684,19 @@
         showToast(`暴击倍率提升至 ${formatEffectiveCritMultiplier()}×`);
       }
 
+      function buyPostCapBoost(key, currency, card) {
+        if (!state.collapseBreakCapUnlocked) return;
+        const cost = MathEngine.getPostCapBoostCost(state[key]);
+        if (!MathEngine.canAfford(state[currency], cost)) return;
+        state[currency] = MathEngine.spendUpgradeCurrency(state[currency], cost);
+        state[key] += 1;
+        flushRender();
+        saveGame();
+        triggerCardPulse(card.button);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(card.button, 5);
+      }
+
       function buyUnlockDimension() {
         if (state.dimUnlocked) return;
         const cost = MathEngine.DIM_UNLOCK_COST;
@@ -13827,6 +13922,14 @@
             bestCost = rCost8;
           }
 
+          if (state.collapseBreakCapUnlocked) {
+            const cost = MathEngine.getPostCapBoostCost(state.rebirthUpg9Level);
+            if (cost.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, cost)) {
+              bestType = 9;
+              bestCost = cost;
+            }
+          }
+
           if (bestType === 0) break;
 
           state.rebirthPoints = MathEngine.spendUpgradeCurrency(state.rebirthPoints, bestCost);
@@ -13848,6 +13951,8 @@
             state.rebirthPointBonusUnlocked = true;
           } else if (bestType === 8) {
             state.rebirthUpg8Level += 1;
+          } else if (bestType === 9) {
+            state.rebirthUpg9Level += 1;
           }
           boughtAny = true;
         }
@@ -14216,7 +14321,7 @@
         showToast(`重生点获取提升至 ×${MathEngine.formatMult(MathEngine.getRebirthUpg8Mult(state.rebirthUpg8Level), 2)}`);
       }
 
-      /** 自动一键购买所有买得起的常规点数升级（01~09、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
+      /** 自动一键购买所有买得起的常规点数升级（01~10、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
       function runAutoBuyUpgrades() {
         if (!state.rebirthAutoBuyUnlocked || !state.autoBuyEnabled) {
           return false;
@@ -14279,7 +14384,7 @@
             }
           }
 
-          // 2. 在全部可重复购买的常规点数升级（01、02、03、05、06、08、09）中优先购买价格最低且买得起的升级
+          // 2. 在全部可重复购买的常规点数升级中优先购买价格最低且买得起的升级
           let bestType = 0;
           let bestCost = Decimal.dInf;
 
@@ -14327,6 +14432,14 @@
             bestCost = cost9;
           }
 
+          if (state.collapseBreakCapUnlocked) {
+            const cost = MathEngine.getPostCapBoostCost(state.upg10Level);
+            if (cost.lt(bestCost) && MathEngine.canAfford(state.points, cost)) {
+              bestType = 10;
+              bestCost = cost;
+            }
+          }
+
           if (bestType === 0) break;
 
           state.points = MathEngine.spendUpgradeCurrency(state.points, bestCost);
@@ -14337,6 +14450,7 @@
           else if (bestType === 6) state.upg6Level += 1;
           else if (bestType === 8) state.upg8Level += 1;
           else if (bestType === 9) state.upg9Level += 1;
+          else if (bestType === 10) state.upg10Level += 1;
           boughtAny = true;
         }
 
@@ -14448,6 +14562,7 @@
         state.upg6Level = 0;
         state.upg8Level = 0;
         state.upg9Level = 0;
+        state.upg10Level = 0;
         state.upg2Unlocked = false;
         state.upg3Unlocked = false;
         state.upg4Unlocked = false;
@@ -14662,7 +14777,7 @@
               autoRebirthClickAccum = 0;
             }
 
-            // 维度点升级 DP2：自动一键购买重生升级（R1~R8，坍缩后保留并在重生解锁时立即生效）
+            // 维度点升级 DP2：自动一键购买重生升级（R1~R9，坍缩后保留并在重生解锁时立即生效）
             if (
               state.rebirthUnlocked &&
               state.dimAutoRebirthBuyUnlocked &&
@@ -16615,6 +16730,7 @@
         bindCard(dom.card6, buyUpgrade6);
         bindCard(dom.card8, buyUpgrade8);
         bindCard(dom.card9, buyUpgrade9);
+        bindCard(dom.upg10.button, () => buyPostCapBoost("upg10Level", "points", dom.upg10));
         bindCard(dom.cardGeometryUnlock, buyGeometryUnlock);
         bindCard(dom.cardDim, buyUnlockDimension);
         bindCard(dom.cardPointRebirthBonus, buyPointRebirthBonus);
@@ -16638,6 +16754,7 @@
         bindCard(dom.cardR6, buyRebirthUpgrade6);
         bindCard(dom.cardR7, buyRebirthPointBonus);
         bindCard(dom.cardR8, buyRebirthUpgrade8);
+        bindCard(dom.rupg9.button, () => buyPostCapBoost("rebirthUpg9Level", "rebirthPoints", dom.rupg9));
         bindCard(dom.cardStarUnlock, buyStarSystemUnlock);
 
         // 坍缩点击器、坍缩升级与 10 阶坍缩发动机事件绑定
