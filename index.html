@@ -3549,29 +3549,38 @@
       border-bottom: 1px solid var(--border-mid);
     }
     .time-dial {
-      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
       width: 100%;
-      aspect-ratio: 1;
+      min-width: 0;
+      padding: 0;
+      border: 0;
       color: var(--ink-black);
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .time-dial svg {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      padding: 4px;
       background: var(--bg-card);
       border: 1px solid currentColor;
       border-radius: 50%;
-      padding: 4px;
-      cursor: pointer;
-      touch-action: manipulation;
       box-shadow: 2px 3px 0 var(--ink-black);
       transition: transform .13s var(--ease-snappy), box-shadow .13s ease;
     }
     .time-dial:hover { color: var(--time-accent); }
-    .time-dial:active, .time-dial.is-pressed { transform: translate(2px, 3px); box-shadow: none; }
-    .time-dial svg { display: block; width: 100%; height: 100%; }
+    .time-dial:active svg, .time-dial.is-pressed svg { transform: translate(2px, 3px); box-shadow: none; }
     .time-dial-label {
-      position: absolute;
-      inset: 65% 12% auto;
-      display: block;
-      line-height: 1.25;
+      max-width: 100%;
       text-align: center;
-      font: 700 12px var(--font-sans);
+      overflow-wrap: anywhere;
+      font: 700 12px/1.25 var(--font-sans);
     }
     .time-dial-label strong { display: inline-block; color: var(--time-accent); }
     .time-register {
@@ -3623,11 +3632,13 @@
       align-items: baseline;
     }
     .time-track-title h4 { margin: 0; font-size: 13px; }
-    .time-track-level, .time-track-reading {
+    .time-track-level, .time-track-reading, .time-track-eta {
       color: var(--ink-secondary);
       font: 600 11px/1.25 var(--font-mono);
       overflow-wrap: anywhere;
     }
+    .time-track-reading [data-time-progress] { margin-inline-start: auto; }
+    .time-track-eta { text-align: right; }
     .time-track-meter {
       position: relative;
       height: 6px;
@@ -3664,7 +3675,7 @@
       .time-track-button { padding-inline: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .time-dial { transition: none; }
+      .time-dial svg { transition: none; }
     }
   </style>
 </head>
@@ -4840,6 +4851,28 @@
                 </button>
               </div>
             </div>
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-dp-7" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">DP7</span>
+                        <span class="upg-title">自动坍缩点击</span>
+                        <span id="dp7-lv" class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每级 +1 次/秒</div>
+                      <div id="dp7-meta" class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">DIM COST</div>
+                      <div id="dp7-cost" class="upg-cost-val"></div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="dp7-progress" class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- 已解锁维度图鉴 -->
@@ -5548,6 +5581,12 @@
         </div>
         <div id="collapse-formula-line" class="formula-line"></div>
         <div id="collapse-cap-badge" class="collapse-cap-badge">e308 硬上限已打破 · 已转为软上限</div>
+        <div id="collapse-auto-pill-wrap" class="auto-pill-wrap">
+          <button id="collapse-auto-status-pill" class="auto-pill is-visible" type="button" aria-pressed="false" title="点击切换自动坍缩点击开关">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="collapse-auto-pill-text"></span>
+          </button>
+        </div>
       </section>
 
       <!-- 核心坍缩点击按钮区 -->
@@ -5906,11 +5945,12 @@
             <circle cx="100" cy="100" r="81" stroke="currentColor" pathLength="360" stroke-dasharray="1 5" stroke-width="5"/>
             <circle cx="100" cy="100" r="80" stroke="currentColor" pathLength="360" stroke-dasharray="1.2 28.8" stroke-width="13"/>
             <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-opacity=".19"/>
-            <path d="M100 93V60M100 93l24 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g id="time-dial-hand"><path d="M100 93V34" stroke="var(--time-accent)" stroke-width="2"/><circle cx="100" cy="34" r="3" fill="var(--time-accent)"/></g>
-            <circle cx="100" cy="93" r="3" fill="currentColor"/>
+            <path id="time-dial-hour" d="M100 100V72" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path id="time-dial-minute" d="M100 100V60" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+            <g id="time-dial-second"><path d="M100 100V42" stroke="var(--time-accent)" stroke-width="2"/><circle cx="100" cy="42" r="2.5" fill="var(--time-accent)"/></g>
+            <circle cx="100" cy="100" r="3.5" fill="currentColor"/>
           </svg>
-          <span class="time-dial-label">收集 <strong>＋1 秒</strong></span>
+          <span class="time-dial-label">收集 <strong id="time-click-gain">＋1 秒</strong></span>
         </button>
         <div class="time-register">
           <span class="time-register-label">可用时间</span>
@@ -6529,6 +6569,7 @@
         getDimAutoMergeCost() { return Decimal.fromValue(5000000); },
         getDimSpawnTierCost(lv) { return this.exponentialCost(1e7, 100, lv); },
         getDimProgressCost(lv) { return this.exponentialCost(1e9, 10, lv); },
+        getDimAutoCollapseCost(lv) { return this.exponentialCost("1e150", 10, lv); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
         getDimTierProduction(tier) {
@@ -6703,6 +6744,7 @@
         common: { label: "普通", count: 1 }, rare: { label: "稀有", count: 2 },
         legendary: { label: "传说", count: 3 }, transcendent: { label: "超凡", count: 4 }
       };
+      const STAR_COLLECTION_LIMIT = 100;
 
       function getReachableConstellationNodes() {
         const unlocked = new Set(Object.entries(state.starConstellationNodeLevels)
@@ -7404,7 +7446,10 @@
         { title: "校准钟摆", base: 60, growth: 2, effect: "时间倍率 +1" },
         { title: "加速齿轮", base: 180, growth: 20, effect: "时间倍率 ×2" },
         { title: "坍缩共振", base: 600, growth: 10, effect: "坍缩点获取 ×2" },
-        { title: "五层同步", base: 900, growth: 30, effect: "前五层货币获取 ×5" }
+        { title: "五层同步", base: 900, growth: 30, effect: "前五层货币获取 ×5" },
+        { title: "发动机增幅", base: 1200, growth: 5, effect: "全部发动机产出 ×2" },
+        { title: "时间采集", base: 1800, growth: 2, effect: "每次收集 +1 秒" },
+        { title: "时间采集倍率", base: 6000, growth: 10, effect: "采集倍率 +1" }
       ];
       const TIME_DAY = 86400;
       const TIME_YEAR = TIME_DAY * 365;
@@ -7439,8 +7484,18 @@
         return MathEngine.exponentialCost(base, growth, level);
       }
 
+      function getGeometryTimeMult(level = state.geometryTimeMultLevel) {
+        return Decimal.fromValue(level).add(1);
+      }
+
       function getTimeMultiplier() {
-        return Decimal.fromValue(state.timeUpgrades[0].level).add(1).mul(Decimal.pow(2, state.timeUpgrades[1].level));
+        return Decimal.fromValue(state.timeUpgrades[0].level).add(1)
+          .mul(Decimal.pow(2, state.timeUpgrades[1].level)).mul(getGeometryTimeMult());
+      }
+
+      function getTimeClickGain() {
+        return Decimal.fromValue(state.timeUpgrades[5].level).add(1)
+          .mul(Decimal.fromValue(state.timeUpgrades[6].level).add(1));
       }
 
       function createDefaultState() {
@@ -7496,11 +7551,13 @@
           dimRebirthBonusUnlocked: false, // 20,000 维度点里程碑自动解锁
           dimSelfBonusUnlocked: false, // 100 万维度点里程碑自动解锁（维度点倍率）
           dimAutoRebirthLevel: 0, // 1W 维度点起步，每秒自动点 1 次重生点击器，价格 ×5
+          dimAutoCollapseLevel: 0,
           dimAutoRebirthBuyUnlocked: false, // 100W 维度点解锁自动一键购买重生升级
           dimAutoMergeUnlocked: false, // 5M 维度点解锁自动合成图元
           dimSpawnTierLevel: 0, // 1000W 维度点起步，每次获得图元阶数 +1，价格 ×100
           dimProgressLevel: 0, // 1B 维度点起步，每级构筑充能速度 +10/秒，价格 ×10
           autoRebirthClickEnabled: true,
+          autoCollapseClickEnabled: true,
           autoRebirthBuyEnabled: true,
           autoMergeEnabled: true,
           dimProgress: 0,
@@ -7537,6 +7594,7 @@
           geometryDimMultLevel: 0,
           geometryLuckMultLevel: 0,
           geometryShapeGainLevel: 0,
+          geometryTimeMultLevel: 0,
           geometryLastDraws: [],
           geometryDiscoveredTiers: [],
           // 坍缩层状态（第 6 标签页，只能坍缩一次并永久解锁）
@@ -7591,8 +7649,7 @@
 
       function getCollapseEnergyMult() {
         const energy = MathEngine.toSafeBig(state.collapseEnergy, Decimal.dZero);
-        if (energy.lte(Decimal.dOne)) return Decimal.dOne;
-        return Decimal.max(Decimal.dOne, energy.pow(0.4));
+        return energy.lte(Decimal.dOne) ? Decimal.dOne : energy.pow(0.4);
       }
 
       function getCollapseEngineLevelMultiplier(level) {
@@ -7602,7 +7659,8 @@
       }
 
       function getCollapseEngineGlobalMult() {
-        return Decimal.pow(2, Math.max(0, Math.floor(state.collapseEngineBoostLevel || 0)));
+        const collapseLevel = Math.max(0, Math.floor(state.collapseEngineBoostLevel || 0));
+        return Decimal.pow(2, collapseLevel + state.timeUpgrades[4].level);
       }
 
       function getCollapseEngineProduction(tier, globalMult) {
@@ -7614,14 +7672,16 @@
           .mul(globalMult ?? getCollapseEngineGlobalMult());
       }
 
+      function getCollapsePointSelfMult(balance) {
+        return state.collapsePointSelfBonusUnlocked && balance.gt(1) ? Decimal.dOne.add(balance.ln()) : Decimal.dOne;
+      }
+
       function getCollapseGainBreakdown() {
         const base = Decimal.fromValue(1 + Math.max(0, Math.floor(state.collapseUpg1Level || 0)));
         const mult2 = Decimal.pow(2, Math.max(0, Math.floor(state.collapseUpg2Level || 0)));
         const energyMult = getCollapseEnergyMult();
         const balance = MathEngine.toSafeBig(state.collapsePoints);
-        const selfMult = state.collapsePointSelfBonusUnlocked && balance.gt(1)
-          ? Decimal.dOne.add(balance.ln())
-          : Decimal.dOne;
+        const selfMult = getCollapsePointSelfMult(balance);
         const timeMult = Decimal.pow(2, state.timeUpgrades[2].level);
         const total = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult);
         return { base, mult2, energyMult, selfMult, timeMult, total };
@@ -7691,42 +7751,26 @@
       function getStarMarkIndex() {
         const marks = state.starMarks;
         if (starMarkIndex?.source === marks) return starMarkIndex;
-        const index = { source: marks, byId: new Map(), buckets: [], highest: 0 };
-        let outOfOrder = false;
-        let lastId = 0;
-        for (const mark of marks) {
-          if (mark.id < lastId) outOfOrder = true;
-          lastId = mark.id;
-          indexStarMark(index, mark);
-        }
-        if (outOfOrder) {
-          for (const bucket of index.buckets) bucket?.sort((a, b) => a.id - b.id);
-        }
-        starMarkIndex = index;
-        return index;
+        starMarkIndex = { source: marks, byId: new Map(marks.map((mark) => [mark.id, mark])) };
+        return starMarkIndex;
       }
 
-      // Strength is stored in hundredths; new IDs always append within their bucket.
-      function indexStarMark(index, mark) {
-        if (!index.byId.has(mark.id)) index.byId.set(mark.id, mark);
-        const strength = mark.strengthHundredths;
-        (index.buckets[strength] ??= []).push(mark);
-        index.highest = Math.max(index.highest, strength);
+      function compareStarMarks(a, b) {
+        return b.strengthHundredths - a.strengthHundredths || a.id - b.id;
       }
 
-      function getRankedStarMarks(index, first, last) {
-        const result = [];
-        let start = 0;
-        for (let strength = index.highest; strength >= 1 && start < last; strength--) {
-          const bucket = index.buckets[strength];
-          if (!bucket) continue;
-          const end = start + bucket.length;
-          for (let i = Math.max(0, first - start); i < Math.min(bucket.length, last - start); i++) {
-            result.push(bucket[i]);
-          }
-          start = end;
+      // Returns the discarded mark, which can be the candidate itself.
+      function keepBestStarMark(marks, mark) {
+        if (marks.length === STAR_COLLECTION_LIMIT && compareStarMarks(mark, marks.at(-1)) >= 0) return mark;
+        let lo = 0;
+        let hi = marks.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (compareStarMarks(mark, marks[mid]) < 0) hi = mid;
+          else lo = mid + 1;
         }
-        return result;
+        marks.splice(lo, 0, mark);
+        return marks.length > STAR_COLLECTION_LIMIT ? marks.pop() : null;
       }
 
       let starBonusCache = null;
@@ -7758,6 +7802,7 @@
         { key: "geometryGainMultLevel", title: "形元增幅", desc: "形元获取 ×2", base: 5000, growth: 100, effect: (level) => `×${MathEngine.format(Decimal.pow(2, level), 0)}` },
         { key: "geometryDimMultLevel", title: "维度点增幅", desc: "维度点获取 ×10", base: 10000, growth: 200, effect: (level) => `×${MathEngine.format(Decimal.pow(10, level), 0)}` },
         { key: "geometryLuckMultLevel", title: "幸运倍率", desc: "幸运值 ×1.5", base: 10000, growth: 50, effect: (level) => `×${MathEngine.formatMult(Decimal.pow(1.5, level), 2)}` },
+        { key: "geometryTimeMultLevel", number: 9, title: "时间倍率", desc: "提升时间倍率", base: Decimal.fromString("1e72"), growth: 10, effect: (level) => `×${MathEngine.formatMult(getGeometryTimeMult(level), 2)}` },
       ];
 
       function geometryPolygon(sides, isStar = false) {
@@ -7940,7 +7985,7 @@
         }
         if (!dom.geometryUpgradeList._initialized) {
           dom.geometryUpgradeList.innerHTML = GEOMETRY_UPGRADES.map((upgrade, index) =>
-            `<div class="upgrade-slot is-visible"><div class="upgrade-slot-inner"><button class="upgrade-card upgrade-card--tier6" type="button" data-geometry-upgrade="${upgrade.key}"><div class="upg-row"><div class="upg-main"><div class="upg-header"><span class="upg-index">G${index + 1}</span><span class="upg-title">${upgrade.title}</span><span class="upg-level-badge" data-geometry-level></span></div><div class="upg-desc">${upgrade.desc}</div><div class="upg-meta" data-geometry-effect></div></div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div class="upg-cost-val" data-geometry-cost></div></div></div><div class="upg-progress-bar"><div class="upg-progress-fill" data-geometry-progress></div></div></button></div></div>`
+            `<div class="upgrade-slot is-visible"><div class="upgrade-slot-inner"><button class="upgrade-card upgrade-card--tier6" type="button" data-geometry-upgrade="${upgrade.key}"><div class="upg-row"><div class="upg-main"><div class="upg-header"><span class="upg-index">G${upgrade.number ?? index + 1}</span><span class="upg-title">${upgrade.title}</span><span class="upg-level-badge" data-geometry-level></span></div><div class="upg-desc">${upgrade.desc}</div><div class="upg-meta" data-geometry-effect></div></div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div class="upg-cost-val" data-geometry-cost></div></div></div><div class="upg-progress-bar"><div class="upg-progress-fill" data-geometry-progress></div></div></button></div></div>`
           ).join("");
           dom.geometryUpgradeList._initialized = true;
         }
@@ -8222,6 +8267,7 @@
         base.geometryDimMultLevel = Math.floor(safeNum(raw.geometryDimMultLevel, 0));
         base.geometryLuckMultLevel = Math.floor(safeNum(raw.geometryLuckMultLevel, 0));
         base.geometryShapeGainLevel = Math.floor(safeNum(raw.geometryShapeGainLevel, 0));
+        base.geometryTimeMultLevel = Math.floor(safeNum(raw.geometryTimeMultLevel, 0));
         const isGeometryTier = (tier) => Number.isSafeInteger(tier) && tier >= 0 && tier <= MathEngine.GEOMETRY_MAX_DRAW_TIER;
         base.geometryLastDraws = Array.isArray(raw.geometryLastDraws) ? raw.geometryLastDraws
           .slice(-(MathEngine.GEOMETRY_MAX_MULTI_LEVEL + 1))
@@ -8229,23 +8275,19 @@
           .map((draw) => ({ tier: draw.tier, reward: MathEngine.toSafeBig(draw.reward, Decimal.dZero) })) : [];
         const savedTiers = Array.isArray(raw.geometryDiscoveredTiers) ? raw.geometryDiscoveredTiers.filter(isGeometryTier) : [];
         base.geometryDiscoveredTiers = [...new Set([...savedTiers, ...base.geometryLastDraws.map(({ tier }) => tier)])];
-        base.starMarks = Array.isArray(raw.starMarks)
-          ? raw.starMarks.filter((mark) => mark && Number.isSafeInteger(mark.id) && mark.id > 0)
-            .map((mark) => {
-              const strengthHundredths = Math.min(2000, Math.max(1, Math.floor(safeNum(mark.strengthHundredths, 1))));
-              const rarity = getStarRarity(strengthHundredths);
-              const attributes = normalizeStarAttributes(mark.attributes, rarity);
-              return {
-                id: mark.id,
-                strengthHundredths,
-                rarity,
-                rare: rarity !== "common",
-                attributes
-              };
-            })
-          : [];
+        const savedMarks = Array.isArray(raw.starMarks) ? raw.starMarks : unpackStarMarks(raw.starMarksPackedV1);
+        let maxStarId = 0;
+        for (const mark of savedMarks) {
+          if (!mark || !Number.isSafeInteger(mark.id) || mark.id <= 0) continue;
+          maxStarId = Math.max(maxStarId, mark.id);
+          const strengthHundredths = Math.min(2000, Math.max(1, Math.floor(safeNum(mark.strengthHundredths, 1))));
+          keepBestStarMark(base.starMarks, { id: mark.id, strengthHundredths, attributes: mark.attributes });
+        }
         const markStrengths = new Map();
         for (const mark of base.starMarks) {
+          mark.rarity = getStarRarity(mark.strengthHundredths);
+          mark.rare = mark.rarity !== "common";
+          mark.attributes = normalizeStarAttributes(mark.attributes, mark.rarity);
           if (!markStrengths.has(mark.id)) markStrengths.set(mark.id, mark.strengthHundredths);
         }
         base.starEquippedIds = Array.isArray(raw.starEquippedIds)
@@ -8254,7 +8296,7 @@
         base.starEquippedIds.sort((a, b) => markStrengths.get(b) - markStrengths.get(a) || a - b);
         base.starNextId = Math.max(
           Math.floor(safeNum(raw.starNextId, 1)),
-          base.starMarks.reduce((maxId, mark) => Math.max(maxId, mark.id + 1), 1)
+          maxStarId + 1
         );
         if (!base.totalClicksHistoryMigrated) {
           base.totalClicks += base.starNextId - 1;
@@ -8298,11 +8340,13 @@
           (base.dimUnlocked && MathEngine.canAfford(base.dimPoints, MathEngine.DIM_SELF_BONUS_THRESHOLD))
         );
         base.dimAutoRebirthLevel = Math.floor(safeNum(raw.dimAutoRebirthLevel, 0));
+        base.dimAutoCollapseLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimAutoCollapseLevel, 0)));
         base.dimAutoRebirthBuyUnlocked = Boolean(raw.dimAutoRebirthBuyUnlocked);
         base.dimAutoMergeUnlocked = Boolean(raw.dimAutoMergeUnlocked);
         base.dimSpawnTierLevel = Math.floor(safeNum(raw.dimSpawnTierLevel, 0));
         base.dimProgressLevel = Math.max(0, Math.floor(safeNum(raw.dimProgressLevel, 0)));
         base.autoRebirthClickEnabled = raw.autoRebirthClickEnabled !== undefined ? Boolean(raw.autoRebirthClickEnabled) : true;
+        base.autoCollapseClickEnabled = raw.autoCollapseClickEnabled !== undefined ? Boolean(raw.autoCollapseClickEnabled) : true;
         base.autoRebirthBuyEnabled = raw.autoRebirthBuyEnabled !== undefined ? Boolean(raw.autoRebirthBuyEnabled) : true;
         base.autoMergeEnabled = raw.autoMergeEnabled !== undefined ? Boolean(raw.autoMergeEnabled) : true;
         base.dimProgress = Math.min(MathEngine.DIM_PROGRESS_MAX, safeNum(raw.dimProgress, 0));
@@ -8439,6 +8483,47 @@
               }))
             : []
         };
+      }
+
+      const STAR_SAVE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+      // V1 fixes the attribute order table so that stored codes do not depend on UI order.
+      const STAR_SAVE_ORDERS = [];
+      function buildStarSaveOrders(prefix, remaining) {
+        if (prefix.length) STAR_SAVE_ORDERS.push(prefix);
+        for (const attr of remaining) {
+          buildStarSaveOrders([...prefix, attr], remaining.filter((candidate) => candidate !== attr));
+        }
+      }
+      buildStarSaveOrders([], ["points", "rebirthPoints", "dimPoints", "geometryPoints"]);
+      function unpackStarMarks(packed) {
+        const data = packed?.data;
+        if (typeof data !== "string" || data.length % 3 !== 0) return [];
+        const ids = new Map();
+        if (Array.isArray(packed.ids)) {
+          for (const entry of packed.ids) {
+            if (!Array.isArray(entry)) continue;
+            const [index, id] = entry;
+            if (Number.isSafeInteger(index) && Number.isSafeInteger(id) && id > 0) ids.set(index, id);
+          }
+        }
+        const marks = [];
+        for (let i = 0; i < data.length; i += 3) {
+          const high = STAR_SAVE_ALPHABET.indexOf(data[i]);
+          const mid = STAR_SAVE_ALPHABET.indexOf(data[i + 1]);
+          const order = STAR_SAVE_ALPHABET.indexOf(data[i + 2]);
+          if (high < 0 || mid < 0 || order < 0) continue;
+          const strengthHundredths = (high << 6) | mid;
+          if (strengthHundredths < 1 || strengthHundredths > 2000) continue;
+          const rarity = getStarRarity(strengthHundredths);
+          marks.push({
+            id: ids.get(i / 3) ?? (i / 3) + 1,
+            strengthHundredths,
+            rarity,
+            rare: rarity !== "common",
+            attributes: [...STAR_SAVE_ORDERS[order]]
+          });
+        }
+        return marks;
       }
 
       function encodeSaveCode(obj) {
@@ -8625,8 +8710,9 @@
         state = hydrateState(loaded);
         if (state.starDustMilestones.includes(2)) autoEquipBestStars();
         syncMilestones();
-        // 第一次迁移旧存档，或把未完成持久化的标签页快照补写到浏览器。
-        if (loaded && (!lastSaveWrittenAt || (selected.serialized === tab && tab !== local && tab !== database))) {
+        // 持久化迁移后的收藏，或补写尚未写入磁盘的标签页快照。
+        const migratedCollection = loaded?.starMarks?.length > STAR_COLLECTION_LIMIT || Boolean(loaded?.starMarksPackedV1);
+        if (loaded && (!lastSaveWrittenAt || migratedCollection || (selected.serialized === tab && tab !== local && tab !== database))) {
           saveGame();
         }
       }
@@ -9653,7 +9739,12 @@
         dom.panelCollapse = document.getElementById("panel-collapse");
         dom.panelTime = document.getElementById("panel-time");
         dom.timeClick = document.getElementById("time-click");
-        dom.timeHand = document.getElementById("time-dial-hand");
+        dom.timeClickGain = document.getElementById("time-click-gain");
+        dom.timeHands = [
+          { node: document.getElementById("time-dial-hour"), period: 43200 },
+          { node: document.getElementById("time-dial-minute"), period: 3600 },
+          { node: document.getElementById("time-dial-second"), period: 60 }
+        ];
         dom.timeBalance = document.getElementById("time-balance");
         dom.timeMultiplier = document.getElementById("time-multiplier");
         dom.timeRate = document.getElementById("time-rate");
@@ -9672,6 +9763,9 @@
         dom.collapsePerClickDisplay = document.getElementById("collapse-per-click-display");
         dom.collapseFormulaLine = document.getElementById("collapse-formula-line");
         dom.collapseCapBadge = document.getElementById("collapse-cap-badge");
+        dom.collapseAutoPillWrap = document.getElementById("collapse-auto-pill-wrap");
+        dom.collapseAutoStatusPill = document.getElementById("collapse-auto-status-pill");
+        dom.collapseAutoPillText = document.getElementById("collapse-auto-pill-text");
         dom.collapseClickBtn = document.getElementById("collapse-click-btn");
         dom.collapseBtnSubGain = document.getElementById("collapse-btn-sub-gain");
         dom.collapseEnginesSection = document.getElementById("collapse-engines-section");
@@ -10068,6 +10162,11 @@
         dom.dp6Meta = document.getElementById("dp6-meta");
         dom.dp6Cost = document.getElementById("dp6-cost");
         dom.dp6Progress = document.getElementById("dp6-progress");
+        dom.cardDp7 = document.getElementById("card-dp-7");
+        dom.dp7Lv = document.getElementById("dp7-lv");
+        dom.dp7Meta = document.getElementById("dp7-meta");
+        dom.dp7Cost = document.getElementById("dp7-cost");
+        dom.dp7Progress = document.getElementById("dp7-progress");
         dom.dp5Progress = document.getElementById("dp5-progress");
         dom.dimCodexWrap = document.getElementById("dim-codex-wrap");
         dom.dimCodexGrid = document.getElementById("dim-codex-grid");
@@ -11058,6 +11157,17 @@
           setText(dom.dp6Cost, MathEngine.formatBig(dp6Cost, 0));
           setWidth(dom.dp6Progress, `${(MathEngine.progressRatio(state.dimPoints, dp6Cost) * 100).toFixed(1)}%`);
 
+          const dp7Level = state.dimAutoCollapseLevel;
+          const dp7Cost = MathEngine.getDimAutoCollapseCost(dp7Level);
+          const canBuyDp7 = MathEngine.canAfford(state.dimPoints, dp7Cost);
+          setDisabled(dom.cardDp7, !canBuyDp7);
+          setClass(dom.cardDp7, "is-affordable", canBuyDp7);
+          setText(dom.dp7Lv, `Lv.${dp7Level}`);
+          const dp7Rate = `${MathEngine.format(dp7Level, 0)} → ${MathEngine.format(dp7Level + 1, 0)} 次/秒`;
+          setText(dom.dp7Meta, `${state.collapseUnlocked ? "点击速度" : "坍缩解锁后生效"}：${dp7Rate}`);
+          setText(dom.dp7Cost, MathEngine.formatBig(dp7Cost, 0));
+          setWidth(dom.dp7Progress, `${(MathEngine.progressRatio(state.dimPoints, dp7Cost) * 100).toFixed(1)}%`);
+
           renderDimGrid();
           renderDimCodex();
           updateDimInspector();
@@ -11605,7 +11715,7 @@
 
       function renderStarCollection() {
         const count = state.starMarks.length;
-        setText(dom.starCollectionCount, `${count} 枚`);
+        setText(dom.starCollectionCount, `${count} / ${STAR_COLLECTION_LIMIT} 枚`);
         const rows = dom.starCollectionRows;
         if (count === 0) {
           const emptyHtml = '<div class="star-empty">尚无星痕</div>';
@@ -11625,7 +11735,7 @@
         const scrollTop = Math.min(list.scrollTop, Math.max(0, count * rowHeight - viewportHeight));
         const first = Math.max(0, Math.floor(scrollTop / rowHeight) - 8);
         const last = Math.min(count, Math.ceil((scrollTop + Math.max(viewportHeight, 400)) / rowHeight) + 8);
-        const marks = getRankedStarMarks(index, first, last);
+        const marks = state.starMarks.slice(first, last);
         const height = `${count * rowHeight}px`;
         if (rows.style.height !== height) rows.style.height = height;
         const windowKey = `${first}|${marks.map(({ id }) => id).join(',')}|${state.starEquippedIds.join(',')}|${capacity}|${getStarConstellationLevel('inner-6')}|${state.numberFormat}`;
@@ -11663,7 +11773,7 @@
 
       function autoEquipBestStars() {
         const capacity = getStarSlotCapacity();
-        state.starEquippedIds = getRankedStarMarks(getStarMarkIndex(), 0, capacity).map((mark) => mark.id);
+        state.starEquippedIds = state.starMarks.slice(0, capacity).map((mark) => mark.id);
       }
 
       function buyStarAutoDrawUpgrade() {
@@ -11763,16 +11873,23 @@
           rare: rarity !== "common",
           attributes: attributes.slice(0, STAR_RARITIES[rarity].count)
         };
-        const index = getStarMarkIndex();
-        state.starMarks.push(mark);
-        indexStarMark(index, mark);
+        const discarded = keepBestStarMark(state.starMarks, mark);
+        if (discarded !== mark) {
+          const { byId } = getStarMarkIndex();
+          byId.set(mark.id, mark);
+          if (discarded) {
+            byId.delete(discarded.id);
+            const equippedIndex = state.starEquippedIds.indexOf(discarded.id);
+            if (equippedIndex >= 0) state.starEquippedIds.splice(equippedIndex, 1);
+          }
+        }
         if (silent) return true;
         if (state.starDustMilestones.includes(2)) autoEquipBestStars();
         SoundEngine.playDimSpawn();
         renderUI();
         saveGame();
         const rarityLabel = STAR_RARITIES[rarity].label;
-        showToast(`${rarityLabel}星痕 · 强度 ${(strengthHundredths / 100).toFixed(2)}`);
+        showToast(`${rarityLabel}星痕 · 强度 ${(strengthHundredths / 100).toFixed(2)}${discarded === mark ? " · 已舍弃" : ""}`);
       }
 
       function upgradeStarSlot() {
@@ -11851,6 +11968,36 @@
         if (typeof fxX === "number") {
           FXEngine.spawnRebirthClick(fxX, fxY, `${MathEngine.format(info.total, 2)} CP`);
         }
+      }
+
+      function performAutoCollapseClickBatch(count) {
+        const { base, mult2, energyMult, timeMult, total } = getCollapseGainBreakdown();
+        const balance = MathEngine.toSafeBig(state.collapsePoints);
+        if (count === 1 || !state.collapsePointSelfBonusUnlocked) {
+          state.collapsePoints = balance.add(total.mul(count));
+        } else {
+          // C9 每次按点击前的余额结算，不能将第一次的收益直接乘以次数。
+          const baseGain = base.mul(mult2).mul(energyMult);
+          let updated = balance.add(total);
+          for (let i = 1; i < count; i++) {
+            const next = updated.add(baseGain.mul(getCollapsePointSelfMult(updated)).mul(timeMult));
+            if (next.eq(updated)) break;
+            updated = next;
+          }
+          state.collapsePoints = updated;
+        }
+        addTotalClicks(count);
+        scheduleRender();
+        scheduleSave(1500);
+      }
+
+      function toggleAutoCollapseClick() {
+        if (!state.collapseUnlocked || state.dimAutoCollapseLevel <= 0) return;
+        state.autoCollapseClickEnabled = !state.autoCollapseClickEnabled;
+        autoCollapseClickAccum = 0;
+        renderUI();
+        saveGame();
+        showToast(state.autoCollapseClickEnabled ? "自动坍缩点击已开启" : "自动坍缩点击已暂停");
       }
 
       function buyCollapseUpgrade1() {
@@ -11974,7 +12121,7 @@
           boughtAny = true;
         }
 
-        // 1. 维度构筑升级（点数升级：扩容矩阵 + 维度点倍率；维度点升级：DP1~DP6）
+        // 1. 维度构筑升级（点数升级：扩容矩阵 + 维度点倍率；维度点升级：DP1~DP7）
         if (state.dimUnlocked) {
           while (expandDimGrid(true)) {
             boughtAny = true;
@@ -12013,6 +12160,9 @@
             const c6 = MathEngine.getDimPointGainCost(state.dimPointGainLevel);
             if (MathEngine.canAfford(state.dimPoints, c6) && c6.lt(bestCost)) { best = "dp6"; bestCost = c6; }
 
+            const c7 = MathEngine.getDimAutoCollapseCost(state.dimAutoCollapseLevel);
+            if (MathEngine.canAfford(state.dimPoints, c7) && c7.lt(bestCost)) { best = "dp7"; bestCost = c7; }
+
             if (!best) break;
             state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, bestCost);
             if (best === "dp1") {
@@ -12032,6 +12182,8 @@
               state.dimProgressLevel += 1;
             } else if (best === "dp6") {
               state.dimPointGainLevel += 1;
+            } else if (best === "dp7") {
+              state.dimAutoCollapseLevel += 1;
             }
             boughtAny = true;
           }
@@ -12228,7 +12380,7 @@
 
       function collectTimeSecond() {
         if (!state.timeUnlocked || CollapseEngine.isPlaying) return;
-        state.timeSeconds = state.timeSeconds.add(1);
+        state.timeSeconds = state.timeSeconds.add(getTimeClickGain());
         addTotalClicks();
         SoundEngine.playClick();
         scheduleRender();
@@ -12276,13 +12428,15 @@
               <div class="time-track-title"><h4>${title}</h4><span class="time-track-level"></span></div>
               <div class="time-track-meter" role="progressbar" aria-label="${title}进度" aria-valuemin="0" aria-valuemax="100"><span></span></div>
               <div class="time-track-reading"><span data-time-effect>${effect}</span><span data-time-progress></span></div>
+              <div class="time-track-eta" title="按当前时间倍率估算，不含暂停和补充时间的等待"></div>
             </div>
             <button class="time-track-button" type="button" data-time-upgrade="${index}" aria-pressed="false">启动</button>
           </li>`).join("");
         dom.timeTracks = Array.from(dom.timeUpgrades.children, (row) => {
           const meter = row.querySelector(".time-track-meter");
           return { row, meter, fill: meter.firstElementChild, level: row.querySelector(".time-track-level"),
-            progress: row.querySelector("[data-time-progress]"), button: row.querySelector("[data-time-upgrade]") };
+            progress: row.querySelector("[data-time-progress]"), eta: row.querySelector(".time-track-eta"),
+            button: row.querySelector("[data-time-upgrade]") };
         });
       }
 
@@ -12291,24 +12445,37 @@
         const active = state.timeActiveUpgrade;
         const multiplier = getTimeMultiplier();
         const hasTime = balance.gt(0);
+        const clickGain = getTimeClickGain();
+        const clickDuration = formatDuration(clickGain);
+        const clickLabel = `收集 ${clickDuration}`;
+        setText(dom.timeClickGain, `＋${clickDuration.length > 10 ? formatDuration(clickGain, true) : clickDuration}`);
+        if (dom.timeClick.getAttribute("aria-label") !== clickLabel) {
+          dom.timeClick.setAttribute("aria-label", clickLabel);
+          dom.timeClick.title = clickLabel;
+        }
         setText(dom.timeBalance, formatDuration(balance));
         setText(dom.timeMultiplier, `×${MathEngine.formatMult(multiplier)}`);
         setText(dom.timeRate, formatDuration(active >= 0 && hasTime ? multiplier : Decimal.dZero));
         setText(dom.timeStatus, active < 0 ? "待机" : `T${active + 1} ${hasTime ? "计时中" : "等待秒数"}`);
-        const angle = (balance.lt(Number.MAX_SAFE_INTEGER) ? Math.floor(balance.toNumber()) % 60 : 0) * 6;
-        const handTransform = `rotate(${angle} 100 93)`;
-        if (dom.timeHand.getAttribute("transform") !== handTransform) dom.timeHand.setAttribute("transform", handTransform);
+        const seconds = balance.lt(Number.MAX_SAFE_INTEGER) ? balance.toNumber() : 0;
+        for (const { node, period } of dom.timeHands) {
+          const angle = (seconds % period) * 360 / period;
+          const transform = `rotate(${angle} 100 100)`;
+          if (node.getAttribute("transform") !== transform) node.setAttribute("transform", transform);
+        }
 
         for (const [index, upgrade] of state.timeUpgrades.entries()) {
-          const { row, meter, fill, level, progress, button } = dom.timeTracks[index];
+          const { row, meter, fill, level, progress, eta, button } = dom.timeTracks[index];
           const selected = active === index;
           const cost = getTimeUpgradeCost(index);
+          const remaining = Decimal.max(0, cost.sub(upgrade.progress));
           const percent = (MathEngine.progressRatio(upgrade.progress, cost) * 100).toFixed(1);
           setClass(row, "is-running", selected);
           setWidth(fill, `${percent}%`);
           if (meter.getAttribute("aria-valuenow") !== percent) meter.setAttribute("aria-valuenow", percent);
           setText(level, `Lv.${upgrade.level}`);
           setText(progress, `${formatDuration(upgrade.progress)} / ${formatDuration(cost)}`);
+          setText(eta, `实际还需 ${formatDuration(remaining.div(multiplier))}`);
           if (button.getAttribute("aria-pressed") !== String(selected)) button.setAttribute("aria-pressed", String(selected));
           const action = selected ? "暂停" : upgrade.progress.gt(0) ? "继续" : "启动";
           if (button.textContent !== action || !button.hasAttribute("aria-label")) {
@@ -12337,6 +12504,18 @@
         }
         setText(dom.collapseFormulaLine, fParts.join(" "));
         setClass(dom.collapseCapBadge, "is-visible", state.collapseBreakCapUnlocked);
+
+        const autoRate = state.dimAutoCollapseLevel;
+        const autoEnabled = state.autoCollapseClickEnabled;
+        setClass(dom.collapseAutoPillWrap, "is-visible", autoRate > 0);
+        if (autoRate > 0) {
+          setClass(dom.collapseAutoStatusPill, "is-paused", !autoEnabled);
+          const pressed = String(autoEnabled);
+          if (dom.collapseAutoStatusPill.getAttribute("aria-pressed") !== pressed) {
+            dom.collapseAutoStatusPill.setAttribute("aria-pressed", pressed);
+          }
+          setText(dom.collapseAutoPillText, `AUTO · ${MathEngine.format(autoRate, 0)} 次/秒（${autoEnabled ? "运行中" : "已暂停"}）`);
+        }
 
         // C1: 每次点击坍缩点 +1（10 起步，×2）
         const c1Cost = MathEngine.getCollapseUpg1Cost(state.collapseUpg1Level);
@@ -12497,7 +12676,7 @@
         setText(dom.collapseEnergyMult, `×${MathEngine.formatMult(gain.energyMult, 2)}`);
         setText(
           dom.collapseEnergyMultSub,
-          state.collapseEngineBoostLevel > 0
+          engineBoost.gt(1)
             ? `全阶产率 ×${MathEngine.formatMult(engineBoost, 0)}`
             : "坍缩能量倍率生效中"
         );
@@ -13235,6 +13414,19 @@
         showToast(`点数收益提升至 ×${MathEngine.formatBig(Decimal.pow(10, state.dimPointGainLevel), 0)}`);
       }
 
+      function buyDimAutoCollapse() {
+        if (!state.dimUnlocked) return;
+        const cost = MathEngine.getDimAutoCollapseCost(state.dimAutoCollapseLevel);
+        if (!MathEngine.canAfford(state.dimPoints, cost)) return;
+        state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, cost);
+        state.dimAutoCollapseLevel += 1;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardDp7);
+        SoundEngine.playUpgrade(5);
+        FXEngine.spawnUpgradeBurst(dom.cardDp7, 6);
+      }
+
       function buyUpgrade1() {
         const cost = MathEngine.getUpg1Cost(state.upg1Level);
         if (!MathEngine.canAfford(state.points, cost)) return;
@@ -13655,11 +13847,13 @@
         next.autoClickEnabled = Boolean(prev.autoClickEnabled);
         next.autoBuyEnabled = Boolean(prev.autoBuyEnabled);
 
-        // 4. 保留维度层全部自动化升级与开关（DP1 重生自动点击等级、DP2 重生自动购买、DP3 自动合成图元）
+        // 4. 保留维度层全部自动化升级与开关
         next.dimAutoRebirthLevel = Math.max(0, Math.floor(prev.dimAutoRebirthLevel || 0));
+        next.dimAutoCollapseLevel = prev.dimAutoCollapseLevel;
         next.dimAutoRebirthBuyUnlocked = Boolean(prev.dimAutoRebirthBuyUnlocked);
         next.dimAutoMergeUnlocked = Boolean(prev.dimAutoMergeUnlocked);
         next.autoRebirthClickEnabled = Boolean(prev.autoRebirthClickEnabled);
+        next.autoCollapseClickEnabled = prev.autoCollapseClickEnabled;
         next.autoRebirthBuyEnabled = Boolean(prev.autoRebirthBuyEnabled);
         next.autoMergeEnabled = Boolean(prev.autoMergeEnabled);
 
@@ -13688,6 +13882,7 @@
         autoClickAccum = 0;
         autoBuyAccum = 0;
         autoRebirthClickAccum = 0;
+        autoCollapseClickAccum = 0;
         autoRebirthBuyAccum = 0;
         autoStarExchangeAccum = 0;
         autoStarDrawAccum = 0;
@@ -13710,6 +13905,7 @@
       let autoClickAccum = 0;
       let autoBuyAccum = 0;
       let autoRebirthClickAccum = 0;
+      let autoCollapseClickAccum = 0;
       let autoRebirthBuyAccum = 0;
       let autoCollapseLayersBuyAccum = 0;
       let autoStarExchangeAccum = 0;
@@ -13717,6 +13913,20 @@
       let autoGeometryAccum = 0;
       let autoMergeAccum = 0;
       let autoLastTime = 0;
+
+      function advanceAutoCollapseClicks(dt) {
+        if (!state.collapseUnlocked || !state.autoCollapseClickEnabled || state.dimAutoCollapseLevel <= 0) {
+          autoCollapseClickAccum = 0;
+          return;
+        }
+        autoCollapseClickAccum += dt * state.dimAutoCollapseLevel;
+        const due = Math.floor(autoCollapseClickAccum);
+        if (due <= 0) return;
+        // C9 逐次结算时将大量积压分摊到后续帧，避免阻塞界面。
+        const count = state.collapsePointSelfBonusUnlocked ? Math.min(due, 60) : due;
+        autoCollapseClickAccum -= count;
+        performAutoCollapseClickBatch(count);
+      }
 
       function startAutoClickLoop() {
         autoLastTime = performance.now();
@@ -13730,6 +13940,7 @@
             if (CollapseEngine.isPlaying) return;
 
             if (state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
+            advanceAutoCollapseClicks(dt);
 
             const autoSpeedMult = getCollapseAutoSpeedMult();
 
@@ -13974,6 +14185,7 @@
         try {
           const parsed = decodeSaveCode(dom.saveCodeInput.value);
           state = hydrateState(parsed);
+          autoCollapseClickAccum = 0;
           dimSelectedIndex = -1;
           dimGridDirty = true;
           dimCodexDirty = true;
@@ -14010,6 +14222,7 @@
         const keepSound = state.soundEnabled;
         const keepNumberFormat = state.numberFormat;
         state = createDefaultState();
+        autoCollapseClickAccum = 0;
         state.soundEnabled = keepSound;
         state.numberFormat = keepNumberFormat;
         dimSelectedIndex = -1;
@@ -15720,6 +15933,8 @@
         bindCard(dom.cardDp3, buyDimSpawnTier);
         bindCard(dom.cardDp5, buyDimProgress);
         bindCard(dom.cardDp6, buyDimPointGain);
+        bindCard(dom.cardDp7, buyDimAutoCollapse);
+        dom.collapseAutoStatusPill.addEventListener("click", toggleAutoCollapseClick);
         bindCard(dom.cardRebirth, openRebirthModal);
         bindCard(dom.btnTriggerRebirth, openRebirthModal);
         bindCard(dom.cardR1, buyRebirthUpgrade1);
