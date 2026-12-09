@@ -6376,6 +6376,8 @@
       const integerFormatter = new Intl.NumberFormat("en-US");
       // Above the cap, Decimal.div uses multiplication by the reciprocal.
       const currencyCapReciprocal = Decimal.dNumberMax.recip();
+      const lateResourceCap = Decimal.fromValue("1e10000");
+      const lateResourceCapReciprocal = lateResourceCap.recip();
 
       const MathEngine = {
         MAX_CURRENCY_VALUE: Number.MAX_VALUE,
@@ -6470,6 +6472,25 @@
           return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqr());
         },
 
+        softcapLateResource(value) {
+          if (value.lte(lateResourceCap)) return value;
+          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(0.1));
+        },
+
+        invSoftcapLateResource(value) {
+          if (value.lte(lateResourceCap)) return value;
+          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(10));
+        },
+
+        /** 原本无 e308 上限的累计资源只进入第二段；余额先还原，避免每帧重复压缩。 */
+        addLateResource(balance, gain) {
+          if (gain.sign <= 0 || !gain.isFinite()) return balance;
+          if (balance.lte(lateResourceCap)) return this.softcapLateResource(balance.add(gain));
+          const raw = this.invSoftcapLateResource(balance);
+          const next = raw.add(gain);
+          return next.eq(raw) ? balance : Decimal.max(balance, this.softcapLateResource(next));
+        },
+
         /** 5 个基本货币专用：未打破上限时钳制在 ~e308，打破上限后取消硬上限 */
         capCurrency(value, breakCap = (typeof state !== "undefined" && Boolean(state.collapseBreakCapUnlocked))) {
           const amount = this.toBig(value, Decimal.dZero);
@@ -6500,7 +6521,7 @@
           return price;
         },
 
-        /** 5 个基本货币专用安全加法（打破上限后对超过约 e308 的部分施加 ^0.5 软上限） */
+        /** 5 个基本货币依次应用 e308 和 e10000 软上限。 */
         addCurrency(current, gain, breakCap = (typeof state !== "undefined" && Boolean(state.collapseBreakCapUnlocked))) {
           const balance = this.capCurrency(current, breakCap);
           const amount = this.toBig(gain, Decimal.dZero);
@@ -6508,10 +6529,13 @@
           if (!amount.isFinite()) return breakCap ? balance : this.MAX_CURRENCY_DECIMAL;
           const cap = this.MAX_CURRENCY_DECIMAL;
           if (!breakCap) return balance === cap ? cap : this.capCurrency(balance.add(amount), false);
-          // balance is already nonnegative and finite; repeat the same soft-cap round trip without reparsing it.
-          const rawBefore = balance.lte(cap) ? balance : cap.mul(balance.mul(currencyCapReciprocal).sqr());
+          // Invert the stages in reverse order before adding production.
+          const firstStage = this.invSoftcapLateResource(balance);
+          const rawBefore = firstStage.lte(cap) ? firstStage : cap.mul(firstStage.mul(currencyCapReciprocal).sqr());
           const rawAfter = rawBefore.add(amount);
-          return this.softcapAboveCap(rawAfter);
+          if (firstStage !== balance && rawAfter.eq(rawBefore)) return balance;
+          const result = this.softcapLateResource(this.softcapAboveCap(rawAfter));
+          return firstStage === balance ? result : Decimal.max(balance, result);
         },
 
         /** 5 个基本货币专用安全减法 */
@@ -11884,7 +11908,7 @@
             if (canRebirthNow) {
               const rpGain = getRebirthGainBreakdown();
               const pendingMultGain = MathEngine.getRebirthMultGain(state.points);
-              const nextRebirthMult = rpGain.multFromRebirth.add(pendingMultGain);
+              const nextRebirthMult = MathEngine.addLateResource(rpGain.multFromRebirth, pendingMultGain);
               const nextEffectiveMult = [
                 nextRebirthMult,
                 rpGain.multFromUpg,
@@ -12797,12 +12821,12 @@
         const finalGain = isCrit ? gain.total.mul(gain.critMultiplier) : gain.total;
 
         state.points = MathEngine.addCurrency(state.points, finalGain);
-        state.totalPointsEarned = MathEngine.toSafeBig(state.totalPointsEarned).add(finalGain);
+        state.totalPointsEarned = MathEngine.addLateResource(state.totalPointsEarned, finalGain);
         addTotalClicks();
 
         const previousLevel = MathEngine.toSafeBig(state.level, Decimal.dOne);
         if (state.levelUnlocked) {
-          state.levelPoints = MathEngine.toSafeBig(state.levelPoints).add(finalGain);
+          state.levelPoints = MathEngine.addLateResource(state.levelPoints, finalGain);
           state.level = getComputedClickLevel(state.levelPoints);
         }
         const leveledUp = state.level.gt(previousLevel);
@@ -12910,9 +12934,9 @@
           } else if (points !== MathEngine.MAX_CURRENCY_DECIMAL) {
             points = MathEngine.addCurrency(points, gain, false);
           }
-          earned = MathEngine.toSafeBig(earned).add(gain);
+          earned = MathEngine.addLateResource(earned, gain);
           if (levelUnlocked) {
-            levelPoints = sharedTotal ? earned : MathEngine.toSafeBig(levelPoints).add(gain);
+            levelPoints = sharedTotal ? earned : MathEngine.addLateResource(levelPoints, gain);
             const nextLevel = getComputedClickLevel(levelPoints);
             if (nextLevel !== level && !nextLevel.eq(level)) {
               if (nextLevel.gt(level)) leveledUp = true;
@@ -13613,7 +13637,7 @@
         if (!state.collapseUnlocked || CollapseEngine.isPlaying) return;
         addTotalClicks();
         const info = getCollapseGainBreakdown();
-        state.collapsePoints = MathEngine.toSafeBig(state.collapsePoints, Decimal.dZero).add(info.total);
+        state.collapsePoints = MathEngine.addLateResource(state.collapsePoints, info.total);
         scheduleRender(true);
         scheduleSave(900);
 
@@ -13636,14 +13660,14 @@
         const { base, mult2, energyMult, timeMult, masteryMult, pointMult, total } = getCollapseGainBreakdown();
         const balance = MathEngine.toSafeBig(state.collapsePoints);
         if (count === 1 || !state.collapsePointSelfBonusUnlocked) {
-          state.collapsePoints = balance.add(total.mul(count));
+          state.collapsePoints = MathEngine.addLateResource(balance, count === 1 ? total : total.mul(count));
         } else {
           // C9 每次按点击前的余额结算，不能将第一次的收益直接乘以次数。
           const baseGain = base.mul(mult2).mul(energyMult);
-          let updated = balance.add(total);
+          let updated = MathEngine.addLateResource(balance, total);
           for (let i = 1; i < count; i++) {
             const gain = baseGain.mul(getCollapsePointSelfMult(updated)).mul(timeMult).mul(masteryMult);
-            const next = updated.add(pointMult === Decimal.dOne ? gain : gain.mul(pointMult));
+            const next = MathEngine.addLateResource(updated, pointMult === Decimal.dOne ? gain : gain.mul(pointMult));
             if (next.eq(updated)) break;
             updated = next;
           }
@@ -14203,7 +14227,7 @@
 
       function collectTimeBatch(count) {
         const gain = getTimeClickGain();
-        state.timeSeconds = state.timeSeconds.add(count === 1 ? gain : gain.mul(count));
+        state.timeSeconds = MathEngine.addLateResource(state.timeSeconds, count === 1 ? gain : gain.mul(count));
         addTotalClicks(count);
       }
 
@@ -14483,8 +14507,8 @@
             if (period === 1) {
               const wAdd = bd.whiteGain.mul(bd.burstMult);
               const bAdd = bd.blackGain.mul(bd.burstMult);
-              state.polarityWhite = state.polarityWhite.add(wAdd);
-              state.polarityBlack = state.polarityBlack.add(bAdd);
+              state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, wAdd);
+              state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bAdd);
               state.polarityFlips += 1;
               polarityRecentFlips += 1;
               state.polarityPhaseClicks = 0;
@@ -14493,10 +14517,10 @@
             } else {
               lastPhase = state.polarityPhase;
               if (state.polarityPhase === "white") {
-                state.polarityWhite = state.polarityWhite.add(bd.whiteGain);
+                state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd.whiteGain);
                 if (!silent) lastLabel = `+${MathEngine.format(bd.whiteGain, 1)} W`;
               } else {
-                state.polarityBlack = state.polarityBlack.add(bd.blackGain);
+                state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd.blackGain);
                 if (!silent) lastLabel = `+${MathEngine.format(bd.blackGain, 1)} B`;
               }
               state.polarityPhaseClicks += 1;
@@ -14508,8 +14532,8 @@
                 const burstBd = getPolarityBreakdown();
                 const wBurst = burstBd.whiteGain.mul(burstBd.burstMult);
                 const bBurst = burstBd.blackGain.mul(burstBd.burstMult);
-                state.polarityWhite = state.polarityWhite.add(wBurst);
-                state.polarityBlack = state.polarityBlack.add(bBurst);
+                state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, wBurst);
+                state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bBurst);
                 state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
                 lastWasFlip = true;
                 if (!silent) lastLabel = `反转 +${MathEngine.format(wBurst, 1)} W / +${MathEngine.format(bBurst, 1)} B`;
@@ -14524,8 +14548,8 @@
         if (period === 1) {
           const bd = getPolarityBreakdown();
           const mult = bd.burstMult.mul(clicks);
-          state.polarityWhite = state.polarityWhite.add(bd.whiteGain.mul(mult));
-          state.polarityBlack = state.polarityBlack.add(bd.blackGain.mul(mult));
+          state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd.whiteGain.mul(mult));
+          state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd.blackGain.mul(mult));
           state.polarityFlips += clicks;
           polarityRecentFlips += clicks;
           state.polarityPhaseClicks = 0;
@@ -14535,8 +14559,8 @@
         const rem = period - state.polarityPhaseClicks;
         if (clicks < rem) {
           const bd = getPolarityBreakdown();
-          if (state.polarityPhase === "white") state.polarityWhite = state.polarityWhite.add(bd.whiteGain.mul(clicks));
-          else state.polarityBlack = state.polarityBlack.add(bd.blackGain.mul(clicks));
+          if (state.polarityPhase === "white") state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd.whiteGain.mul(clicks));
+          else state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd.blackGain.mul(clicks));
           state.polarityPhaseClicks += clicks;
           if (!bd.isSteadyDual) polarityEmblemAngle = (polarityEmblemAngle + (360 / period) * clicks) % 360000;
           return { lastWasFlip: false, lastPhase: state.polarityPhase, lastLabel: "" };
@@ -14544,14 +14568,14 @@
 
         // 步骤 1：先完成当前相位并结算首次反转，确保对极货币立刻刷新进入后续乘区
         const bd1 = getPolarityBreakdown();
-        if (state.polarityPhase === "white") state.polarityWhite = state.polarityWhite.add(bd1.whiteGain.mul(rem));
-        else state.polarityBlack = state.polarityBlack.add(bd1.blackGain.mul(rem));
+        if (state.polarityPhase === "white") state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd1.whiteGain.mul(rem));
+        else state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd1.blackGain.mul(rem));
         state.polarityPhaseClicks = 0;
         state.polarityFlips += 1;
         polarityRecentFlips += 1;
         const burst1 = getPolarityBreakdown();
-        state.polarityWhite = state.polarityWhite.add(burst1.whiteGain.mul(burst1.burstMult));
-        state.polarityBlack = state.polarityBlack.add(burst1.blackGain.mul(burst1.burstMult));
+        state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, burst1.whiteGain.mul(burst1.burstMult));
+        state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, burst1.blackGain.mul(burst1.burstMult));
         state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
 
         // 步骤 2：精确 O(1) 整数划分结算所有剩余点击与反转
@@ -14563,18 +14587,18 @@
           const curClicks = Math.ceil(full / 2) * period + ((full & 1) === 0 ? tail : 0);
           const othClicks = left - curClicks;
           if (state.polarityPhase === "white") {
-            if (curClicks > 0) state.polarityWhite = state.polarityWhite.add(bd2.whiteGain.mul(curClicks));
-            if (othClicks > 0) state.polarityBlack = state.polarityBlack.add(bd2.blackGain.mul(othClicks));
+            if (curClicks > 0) state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd2.whiteGain.mul(curClicks));
+            if (othClicks > 0) state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd2.blackGain.mul(othClicks));
           } else {
-            if (curClicks > 0) state.polarityBlack = state.polarityBlack.add(bd2.blackGain.mul(curClicks));
-            if (othClicks > 0) state.polarityWhite = state.polarityWhite.add(bd2.whiteGain.mul(othClicks));
+            if (curClicks > 0) state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd2.blackGain.mul(curClicks));
+            if (othClicks > 0) state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd2.whiteGain.mul(othClicks));
           }
           if (full > 0) {
             state.polarityFlips += full;
             polarityRecentFlips += full;
             const bMult = bd2.burstMult.mul(full);
-            state.polarityWhite = state.polarityWhite.add(bd2.whiteGain.mul(bMult));
-            state.polarityBlack = state.polarityBlack.add(bd2.blackGain.mul(bMult));
+            state.polarityWhite = MathEngine.addLateResource(state.polarityWhite, bd2.whiteGain.mul(bMult));
+            state.polarityBlack = MathEngine.addLateResource(state.polarityBlack, bd2.blackGain.mul(bMult));
             if ((full & 1) === 1) state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
           }
           state.polarityPhaseClicks = tail;
@@ -16301,7 +16325,7 @@
         if (!MathEngine.canAfford(state.points, MathEngine.REBIRTH_THRESHOLD)) return;
         const gain = MathEngine.getRebirthMultGain(state.points);
         const rpInfo = getRebirthGainBreakdown();
-        const nextRebirthMult = rpInfo.multFromRebirth.add(gain);
+        const nextRebirthMult = MathEngine.addLateResource(rpInfo.multFromRebirth, gain);
         const nextEffectiveMult = [
           nextRebirthMult,
           rpInfo.multFromUpg,
@@ -16336,7 +16360,7 @@
         }
 
         const multGain = MathEngine.getRebirthMultGain(state.points);
-        state.rebirthMult = MathEngine.toSafeBig(state.rebirthMult, Decimal.dZero).add(multGain);
+        state.rebirthMult = MathEngine.addLateResource(state.rebirthMult, multGain);
         state.rebirthCount += 1;
         state.rebirthUnlocked = true;
         // 清零常规层点数、升级与等级（保留重生层与维度构筑系统）
@@ -16532,8 +16556,8 @@
           if (!eng?.unlocked || eng.level <= 0) continue;
           const prod = getEngineRate(i, eng, boost).mul(elapsed);
           if (prod.sign <= 0) continue;
-          if (i === 0) state.collapseEnergy = state.collapseEnergy.add(prod);
-          else if (engines[i - 1]) engines[i - 1].count = engines[i - 1].count.add(prod);
+          if (i === 0) state.collapseEnergy = MathEngine.addLateResource(state.collapseEnergy, prod);
+          else if (engines[i - 1]) engines[i - 1].count = MathEngine.addLateResource(engines[i - 1].count, prod);
           changed = true;
         }
         return changed;
@@ -16707,7 +16731,7 @@
         if (state.rebirthUnlocked && state.rebirthPassiveMultUnlocked) {
           const convertibleMult = MathEngine.getRebirthMultGain(state.points);
           if (convertibleMult.gt(0)) {
-            state.rebirthMult = MathEngine.toSafeBig(state.rebirthMult, Decimal.dZero).add(
+            state.rebirthMult = MathEngine.addLateResource(state.rebirthMult,
               convertibleMult.mul(MathEngine.REBIRTH_PASSIVE_MULT_RATE * dt)
             );
             scheduleRender();
