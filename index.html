@@ -5566,6 +5566,29 @@
               </button>
             </div>
           </div>
+
+          <div class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-c12" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header">
+                      <span class="upg-index">C12</span>
+                      <span class="upg-title">时间增幅</span>
+                      <span id="c12-lv" class="upg-level-badge">Lv.0</span>
+                    </div>
+                    <div class="upg-desc">时间倍率与时间收集倍率每级翻倍</div>
+                    <div id="c12-meta" class="upg-meta">当前增幅：×1 → ×2</div>
+                  </div>
+                  <div class="upg-cost-box">
+                    <div class="upg-cost-label">COLLAPSE PT</div>
+                    <div id="c12-cost" class="upg-cost-val">1Qa</div>
+                  </div>
+                </div>
+                <div class="upg-progress-bar"><div id="c12-progress" class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -5698,6 +5721,8 @@
       const dimTierProductionCache = new Map();
       let geometryLuckCache;
       const integerFormatter = new Intl.NumberFormat("en-US");
+      // Above the cap, Decimal.div uses multiplication by the reciprocal.
+      const currencyCapReciprocal = Decimal.dNumberMax.recip();
 
       const MathEngine = {
         MAX_CURRENCY_VALUE: Number.MAX_VALUE,
@@ -5782,14 +5807,14 @@
         softcapAboveCap(value) {
           const v = this.toSafeBig(value, Decimal.dZero);
           if (v.lte(this.MAX_CURRENCY_DECIMAL)) return v;
-          return this.MAX_CURRENCY_DECIMAL.mul(v.div(this.MAX_CURRENCY_DECIMAL).sqrt());
+          return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqrt());
         },
 
         /** 软上限逆映射：将已软上限化的余额还原到原始增量空间 */
         invSoftcapAboveCap(value) {
           const v = this.toSafeBig(value, Decimal.dZero);
           if (v.lte(this.MAX_CURRENCY_DECIMAL)) return v;
-          return this.MAX_CURRENCY_DECIMAL.mul(v.div(this.MAX_CURRENCY_DECIMAL).sqr());
+          return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqr());
         },
 
         /** 5 个基本货币专用：未打破上限时钳制在 ~e308，打破上限后取消硬上限 */
@@ -5831,7 +5856,7 @@
           const cap = this.MAX_CURRENCY_DECIMAL;
           if (!breakCap) return balance === cap ? cap : this.capCurrency(balance.add(amount), false);
           // balance is already nonnegative and finite; repeat the same soft-cap round trip without reparsing it.
-          const rawBefore = balance.lte(cap) ? balance : cap.mul(balance.div(cap).sqr());
+          const rawBefore = balance.lte(cap) ? balance : cap.mul(balance.mul(currencyCapReciprocal).sqr());
           const rawAfter = rawBefore.add(amount);
           return this.softcapAboveCap(rawAfter);
         },
@@ -5879,6 +5904,7 @@
         getCollapsePointSelfBonusCost() { return Decimal.fromValue(1e9); },
         getCollapseEngineBoostCost(lv) { return this.exponentialCost(1e12, 1000, lv); },
         getCollapseBreakCapCost() { return Decimal.fromValue(1e20); },
+        getCollapseTimeBoostCost(lv) { return this.exponentialCost(1e15, 1e3, lv); },
 
         /** 第 n 阶（1~10）坍缩发动机解锁价格：1阶=1e6，2阶=1e15，3阶=1e35，4阶=1e65，5阶=1e105，…，10阶=1e455 */
         getCollapseEngineTierUnlockExp(tier) {
@@ -7176,25 +7202,38 @@
       }
 
       let timeMultiplierCache;
+      let collapseTimeBoostCache;
+
+      function getCollapseTimeBoost(level = state.collapseTimeBoostLevel) {
+        if (level === 0) return Decimal.dOne;
+        if (collapseTimeBoostCache?.level === level) return collapseTimeBoostCache.value;
+        const value = Decimal.pow(2, level);
+        collapseTimeBoostCache = { level, value };
+        return value;
+      }
 
       function getTimeMultiplier() {
         const t1 = state.timeUpgrades[0].level;
         const t2 = state.timeUpgrades[1].level;
         const geometry = state.geometryTimeMultLevel;
         const mastery = getMasteryBonus("timeMultiplier");
-        if (timeMultiplierCache?.t1 === t1 && timeMultiplierCache.t2 === t2 && timeMultiplierCache.geometry === geometry && timeMultiplierCache.mastery === mastery) {
+        const collapse = state.collapseTimeBoostLevel;
+        if (timeMultiplierCache?.t1 === t1 && timeMultiplierCache.t2 === t2 && timeMultiplierCache.geometry === geometry &&
+            timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse) {
           return timeMultiplierCache.value;
         }
-        const value = Decimal.fromValue(t1).add(1).mul(Decimal.pow(2, t2)).mul(getGeometryTimeMult(geometry)).mul(mastery);
-        timeMultiplierCache = { t1, t2, geometry, mastery, value };
+        const base = Decimal.fromValue(t1).add(1).mul(Decimal.pow(2, t2)).mul(getGeometryTimeMult(geometry)).mul(mastery);
+        const value = collapse > 0 ? base.mul(getCollapseTimeBoost(collapse)) : base;
+        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, value };
         return value;
       }
 
       function getTimeClickGain() {
-        return Decimal.fromValue(state.timeUpgrades[5].level).add(1)
+        const base = Decimal.fromValue(state.timeUpgrades[5].level).add(1)
           .mul(Decimal.fromValue(state.timeUpgrades[6].level).add(1))
           .mul(Decimal.pow(2, state.timeUpgrades[7].level))
           .mul(getMasteryBonus("timeCollection"));
+        return state.collapseTimeBoostLevel > 0 ? base.mul(getCollapseTimeBoost()) : base;
       }
 
       const MASTERY_ATTRIBUTES = Object.freeze({
@@ -7369,6 +7408,7 @@
           collapsePointSelfBonusUnlocked: false,
           collapseEngineBoostLevel: 0,
           collapseBreakCapUnlocked: false,
+          collapseTimeBoostLevel: 0,
           collapseEngines: createDefaultCollapseEngines(),
           timeUnlocked: false,
           timeSeconds: Decimal.dZero,
@@ -7493,9 +7533,13 @@
         return { base, multAdd, multExp, levelBonus, rebirthPointMult, dimBonus, pointRebirthBonus, starBonus, geometryBonus, dimensionPointBonus, constellationBonus, dustMilestone, collapseBonus, critChance, critMultiplier, total };
       }
 
+      let critMultiplierCache;
       function getEffectiveCritMultiplier(upg8Level = state.upg8Level, upg9Level = state.upg9Level) {
+        if (critMultiplierCache?.base === upg8Level && critMultiplierCache.exponent === upg9Level) return critMultiplierCache.value;
         const baseMultiplier = MathEngine.getCritMultiplier(upg8Level);
-        return baseMultiplier.pow(Math.max(1, Math.floor(upg9Level || 0) + 1));
+        const value = baseMultiplier.pow(Math.max(1, Math.floor(upg9Level || 0) + 1));
+        critMultiplierCache = { base: upg8Level, exponent: upg9Level, value };
+        return value;
       }
 
       function formatEffectiveCritMultiplier(upg8Level = state.upg8Level, upg9Level = state.upg9Level) {
@@ -7503,20 +7547,34 @@
       }
 
       /** 计算当前每次重生点击的精确收益分解（全大数无硬上限） */
+      let rebirthUpgradeFactors;
+      function getRebirthUpgradeFactors() {
+        const { rebirthUpg1Level, rebirthUpg4Level, rebirthUpg8Level, upg6Level, geometryRebirthMultLevel } = state;
+        const constellationLevel = getStarConstellationLevel("outer-3");
+        const cached = rebirthUpgradeFactors;
+        if (cached && cached.rebirthUpg1Level === rebirthUpg1Level && cached.rebirthUpg4Level === rebirthUpg4Level &&
+            cached.rebirthUpg8Level === rebirthUpg8Level && cached.upg6Level === upg6Level &&
+            cached.geometryRebirthMultLevel === geometryRebirthMultLevel && cached.constellationLevel === constellationLevel) return cached;
+        return rebirthUpgradeFactors = {
+          rebirthUpg1Level, rebirthUpg4Level, rebirthUpg8Level, upg6Level, geometryRebirthMultLevel, constellationLevel,
+          base: Decimal.fromValue(1 + rebirthUpg1Level),
+          multFromUpg: Decimal.fromValue(1).add(Decimal.fromValue(0.5).mul(rebirthUpg4Level)),
+          multFromR8: MathEngine.getRebirthUpg8Mult(rebirthUpg8Level),
+          multFromPointsUpg: MathEngine.getUpg6RebirthMult(upg6Level),
+          multFromGeometry: Decimal.pow(100, geometryRebirthMultLevel || 0),
+          multFromConstellation: Decimal.pow(10, constellationLevel)
+        };
+      }
+
       function getRebirthGainBreakdown() {
-        const base = Decimal.fromValue(1 + state.rebirthUpg1Level);
+        const { base, multFromUpg, multFromR8, multFromPointsUpg, multFromGeometry, multFromConstellation } = getRebirthUpgradeFactors();
         const multFromRebirth = MathEngine.toSafeBig(state.rebirthMult, Decimal.dZero);
-        const multFromUpg = Decimal.fromValue(1).add(Decimal.fromValue(0.5).mul(state.rebirthUpg4Level));
-        const multFromR8 = MathEngine.getRebirthUpg8Mult(state.rebirthUpg8Level);
-        const multFromPointsUpg = MathEngine.getUpg6RebirthMult(state.upg6Level);
         const multFromDim = MathEngine.getDimRebirthBonus(
           state.dimPoints,
           state.dimUnlocked && state.dimRebirthBonusUnlocked
         );
         const multFromPoints = MathEngine.getRebirthPointBonus(state.points, state.rebirthPointBonusUnlocked);
         const multFromStars = getStarBonus("rebirthPoints");
-        const multFromGeometry = Decimal.pow(100, state.geometryRebirthMultLevel || 0);
-        const multFromConstellation = Decimal.pow(10, getStarConstellationLevel("outer-3"));
         const multFromDust = getStarDustMilestoneMultiplier("rebirthPoints");
         const multFromCollapse = getCollapseBaseCurrencyMult();
         const mult = [multFromRebirth, multFromUpg, multFromR8, multFromPointsUpg, multFromDim, multFromPoints, multFromStars, multFromGeometry, multFromConstellation, multFromDust, multFromCollapse, getMasteryBonus("rebirthPoints")]
@@ -7679,6 +7737,7 @@
       const geometryResultsByTier = new Array(geometryReceived.length);
       const geometryPayoutByTier = new Array(geometryReceived.length);
       const GEOMETRY_BUCKET_COUNT = 1024;
+      const GEOMETRY_MIXED_BUCKET = 128;
       let geometryPayoutMultiplier;
       let geometrySeenSource;
 
@@ -7690,21 +7749,24 @@
         const firstTier = odds.findIndex(probability => probability > 0);
         const buckets = new Uint8Array(GEOMETRY_BUCKET_COUNT + 1);
         const lastTier = cumulative.length - 1;
-        // The prefix table only narrows the search; the original boundaries choose the exact tier.
+        // Only buckets containing a tier boundary need the original cumulative search.
         let tier = firstTier;
         for (let i = 0; i < GEOMETRY_BUCKET_COUNT; i++) {
           while (tier < lastTier && i / GEOMETRY_BUCKET_COUNT >= cumulative[tier]) tier++;
-          buckets[i] = tier;
+          buckets[i] = tier < lastTier && (i + 1) / GEOMETRY_BUCKET_COUNT > cumulative[tier]
+            ? tier | GEOMETRY_MIXED_BUCKET : tier;
         }
         buckets[GEOMETRY_BUCKET_COUNT] = lastTier;
         return geometryDistribution = { luck, odds, cumulative, firstTier, buckets };
       }
 
-      function pickGeometryTier(roll, buckets, cumulative, lastTier) {
+      function pickGeometryTier(roll, buckets, cumulative) {
         const bucket = (roll * GEOMETRY_BUCKET_COUNT) | 0;
-        let tier = buckets[bucket];
-        if (tier < lastTier && roll >= cumulative[tier]) {
-          let hi = buckets[bucket + 1];
+        const entry = buckets[bucket];
+        if (entry < GEOMETRY_MIXED_BUCKET) return entry;
+        let tier = entry & (GEOMETRY_MIXED_BUCKET - 1);
+        if (roll >= cumulative[tier]) {
+          let hi = buckets[bucket + 1] & (GEOMETRY_MIXED_BUCKET - 1);
           tier++;
           while (tier < hi) {
             const mid = (tier + hi) >>> 1;
@@ -7728,6 +7790,7 @@
           .mul(getCollapseBaseCurrencyMult())
           .mul(getMasteryBonus("geometryPoints"));
         const { cumulative, firstTier, buckets } = getGeometryDistribution(luck);
+        const lastTier = cumulative.length - 1;
         const draws = new Array(count);
         const received = geometryReceived;
         received.fill(0);
@@ -7737,26 +7800,37 @@
           for (const tier of state.geometryDiscoveredTiers) seen[tier] = 1;
         }
         let discovered = state.geometryDiscoveredTiers;
-        const beforeLast = count * triggerCount - count;
-        const lastTier = cumulative.length - 1;
-        // Earlier pulls only contribute payout counts and first-time discoveries.
-        for (let i = 0; i < beforeLast; i++) {
-          const tier = pickGeometryTier(Math.random(), buckets, cumulative, lastTier);
-          received[tier]++;
-          if (!seen[tier]) {
-            seen[tier] = 1;
-            if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
-            discovered.push(tier);
+        const pullCount = count * triggerCount;
+        if (firstTier === lastTier) {
+          // The outcome is fixed, but other systems still share the same RNG stream.
+          for (let i = 0; i < pullCount; i++) Math.random();
+          draws.fill(lastTier);
+          received[lastTier] = pullCount;
+          if (!seen[lastTier]) {
+            seen[lastTier] = 1;
+            discovered = discovered.concat(lastTier);
           }
-        }
-        for (let i = 0; i < count; i++) {
-          const tier = pickGeometryTier(Math.random(), buckets, cumulative, lastTier);
-          draws[i] = tier;
-          received[tier]++;
-          if (!seen[tier]) {
-            seen[tier] = 1;
-            if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
-            discovered.push(tier);
+        } else {
+          const beforeLast = pullCount - count;
+          // Earlier pulls only contribute payout counts and first-time discoveries.
+          for (let i = 0; i < beforeLast; i++) {
+            const tier = pickGeometryTier(Math.random(), buckets, cumulative);
+            received[tier]++;
+            if (!seen[tier]) {
+              seen[tier] = 1;
+              if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
+              discovered.push(tier);
+            }
+          }
+          for (let i = 0; i < count; i++) {
+            const tier = pickGeometryTier(Math.random(), buckets, cumulative);
+            draws[i] = tier;
+            received[tier]++;
+            if (!seen[tier]) {
+              seen[tier] = 1;
+              if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
+              discovered.push(tier);
+            }
           }
         }
         // Keep every independent roll, but settle the identical rewards for a tier together.
@@ -7819,6 +7893,8 @@
       }
 
       const geometryResultArtCache = [];
+      let geometryRewardLabels = new WeakMap();
+      let geometryRewardLabelFormat;
       const svgNamespace = "http://www.w3.org/2000/svg";
       const GEOMETRY_RESULT_WIDTH = 92;
       const GEOMETRY_RESULT_HEIGHT = 140;
@@ -7857,16 +7933,20 @@
           list._rows = [];
           list.tabIndex = 0;
         }
+        const countChanged = list._drawCount !== draws.length;
         if (list._lastDraws !== draws) {
           list._lastDraws = draws;
           let reward = Decimal.dZero;
           for (const draw of draws) reward = reward.add(draw.reward);
-          list._reward = reward;
-          list._format = null;
+          list._reward = list._reward?.eq(reward) ? list._reward : reward;
+          if (countChanged) {
+            list._drawCount = draws.length;
+            setText(dom.geometryResultName, draws.length ? `本次抽取 · ${draws.length} 个` : "尚未抽取");
+          }
         }
-        if (list._format !== state.numberFormat) {
+        if (countChanged || list._format !== state.numberFormat || list._displayedReward !== list._reward) {
           list._format = state.numberFormat;
-          setText(dom.geometryResultName, draws.length ? `本次抽取 · ${draws.length} 个` : "尚未抽取");
+          list._displayedReward = list._reward;
           setText(dom.geometryResultReward, draws.length ? `获得 +${MathEngine.format(list._reward, 2)} 形元` : "");
         }
         if (list.hidden !== !draws.length) list.hidden = !draws.length;
@@ -7916,7 +7996,10 @@
         const visibleCount = last - first;
         while (rows.length > visibleCount) rows.pop().element.remove();
         const fragment = rows.length < visibleCount ? document.createDocumentFragment() : null;
-        const labels = new Map();
+        if (geometryRewardLabelFormat !== state.numberFormat) {
+          geometryRewardLabelFormat = state.numberFormat;
+          geometryRewardLabels = new WeakMap();
+        }
         for (let i = first; i < last; i++) {
           const { tier, reward: drawReward } = draws[i];
           let row = rows[i - first];
@@ -7950,12 +8033,16 @@
             if (variant > 1) setText(row.marker, String(variant));
             setText(row.name, name);
           }
-          if (row.format !== state.numberFormat || !row.reward?.eq(drawReward)) {
+          if (row.format !== state.numberFormat || (row.reward !== drawReward && !row.reward?.eq(drawReward))) {
             row.format = state.numberFormat;
             row.reward = drawReward;
-            if (!labels.has(drawReward)) labels.set(drawReward, `+${MathEngine.format(drawReward, 2)} 形元`);
-            setText(row.value, labels.get(drawReward));
-            setAttribute(row.value, "title", labels.get(drawReward));
+            let label = geometryRewardLabels.get(drawReward);
+            if (label === undefined) {
+              label = `+${MathEngine.format(drawReward, 2)} 形元`;
+              geometryRewardLabels.set(drawReward, label);
+            }
+            setText(row.value, label);
+            setAttribute(row.value, "title", label);
           }
         }
         if (fragment) list.append(fragment);
@@ -8435,6 +8522,7 @@
         base.collapseFreePre5UpgradesUnlocked = Boolean(base.collapseUnlocked && raw.collapseFreePre5UpgradesUnlocked);
         base.collapsePointSelfBonusUnlocked = Boolean(base.collapseUnlocked && raw.collapsePointSelfBonusUnlocked);
         base.collapseEngineBoostLevel = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseEngineBoostLevel, 0)) : 0;
+        base.collapseTimeBoostLevel = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseTimeBoostLevel, 0)) : 0;
         base.collapseEngines = createDefaultCollapseEngines();
         if (base.collapseEngineUnlocked) {
           const rawEngines = Array.isArray(raw.collapseEngines) ? raw.collapseEngines : [];
@@ -8511,6 +8599,8 @@
       }
 
       function serializeStateForSave(source) {
+        // Shape batches share their Decimal reward objects between draws of the same tier.
+        const rewardEntries = new Map();
         return {
           ...source,
           points: MathEngine.serializeBig(source.points),
@@ -8536,10 +8626,14 @@
               }))
             : [],
           geometryLastDraws: Array.isArray(source.geometryLastDraws)
-            ? source.geometryLastDraws.map((draw) => ({
-                tier: draw.tier,
-                reward: MathEngine.serializeBig(draw.reward)
-              }))
+            ? source.geometryLastDraws.map(({ tier, reward }) => {
+                let packed = rewardEntries.get(reward);
+                if (packed === undefined) {
+                  packed = MathEngine.serializeBig(reward);
+                  rewardEntries.set(reward, packed);
+                }
+                return { tier, reward: packed };
+              })
             : []
         };
       }
@@ -9874,6 +9968,11 @@
         dom.t0Cost = document.getElementById("t0-cost");
         dom.t0CostLabel = document.getElementById("t0-cost-label");
         dom.t0Progress = document.getElementById("t0-progress");
+        dom.cardC12 = document.getElementById("card-c12");
+        dom.c12Lv = document.getElementById("c12-lv");
+        dom.c12Meta = document.getElementById("c12-meta");
+        dom.c12Cost = document.getElementById("c12-cost");
+        dom.c12Progress = document.getElementById("c12-progress");
         initTimeTracks();
         dom.collapseTriggerWrap = document.getElementById("collapse-trigger-wrap");
         dom.btnCollapse = document.getElementById("btn-collapse");
@@ -11626,6 +11725,19 @@
         }
       }
 
+      let autoPointUpgradePrefix;
+      function getAutoPointUpgradePrefix() {
+        const { upg1Level, upg2Level, upg3Level, rebirthUpg2Level } = state;
+        const cached = autoPointUpgradePrefix;
+        if (cached && cached.upg1Level === upg1Level && cached.upg2Level === upg2Level &&
+            cached.upg3Level === upg3Level && cached.rebirthUpg2Level === rebirthUpg2Level) return cached.value;
+        const value = Decimal.dOne.mul(Decimal.fromValue(1 + upg1Level))
+          .mul(Decimal.fromValue(1).add(Decimal.fromValue(0.5).mul(upg2Level)))
+          .mul(Decimal.pow(1.5, upg3Level)).mul(MathEngine.getRebirthPointMult(rebirthUpg2Level));
+        autoPointUpgradePrefix = { upg1Level, upg2Level, upg3Level, rebirthUpg2Level, value };
+        return value;
+      }
+
       /** 自动点击单帧批量结算：零 DOM 抖动，精确保留每次暴击与等级成长 */
       function performAutoClickBatch(count) {
         if (!Number.isFinite(count) || count <= 0) return;
@@ -11642,16 +11754,14 @@
         const sharedTotal = levelUnlocked && (earned === levelPoints || earned.eq(levelPoints));
         let level = state.level;
 
-        const base = Decimal.fromValue(1 + state.upg1Level);
-        const multAdd = Decimal.fromValue(1).add(Decimal.fromValue(0.5).mul(state.upg2Level));
-        const multExp = Decimal.pow(1.5, state.upg3Level);
-        const rebirthPointMult = MathEngine.getRebirthPointMult(state.rebirthUpg2Level);
         const dimBonus = MathEngine.getDimPointBonus(state.dimPoints, state.dimUnlocked);
         const pointRebirthBonus = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
         const critChance = MathEngine.getCritChance(state.upg5Level);
         const critMultiplier = getEffectiveCritMultiplier();
-        const nonLevelFactor = [base, multAdd, multExp, rebirthPointMult, dimBonus, pointRebirthBonus, getStarBonus("points"), Decimal.pow(100, state.geometryPointMultLevel || 0), Decimal.pow(10, state.dimPointGainLevel || 0), Decimal.pow(10, getStarConstellationLevel("outer-1")), getStarDustMilestoneMultiplier("points"), getCollapseBaseCurrencyMult(), getMasteryBonus("points")]
-          .reduce((product, value) => product.mul(value), Decimal.dOne);
+        const nonLevelFactor = getAutoPointUpgradePrefix().mul(dimBonus).mul(pointRebirthBonus)
+          .mul(getStarBonus("points")).mul(Decimal.pow(100, state.geometryPointMultLevel || 0))
+          .mul(Decimal.pow(10, state.dimPointGainLevel || 0)).mul(Decimal.pow(10, getStarConstellationLevel("outer-1")))
+          .mul(getStarDustMilestoneMultiplier("points")).mul(getCollapseBaseCurrencyMult()).mul(getMasteryBonus("points"));
         let baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(level, levelUnlocked));
         let critGain;
         let stablePointGains = 0;
@@ -12547,6 +12657,10 @@
       }
 
       /** 自动购买维度构筑、形谱与星宿（含星痕）的全部可负担升级 */
+      function compareConstellationCandidates(a, b) {
+        return a.cost.cmp(b.cost) || a.order - b.order;
+      }
+
       function runCollapseAutoBuyLayers() {
         if (!state.collapseUnlocked || !state.collapseAutoBuyLayersUnlocked || !state.collapseAutoBuyLayersEnabled) {
           return false;
@@ -12672,10 +12786,11 @@
 
           const buyConstellation = state.starConstellationUnlocked && state.starConstellationCenterPurchased;
           const buyDrawSpeed = state.starDustMilestones.includes(2);
-          let reachable;
+          let nodeCandidates;
           for (let safety = 0; safety < 80; safety++) {
             let bestAction = null;
             let bestCost = Decimal.dInf;
+            let bestNodeIndex = -1;
 
             // 星痕装备槽扩展
             const slotCost = MathEngine.STAR_SLOT_COSTS[state.starSlotCount - 1];
@@ -12695,16 +12810,28 @@
 
             // 星宿全部 20 个星图节点
             if (buyConstellation) {
-              reachable ??= getReachableConstellationNodes().reachable;
-              for (const upgrade of STAR_CONSTELLATION_UPGRADES) {
-                const lv = getStarConstellationLevel(upgrade.id);
-                if (lv >= (upgrade.maxLevel ?? Infinity)) continue;
-                if (lv === 0 && !reachable.has(upgrade.id)) continue;
-                const cost = getStarConstellationCost(upgrade, lv);
-                if (cost.lt(bestCost) && MathEngine.canAfford(state.starDust, cost)) {
-                  bestAction = upgrade.id;
-                  bestCost = cost;
+              // The frontier changes only on the first purchase of a node. Otherwise only
+              // that node's price changes; the original scan order still breaks price ties.
+              if (!nodeCandidates) {
+                const { reachable } = getReachableConstellationNodes();
+                nodeCandidates = [];
+                for (let order = 0; order < STAR_CONSTELLATION_UPGRADES.length; order++) {
+                  const upgrade = STAR_CONSTELLATION_UPGRADES[order];
+                  const level = getStarConstellationLevel(upgrade.id);
+                  if (level >= (upgrade.maxLevel ?? Infinity) || (level === 0 && !reachable.has(upgrade.id))) continue;
+                  const cost = getStarConstellationCost(upgrade, level);
+                  if (cost.isFinite()) nodeCandidates.push({ upgrade, level, order, cost });
                 }
+                nodeCandidates.sort(compareConstellationCandidates);
+              }
+              for (let i = 0; i < nodeCandidates.length; i++) {
+                const { upgrade, cost } = nodeCandidates[i];
+                if (!cost.lt(bestCost)) break;
+                if (!MathEngine.canAfford(state.starDust, cost)) continue;
+                bestNodeIndex = i;
+                bestAction = upgrade.id;
+                bestCost = cost;
+                break;
               }
             }
 
@@ -12716,9 +12843,26 @@
             } else if (bestAction === "s4") {
               state.starAutoDrawLevel += 1;
             } else {
-              const level = getStarConstellationLevel(bestAction);
-              state.starConstellationNodeLevels[bestAction] = level + 1;
-              if (level === 0) reachable = undefined;
+              const bestNode = nodeCandidates[bestNodeIndex];
+              const level = ++bestNode.level;
+              state.starConstellationNodeLevels[bestAction] = level;
+              if (level === 1) nodeCandidates = undefined;
+              else {
+                nodeCandidates.splice(bestNodeIndex, 1);
+                if (level < (bestNode.upgrade.maxLevel ?? Infinity)) {
+                  bestNode.cost = getStarConstellationCost(bestNode.upgrade, level);
+                  if (bestNode.cost.isFinite()) {
+                    let first = 0;
+                    let last = nodeCandidates.length;
+                    while (first < last) {
+                      const mid = (first + last) >>> 1;
+                      if (compareConstellationCandidates(nodeCandidates[mid], bestNode) < 0) first = mid + 1;
+                      else last = mid;
+                    }
+                    nodeCandidates.splice(first, 0, bestNode);
+                  }
+                }
+              }
               if ((bestAction === "inner-2" || bestAction === "outer-8") && buyDrawSpeed) {
                 autoEquipBestStars();
               }
@@ -12767,6 +12911,17 @@
         flushRender();
         saveGame();
         showToast("e308 硬上限已打破 · 已转为软上限");
+      }
+
+      function buyCollapseTimeBoost() {
+        if (!state.collapseUnlocked) return;
+        const cost = MathEngine.getCollapseTimeBoostCost(state.collapseTimeBoostLevel);
+        if (!MathEngine.canAfford(state.collapsePoints, cost)) return;
+        state.collapsePoints = MathEngine.subBig(state.collapsePoints, cost);
+        state.collapseTimeBoostLevel += 1;
+        SoundEngine.playUpgrade(6);
+        flushRender();
+        saveGame();
       }
 
       function unlockCollapseEngineTier(tier) {
@@ -13110,6 +13265,17 @@
         setText(dom.c8Cost, state.collapseBreakCapUnlocked ? "BROKEN" : MathEngine.format(c8Cost, 2));
         setProgressFill(dom.c8Progress, `${state.collapseBreakCapUnlocked ? 100 : (MathEngine.progressRatio(cp, c8Cost) * 100).toFixed(1)}%`);
 
+        const c12Level = state.collapseTimeBoostLevel;
+        const c12Cost = MathEngine.getCollapseTimeBoostCost(c12Level);
+        const canBuyC12 = MathEngine.canAfford(cp, c12Cost);
+        const timeBoost = getCollapseTimeBoost(c12Level);
+        setDisabled(dom.cardC12, !canBuyC12);
+        setClass(dom.cardC12, "is-affordable", canBuyC12);
+        setText(dom.c12Lv, `Lv.${c12Level}`);
+        setText(dom.c12Meta, `当前增幅：×${MathEngine.formatMult(timeBoost, 0)} → ×${MathEngine.formatMult(timeBoost.mul(2), 0)}`);
+        setText(dom.c12Cost, MathEngine.format(c12Cost, 2));
+        setProgressFill(dom.c12Progress, `${(MathEngine.progressRatio(cp, c12Cost) * 100).toFixed(1)}%`);
+
         const canUnlockTime = !state.timeUnlocked && MathEngine.canAfford(cp, TIME_UNLOCK_COST);
         setDisabled(dom.cardT0, !canUnlockTime);
         setClass(dom.cardT0, "is-affordable", canUnlockTime);
@@ -13137,21 +13303,23 @@
 
         // 仅在结构（可见阶数或解锁状态）变化时重建发动机 DOM，平时原地增量更新，确保点击零丢帧
         const engines = state.collapseEngines;
-        let structureSig = "";
-        const visibleTiers = [];
+        // Two bits per tier: hidden, deployed, or ready to unlock.
+        let structureSig = 0;
         for (let n = 1; n <= MathEngine.COLLAPSE_MAX_ENGINE_TIER; n++) {
           const eng = engines[n - 1];
           const prev = n > 1 ? engines[n - 2] : null;
           const unlocked = Boolean(eng && eng.unlocked);
           const canShowUnlock = n > 1 && !unlocked && prev && prev.unlocked && prev.level >= MathEngine.COLLAPSE_ENGINE_UNLOCK_LEVEL_REQ;
-          if (unlocked || canShowUnlock) {
-            visibleTiers.push({ tier: n, mode: unlocked ? "upgrade" : "unlock" });
-            structureSig += `${n}:${unlocked ? "U" : "L"};`;
-          }
+          structureSig |= (unlocked ? 1 : canShowUnlock ? 2 : 0) << (2 * (n - 1));
         }
 
         if (dom.collapseEngineList._sig !== structureSig) {
           dom.collapseEngineList._sig = structureSig;
+          const visibleTiers = [];
+          for (let bits = structureSig, tier = 1; bits; bits >>>= 2, tier++) {
+            const mode = bits & 3;
+            if (mode) visibleTiers.push({ tier, mode: mode === 1 ? "upgrade" : "unlock" });
+          }
           dom.collapseEngineList.innerHTML = visibleTiers.map(({ tier, mode }) => {
             const tierCode = `T${String(tier).padStart(2, "0")}`;
             if (mode === "unlock") {
@@ -13163,7 +13331,8 @@
               : `<div class="reactor-metric-sub">最高阶奇点发动机</div>`;
             return `<div class="reactor-row" data-engine-row="${tier}"><div class="reactor-tier-cell"><div class="reactor-tier-emblem">${tierCode}</div><div class="reactor-tier-info"><div class="reactor-tier-top"><span class="reactor-tier-name">${tier} 阶发动机</span><span class="reactor-tier-lv" data-eng-lv>Lv.1</span></div>${pipsHtml}</div></div><div class="reactor-metric"><strong class="reactor-metric-val" data-eng-count>1</strong><span class="reactor-metric-sub">UNITS</span></div><div class="reactor-metric"><strong class="reactor-metric-val" data-eng-prod>+1</strong><span class="reactor-metric-sub">${prodTarget}</span></div><button class="reactor-action-btn" type="button" data-engine-action="upgrade" data-engine-tier="${tier}"><span class="reactor-btn-top"><span data-eng-next>LV+1</span><span>×10^${tier}</span></span><span class="reactor-btn-cost" data-eng-cost></span><span class="reactor-btn-bar"><span class="reactor-btn-fill" data-eng-progress></span></span></button></div>`;
           }).join("");
-          dom.collapseEngineRows = Array.from(dom.collapseEngineList.children, row => ({
+          dom.collapseEngineRows = Array.from(dom.collapseEngineList.children, (row, i) => ({
+            ...visibleTiers[i],
             btn: row.querySelector("[data-engine-action]"), costEl: row.querySelector("[data-eng-cost]"),
             progEl: row.querySelector("[data-eng-progress]"), levelEl: row.querySelector("[data-eng-lv]"),
             countEl: row.querySelector("[data-eng-count]"), prodEl: row.querySelector("[data-eng-prod]"),
@@ -13171,29 +13340,40 @@
           }));
         }
 
-        for (let i = 0; i < visibleTiers.length; i++) {
-          const { tier, mode } = visibleTiers[i];
-          const { btn, costEl, progEl, levelEl, countEl, prodEl, nextEl, pipsWrap } = dom.collapseEngineRows[i];
-          if (mode === "unlock") {
-            const cost = MathEngine.getCollapseEngineTierUnlockCost(tier);
-            const canBuy = MathEngine.canAfford(cp, cost);
+        const notation = state.numberFormat;
+        for (const row of dom.collapseEngineRows) {
+          const { tier, mode, btn, costEl, progEl, levelEl, countEl, prodEl, nextEl, pipsWrap } = row;
+          const eng = mode === "upgrade" ? engines[tier - 1] : null;
+          const level = eng?.level;
+          const levelChanged = !row.cost || row.level !== level;
+          const formatChanged = row.notation !== notation;
+          if (levelChanged) {
+            row.level = level;
+            row.cost = eng ? MathEngine.getCollapseEngineTierUpgradeCost(tier, level) : MathEngine.getCollapseEngineTierUnlockCost(tier);
+            if (eng) {
+              setText(levelEl, `Lv.${level}`);
+              setText(nextEl, `Lv.${level} → ${level + 1}`);
+            }
+          }
+          if (levelChanged || formatChanged) setText(costEl, `${MathEngine.format(row.cost, 2)} CP`);
+          if (levelChanged || row.balance !== cp) {
+            row.balance = cp;
+            const canBuy = MathEngine.canAfford(cp, row.cost);
             setDisabled(btn, !canBuy);
             setClass(btn, "is-affordable", canBuy);
-            setText(costEl, `${MathEngine.format(cost, 2)} CP`);
-            setProgressFill(progEl, `${(MathEngine.progressRatio(cp, cost) * 100).toFixed(1)}%`);
-          } else {
-            const eng = engines[tier - 1];
-            const cost = MathEngine.getCollapseEngineTierUpgradeCost(tier, eng.level);
-            const canBuy = MathEngine.canAfford(cp, cost);
+            setProgressFill(progEl, `${(MathEngine.progressRatio(cp, row.cost) * 100).toFixed(1)}%`);
+          }
+          row.notation = notation;
+          if (eng) {
             const prod = tier === 1 ? energyRate : getCollapseEngineProduction(tier, engineBoost);
-            setDisabled(btn, !canBuy);
-            setClass(btn, "is-affordable", canBuy);
-            setText(levelEl, `Lv.${eng.level}`);
-            setText(countEl, MathEngine.format(eng.count, 2));
-            setText(prodEl, `+${MathEngine.format(prod, 2)}`);
-            setText(nextEl, `Lv.${eng.level} → ${eng.level + 1}`);
-            setText(costEl, `${MathEngine.format(cost, 2)} CP`);
-            setProgressFill(progEl, `${(MathEngine.progressRatio(cp, cost) * 100).toFixed(1)}%`);
+            if (formatChanged || row.count !== eng.count) {
+              row.count = eng.count;
+              setText(countEl, MathEngine.format(eng.count, 2));
+            }
+            if (formatChanged || row.production !== prod) {
+              row.production = prod;
+              setText(prodEl, `+${MathEngine.format(prod, 2)}`);
+            }
             if (tier < MathEngine.COLLAPSE_MAX_ENGINE_TIER) {
               if (pipsWrap) {
                 const litCount = Math.min(10, eng.level);
@@ -16488,6 +16668,7 @@
         bindCard(dom.cardT0, buyTimeUnlock);
         bindCard(dom.cardC7, buyCollapseEngineBoost);
         bindCard(dom.cardC8, buyCollapseBreakCap);
+        bindCard(dom.cardC12, buyCollapseTimeBoost);
 
         dom.collapseEngineList.addEventListener("click", (event) => {
           const btn = event.target.closest("[data-engine-action]");
@@ -16681,6 +16862,39 @@
         CollapseEngine.init();
         await loadGame();
         bindEvents();
+        const canClickActive = () => {
+          if (CollapseEngine.isPlaying) return false;
+          switch (state.activeTab) {
+            case "normal": return true;
+            case "rebirth": return state.rebirthUnlocked;
+            case "dimension": return state.dimUnlocked;
+            case "star": return state.starSystemUnlocked && !dom.starSystemView.hidden && !dom.starExchangeBtn.disabled;
+            case "geometry": return state.geometryUnlocked;
+            case "collapse": return state.collapseUnlocked;
+            case "time": return state.timeUnlocked;
+            default: return false;
+          }
+        };
+        Object.defineProperty(window, "PureClickGame", {
+          configurable: true,
+          value: Object.freeze({
+            getActiveTab: () => state.activeTab,
+            canClickActive,
+            clickActive: () => {
+              if (!canClickActive()) return false;
+              switch (state.activeTab) {
+                case "normal": performClick(); return true;
+                case "rebirth": performRebirthClick(); return true;
+                case "dimension": performDimClick(); return true;
+                case "star": exchangeForStarDust(); return true;
+                case "geometry": drawGeometryShape(); return true;
+                case "collapse": performCollapseClick(); return true;
+                case "time": collectTimeSecond(); return true;
+                default: return false;
+              }
+            }
+          })
+        });
         startAutoClickLoop();
         try {
           flushRender();
