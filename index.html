@@ -7212,9 +7212,11 @@
       ];
       const TIME_DAY = 86400;
       const TIME_YEAR = TIME_DAY * 365;
+      const TIME_YUAN = TIME_YEAR * 129600;
       const TIME_UNITS = [
-        [TIME_YEAR * 129600, "元会"],
-        [TIME_YEAR * 100, "世纪"], [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
+        [TIME_YUAN * 50000, "量劫"], [TIME_YUAN, "元"], [TIME_YEAR * 10800, "会"],
+        [TIME_YEAR * 360, "运"], [TIME_YEAR * 30, "世"],
+        [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
         [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
       ];
 
@@ -7226,14 +7228,19 @@
           return `${Math.floor(value.toNumber() * 100) / 100} 秒`;
         }
         let remaining = value.floor();
+        // Keep logarithmic Decimal rounding from dropping a whole display unit at a boundary.
+        const slack = remaining.layer === 1 ? remaining.mul(1e-14) : Decimal.dZero;
+        let displayRemaining = slack.sign > 0 ? remaining.add(slack) : remaining;
         const parts = [];
         for (const [seconds, unit] of TIME_UNITS) {
-          if (remaining.lt(seconds)) continue;
-          const count = remaining.div(seconds).floor();
+          if (displayRemaining.lt(seconds)) continue;
+          const count = displayRemaining.div(seconds).floor();
           if (count.gte(1e6)) return `${MathEngine.formatScientific(count, 2)} ${unit}`;
           parts.push(`${integerFormatter.format(count.toNumber())} ${unit}`);
           if (compact || parts.length === 2) break;
           remaining = remaining.sub(count.mul(seconds));
+          if (remaining.lte(slack)) break;
+          displayRemaining = slack.sign > 0 ? remaining.add(slack) : remaining;
         }
         return parts.join(" ");
       }
