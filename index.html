@@ -1018,6 +1018,7 @@
       font: inherit;
     }
     .settings-row .modal-btn { flex: 0 0 auto; min-width: 112px; }
+    #background-run { width: 18px; height: 18px; margin: 0; accent-color: var(--ink-black); cursor: pointer; }
 
     .modal-head {
       display: flex;
@@ -1478,7 +1479,10 @@
       left: 0;
       display: grid;
       place-items: center;
-      width: 22px;
+      min-width: 22px;
+      max-width: 100%;
+      padding-inline: 2px;
+      overflow: hidden;
       height: 22px;
       border: 1px solid currentColor;
       border-radius: 4px;
@@ -1493,7 +1497,7 @@
     .geometry-tier-mark[hidden] { display: none; }
 
     .geometry-odds-icon .geometry-tier-mark {
-      width: 14px;
+      min-width: 14px;
       height: 14px;
       border-radius: 3px;
       font-size: 9px;
@@ -3911,7 +3915,7 @@
         <div class="stats-line">
           每次点击 <strong id="per-click-display">+15.05Vg</strong>
         </div>
-        <div id="formula-line" class="formula-line">基础 232 ×50 ×1.43B ×√227(15.07) ×重生2.36Sx ×维度2.7M ×重生点11.82 ×星痕7.98M 暴击 100%(50×)</div>
+        <div id="formula-line" class="formula-line">基础 232 ×50 ×1.43B ×等级15.07 ×重生2.36Sx ×维度2.7M ×重生点11.82 ×星痕7.98M 暴击 100%(50×)</div>
         <!-- 自动点击实时状态徽章（解锁 R3 后出现，可点击暂停/继续） -->
         <div id="auto-pill-wrap" class="auto-pill-wrap is-visible">
           <button id="auto-status-pill" class="auto-pill is-visible" type="button" title="点击切换自动点击开关">
@@ -4260,6 +4264,29 @@
               </div>
             </div>
 
+            <div id="slot-upg-11" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-11" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">11</span>
+                        <span class="upg-title">等级跃升</span>
+                        <span class="upg-level-badge">未购买</span>
+                      </div>
+                      <div class="upg-desc">强化等级对点数获取的加成</div>
+                      <div class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">COST</div>
+                      <div class="upg-cost-val">1e430</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+
             <div id="slot-upg-geometry" class="upgrade-slot is-visible">
               <div class="upgrade-slot-inner">
                 <button id="card-upg-geometry" class="upgrade-card upgrade-card--tier6 is-purchased" type="button" disabled="">
@@ -4569,6 +4596,27 @@
                     <div class="upg-cost-box">
                       <div class="upg-cost-label">RP COST</div>
                       <div class="upg-cost-val">1e333</div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div id="slot-rupg-10" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-rupg-10" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">R10</span>
+                        <span class="upg-title">星痕跃升</span>
+                        <span class="upg-level-badge">未购买</span>
+                      </div>
+                      <div class="upg-desc">全部星痕增益提升为原来的三次方</div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">RP COST</div>
+                      <div class="upg-cost-val">1e440</div>
                     </div>
                   </div>
                   <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
@@ -4937,6 +4985,28 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar"><div id="dp7-progress" class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-dp-8" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header">
+                        <span class="upg-index">DP8</span>
+                        <span class="upg-title">发动机增幅</span>
+                        <span id="dp8-lv" class="upg-level-badge">Lv.0</span>
+                      </div>
+                      <div class="upg-desc">每级 ×2 全部发动机产出</div>
+                      <div id="dp8-meta" class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box">
+                      <div class="upg-cost-label">DIM COST</div>
+                      <div id="dp8-cost" class="upg-cost-val"></div>
+                    </div>
+                  </div>
+                  <div class="upg-progress-bar"><div id="dp8-progress" class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -5690,6 +5760,7 @@
         </div>
         <div class="settings-row"><span>存档</span><button id="btn-save-modal" class="modal-btn modal-btn--secondary" type="button">存档管理</button></div>
         <div class="settings-row"><span>音效</span><button id="btn-sound" class="modal-btn modal-btn--secondary" type="button">音效：开</button></div>
+        <label class="settings-row" for="background-run"><span>后台运行</span><input id="background-run" type="checkbox" checked></label>
         <div class="settings-row"><span>重置</span><button id="btn-reset" class="modal-btn modal-btn--secondary" type="button">重置</button></div>
       </div>
     </div>
@@ -6166,10 +6237,10 @@
           return `${rounded}e${exponent}`;
         },
 
-        formatGeometryOdds(probability) {
-          const percent = probability * 100;
-          if (probability < 1e-4) return `1/${this.format(Math.round(1 / probability), 0)}`;
-          return `${percent.toFixed(2)}%`;
+        formatGeometryOdds(logProbability) {
+          if (logProbability instanceof Decimal) return `1/${this.format(Decimal.pow(2, logProbability.neg()).round(), 0)}`;
+          if (logProbability < Math.log2(1e-4)) return `1/${this.format(Decimal.pow(2, -logProbability).round(), 0)}`;
+          return `${(2 ** logProbability * 100).toFixed(2)}%`;
         },
 
         /** 价格公式（全部返回 Decimal，无硬上限） */
@@ -6183,6 +6254,8 @@
         getUpg8Cost(lv) { return this.exponentialCost(1e24, 10, lv); },
         getUpg9Cost(lv) { return Decimal.pow(10, 213 + 30 * Math.max(0, Math.floor(lv || 0))); },
         getPostCapBoostCost(lv) { return this.exponentialCost("1e333", 1e30, lv); },
+        LEVEL_FORMULA_UPGRADE_COST: Decimal.fromValue("1e430"),
+        STAR_CUBE_UPGRADE_COST: Decimal.fromValue("1e440"),
 
         /** 维度构筑常量与公式 */
         DIM_UNLOCK_COST: Decimal.fromValue(1e10),
@@ -6209,7 +6282,6 @@
         GEOMETRY_SHAPE_GAIN_COST: Decimal.fromValue(1e38),
         GEOMETRY_SHAPE_GAIN_GROWTH: 50,
         GEOMETRY_MAX_MULTI_LEVEL: 306,
-        GEOMETRY_MAX_DRAW_TIER: 63,
 
         getGeometryUpgradeCost(type, level) {
           const index = Math.max(0, Math.min(this.GEOMETRY_UPGRADE_BASE_COSTS.length - 1, Math.floor(type)));
@@ -6233,54 +6305,8 @@
           return value;
         },
 
-        getGeometryOddsDistribution(luck) {
-          const maxTier = this.GEOMETRY_MAX_DRAW_TIER;
-          const odds = new Array(maxTier + 1).fill(0);
-          const luckDec = this.toBig(luck, Decimal.dOne);
-          // 最高阶基础概率为 2^-63 ≈ 1.08e-19，幸运 >= 2^63 时必出最高阶
-          if (!luckDec.isFinite() || luckDec.gte(1e20)) {
-            odds[maxTier] = 1;
-            return odds;
-          }
-          const multiplier = Math.max(1, luckDec.toNumber());
-          let remaining = 1;
-
-          // Apply luck from the rarest shape downward; the first tier that fills
-          // the remaining probability keeps only that remainder.
-          for (let tier = maxTier; tier >= 0; tier--) {
-            const baseOdds = tier === maxTier ? 2 ** -tier : 2 ** (-tier - 1);
-            const boostedOdds = baseOdds * multiplier;
-            if (boostedOdds >= remaining - 1e-14) {
-              odds[tier] = remaining;
-              break;
-            }
-            odds[tier] = boostedOdds;
-            remaining -= boostedOdds;
-            if (remaining <= 1e-14) break;
-          }
-
-          return odds;
-        },
-
-        getGeometryOdds(shapeIndex, luck) {
-          const tier = Math.max(0, Math.floor(shapeIndex || 0));
-          if (tier > this.GEOMETRY_MAX_DRAW_TIER) return 0;
-          return this.getGeometryOddsDistribution(luck)[tier];
-        },
-
-        sampleGeometryTier(luck, roll = Math.random(), odds = this.getGeometryOddsDistribution(luck)) {
-          let cumulative = 0;
-          for (let tier = 0; tier < odds.length; tier++) {
-            cumulative += odds[tier];
-            if (roll < cumulative) return tier;
-          }
-          return this.GEOMETRY_MAX_DRAW_TIER;
-        },
-
         getGeometryShapeReward(shapeIndex) {
-          const tier = Math.max(0, Math.floor(shapeIndex || 0));
-          if (tier > this.GEOMETRY_MAX_DRAW_TIER) return Decimal.pow(1.5, tier);
-          return geometryTierRewards[tier] ??= Decimal.pow(1.5, tier);
+          return Decimal.pow(1.5, typeof shapeIndex === "string" ? geometryTierDecimal(shapeIndex) : shapeIndex);
         },
 
         getDimGridUpgradeCost(curSize) {
@@ -6297,6 +6323,7 @@
         getDimSpawnTierCost(lv) { return this.exponentialCost(1e7, 100, lv); },
         getDimProgressCost(lv) { return this.exponentialCost(1e9, 10, lv); },
         getDimAutoCollapseCost(lv) { return this.exponentialCost("1e150", 10, lv); },
+        getDimEngineBoostCost(lv) { return this.exponentialCost("1e180", 1e10, lv); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
         getDimTierProduction(tier) {
@@ -6417,10 +6444,10 @@
           return lv;
         },
 
-        /** 等级加成 = √等级（返回无硬上限的 Decimal） */
-        getLevelBonus(level, unlocked) {
+        getLevelBonus(level, unlocked, upgraded = false) {
           if (!unlocked) return Decimal.dOne;
-          return Decimal.max(Decimal.dOne, this.toBig(level, Decimal.dOne)).sqrt();
+          const lv = Decimal.max(Decimal.dOne, this.toBig(level, Decimal.dOne));
+          return upgraded ? Decimal.dOne.add(lv.pow(lv.log2())) : lv.sqrt();
         }
       };
 
@@ -7365,6 +7392,7 @@
           upg8Level: 0, // 1Sp 起步，每级暴击倍率 +1，价格 ×10
           upg9Level: 0,
           upg10Level: 0,
+          upg11Purchased: false,
           upg1Unlocked: false,
           upg2Unlocked: false,
           upg3Unlocked: false,
@@ -7388,6 +7416,7 @@
           rebirthUpg4Level: 0, // 重生点倍率 +0.5×（10万起步 ×5，独立乘区）
           rebirthUpg8Level: 0,
           rebirthUpg9Level: 0,
+          rebirthUpg10Purchased: false,
           rebirthAutoBuyUnlocked: false, // 100万重生点解锁自动一键购买点击升级
           rebirthPassiveMultUnlocked: false, // 1B 重生点解锁每秒获得 1% 可转换重生倍率
           pointRebirthBonusUnlocked: false,
@@ -7405,6 +7434,7 @@
           dimSelfBonusUnlocked: false, // 100 万维度点里程碑自动解锁（维度点倍率）
           dimAutoRebirthLevel: 0, // 1W 维度点起步，每秒自动点 1 次重生点击器，价格 ×5
           dimAutoCollapseLevel: 0,
+          dimEngineBoostLevel: 0,
           dimAutoRebirthBuyUnlocked: false, // 100W 维度点解锁自动一键购买重生升级
           dimAutoMergeUnlocked: false, // 5M 维度点解锁自动合成图元
           dimSpawnTierLevel: 0, // 1000W 维度点起步，每次获得图元阶数 +1，价格 ×100
@@ -7474,6 +7504,7 @@
           timeActiveUpgrade: -1,
           activeTab: "normal",
           soundEnabled: true,
+          backgroundRunEnabled: true,
           numberFormat: "suffix"
         };
       }
@@ -7527,7 +7558,7 @@
 
       function getCollapseEngineGlobalMult() {
         const collapseLevel = Math.max(0, Math.floor(state.collapseEngineBoostLevel || 0));
-        const level = collapseLevel + state.timeUpgrades[4].level;
+        const level = collapseLevel + state.timeUpgrades[4].level + state.dimEngineBoostLevel;
         const mastery = getMasteryBonus("collapseEnergy");
         if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery) {
           const boost = Decimal.pow(2, level);
@@ -7576,7 +7607,7 @@
         const base = Decimal.fromValue(1 + state.upg1Level);
         const multAdd = Decimal.fromValue(1).add(Decimal.fromValue(0.5).mul(state.upg2Level));
         const multExp = Decimal.pow(1.5, state.upg3Level);
-        const levelBonus = MathEngine.getLevelBonus(state.level, state.levelUnlocked);
+        const levelBonus = MathEngine.getLevelBonus(state.level, state.levelUnlocked, state.upg11Purchased);
         const rebirthPointMult = MathEngine.getRebirthPointMult(state.rebirthUpg2Level);
         const pointRebirthBonus = MathEngine.getPointRebirthBonus(state.rebirthPoints, state.pointRebirthBonusUnlocked);
         const dimBonus = MathEngine.getDimPointBonus(state.dimPoints, state.dimUnlocked);
@@ -7644,9 +7675,10 @@
       }
 
       function getStarAttributeMultiplier(mark, attr) {
-        return Decimal.dOne
+        const bonus = Decimal.dOne
           .add(Decimal.fromValue(mark.strengthHundredths / 100).pow(STAR_ATTRIBUTES[attr].exponent))
           .mul(Decimal.dOne.add(Decimal.fromValue(0.05).mul(getStarConstellationLevel("inner-6"))));
+        return state.rebirthUpg10Purchased ? bonus.cube() : bonus;
       }
 
       let starMarkIndex = null;
@@ -7683,8 +7715,9 @@
         const index = getStarMarkIndex();
         const ids = state.starEquippedIds;
         const boostLevel = getStarConstellationLevel("inner-6");
-        if (starBonusCache?.index !== index || starBonusCache.ids !== ids || starBonusCache.boostLevel !== boostLevel) {
-          starBonusCache = { index, ids, boostLevel, bonuses: Object.create(null) };
+        const cubed = state.rebirthUpg10Purchased;
+        if (starBonusCache?.index !== index || starBonusCache.ids !== ids || starBonusCache.boostLevel !== boostLevel || starBonusCache.cubed !== cubed) {
+          starBonusCache = { index, ids, boostLevel, cubed, bonuses: Object.create(null) };
         }
         const bonuses = starBonusCache.bonuses;
         if (bonuses[stat]) return bonuses[stat];
@@ -7771,12 +7804,21 @@
         ["迷宫", '<rect x="12" y="12" width="76" height="76"/><path d="M12 32h23v20h22V32h31M32 12v20m45 0v23H55v21H32V52H12m20 36V73h25V52h31m-22 0v24"/>']
       ];
 
+      function geometryTierIndex(tier) {
+        return Number.isSafeInteger(tier) ? tier % GEOMETRY_SHAPES.length : Number(BigInt(tier) % BigInt(GEOMETRY_SHAPES.length));
+      }
+
+      function geometryTierDecimal(digits) {
+        // Plain digit strings beyond native Number range must be passed to Decimal in scientific notation.
+        return digits.length < 309 ? Decimal.fromValue(digits) : Decimal.fromValue(`${digits[0]}.${digits.slice(1, 17)}e${digits.length - 1}`);
+      }
+
       function getGeometryShape(tier) {
         const loopSize = GEOMETRY_SHAPES.length;
-        const index = tier % loopSize;
-        const variant = 1 + Math.floor(tier / loopSize);
-        const [name, outline] = GEOMETRY_SHAPES[index];
-        return { name: variant === 1 ? name : `${name} ${variant}`, outline, variant };
+        const index = geometryTierIndex(tier);
+        const variant = Number.isSafeInteger(tier) ? 1 + Math.floor(tier / loopSize) : String(1n + BigInt(tier) / BigInt(loopSize));
+        const name = GEOMETRY_SHAPES[index][0];
+        return { name: variant === 1 ? name : `${name} ${variant}`, variant };
       }
 
       function geometryShapeMark(tier) {
@@ -7790,51 +7832,66 @@
         if (Number.isFinite(amount) && amount > 0) state.totalClicks += amount;
       }
 
-      const geometryTierRewards = [];
       let geometryDistribution;
-      const geometryReceived = new Uint32Array(MathEngine.GEOMETRY_MAX_DRAW_TIER + 1);
-      const geometrySeen = new Uint8Array(geometryReceived.length);
-      const geometryResultsByTier = new Array(geometryReceived.length);
-      const geometryPayoutByTier = new Array(geometryReceived.length);
-      const GEOMETRY_BUCKET_COUNT = 1024;
-      const GEOMETRY_MIXED_BUCKET = 128;
+      const geometryPayoutByTier = new Map();
+      const GEOMETRY_TAIL_BITS = 32;
+      const GEOMETRY_TAIL = 2 ** -GEOMETRY_TAIL_BITS;
       let geometryPayoutMultiplier;
       let geometrySeenSource;
+      let geometrySeen = new Set();
 
       function getGeometryDistribution(luck) {
         if (geometryDistribution?.luck === luck || geometryDistribution?.luck.eq(luck)) return geometryDistribution;
-        const odds = MathEngine.getGeometryOddsDistribution(luck);
-        let sum = 0;
-        const cumulative = odds.map(probability => sum += probability);
-        const firstTier = odds.findIndex(probability => probability > 0);
-        const buckets = new Uint8Array(GEOMETRY_BUCKET_COUNT + 1);
-        const lastTier = cumulative.length - 1;
-        // Only buckets containing a tier boundary need the original cumulative search.
-        let tier = firstTier;
-        for (let i = 0; i < GEOMETRY_BUCKET_COUNT; i++) {
-          while (tier < lastTier && i / GEOMETRY_BUCKET_COUNT >= cumulative[tier]) tier++;
-          buckets[i] = tier < lastTier && (i + 1) / GEOMETRY_BUCKET_COUNT > cumulative[tier]
-            ? tier | GEOMETRY_MIXED_BUCKET : tier;
+        // P(T >= k) = min(1, luck * 2^-k), with the first reachable tier taking the remainder.
+        if (luck.layer === 0) {
+          const value = Math.max(1, luck.toNumber());
+          let firstTier = Math.floor(Math.log2(value));
+          if (value < 2 ** firstTier) firstTier--;
+          const tailEdge = value * 2 ** (-firstTier - 1);
+          return geometryDistribution = { luck, firstTier, logTail: Math.log2(tailEdge), tailEdge };
         }
-        buckets[GEOMETRY_BUCKET_COUNT] = lastTier;
-        return geometryDistribution = { luck, odds, cumulative, firstTier, buckets };
+        const logLuck = luck.log2();
+        const value = logLuck.toNumber();
+        const whole = Math.floor(value);
+        const isSafe = Number.isSafeInteger(whole);
+        const firstTier = isSafe ? whole : getGeometryLargeTier(logLuck, whole);
+        const logTail = isSafe ? value - whole - 1 : -1;
+        return geometryDistribution = { luck, firstTier, logTail, tailEdge: 2 ** logTail };
       }
 
-      function pickGeometryTier(roll, buckets, cumulative) {
-        const bucket = (roll * GEOMETRY_BUCKET_COUNT) | 0;
-        const entry = buckets[bucket];
-        if (entry < GEOMETRY_MIXED_BUCKET) return entry;
-        let tier = entry & (GEOMETRY_MIXED_BUCKET - 1);
-        if (roll >= cumulative[tier]) {
-          let hi = buckets[bucket + 1] & (GEOMETRY_MIXED_BUCKET - 1);
-          tier++;
-          while (tier < hi) {
-            const mid = (tier + hi) >>> 1;
-            if (roll < cumulative[mid]) hi = mid;
-            else tier = mid + 1;
-          }
+      function getGeometryLargeTier(logLuck, whole) {
+        if (Number.isFinite(whole)) return BigInt(whole);
+        // Finite upgrade levels can produce a log above Number.MAX_VALUE. Keep its Decimal precision.
+        const [coefficient, exponent] = logLuck.toString().split("e");
+        const [integer, fraction = ""] = coefficient.split(".");
+        return BigInt(integer + fraction) * 10n ** BigInt(Number(exponent) - fraction.length);
+      }
+
+      function getGeometryLogOdds(tier, { firstTier, logTail, tailEdge }) {
+        const offset = typeof firstTier === "number" && typeof tier === "number" ? tier - firstTier : BigInt(tier) - BigInt(firstTier);
+        if (offset < 0) return -Infinity;
+        const distance = Number(offset);
+        if (!Number.isFinite(distance)) return geometryTierDecimal(String(offset)).neg().add(logTail);
+        return distance === 0 ? Math.log2(1 - tailEdge) : logTail - distance;
+      }
+
+      function pickGeometryTier({ firstTier, tailEdge }) {
+        let tail = 1 - Math.random();
+        let shift = 0;
+        // Re-roll within the far tail so RNG mantissa width does not impose a last tier.
+        while (tail <= GEOMETRY_TAIL) {
+          shift += GEOMETRY_TAIL_BITS;
+          tail = 1 - Math.random();
         }
-        return tier;
+        let offset = 0;
+        if (shift || tail <= tailEdge) {
+          offset = Math.floor(Math.log2(tailEdge / tail)) + 1;
+          if (tail > tailEdge * 2 ** (1 - offset)) offset--;
+          else if (tail <= tailEdge * 2 ** -offset) offset++;
+        }
+        offset += shift;
+        if (typeof firstTier === "number" && Number.isSafeInteger(firstTier + offset)) return firstTier + offset;
+        return String(BigInt(firstTier) + BigInt(offset));
       }
 
       function drawGeometryShapeBatch(clicks) {
@@ -7849,68 +7906,42 @@
           .mul(getStarDustMilestoneMultiplier("geometryPoints"))
           .mul(getCollapseBaseCurrencyMult())
           .mul(getMasteryBonus("geometryPoints"));
-        const { cumulative, firstTier, buckets } = getGeometryDistribution(luck);
-        const lastTier = cumulative.length - 1;
+        const distribution = getGeometryDistribution(luck);
         const draws = new Array(count);
-        const received = geometryReceived;
-        received.fill(0);
+        const received = new Map();
+        if (geometrySeenSource !== state.geometryDiscoveredTiers) geometrySeen = new Set(state.geometryDiscoveredTiers);
         const seen = geometrySeen;
-        if (geometrySeenSource !== state.geometryDiscoveredTiers) {
-          seen.fill(0);
-          for (const tier of state.geometryDiscoveredTiers) seen[tier] = 1;
-        }
         let discovered = state.geometryDiscoveredTiers;
         const pullCount = count * triggerCount;
-        if (firstTier === lastTier) {
-          // The outcome is fixed, but other systems still share the same RNG stream.
-          for (let i = 0; i < pullCount; i++) Math.random();
-          draws.fill(lastTier);
-          received[lastTier] = pullCount;
-          if (!seen[lastTier]) {
-            seen[lastTier] = 1;
-            discovered = discovered.concat(lastTier);
-          }
-        } else {
-          const beforeLast = pullCount - count;
-          // Earlier pulls only contribute payout counts and first-time discoveries.
-          for (let i = 0; i < beforeLast; i++) {
-            const tier = pickGeometryTier(Math.random(), buckets, cumulative);
-            received[tier]++;
-            if (!seen[tier]) {
-              seen[tier] = 1;
-              if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
-              discovered.push(tier);
-            }
-          }
-          for (let i = 0; i < count; i++) {
-            const tier = pickGeometryTier(Math.random(), buckets, cumulative);
-            draws[i] = tier;
-            received[tier]++;
-            if (!seen[tier]) {
-              seen[tier] = 1;
-              if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
-              discovered.push(tier);
-            }
+        const recentStart = pullCount - count;
+        for (let i = 0; i < pullCount; i++) {
+          const tier = pickGeometryTier(distribution);
+          received.set(tier, (received.get(tier) || 0) + 1);
+          if (i >= recentStart) draws[i - recentStart] = tier;
+          if (!seen.has(tier)) {
+            seen.add(tier);
+            if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
+            discovered.push(tier);
           }
         }
         // Keep every independent roll, but settle the identical rewards for a tier together.
         let totalReward = Decimal.dZero;
-        const resultsByTier = geometryResultsByTier;
         if (!geometryPayoutMultiplier?.eq(multiplier)) {
           geometryPayoutMultiplier = multiplier;
-          geometryPayoutByTier.fill(undefined);
+          geometryPayoutByTier.clear();
         }
-        for (let tier = firstTier; tier <= lastTier; tier++) {
-          if (received[tier] === 0) continue;
-          let reward = geometryPayoutByTier[tier];
-          if (!reward) {
-            reward = geometryPayoutByTier[tier] = MathEngine.getGeometryShapeReward(tier).mul(multiplier);
-            const previous = resultsByTier[tier];
-            if (!previous || !reward.eq(previous.reward)) resultsByTier[tier] = { tier, reward };
+        const resultsByTier = new Map();
+        for (const [tier, times] of received) {
+          let result = geometryPayoutByTier.get(tier);
+          if (!result) {
+            result = { tier, reward: MathEngine.getGeometryShapeReward(tier).mul(multiplier) };
+            if (geometryPayoutByTier.size >= 128) geometryPayoutByTier.delete(geometryPayoutByTier.keys().next().value);
+            geometryPayoutByTier.set(tier, result);
           }
-          totalReward = totalReward.add(reward.mul(received[tier]));
+          resultsByTier.set(tier, result);
+          totalReward = totalReward.add(result.reward.mul(times));
         }
-        for (let i = 0; i < count; i++) draws[i] = resultsByTier[draws[i]];
+        for (let i = 0; i < count; i++) draws[i] = resultsByTier.get(draws[i]);
         state.geometryPoints = MathEngine.addCurrency(state.geometryPoints, totalReward);
         state.geometryDiscoveredTiers = discovered;
         geometrySeenSource = discovered;
@@ -7978,7 +8009,7 @@
       }
 
       function getGeometryResultArtId(tier) {
-        const index = tier % GEOMETRY_SHAPES.length;
+        const index = geometryTierIndex(tier);
         return geometryResultArtCache[index] ??= registerOutline(`geometry-result-outline-${index}`,
           `<g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">${GEOMETRY_SHAPES[index][1]}</g>`);
       }
@@ -8092,6 +8123,7 @@
             if (row.marker.hidden !== (variant === 1)) row.marker.hidden = variant === 1;
             if (variant > 1) setText(row.marker, String(variant));
             setText(row.name, name);
+            setAttribute(row.name, "title", name);
           }
           if (row.format !== state.numberFormat || (row.reward !== drawReward && !row.reward?.eq(drawReward))) {
             row.format = state.numberFormat;
@@ -8122,30 +8154,34 @@
           dom.geometryOddsList._lastLuck = luck;
           dom.geometryOddsList._lastTiers = state.geometryDiscoveredTiers;
           dom.geometryOddsList._format = state.numberFormat;
-          const { odds } = getGeometryDistribution(luck);
+          const distribution = getGeometryDistribution(luck);
           const list = dom.geometryOddsList;
-          const rows = list._rows ??= [];
+          const rows = list._rows ??= new Map();
           const visible = list._layout ??= [];
-          const discovered = new Set(state.geometryDiscoveredTiers);
+          const known = new Set([0, 1, 2, 3, 4, ...state.geometryDiscoveredTiers]);
           const next = [];
-          for (let tier = 0; tier < odds.length; tier++) {
-            if (odds[tier] <= 0 || (tier >= 5 && !discovered.has(tier))) continue;
-            let row = rows[tier];
+          for (const tier of [...known].sort((a, b) => typeof a === "number" && typeof b === "number" ? a - b : BigInt(a) < BigInt(b) ? -1 : 1)) {
+            const logOdds = getGeometryLogOdds(tier, distribution);
+            if (logOdds === -Infinity) continue;
+            let row = rows.get(tier);
             if (!row) {
               const item = document.createElement("div");
               item.className = "geometry-odds-item";
-              item.innerHTML = `<div class="geometry-odds-icon" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="${getGeometryResultArtId(tier)}"></use></svg>${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name">${getGeometryShape(tier).name}</span><strong class="geometry-odds-value"></strong></div>`;
-              row = rows[tier] = { item, value: item.lastElementChild.lastElementChild };
+              const { name } = getGeometryShape(tier);
+              item.innerHTML = `<div class="geometry-odds-icon" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="${getGeometryResultArtId(tier)}"></use></svg>${geometryShapeMark(tier)}</div><div class="geometry-odds-copy"><span class="geometry-odds-name" title="${name}">${name}</span><strong class="geometry-odds-value"></strong></div>`;
+              row = { item, value: item.lastElementChild.lastElementChild };
+              rows.set(tier, row);
             }
-            if (row.probability !== odds[tier] || row.format !== state.numberFormat) {
-              row.probability = odds[tier];
+            if (row.probability !== logOdds || row.format !== state.numberFormat) {
+              row.probability = logOdds;
               row.format = state.numberFormat;
-              setText(row.value, MathEngine.formatGeometryOdds(odds[tier]));
+              setText(row.value, MathEngine.formatGeometryOdds(logOdds));
             }
             next.push(row.item);
           }
           if (next.length !== visible.length || next.some((item, i) => item !== visible[i])) {
-            list.replaceChildren(...next);
+            list.replaceChildren();
+            for (const item of next) list.append(item);
             list._layout = next;
           }
         }
@@ -8425,6 +8461,7 @@
         base.upg8Level = Math.floor(safeNum(raw.upg8Level, 0));
         base.upg9Level = Math.floor(safeNum(raw.upg9Level, raw.upg9Purchased ? 1 : 0));
         base.upg10Level = base.collapseBreakCapUnlocked ? Math.floor(safeNum(raw.upg10Level, 0)) : 0;
+        base.upg11Purchased = base.collapseBreakCapUnlocked && raw.upg11Purchased === true;
 
         base.rebirthUnlocked = Boolean(raw.rebirthUnlocked);
         base.rebirthCount = Math.floor(safeNum(raw.rebirthCount, base.rebirthUnlocked ? 1 : 0));
@@ -8472,7 +8509,8 @@
         base.geometryLuckMultLevel = Math.floor(safeNum(raw.geometryLuckMultLevel, 0));
         base.geometryShapeGainLevel = Math.floor(safeNum(raw.geometryShapeGainLevel, 0));
         base.geometryTimeMultLevel = Math.floor(safeNum(raw.geometryTimeMultLevel, 0));
-        const isGeometryTier = (tier) => Number.isSafeInteger(tier) && tier >= 0 && tier <= MathEngine.GEOMETRY_MAX_DRAW_TIER;
+        const isGeometryTier = (tier) => (Number.isSafeInteger(tier) && tier >= 0) ||
+          (typeof tier === "string" && /^[1-9]\d{15,308}$/.test(tier) && BigInt(tier) > BigInt(Number.MAX_SAFE_INTEGER));
         base.geometryLastDraws = Array.isArray(raw.geometryLastDraws) ? raw.geometryLastDraws
           .slice(-(MathEngine.GEOMETRY_MAX_MULTI_LEVEL + 1))
           .filter((draw) => draw && isGeometryTier(draw.tier))
@@ -8524,6 +8562,7 @@
         base.rebirthUpg4Level = Math.floor(safeNum(raw.rebirthUpg4Level, 0));
         base.rebirthUpg8Level = Math.floor(safeNum(raw.rebirthUpg8Level, 0));
         base.rebirthUpg9Level = base.collapseBreakCapUnlocked ? Math.floor(safeNum(raw.rebirthUpg9Level, 0)) : 0;
+        base.rebirthUpg10Purchased = base.collapseBreakCapUnlocked && raw.rebirthUpg10Purchased === true;
         base.rebirthAutoBuyUnlocked = Boolean(raw.rebirthAutoBuyUnlocked);
         base.rebirthPassiveMultUnlocked = Boolean(raw.rebirthPassiveMultUnlocked);
         base.pointRebirthBonusUnlocked = Boolean(raw.pointRebirthBonusUnlocked);
@@ -8547,6 +8586,7 @@
         );
         base.dimAutoRebirthLevel = Math.floor(safeNum(raw.dimAutoRebirthLevel, 0));
         base.dimAutoCollapseLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimAutoCollapseLevel, 0)));
+        base.dimEngineBoostLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimEngineBoostLevel, 0)));
         base.dimAutoRebirthBuyUnlocked = Boolean(raw.dimAutoRebirthBuyUnlocked);
         base.dimAutoMergeUnlocked = Boolean(raw.dimAutoMergeUnlocked);
         base.dimSpawnTierLevel = Math.floor(safeNum(raw.dimSpawnTierLevel, 0));
@@ -8656,6 +8696,7 @@
           : Decimal.dOne;
 
         base.soundEnabled = raw.soundEnabled !== undefined ? Boolean(raw.soundEnabled) : true;
+        base.backgroundRunEnabled = raw.backgroundRunEnabled !== false;
         base.numberFormat = raw.numberFormat === "scientific" ? "scientific" : "suffix";
         return base;
       }
@@ -8946,7 +8987,7 @@
         lastDimMergeSoundAt: 0,
 
         ensureContext() {
-          if (!state.soundEnabled) return null;
+          if (!state.soundEnabled || !canShowSimulationEffects()) return null;
           try {
             if (!this.ctx) {
               const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -9904,7 +9945,7 @@
       function initPostCapBoostCard(slotId, cardId) {
         const slot = document.getElementById(slotId);
         const button = document.getElementById(cardId);
-        return { slot, button, level: button.querySelector(".upg-level-badge"), meta: button.querySelector(".upg-meta"),
+        return { slot, button, level: button.querySelector(".upg-level-badge"), meta: button.querySelector(".upg-meta"), costLabel: button.querySelector(".upg-cost-label"),
           price: button.querySelector(".upg-cost-val"), progress: button.querySelector(".upg-progress-fill") };
       }
 
@@ -9947,7 +9988,7 @@
       }
 
       function getCachedBtnCenter(el, key) {
-        if (!el) return null;
+        if (!el || !canShowSimulationEffects()) return null;
         const entry = btnRectCache[key];
         const now = performance.now();
         if (!entry.valid || entry.element !== el || now - entry.time > 350) {
@@ -9968,8 +10009,9 @@
         renderFrame = renderTimer = null;
       }
 
-      // Simulation still runs every frame. Only background HUD painting is throttled.
+      // Hidden-tab simulation does not schedule HUD painting.
       function scheduleRender(immediate = false) {
+        if (!canShowSimulationEffects()) return;
         if (renderFrame !== null) return;
         if (renderTimer !== null) {
           if (!immediate) return;
@@ -10298,6 +10340,7 @@
         dom.upg9Cost = document.getElementById("upg9-cost");
         dom.upg9Progress = document.getElementById("upg9-progress");
         dom.upg10 = initPostCapBoostCard("slot-upg-10", "card-upg-10");
+        dom.upg11 = initPostCapBoostCard("slot-upg-11", "card-upg-11");
 
         dom.slotGeometryUnlock = document.getElementById("slot-upg-geometry");
         dom.cardGeometryUnlock = document.getElementById("card-upg-geometry");
@@ -10388,6 +10431,7 @@
         dom.rupg8Cost = document.getElementById("rupg8-cost");
         dom.rupg8Progress = document.getElementById("rupg8-progress");
         dom.rupg9 = initPostCapBoostCard("slot-rupg-9", "card-rupg-9");
+        dom.rupg10 = initPostCapBoostCard("slot-rupg-10", "card-rupg-10");
         dom.cardStarUnlock = document.getElementById("card-star-unlock");
         dom.starUnlockBadge = document.getElementById("star-unlock-badge");
         dom.starUnlockMeta = document.getElementById("star-unlock-meta");
@@ -10471,6 +10515,11 @@
         dom.dp7Meta = document.getElementById("dp7-meta");
         dom.dp7Cost = document.getElementById("dp7-cost");
         dom.dp7Progress = document.getElementById("dp7-progress");
+        dom.cardDp8 = document.getElementById("card-dp-8");
+        dom.dp8Lv = document.getElementById("dp8-lv");
+        dom.dp8Meta = document.getElementById("dp8-meta");
+        dom.dp8Cost = document.getElementById("dp8-cost");
+        dom.dp8Progress = document.getElementById("dp8-progress");
         dom.dp5Progress = document.getElementById("dp5-progress");
         dom.dimCodexWrap = document.getElementById("dim-codex-wrap");
         dom.dimCodexGrid = document.getElementById("dim-codex-grid");
@@ -10482,6 +10531,7 @@
         dom.btnCloseSettings = document.getElementById("btn-close-settings");
         dom.numberFormatSelect = document.getElementById("number-format-select");
         dom.btnSound = document.getElementById("btn-sound");
+        dom.backgroundRun = document.getElementById("background-run");
         dom.btnReset = document.getElementById("btn-reset");
         dom.saveModal = document.getElementById("save-modal");
         dom.btnCloseModal = document.getElementById("btn-close-modal");
@@ -10531,7 +10581,7 @@
 
       /** 底部轻提示 Toast */
       function showToast(message) {
-        if (!dom.toast) return;
+        if (!dom.toast || !canShowSimulationEffects()) return;
         setText(dom.toast, message);
         dom.toast.classList.add("is-visible");
         clearTimeout(toastTimer);
@@ -10650,6 +10700,7 @@
         const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
+        if (dom.backgroundRun.checked !== state.backgroundRunEnabled) dom.backgroundRun.checked = state.backgroundRunEnabled;
         if (dom.numberFormatSelect && dom.numberFormatSelect.value !== state.numberFormat) dom.numberFormatSelect.value = state.numberFormat;
         if (dom.totalClickCount._count !== state.totalClicks) {
           dom.totalClickCount._count = state.totalClicks;
@@ -10741,7 +10792,7 @@
               parts.push(`×${MathEngine.formatMult(gain.multExp, 2)}`);
             }
             if (state.levelUnlocked) {
-              parts.push(`×√${MathEngine.format(state.level, 0)}(${MathEngine.formatMult(gain.levelBonus, 2)})`);
+              parts.push(`×等级${MathEngine.formatMult(gain.levelBonus, 2)}`);
             }
             if (state.rebirthUpg2Level > 0) {
               parts.push(`×重生${MathEngine.format(gain.rebirthPointMult, 0)}`);
@@ -10998,6 +11049,25 @@
           }
 
           renderPostCapBoostCard(dom.upg10, state.upg10Level, state.points);
+
+          const upg11 = dom.upg11;
+          setClass(upg11.slot, "is-visible", state.collapseBreakCapUnlocked);
+          if (state.collapseBreakCapUnlocked) {
+            const bought = state.upg11Purchased;
+            const cost = MathEngine.LEVEL_FORMULA_UPGRADE_COST;
+            const canBuy = !bought && MathEngine.canAfford(state.points, cost);
+            setDisabled(upg11.button, !canBuy);
+            setClass(upg11.button, "is-affordable", canBuy);
+            setClass(upg11.button, "is-purchased", bought);
+            setText(upg11.level, bought ? "已购买" : "未购买");
+            setText(upg11.costLabel, bought ? "STATUS" : "COST");
+            setText(upg11.price, bought ? "ACTIVE" : MathEngine.formatBig(cost, 0));
+            const upgradedBonus = bought ? gain.levelBonus : MathEngine.getLevelBonus(state.level, state.levelUnlocked, true);
+            setText(upg11.meta, !state.levelUnlocked ? "等级解锁后生效" : bought
+              ? `等级加成：×${MathEngine.formatMult(upgradedBonus, 2)}`
+              : `等级加成：×${MathEngine.formatMult(gain.levelBonus, 2)} → ×${MathEngine.formatMult(upgradedBonus, 2)}`);
+            setProgressFill(upg11.progress, `${bought ? 100 : (MathEngine.progressRatio(state.points, cost) * 100).toFixed(1)}%`);
+          }
 
           setClass(dom.slotGeometryUnlock, "is-visible", state.geometryUnlockCardVisible);
           if (state.geometryUnlockCardVisible) {
@@ -11294,6 +11364,21 @@
           setProgressFill(dom.rupg8Progress, `${(MathEngine.progressRatio(state.rebirthPoints, rCost8) * 100).toFixed(1)}%`);
           renderPostCapBoostCard(dom.rupg9, state.rebirthUpg9Level, state.rebirthPoints);
 
+          const rupg10 = dom.rupg10;
+          setClass(rupg10.slot, "is-visible", state.collapseBreakCapUnlocked);
+          if (state.collapseBreakCapUnlocked) {
+            const bought = state.rebirthUpg10Purchased;
+            const cost = MathEngine.STAR_CUBE_UPGRADE_COST;
+            const canBuy = !bought && MathEngine.canAfford(state.rebirthPoints, cost);
+            setDisabled(rupg10.button, !canBuy);
+            setClass(rupg10.button, "is-affordable", canBuy);
+            setClass(rupg10.button, "is-purchased", bought);
+            setText(rupg10.level, bought ? "已购买" : "未购买");
+            setText(rupg10.costLabel, bought ? "STATUS" : "RP COST");
+            setText(rupg10.price, bought ? "ACTIVE" : MathEngine.formatBig(cost, 0));
+            setProgressFill(rupg10.progress, `${bought ? 100 : (MathEngine.progressRatio(state.rebirthPoints, cost) * 100).toFixed(1)}%`);
+          }
+
           const canBuyStarUnlock = !state.starSystemUnlocked && MathEngine.canAfford(state.rebirthPoints, MathEngine.STAR_SYSTEM_UNLOCK_COST);
           setDisabled(dom.cardStarUnlock, !canBuyStarUnlock);
           setClass(dom.cardStarUnlock, "is-affordable", canBuyStarUnlock);
@@ -11564,6 +11649,17 @@
           setText(dom.dp7Cost, MathEngine.formatBig(dp7Cost, 0));
           setProgressFill(dom.dp7Progress, `${(MathEngine.progressRatio(state.dimPoints, dp7Cost) * 100).toFixed(1)}%`);
 
+          const dp8Level = state.dimEngineBoostLevel;
+          const dp8Cost = MathEngine.getDimEngineBoostCost(dp8Level);
+          const canBuyDp8 = MathEngine.canAfford(state.dimPoints, dp8Cost);
+          setDisabled(dom.cardDp8, !canBuyDp8);
+          setClass(dom.cardDp8, "is-affordable", canBuyDp8);
+          setText(dom.dp8Lv, `Lv.${dp8Level}`);
+          const dp8Boost = Decimal.pow(2, dp8Level);
+          setText(dom.dp8Meta, `产出倍率：×${MathEngine.formatMult(dp8Boost, 0)} → ×${MathEngine.formatMult(dp8Boost.mul(2), 0)}`);
+          setText(dom.dp8Cost, MathEngine.formatBig(dp8Cost, 0));
+          setProgressFill(dom.dp8Progress, `${(MathEngine.progressRatio(state.dimPoints, dp8Cost) * 100).toFixed(1)}%`);
+
           renderDimGrid();
           renderDimCodex();
           updateDimInspector();
@@ -11830,7 +11926,7 @@
       function performAutoClickBatch(count) {
         if (!Number.isFinite(count) || count <= 0) return;
         addTotalClicks(count);
-        const isNormalVisible = (!state.rebirthUnlocked && !state.collapseUnlocked) || state.activeTab === "normal";
+        const isNormalVisible = canShowSimulationEffects() && ((!state.rebirthUnlocked && !state.collapseUnlocked) || state.activeTab === "normal");
         let totalBatchGain = Decimal.dZero; // Only used by the visible floating text.
         let anyCrit = false;
         let leveledUp = false;
@@ -11850,7 +11946,8 @@
           .mul(getStarBonus("points")).mul(Decimal.pow(100, state.geometryPointMultLevel || 0))
           .mul(Decimal.pow(10, state.dimPointGainLevel || 0)).mul(Decimal.pow(10, getStarConstellationLevel("outer-1")))
           .mul(getStarDustMilestoneMultiplier("points")).mul(getCollapseBaseCurrencyMult()).mul(getMasteryBonus("points"));
-        let baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(level, levelUnlocked));
+        const upgradedLevelBonus = state.upg11Purchased;
+        let baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(level, levelUnlocked, upgradedLevelBonus));
         let critGain;
         let stablePointGains = 0;
         for (let i = 0; i < count; i++) {
@@ -11884,7 +11981,7 @@
             const nextLevel = getComputedClickLevel(levelPoints);
             if (nextLevel !== level && !nextLevel.eq(level)) {
               if (nextLevel.gt(level)) leveledUp = true;
-              baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(nextLevel, true));
+              baseGain = nonLevelFactor.mul(MathEngine.getLevelBonus(nextLevel, true, upgradedLevelBonus));
               critGain = undefined;
               stablePointGains = 0;
             }
@@ -12205,7 +12302,7 @@
         setText(dom.starSlotsCount, `${state.starEquippedIds.length} / ${capacity} 已装备`);
         const index = getStarMarkIndex();
         const ids = state.starEquippedIds;
-        const slotsKey = `${capacity}:${state.numberFormat}:${getStarConstellationLevel("inner-6")}`;
+        const slotsKey = `${capacity}:${state.numberFormat}:${getStarConstellationLevel("inner-6")}:${state.rebirthUpg10Purchased}`;
         const slotList = dom.starSlotList;
         if (slotList._index === index && slotList._revision === index.revision && slotList._ids === ids && slotList._key === slotsKey) return;
         slotList._index = index;
@@ -12260,7 +12357,7 @@
           rows.style.height = `${count * rowHeight}px`;
         }
         const equipped = state.starEquippedIds;
-        const attrsKey = `${getStarConstellationLevel("inner-6")}:${state.numberFormat}`;
+        const attrsKey = `${getStarConstellationLevel("inner-6")}:${state.numberFormat}:${state.rebirthUpg10Purchased}`;
         const index = getStarMarkIndex();
         const layout = rows._layout;
         if (layout?.index === index && layout.revision === index.revision && layout.first === first && layout.last === last &&
@@ -12764,7 +12861,7 @@
           boughtAny = true;
         }
 
-        // 1. 维度构筑升级（点数升级：扩容矩阵 + 维度点倍率；维度点升级：DP1~DP7）
+        // 1. 维度构筑升级（点数升级：扩容矩阵 + 维度点倍率；维度点升级：DP1~DP8）
         if (state.dimUnlocked) {
           while (expandDimGrid(true)) {
             boughtAny = true;
@@ -12800,6 +12897,9 @@
             const c7 = MathEngine.getDimAutoCollapseCost(state.dimAutoCollapseLevel);
             if (c7.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c7)) { best = "dp7"; bestCost = c7; }
 
+            const c8 = MathEngine.getDimEngineBoostCost(state.dimEngineBoostLevel);
+            if (c8.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c8)) { best = "dp8"; bestCost = c8; }
+
             if (!best) break;
             state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, bestCost);
             if (best === "dp1") {
@@ -12821,6 +12921,8 @@
               state.dimPointGainLevel += 1;
             } else if (best === "dp7") {
               state.dimAutoCollapseLevel += 1;
+            } else if (best === "dp8") {
+              state.dimEngineBoostLevel += 1;
             }
             boughtAny = true;
           }
@@ -13857,6 +13959,18 @@
         }
       }
 
+      function buyStarCubeUpgrade() {
+        const cost = MathEngine.STAR_CUBE_UPGRADE_COST;
+        if (!state.rebirthUnlocked || !state.collapseBreakCapUnlocked || state.rebirthUpg10Purchased || !MathEngine.canAfford(state.rebirthPoints, cost)) return;
+        state.rebirthPoints = MathEngine.spendUpgradeCurrency(state.rebirthPoints, cost);
+        state.rebirthUpg10Purchased = true;
+        flushRender();
+        saveGame();
+        triggerCardPulse(dom.rupg10.button);
+        SoundEngine.playUpgrade(6);
+        FXEngine.spawnUpgradeBurst(dom.rupg10.button, 6);
+      }
+
       /** 自动一键购买所有买得起的重生升级 */
       function runAutoBuyRebirthUpgrades() {
         if (
@@ -13935,6 +14049,11 @@
               bestType = 9;
               bestCost = cost;
             }
+            const cubeCost = MathEngine.STAR_CUBE_UPGRADE_COST;
+            if (!state.rebirthUpg10Purchased && cubeCost.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, cubeCost)) {
+              bestType = 10;
+              bestCost = cubeCost;
+            }
           }
 
           if (bestType === 0) break;
@@ -13960,6 +14079,8 @@
             state.rebirthUpg8Level += 1;
           } else if (bestType === 9) {
             state.rebirthUpg9Level += 1;
+          } else if (bestType === 10) {
+            state.rebirthUpg10Purchased = true;
           }
           boughtAny = true;
         }
@@ -14182,6 +14303,19 @@
         FXEngine.spawnUpgradeBurst(dom.cardDp7, 6);
       }
 
+      function buyDimEngineBoost() {
+        if (!state.dimUnlocked) return;
+        const cost = MathEngine.getDimEngineBoostCost(state.dimEngineBoostLevel);
+        if (!MathEngine.canAfford(state.dimPoints, cost)) return;
+        state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, cost);
+        state.dimEngineBoostLevel += 1;
+        renderUI();
+        saveGame();
+        triggerCardPulse(dom.cardDp8);
+        SoundEngine.playUpgrade(6);
+        FXEngine.spawnUpgradeBurst(dom.cardDp8, 6);
+      }
+
       function buyUpgrade1() {
         const cost = MathEngine.getUpg1Cost(state.upg1Level);
         if (!MathEngine.canAfford(state.points, cost)) return;
@@ -14328,7 +14462,19 @@
         showToast(`重生点获取提升至 ×${MathEngine.formatMult(MathEngine.getRebirthUpg8Mult(state.rebirthUpg8Level), 2)}`);
       }
 
-      /** 自动一键购买所有买得起的常规点数升级（01~10、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
+      function buyLevelFormulaUpgrade() {
+        const cost = MathEngine.LEVEL_FORMULA_UPGRADE_COST;
+        if (!state.collapseBreakCapUnlocked || state.upg11Purchased || !MathEngine.canAfford(state.points, cost)) return;
+        state.points = MathEngine.spendUpgradeCurrency(state.points, cost);
+        state.upg11Purchased = true;
+        flushRender();
+        saveGame();
+        triggerCardPulse(dom.upg11.button);
+        SoundEngine.playUpgrade(6);
+        FXEngine.spawnUpgradeBurst(dom.upg11.button, 6);
+      }
+
+      /** 自动一键购买所有买得起的常规点数升级（01~11、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
       function runAutoBuyUpgrades() {
         if (!state.rebirthAutoBuyUnlocked || !state.autoBuyEnabled) {
           return false;
@@ -14445,6 +14591,11 @@
               bestType = 10;
               bestCost = cost;
             }
+            const levelCost = MathEngine.LEVEL_FORMULA_UPGRADE_COST;
+            if (!state.upg11Purchased && levelCost.lt(bestCost) && MathEngine.canAfford(state.points, levelCost)) {
+              bestType = 11;
+              bestCost = levelCost;
+            }
           }
 
           if (bestType === 0) break;
@@ -14458,6 +14609,7 @@
           else if (bestType === 8) state.upg8Level += 1;
           else if (bestType === 9) state.upg9Level += 1;
           else if (bestType === 10) state.upg10Level += 1;
+          else if (bestType === 11) state.upg11Purchased = true;
           boughtAny = true;
         }
 
@@ -14570,6 +14722,7 @@
         state.upg8Level = 0;
         state.upg9Level = 0;
         state.upg10Level = 0;
+        state.upg11Purchased = false;
         state.upg2Unlocked = false;
         state.upg3Unlocked = false;
         state.upg4Unlocked = false;
@@ -14599,6 +14752,7 @@
 
         // 1. 保留全局偏好与总点击次数（不重置）
         next.soundEnabled = prev.soundEnabled;
+        next.backgroundRunEnabled = prev.backgroundRunEnabled;
         next.numberFormat = prev.numberFormat;
         next.totalClicks = prev.totalClicks;
         next.totalClicksHistoryMigrated = prev.totalClicksHistoryMigrated;
@@ -14681,11 +14835,27 @@
       let autoMergeAccum = 0;
       let autoLastTime = 0;
       let autoFrame = null;
+      let scriptAutoClickStep = null;
+      let backgroundTimer = null;
+      let backgroundChannel = null;
+      let backgroundContinuationPending = false;
+      let backgroundLastTime = null;
+      let backgroundDebtMs = 0;
+      let backgroundStepping = false;
+      const BACKGROUND_STEP_MS = 1000 / 60;
+      const BACKGROUND_WAKE_MS = 250;
+      const BACKGROUND_MAX_DEBT_MS = 5 * 60_000;
+
+      function canShowSimulationEffects() {
+        return !document.hidden && !backgroundStepping;
+      }
 
       function hasSimulationWork() {
-        return state.dimUnlocked ||
+        return scriptAutoClickStep !== null || state.dimUnlocked ||
           (state.rebirthUpg3Level > 0 && state.autoClickEnabled) ||
           (state.rebirthAutoBuyUnlocked && state.autoBuyEnabled) ||
+          (state.rebirthUnlocked && ((state.dimAutoRebirthLevel > 0 && state.autoRebirthClickEnabled) ||
+            (state.dimAutoRebirthBuyUnlocked && state.autoRebirthBuyEnabled))) ||
           (state.rebirthUnlocked && state.rebirthPassiveMultUnlocked && state.points.gte(MathEngine.REBIRTH_THRESHOLD)) ||
           (state.starSystemUnlocked && (
             (state.starAutoExchangeEnabled && getStarConstellationLevel("inner-0") > 0) ||
@@ -14731,197 +14901,261 @@
         return changed;
       }
 
+      function advanceAutomation(dt) {
+        if (dt <= 0 || CollapseEngine.isPlaying) return;
+        if (state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
+        scriptAutoClickStep?.(dt);
+        advanceAutoCollapseClicks(dt);
+
+        const autoSpeedMult = getAutoClickSpeedMult(true);
+
+        const rate = state.rebirthUpg3Level * getConstellationRateMult("outer-6") * autoSpeedMult;
+        if (rate > 0 && state.autoClickEnabled) {
+          autoClickAccum += dt * rate;
+
+          const clicksToRun = Math.floor(autoClickAccum);
+          if (clicksToRun > 0) {
+            const count = Math.min(clicksToRun, 60);
+            autoClickAccum -= count;
+            performAutoClickBatch(count);
+          }
+        } else {
+          autoClickAccum = 0;
+        }
+
+        if (state.rebirthAutoBuyUnlocked && state.autoBuyEnabled) {
+          autoBuyAccum += dt;
+          if (autoBuyAccum >= 0.1) {
+            autoBuyAccum = 0;
+            runAutoBuyUpgrades();
+          }
+        } else {
+          autoBuyAccum = 0;
+        }
+
+        // 维度点升级 DP1：每秒自动点击重生点击器（坍缩后保留并在重生解锁时立即生效）
+        const rbAutoRate = state.dimAutoRebirthLevel * getConstellationRateMult("outer-7") * autoSpeedMult;
+        if (state.rebirthUnlocked && rbAutoRate > 0 && state.autoRebirthClickEnabled) {
+          autoRebirthClickAccum += dt * rbAutoRate;
+          const rbClicksToRun = Math.floor(autoRebirthClickAccum);
+          if (rbClicksToRun > 0) {
+            autoRebirthClickAccum -= rbClicksToRun;
+            performAutoRebirthClickBatch(rbClicksToRun);
+          }
+        } else {
+          autoRebirthClickAccum = 0;
+        }
+
+        // 维度点升级 DP2：自动一键购买重生升级（R1~R10，坍缩后保留并在重生解锁时立即生效）
+        if (
+          state.rebirthUnlocked &&
+          state.dimAutoRebirthBuyUnlocked &&
+          state.autoRebirthBuyEnabled
+        ) {
+          autoRebirthBuyAccum += dt;
+          if (autoRebirthBuyAccum >= 0.1) {
+            autoRebirthBuyAccum = 0;
+            runAutoBuyRebirthUpgrades();
+          }
+        } else {
+          autoRebirthBuyAccum = 0;
+        }
+
+        const exchangeRate = getStarConstellationLevel("inner-0") * getConstellationRateMult("inner-3") * autoSpeedMult;
+        if (state.starSystemUnlocked && exchangeRate > 0 && state.starAutoExchangeEnabled) {
+          autoStarExchangeAccum += dt * exchangeRate;
+          const exchanges = Math.floor(autoStarExchangeAccum);
+          if (exchanges > 0) {
+            autoStarExchangeAccum -= exchanges;
+            if (exchangeStarDustBatch(exchanges)) {
+              scheduleRender();
+              scheduleSave(1500);
+            }
+          }
+        } else autoStarExchangeAccum = 0;
+
+        if (state.starSystemUnlocked && state.starDustMilestones.includes(2) && state.starAutoDrawEnabled) {
+          autoStarDrawAccum += dt * (1 + state.starAutoDrawLevel) * autoSpeedMult;
+          const pulls = Math.min(60, Math.floor(autoStarDrawAccum));
+          if (pulls > 0) {
+            autoStarDrawAccum -= pulls;
+            const drawPool = (state.starAutoDrawPool === "transcendent" && !getStarConstellationLevel("outer-2"))
+              ? "basic"
+              : (state.starAutoDrawPool || "basic");
+            if (drawStarBatch(drawPool, pulls) > 0) {
+              scheduleRender();
+              scheduleSave(1500);
+            }
+          }
+        } else autoStarDrawAccum = 0;
+
+        const geometryRate = getStarConstellationLevel("inner-5") * autoSpeedMult;
+        if (state.geometryUnlocked && geometryRate > 0 && state.starAutoGeometryEnabled) {
+          autoGeometryAccum += dt * geometryRate;
+          const clicks = Math.floor(autoGeometryAccum);
+          if (clicks > 0) {
+            const count = Math.min(clicks, 60);
+            autoGeometryAccum -= count;
+            if (drawGeometryShapeBatch(count)) {
+              scheduleRender();
+              scheduleSave(1500);
+            }
+          }
+        } else autoGeometryAccum = 0;
+
+        if (state.collapseUnlocked && state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled) {
+          autoCollapseLayersBuyAccum += dt;
+          if (autoCollapseLayersBuyAccum >= 0.1) {
+            autoCollapseLayersBuyAccum = 0;
+            runCollapseAutoBuyLayers();
+          }
+        } else {
+          autoCollapseLayersBuyAccum = 0;
+        }
+
+        // 坍缩发动机层级产出（第 n 阶生产数量×等级个第 n-1 阶发动机，第 1 阶生产坍缩能量）
+        if (advanceCollapseEngine(dt)) {
+          scheduleRender();
+          scheduleSave(2500);
+        }
+
+        // 重生层 R6：每秒自动获得当前可转换重生倍率（√(点数/1M)）的 1%（纯大数累加，无硬上限）
+        if (state.rebirthUnlocked && state.rebirthPassiveMultUnlocked) {
+          const convertibleMult = MathEngine.getRebirthMultGain(state.points);
+          if (convertibleMult.gt(0)) {
+            state.rebirthMult = MathEngine.toSafeBig(state.rebirthMult, Decimal.dZero).add(
+              convertibleMult.mul(MathEngine.REBIRTH_PASSIVE_MULT_RATE * dt)
+            );
+            scheduleRender();
+            scheduleSave(3500);
+          }
+        }
+
+        // 维度构筑：进度条每秒 +1（满格不增减）、矩阵图元每秒产维度点
+        if (state.dimUnlocked) {
+          let dimChanged = false;
+          const hasEmpty = state.dimGrid.includes(0);
+
+          if (hasEmpty || state.dimProgress < MathEngine.DIM_PROGRESS_MAX) {
+            const progressRate = getDimProgressRate();
+            state.dimProgress = Math.min(
+              hasEmpty ? state.dimProgress + dt * progressRate : MathEngine.DIM_PROGRESS_MAX,
+              state.dimProgress + dt * progressRate
+            );
+            if (state.dimProgress + EPS >= MathEngine.DIM_PROGRESS_MAX) {
+              checkDimAutoSpawn();
+            }
+            dimChanged = true;
+          }
+
+          const dimRate = getDimTotalRate();
+          if (dimRate.gt(0)) {
+            state.dimPoints = MathEngine.addCurrency(state.dimPoints, dimRate.mul(dt));
+            if (!state.dimRebirthBonusUnlocked && MathEngine.canAfford(state.dimPoints, MathEngine.DIM_REBIRTH_BONUS_THRESHOLD)) {
+              state.dimRebirthBonusUnlocked = true;
+              SoundEngine.playLevelUp();
+              showToast("维度里程碑达成 · 解锁重生点倍率加成");
+              saveGame();
+            }
+            if (!state.dimSelfBonusUnlocked && MathEngine.canAfford(state.dimPoints, MathEngine.DIM_SELF_BONUS_THRESHOLD)) {
+              state.dimSelfBonusUnlocked = true;
+              SoundEngine.playLevelUp();
+              showToast("维度里程碑达成 · 解锁维度点倍率加成");
+              saveGame();
+            }
+            dimChanged = true;
+          }
+
+          if (dimChanged) {
+            scheduleRender();
+            scheduleSave(3500);
+          }
+
+          // 维度点升级 DP3：自动合成相同几何图元
+          if (state.dimAutoMergeUnlocked && state.autoMergeEnabled) {
+            autoMergeAccum += dt;
+            if (autoMergeAccum >= 0.22) {
+              autoMergeAccum = 0;
+              runAutoMergeStep();
+            }
+          } else {
+            autoMergeAccum = 0;
+          }
+        } else {
+          autoMergeAccum = 0;
+        }
+      }
+
+      function resetBackgroundClock() {
+        backgroundLastTime = null;
+        backgroundDebtMs = 0;
+      }
+
+      function stepBackgroundAutomation() {
+        backgroundTimer = null;
+        if (!state.backgroundRunEnabled || CollapseEngine.isPlaying || !hasSimulationWork()) {
+          resetBackgroundClock();
+          startAutoClickLoop();
+          return;
+        }
+        const now = performance.now();
+        backgroundDebtMs = Math.min(BACKGROUND_MAX_DEBT_MS, backgroundDebtMs + Math.max(0, now - backgroundLastTime));
+        backgroundLastTime = now;
+        const minStep = document.hidden ? BACKGROUND_STEP_MS : 0.001;
+        backgroundStepping = true;
+        try {
+          // Use the same small batches as the foreground, yielding between catch-up slices.
+          for (let steps = 0; backgroundDebtMs >= minStep && steps < 60; steps++) {
+            const stepMs = Math.min(backgroundDebtMs, BACKGROUND_STEP_MS);
+            backgroundDebtMs -= stepMs;
+            advanceAutomation(stepMs / 1000);
+            if (performance.now() - now >= 8) break;
+          }
+        } catch (err) {
+          console.error("Background automation error:", err);
+          resetBackgroundClock();
+        } finally {
+          backgroundStepping = false;
+        }
+        if (!hasSimulationWork() || (!document.hidden && backgroundDebtMs < minStep)) resetBackgroundClock();
+        if (!document.hidden) scheduleRender(true);
+        startAutoClickLoop();
+      }
+
       function startAutoClickLoop() {
-        if (autoFrame !== null || CollapseEngine.isPlaying || !hasSimulationWork()) return;
+        if (autoFrame !== null || backgroundTimer !== null || backgroundContinuationPending || backgroundStepping ||
+            CollapseEngine.isPlaying || !hasSimulationWork()) return;
+        if (document.hidden || backgroundLastTime !== null) {
+          if (!state.backgroundRunEnabled) return;
+          backgroundLastTime ??= performance.now();
+          if (document.hidden && backgroundDebtMs >= BACKGROUND_STEP_MS) {
+            // A throttled timer may wake with multiple seconds due. Yield between slices
+            // without requiring a new background timer for each slice.
+            if (!backgroundChannel) {
+              backgroundChannel = new MessageChannel();
+              backgroundChannel.port1.onmessage = () => {
+                backgroundContinuationPending = false;
+                if (backgroundLastTime === null) startAutoClickLoop();
+                else stepBackgroundAutomation();
+              };
+            }
+            backgroundContinuationPending = true;
+            backgroundChannel.port2.postMessage(null);
+          } else {
+            backgroundTimer = setTimeout(stepBackgroundAutomation, document.hidden ? BACKGROUND_WAKE_MS : 0);
+          }
+          return;
+        }
         autoLastTime = performance.now();
         const step = (now) => {
+          if (document.hidden) {
+            syncAutomationVisibility();
+            return;
+          }
           try {
             const dt = Math.min(Math.max((now - autoLastTime) / 1000, 0), 1.0);
             autoLastTime = now;
-
-            // 坍缩全屏演出期间暂停后台自动点击与自动购买，演出结束立即无缝恢复
-            if (CollapseEngine.isPlaying) return;
-
-            if (state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
-            advanceAutoCollapseClicks(dt);
-
-            const autoSpeedMult = getAutoClickSpeedMult(true);
-
-            const rate = state.rebirthUpg3Level * getConstellationRateMult("outer-6") * autoSpeedMult;
-            if (rate > 0 && state.autoClickEnabled) {
-              autoClickAccum += dt * rate;
-
-              const clicksToRun = Math.floor(autoClickAccum);
-              if (clicksToRun > 0) {
-                const count = Math.min(clicksToRun, 60);
-                autoClickAccum -= count;
-                performAutoClickBatch(count);
-              }
-            } else {
-              autoClickAccum = 0;
-            }
-
-            if (state.rebirthAutoBuyUnlocked && state.autoBuyEnabled) {
-              autoBuyAccum += dt;
-              if (autoBuyAccum >= 0.1) {
-                autoBuyAccum = 0;
-                runAutoBuyUpgrades();
-              }
-            } else {
-              autoBuyAccum = 0;
-            }
-
-            // 维度点升级 DP1：每秒自动点击重生点击器（坍缩后保留并在重生解锁时立即生效）
-            const rbAutoRate = state.dimAutoRebirthLevel * getConstellationRateMult("outer-7") * autoSpeedMult;
-            if (state.rebirthUnlocked && rbAutoRate > 0 && state.autoRebirthClickEnabled) {
-              autoRebirthClickAccum += dt * rbAutoRate;
-              const rbClicksToRun = Math.floor(autoRebirthClickAccum);
-              if (rbClicksToRun > 0) {
-                autoRebirthClickAccum -= rbClicksToRun;
-                performAutoRebirthClickBatch(rbClicksToRun);
-              }
-            } else {
-              autoRebirthClickAccum = 0;
-            }
-
-            // 维度点升级 DP2：自动一键购买重生升级（R1~R9，坍缩后保留并在重生解锁时立即生效）
-            if (
-              state.rebirthUnlocked &&
-              state.dimAutoRebirthBuyUnlocked &&
-              state.autoRebirthBuyEnabled
-            ) {
-              autoRebirthBuyAccum += dt;
-              if (autoRebirthBuyAccum >= 0.1) {
-                autoRebirthBuyAccum = 0;
-                runAutoBuyRebirthUpgrades();
-              }
-            } else {
-              autoRebirthBuyAccum = 0;
-            }
-
-            const exchangeRate = getStarConstellationLevel("inner-0") * getConstellationRateMult("inner-3") * autoSpeedMult;
-            if (state.starSystemUnlocked && exchangeRate > 0 && state.starAutoExchangeEnabled) {
-              autoStarExchangeAccum += dt * exchangeRate;
-              const exchanges = Math.floor(autoStarExchangeAccum);
-              if (exchanges > 0) {
-                autoStarExchangeAccum -= exchanges;
-                if (exchangeStarDustBatch(exchanges)) {
-                  scheduleRender();
-                  scheduleSave(1500);
-                }
-              }
-            } else autoStarExchangeAccum = 0;
-
-            if (state.starSystemUnlocked && state.starDustMilestones.includes(2) && state.starAutoDrawEnabled) {
-              autoStarDrawAccum += dt * (1 + state.starAutoDrawLevel) * autoSpeedMult;
-              const pulls = Math.min(60, Math.floor(autoStarDrawAccum));
-              if (pulls > 0) {
-                autoStarDrawAccum -= pulls;
-                const drawPool = (state.starAutoDrawPool === "transcendent" && !getStarConstellationLevel("outer-2"))
-                  ? "basic"
-                  : (state.starAutoDrawPool || "basic");
-                if (drawStarBatch(drawPool, pulls) > 0) {
-                  scheduleRender();
-                  scheduleSave(1500);
-                }
-              }
-            } else autoStarDrawAccum = 0;
-
-            const geometryRate = getStarConstellationLevel("inner-5") * autoSpeedMult;
-            if (state.geometryUnlocked && geometryRate > 0 && state.starAutoGeometryEnabled) {
-              autoGeometryAccum += dt * geometryRate;
-              const clicks = Math.floor(autoGeometryAccum);
-              if (clicks > 0) {
-                const count = Math.min(clicks, 60);
-                autoGeometryAccum -= count;
-                if (drawGeometryShapeBatch(count)) {
-                  scheduleRender();
-                  scheduleSave(1500);
-                }
-              }
-            } else autoGeometryAccum = 0;
-
-            if (state.collapseUnlocked && state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled) {
-              autoCollapseLayersBuyAccum += dt;
-              if (autoCollapseLayersBuyAccum >= 0.1) {
-                autoCollapseLayersBuyAccum = 0;
-                runCollapseAutoBuyLayers();
-              }
-            } else {
-              autoCollapseLayersBuyAccum = 0;
-            }
-
-            // 坍缩发动机层级产出（第 n 阶生产数量×等级个第 n-1 阶发动机，第 1 阶生产坍缩能量）
-            if (advanceCollapseEngine(dt)) {
-              scheduleRender();
-              scheduleSave(2500);
-            }
-
-            // 重生层 R6：每秒自动获得当前可转换重生倍率（√(点数/1M)）的 1%（纯大数累加，无硬上限）
-            if (state.rebirthUnlocked && state.rebirthPassiveMultUnlocked) {
-              const convertibleMult = MathEngine.getRebirthMultGain(state.points);
-              if (convertibleMult.gt(0)) {
-                state.rebirthMult = MathEngine.toSafeBig(state.rebirthMult, Decimal.dZero).add(
-                  convertibleMult.mul(MathEngine.REBIRTH_PASSIVE_MULT_RATE * dt)
-                );
-                scheduleRender();
-                scheduleSave(3500);
-              }
-            }
-
-            // 维度构筑：进度条每秒 +1（满格不增减）、矩阵图元每秒产维度点
-            if (state.dimUnlocked) {
-              let dimChanged = false;
-              const hasEmpty = state.dimGrid.includes(0);
-
-              if (hasEmpty || state.dimProgress < MathEngine.DIM_PROGRESS_MAX) {
-                const progressRate = getDimProgressRate();
-                state.dimProgress = Math.min(
-                  hasEmpty ? state.dimProgress + dt * progressRate : MathEngine.DIM_PROGRESS_MAX,
-                  state.dimProgress + dt * progressRate
-                );
-                if (state.dimProgress + EPS >= MathEngine.DIM_PROGRESS_MAX) {
-                  checkDimAutoSpawn();
-                }
-                dimChanged = true;
-              }
-
-              const dimRate = getDimTotalRate();
-              if (dimRate.gt(0)) {
-                state.dimPoints = MathEngine.addCurrency(state.dimPoints, dimRate.mul(dt));
-                if (!state.dimRebirthBonusUnlocked && MathEngine.canAfford(state.dimPoints, MathEngine.DIM_REBIRTH_BONUS_THRESHOLD)) {
-                  state.dimRebirthBonusUnlocked = true;
-                  SoundEngine.playLevelUp();
-                  showToast("维度里程碑达成 · 解锁重生点倍率加成");
-                  saveGame();
-                }
-                if (!state.dimSelfBonusUnlocked && MathEngine.canAfford(state.dimPoints, MathEngine.DIM_SELF_BONUS_THRESHOLD)) {
-                  state.dimSelfBonusUnlocked = true;
-                  SoundEngine.playLevelUp();
-                  showToast("维度里程碑达成 · 解锁维度点倍率加成");
-                  saveGame();
-                }
-                dimChanged = true;
-              }
-
-              if (dimChanged) {
-                scheduleRender();
-                scheduleSave(3500);
-              }
-
-              // 维度点升级 DP3：自动合成相同几何图元
-              if (state.dimAutoMergeUnlocked && state.autoMergeEnabled) {
-                autoMergeAccum += dt;
-                if (autoMergeAccum >= 0.22) {
-                  autoMergeAccum = 0;
-                  runAutoMergeStep();
-                }
-              } else {
-                autoMergeAccum = 0;
-              }
-            } else {
-              autoMergeAccum = 0;
-            }
+            advanceAutomation(dt);
           } catch (err) {
             console.error("Automation step error:", err);
           } finally {
@@ -14929,6 +15163,22 @@
           }
         };
         autoFrame = requestAnimationFrame(step);
+      }
+
+      function syncAutomationVisibility() {
+        if (backgroundTimer !== null) clearTimeout(backgroundTimer);
+        backgroundTimer = null;
+        if (!state.backgroundRunEnabled) resetBackgroundClock();
+        if (document.hidden) {
+          if (autoFrame !== null) cancelAnimationFrame(autoFrame);
+          autoFrame = null;
+          cancelScheduledRender();
+          flushPendingSave();
+          startAutoClickLoop();
+        } else {
+          // Refresh immediately even when the hidden simulation has already gone idle.
+          flushRender();
+        }
       }
 
       function openSaveModal() {
@@ -14997,10 +15247,12 @@
         dom.btnReset.classList.remove("is-danger-confirm");
 
         const keepSound = state.soundEnabled;
+        const keepBackgroundRun = state.backgroundRunEnabled;
         const keepNumberFormat = state.numberFormat;
         state = createDefaultState();
         autoCollapseClickAccum = 0;
         state.soundEnabled = keepSound;
+        state.backgroundRunEnabled = keepBackgroundRun;
         state.numberFormat = keepNumberFormat;
         dimSelectedIndex = -1;
         dimGridDirty = true;
@@ -16738,6 +16990,7 @@
         bindCard(dom.card8, buyUpgrade8);
         bindCard(dom.card9, buyUpgrade9);
         bindCard(dom.upg10.button, () => buyPostCapBoost("upg10Level", "points", dom.upg10));
+        bindCard(dom.upg11.button, buyLevelFormulaUpgrade);
         bindCard(dom.cardGeometryUnlock, buyGeometryUnlock);
         bindCard(dom.cardDim, buyUnlockDimension);
         bindCard(dom.cardPointRebirthBonus, buyPointRebirthBonus);
@@ -16750,6 +17003,7 @@
         bindCard(dom.cardDp5, buyDimProgress);
         bindCard(dom.cardDp6, buyDimPointGain);
         bindCard(dom.cardDp7, buyDimAutoCollapse);
+        bindCard(dom.cardDp8, buyDimEngineBoost);
         dom.collapseAutoStatusPill.addEventListener("click", toggleAutoCollapseClick);
         bindCard(dom.cardRebirth, openRebirthModal);
         bindCard(dom.btnTriggerRebirth, openRebirthModal);
@@ -16762,6 +17016,7 @@
         bindCard(dom.cardR7, buyRebirthPointBonus);
         bindCard(dom.cardR8, buyRebirthUpgrade8);
         bindCard(dom.rupg9.button, () => buyPostCapBoost("rebirthUpg9Level", "rebirthPoints", dom.rupg9));
+        bindCard(dom.rupg10.button, buyStarCubeUpgrade);
         bindCard(dom.cardStarUnlock, buyStarSystemUnlock);
 
         // 坍缩点击器、坍缩升级与 10 阶坍缩发动机事件绑定
@@ -16813,6 +17068,11 @@
         dom.numberFormatSelect.addEventListener("change", () => {
           state.numberFormat = dom.numberFormatSelect.value === "scientific" ? "scientific" : "suffix";
           renderUI();
+          saveGame();
+        });
+        dom.backgroundRun.addEventListener("change", () => {
+          state.backgroundRunEnabled = dom.backgroundRun.checked;
+          syncAutomationVisibility();
           saveGame();
         });
 
@@ -16972,9 +17232,7 @@
         window.addEventListener("scroll", invalidateBtnRectCache, { passive: true });
         window.addEventListener("beforeunload", flushPendingSave);
         window.addEventListener("pagehide", flushPendingSave);
-        document.addEventListener("visibilitychange", () => {
-          if (document.hidden) flushPendingSave();
-        });
+        document.addEventListener("visibilitychange", syncAutomationVisibility);
       }
 
       /* ========================================================================
@@ -16992,7 +17250,7 @@
             case "normal": return true;
             case "rebirth": return state.rebirthUnlocked;
             case "dimension": return state.dimUnlocked;
-            case "star": return state.starSystemUnlocked && !dom.starSystemView.hidden && !dom.starExchangeBtn.disabled;
+            case "star": return state.starSystemUnlocked && !dom.starSystemView.hidden && MathEngine.canAfford(state.points, getStarExchange().cost);
             case "geometry": return state.geometryUnlocked;
             case "collapse": return state.collapseUnlocked;
             case "time": return state.timeUnlocked;
@@ -17004,6 +17262,48 @@
           value: Object.freeze({
             getActiveTab: () => state.activeTab,
             canClickActive,
+            registerAutoClickStep: (step) => {
+              if (typeof step !== "function") throw new TypeError("Expected an auto-click callback");
+              scriptAutoClickStep = step;
+              startAutoClickLoop();
+              return () => { if (scriptAutoClickStep === step) scriptAutoClickStep = null; };
+            },
+            clickActiveBatch: (requested) => {
+              if (!Number.isFinite(requested)) return 0;
+              const count = Math.min(60, Math.floor(requested));
+              if (count < 1 || !canClickActive()) return 0;
+              switch (state.activeTab) {
+                case "normal": performAutoClickBatch(count); return count;
+                case "rebirth": performAutoRebirthClickBatch(count); return count;
+                case "collapse": performAutoCollapseClickBatch(count); return count;
+                case "dimension":
+                  addTotalClicks(count);
+                  state.dimProgress = MathEngine.clean(state.dimProgress + count);
+                  checkDimAutoSpawn(true);
+                  break;
+                case "star": {
+                  let exchanged = 0;
+                  // A milestone can change the exchange price between clicks.
+                  while (exchanged < count && exchangeStarDustBatch(1)) exchanged++;
+                  if (exchanged) {
+                    scheduleRender();
+                    scheduleSave();
+                  }
+                  return exchanged;
+                }
+                case "geometry":
+                  if (!drawGeometryShapeBatch(count)) return 0;
+                  break;
+                case "time":
+                  state.timeSeconds = state.timeSeconds.add(getTimeClickGain().mul(count));
+                  addTotalClicks(count);
+                  break;
+                default: return 0;
+              }
+              scheduleRender();
+              scheduleSave();
+              return count;
+            },
             clickActive: () => {
               if (!canClickActive()) return false;
               switch (state.activeTab) {
