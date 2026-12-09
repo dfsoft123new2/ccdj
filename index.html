@@ -3800,6 +3800,331 @@
     @media (prefers-reduced-motion: reduce) {
       .time-dial svg { transition: none; }
     }
+
+    /* 08 / 极性：黑白对峙与高性能双态稳态面板 */
+    .layer-tabs.has-polarity .layer-tab { flex-basis: 102px; }
+    @media (max-width: 560px) {
+      .layer-tabs.has-polarity .layer-tab { flex-basis: calc(33.333% - 2px); }
+    }
+
+    .polarity-panel {
+      max-width: 560px;
+      align-items: stretch;
+      contain: layout style;
+    }
+
+    .polarity-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink-black);
+      padding: 0 0 9px;
+      margin-bottom: 18px;
+    }
+    .polarity-header h2 { margin: 0; font-size: 25px; line-height: 1.2; }
+    .polarity-header > span {
+      font: 700 11px var(--font-mono);
+      color: var(--ink-secondary);
+    }
+
+    .polarity-ledger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pole-card {
+      position: relative;
+      border: 2px solid var(--ink-black);
+      border-radius: 4px;
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+      contain: layout style paint;
+    }
+
+    .pole-card--white {
+      background: var(--bg-card);
+      color: var(--ink-black);
+      box-shadow: 4px 4px 0 var(--ink-black);
+    }
+
+    .pole-card--black {
+      background: var(--ink-black);
+      color: var(--bg-card);
+      box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.28), inset 0 0 0 3px var(--ink-black), inset 0 0 0 4px rgba(255, 255, 255, 0.28);
+    }
+
+    .pole-card.is-inactive-phase {
+      opacity: 0.76;
+    }
+
+    .pole-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pole-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      opacity: 0.72;
+    }
+
+    .pole-status-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 2px;
+      letter-spacing: 0.06em;
+    }
+
+    .pole-card--white .pole-status-pill { background: var(--ink-black); color: var(--bg-card); }
+    .pole-card--white.is-inactive-phase .pole-status-pill { background: #E5E5E5; color: var(--ink-secondary); }
+    .pole-card--black .pole-status-pill { background: var(--bg-card); color: var(--ink-black); }
+    .pole-card--black.is-inactive-phase .pole-status-pill { background: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.72); }
+
+    .pole-value {
+      font-family: var(--font-mono);
+      font-size: clamp(24px, 5.8vw, 34px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pole-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.84;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pole-sub strong { font-weight: 700; }
+
+    .polarity-meter-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 3px;
+      box-shadow: 3px 3px 0 var(--ink-black);
+      padding: 12px 14px 13px;
+      margin-bottom: 24px;
+      contain: layout style paint;
+    }
+
+    .polarity-meter-card.flip-flash {
+      background: var(--ink-black);
+      color: var(--bg-card);
+    }
+    .polarity-meter-card.flip-flash .polarity-meter-badge { background: var(--bg-card); color: var(--ink-black); }
+    .polarity-meter-card.flip-flash .polarity-meter-sub,
+    .polarity-meter-card.flip-flash .polarity-stat-label { color: rgba(255, 255, 255, 0.75); }
+    .polarity-meter-card.flip-flash .polarity-stat-val { color: var(--bg-card); }
+    .polarity-meter-card.flip-flash .polarity-meter-track { border-color: var(--bg-card); background: rgba(255, 255, 255, 0.16); }
+    .polarity-meter-card.flip-flash .polarity-meter-fill { background: var(--bg-card); }
+
+    .polarity-meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .polarity-meter-left { display: flex; align-items: center; gap: 8px; }
+    .polarity-meter-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: var(--ink-black);
+      color: var(--bg-card);
+      font-variant-numeric: tabular-nums;
+    }
+    .polarity-meter-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .polarity-meter-track {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--ink-black);
+      border-radius: 1px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .polarity-meter-fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--ink-black);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .polarity-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-mid);
+    }
+    .polarity-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .polarity-stat-label { font-size: 10.5px; color: var(--ink-muted); }
+    .polarity-stat-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .polarity-click-btn {
+      max-width: 300px;
+      height: 118px;
+      flex-direction: row;
+      gap: 16px;
+      padding: 0 22px;
+    }
+    .polarity-click-btn.is-black-phase {
+      background: var(--ink-black);
+      color: var(--bg-card);
+      box-shadow: 6px 6px 0 rgba(10, 10, 10, 0.3), inset 0 0 0 3px var(--ink-black), inset 0 0 0 4.5px rgba(255, 255, 255, 0.45);
+    }
+    .polarity-click-btn.is-black-phase::before { border-color: rgba(255, 255, 255, 0.22); }
+    .polarity-click-btn.is-black-phase .btn-sub { color: rgba(255, 255, 255, 0.72); }
+    .polarity-click-btn.is-black-phase .emblem-inv-dot { fill: var(--ink-black); }
+    .polarity-click-btn.is-black-phase:active,
+    .polarity-click-btn.is-black-phase.is-pressed {
+      transform: translate(5px, 5px);
+      box-shadow: 1px 1px 0 rgba(10, 10, 10, 0.3), inset 0 0 0 3px var(--ink-black), inset 0 0 0 4.5px rgba(255, 255, 255, 0.85);
+    }
+
+    .polarity-click-btn.is-dual-steady {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 49.5%, #0A0A0A 50.5%, #0A0A0A 100%);
+      color: var(--ink-black);
+      box-shadow: 6px 6px 0 var(--ink-black);
+    }
+    .polarity-click-btn.is-dual-steady .polarity-btn-copy {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px 10px;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 2px;
+      color: var(--ink-black);
+    }
+    .polarity-click-btn.is-dual-steady .btn-sub { color: var(--ink-secondary); }
+    .polarity-click-btn.is-dual-steady .polarity-emblem {
+      background: var(--bg-card);
+      border-radius: 50%;
+      padding: 2px;
+      border: 1.5px solid var(--ink-black);
+      animation: polaritySlowSpin 4s linear infinite;
+    }
+
+    @keyframes polaritySlowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .polarity-emblem {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+    }
+    .polarity-btn-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      position: relative;
+      z-index: 2;
+      text-align: left;
+    }
+    .polarity-btn-copy .btn-title { font-size: 20px; letter-spacing: 0.12em; padding-left: 0; }
+
+    .polarity-upgrades-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      contain: layout style;
+    }
+    .upgrade-card--polarity-black {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(10, 10, 10, 0.028) 10px,
+        rgba(10, 10, 10, 0.028) 11px
+      );
+    }
+    .upgrade-card--polarity-dual {
+      background-image:
+        linear-gradient(135deg, rgba(10, 10, 10, 0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(10, 10, 10, 0.03) 25%, transparent 25%);
+      background-size: 16px 16px;
+    }
+    .polarity-cost-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-bottom: 3px;
+      border: 1px solid var(--ink-black);
+    }
+    .polarity-cost-tag--white { background: var(--bg-card); color: var(--ink-black); }
+    .polarity-cost-tag--black { background: var(--ink-black); color: var(--bg-card); }
+    .upgrade-card.is-affordable:hover .polarity-cost-tag {
+      border-color: rgba(255, 255, 255, 0.65);
+      background: transparent;
+      color: var(--bg-card);
+    }
+    .polarity-upgrades-list .upg-progress-fill { transition: none; }
+
+    .polarity-cross-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .polarity-ledger { gap: 10px; }
+      .pole-card { padding: 12px; }
+      .polarity-cross-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .polarity-click-btn.is-dual-steady .polarity-emblem { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -3867,6 +4192,10 @@
         <button id="tab-time" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-time">
           <span class="layer-tab-title">07 时间</span>
           <span id="tab-time-sub" class="layer-tab-sub">0 秒</span>
+        </button>
+        <button id="tab-polarity" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-polarity">
+          <span class="layer-tab-title">08 极性</span>
+          <span id="tab-polarity-sub" class="layer-tab-sub">0W / 0B</span>
         </button>
       </div>
     </nav>
@@ -4287,6 +4616,21 @@
               </div>
             </div>
 
+            <div id="slot-upg-12" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-12" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header"><span class="upg-index">12</span><span class="upg-title">并行计时</span><span class="upg-level-badge">未购买</span></div>
+                      <div class="upg-desc">同时运行多个时间升级，完成后自动续升</div>
+                    </div>
+                    <div class="upg-cost-box"><div class="upg-cost-label">COST</div><div class="upg-cost-val"></div></div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+
             <div id="slot-upg-geometry" class="upgrade-slot is-visible">
               <div class="upgrade-slot-inner">
                 <button id="card-upg-geometry" class="upgrade-card upgrade-card--tier6 is-purchased" type="button" disabled="">
@@ -4618,6 +4962,21 @@
                       <div class="upg-cost-label">RP COST</div>
                       <div class="upg-cost-val">1e440</div>
                     </div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div id="slot-rupg-11" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-rupg-11" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header"><span class="upg-index">R11</span><span class="upg-title">自动采集时间</span><span class="upg-level-badge">Lv.0</span></div>
+                      <div class="upg-desc">每秒额外自动采集时间 1 次</div>
+                      <div class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box"><div class="upg-cost-label">RP COST</div><div class="upg-cost-val"></div></div>
                   </div>
                   <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
                 </button>
@@ -5007,6 +5366,21 @@
                     </div>
                   </div>
                   <div class="upg-progress-bar"><div id="dp8-progress" class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div id="slot-dp-9" class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-dp-9" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header"><span class="upg-index">DP9</span><span class="upg-title">自动化加速</span><span class="upg-level-badge">Lv.0</span></div>
+                      <div class="upg-desc">01–07 自动点击速度倍率 +0.1</div>
+                      <div class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box"><div class="upg-cost-label">DIM COST</div><div class="upg-cost-val"></div></div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
                 </button>
               </div>
             </div>
@@ -5716,6 +6090,17 @@
               </button>
             </div>
           </div>
+          <div id="slot-polarity-unlock" class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-polarity-unlock" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main"><div class="upg-header"><span class="upg-index">P0</span><span class="upg-title">解锁极性</span><span class="upg-level-badge">未解锁</span></div></div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -5745,9 +6130,121 @@
           </dl>
         </div>
       </section>
+      <div id="time-auto-controls" class="star-automation-row" hidden>
+        <button id="time-auto-toggle" class="auto-pill is-visible" type="button" aria-pressed="false">
+          <span class="auto-dot" aria-hidden="true"></span><span id="time-auto-status">自动采集（关）</span>
+        </button>
+        <span id="time-auto-rate" class="star-auto-rate"></span>
+      </div>
       <section class="time-workbench" aria-labelledby="time-workbench-title">
         <div class="time-workbench-head"><h3 id="time-workbench-title">计时升级</h3><span id="time-workbench-status" aria-live="polite">待机</span></div>
         <ol id="time-upgrades" class="time-upgrades"></ol>
+      </section>
+    </div>
+
+    <!-- ======================== 面板 08：极性层 ======================== -->
+    <div id="panel-polarity" class="tab-panel polarity-panel" role="tabpanel" aria-labelledby="tab-polarity">
+      <header class="polarity-header"><h2>极性</h2><span>08 / POLARITY</span></header>
+
+      <section class="polarity-ledger" aria-live="polite">
+        <div id="card-pole-white" class="pole-card pole-card--white">
+          <div class="pole-card-head">
+            <span class="pole-label">WHITE · 白度</span>
+            <span id="polarity-white-pill" class="pole-status-pill">当前产出</span>
+          </div>
+          <div id="polarity-white-display" class="pole-value">0</div>
+          <div class="pole-sub">
+            <span>每次点击 <strong id="polarity-white-gain">+1</strong></span>
+            <span>赋予黑度 <strong id="polarity-w2b-mult">×1</strong></span>
+          </div>
+        </div>
+
+        <div id="card-pole-black" class="pole-card pole-card--black is-inactive-phase">
+          <div class="pole-card-head">
+            <span class="pole-label">BLACK · 黑度</span>
+            <span id="polarity-black-pill" class="pole-status-pill">待反转</span>
+          </div>
+          <div id="polarity-black-display" class="pole-value">0</div>
+          <div class="pole-sub">
+            <span>每次点击 <strong id="polarity-black-gain">+1</strong></span>
+            <span>赋予白度 <strong id="polarity-b2w-mult">×1</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="polarity-meter-card" class="polarity-meter-card" aria-label="极性相变状态">
+        <div class="polarity-meter-top">
+          <div class="polarity-meter-left">
+            <span id="polarity-phase-badge" class="polarity-meter-badge">白昼态 · WHITE</span>
+            <span id="polarity-phase-text" class="polarity-meter-sub">0 / 10 次后反转</span>
+          </div>
+          <span id="polarity-exp-text" class="polarity-meter-sub">互乘指数 ^0.30</span>
+        </div>
+        <div class="polarity-meter-track">
+          <span id="polarity-phase-fill" class="polarity-meter-fill"></span>
+        </div>
+        <div class="polarity-stats-row">
+          <div class="polarity-stat">
+            <span class="polarity-stat-label">极性谐振</span>
+            <span id="polarity-resonance-display" class="polarity-stat-val">×1 (0%)</span>
+          </div>
+          <div class="polarity-stat">
+            <span class="polarity-stat-label">累计反转</span>
+            <span id="polarity-flips-display" class="polarity-stat-val">0 次 (×1)</span>
+          </div>
+          <div class="polarity-stat">
+            <span class="polarity-stat-label">零界爆发</span>
+            <span id="polarity-burst-display" class="polarity-stat-val">×2 双倍</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="click-zone">
+        <button id="polarity-click-btn" class="main-click-btn polarity-click-btn" type="button" aria-label="极性点击">
+          <svg id="polarity-emblem" class="polarity-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M24 3 A21 21 0 0 1 24 45 Z" fill="currentColor"/>
+            <circle cx="15" cy="24" r="3.4" fill="currentColor"/>
+            <circle cx="33" cy="24" r="3.4" fill="#FFFFFF" class="emblem-inv-dot"/>
+            <line x1="24" y1="3" x2="24" y2="45" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="polarity-btn-copy">
+            <span id="polarity-btn-title" class="btn-title">白昼点击</span>
+            <span id="polarity-btn-sub" class="btn-sub">+1 WHITE</span>
+          </span>
+        </button>
+
+        <div id="polarity-auto-pill-wrap" class="auto-pill-wrap">
+          <button id="polarity-auto-pill" class="auto-pill is-visible" type="button" aria-pressed="true" title="点击切换自动极性点击开关">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="polarity-auto-pill-text">AUTO · 0 次/秒</span>
+          </button>
+        </div>
+        <div class="key-hint">支持按键 <span class="key-cap">Space</span> / <span class="key-cap">Enter</span> · 按 <span class="key-cap">Tab</span> 切换层级</div>
+      </section>
+
+      <section class="upgrades-wrapper is-open" aria-label="极性升级列表">
+        <div class="upgrades-inner">
+          <div class="section-divider"><span>POLARITY UPGRADES · 极性升级</span></div>
+          <div id="polarity-upgrades-list" class="polarity-upgrades-list"></div>
+          <div class="section-divider" style="margin-top: 22px;"><span>CROSS-LAYER · 跨层反哺</span></div>
+          <div class="polarity-cross-grid">
+            <div class="dim-milestone-item">
+              <div class="dim-ms-top">
+                <div class="dim-ms-left"><span class="dim-ms-tag">W→06</span><span class="dim-ms-title">坍缩点与发动机增幅</span></div>
+                <span id="polarity-cross-collapse" class="dim-ms-val">×1</span>
+              </div>
+              <div class="dim-ms-sub"><span>源自白度</span><span>1 + 白度^0.1</span></div>
+            </div>
+            <div class="dim-milestone-item">
+              <div class="dim-ms-top">
+                <div class="dim-ms-left"><span class="dim-ms-tag">B→07</span><span class="dim-ms-title">时间倍率与收集增幅</span></div>
+                <span id="polarity-cross-time" class="dim-ms-val">×1</span>
+              </div>
+              <div class="dim-ms-sub"><span>源自黑度</span><span>1 + 黑度^0.1</span></div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -6267,6 +6764,8 @@
         getUpg9Cost(lv) { return Decimal.pow(10, 213 + 30 * Math.max(0, Math.floor(lv || 0))); },
         getPostCapBoostCost(lv) { return this.exponentialCost("1e333", 1e30, lv); },
         LEVEL_FORMULA_UPGRADE_COST: Decimal.fromValue("1e430"),
+        TIME_PARALLEL_COST: Decimal.fromValue("1e660"),
+        getTimeAutoClickCost(level) { return this.exponentialCost("1e500", 1e10, level); },
         STAR_CUBE_UPGRADE_COST: Decimal.fromValue("1e440"),
 
         /** 维度构筑常量与公式 */
@@ -6336,6 +6835,7 @@
         getDimProgressCost(lv) { return this.exponentialCost(1e9, 10, lv); },
         getDimAutoCollapseCost(lv) { return this.exponentialCost("1e150", 10, lv); },
         getDimEngineBoostCost(lv) { return this.exponentialCost("1e180", 1e10, lv); },
+        getDimAutoSpeedCost(lv) { return this.exponentialCost("1e300", 1e10, lv); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
         getDimTierProduction(tier) {
@@ -6629,7 +7129,7 @@
       }
 
       function getDimProgressRate(level = state.dimProgressLevel) {
-        return (10 + level * 10) * getConstellationRateMult("outer-9");
+        return (10 + level * 10) * getConstellationRateMult("outer-9") * getDimAutoSpeedMult();
       }
 
       function getStarSlotCapacity(save = state) {
@@ -7247,6 +7747,7 @@
       }
 
       const TIME_UNLOCK_COST = Decimal.fromValue(1e12);
+      const POLARITY_UNLOCK_COST = Decimal.fromValue("1e60");
       const TIME_DAY = 86400;
       const TIME_YEAR = TIME_DAY * 365;
       const TIME_HUI = TIME_YEAR * 10800;
@@ -7269,6 +7770,8 @@
         [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
         [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
       ];
+      const TIME_TASK_COUNTS = new Uint8Array(1 << TIME_UPGRADES.length);
+      for (let mask = 1; mask < TIME_TASK_COUNTS.length; mask++) TIME_TASK_COUNTS[mask] = 1 + TIME_TASK_COUNTS[mask & (mask - 1)];
 
       function formatDuration(value, compact = false) {
         if (value.lte(0)) return "0 秒";
@@ -7326,6 +7829,177 @@
         return value;
       }
 
+      /* ========================================================================
+         08 极性（POLARITY）：锁定数值配置与全链路零分配缓存数学引擎
+         ======================================================================== */
+      const POLARITY_CONFIG = Object.freeze({
+        initialPeriod: 10,
+        periodSteps: Object.freeze([10, 8, 6, 4, 2, 1]),
+        baseMutualExp: 0.3,
+        mutualExpStep: 0.02,
+        maxMutualExp: 0.6,
+        maxResonanceMult: 10,
+        resonanceTightness: 1.5,
+        flipBonusExp: 0.4,
+        flipBurstBase: 2,
+        flipBurstStep: 1.5,
+        crossCollapseExp: 0.1,
+        crossTimeExp: 0.1,
+        costs: Object.freeze({
+          p1: Object.freeze({ base: 1000, growth: 5 }),
+          p2: Object.freeze({ base: 1000, growth: 5 }),
+          p3: Object.freeze({ base: 1000000, growth: 1000 }),
+          p4: Object.freeze({ base: 200000000, growth: 400 }),
+          p5: Object.freeze({ base: 5000000000, growth: 100 }),
+          p6: Object.freeze({ base: 1000000, growth: 10 }),
+          p7: Object.freeze({ base: 5000000000000, growth: 50 })
+        })
+      });
+      const POLARITY_UPGRADE_KEYS = Object.freeze(["p1", "p2", "p3", "p4", "p5", "p6", "p7"]);
+      const POLARITY_UPGRADE_DEFS = Object.freeze([
+        { id: "p1", index: "P1", title: "白度基数 +1", desc: "白昼态每次点击获得的基础白度永久 +1" },
+        { id: "p2", index: "P2", title: "黑度基数 +1", desc: "黑夜态每次点击获得的基础黑度永久 +1" },
+        { id: "p3", index: "P3", title: "相变周期缩短", maxLevel: 5, desc: "缩短触发黑白反转所需点击次数；满级后每击触发双生爆发" },
+        { id: "p4", index: "P4", title: "互乘指数提升", maxLevel: Math.round((POLARITY_CONFIG.maxMutualExp - POLARITY_CONFIG.baseMutualExp) / POLARITY_CONFIG.mutualExpStep), desc: "提升白度与黑度互相增幅的幂次指数，放大滚雪球斜率" },
+        { id: "p5", index: "P5", title: "极性倍增 ×2", desc: "白度与黑度的总获取量独立 ×2（交替消耗白度与黑度）" },
+        { id: "p6", index: "P6", title: "自动极性点击", desc: "每秒自动点击极性按钮 +1 次，推动黑白自动轮转" },
+        { id: "p7", index: "P7", title: "零界爆发增幅", desc: "提升每次黑白反转瞬间的爆发倍率，并强化累计反转加成" }
+      ]);
+
+      let polarityFlipPermCache = null;
+      let polarityBurstCache = null;
+      let polarityP5Cache = null;
+      let polarityCrossCollapseCache = null;
+      let polarityCrossTimeCache = null;
+      let polarityBreakdownCache = null;
+      let polarityRecentFlips = 0;
+      let polarityFlipWindowSec = 0;
+      let polarityFlipRate = 0;
+      let polarityEmblemAngle = 0;
+
+      function createDefaultPolarityLevels() {
+        return { p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, p7: 0 };
+      }
+
+      /** O(1) 纯浮点 log10 读取，零中间 Decimal 分配 */
+      function fastDecimalLog10(d) {
+        if (!d || d.sign <= 0) return 0;
+        if (d.layer === 0) return d.mag > 1 ? Math.log10(d.mag) : 0;
+        if (d.layer === 1) return d.mag > 0 ? d.mag : 0;
+        return 1e15 + (d.mag > 0 ? d.mag : 0) * 1e12;
+      }
+
+      function getPolarityPeriod(p3Lv = state.polarityLevels.p3) {
+        const idx = p3Lv <= 0 ? 0 : (p3Lv >= 5 ? 5 : p3Lv);
+        return POLARITY_CONFIG.periodSteps[idx];
+      }
+
+      function getPolarityMutualExp(p4Lv = state.polarityLevels.p4) {
+        const raw = POLARITY_CONFIG.baseMutualExp + p4Lv * POLARITY_CONFIG.mutualExpStep;
+        return raw >= POLARITY_CONFIG.maxMutualExp ? POLARITY_CONFIG.maxMutualExp : raw;
+      }
+
+      function getPolarityUpgradeCost(id, lv = state.polarityLevels[id]) {
+        const cfg = POLARITY_CONFIG.costs[id];
+        return MathEngine.exponentialCost(cfg.base, cfg.growth, lv);
+      }
+
+      function getPolarityUpgradeCurrency(id, p5Lv = state.polarityLevels.p5) {
+        if (id === "p1" || id === "p3" || id === "p7") return "white";
+        if (id === "p2" || id === "p4" || id === "p6") return "black";
+        return (p5Lv & 1) === 0 ? "white" : "black";
+      }
+
+      function getPolarityFlipPermMult(flips = state.polarityFlips, p7Lv = state.polarityLevels.p7) {
+        if (flips <= 0) return Decimal.dOne;
+        if (polarityFlipPermCache && polarityFlipPermCache.flips === flips && polarityFlipPermCache.p7 === p7Lv) {
+          return polarityFlipPermCache.value;
+        }
+        const value = Decimal.fromValue(1 + Math.pow(flips, POLARITY_CONFIG.flipBonusExp) * (1 + p7Lv * 0.25));
+        polarityFlipPermCache = { flips, p7: p7Lv, value };
+        return value;
+      }
+
+      function getPolarityBurstMult(p7Lv = state.polarityLevels.p7) {
+        if (polarityBurstCache && polarityBurstCache.p7 === p7Lv) return polarityBurstCache.value;
+        const value = Decimal.fromValue(POLARITY_CONFIG.flipBurstBase).mul(Decimal.pow(POLARITY_CONFIG.flipBurstStep, p7Lv));
+        polarityBurstCache = { p7: p7Lv, value };
+        return value;
+      }
+
+      function getPolarityP5Mult(p5Lv = state.polarityLevels.p5) {
+        if (p5Lv <= 0) return Decimal.dOne;
+        if (polarityP5Cache && polarityP5Cache.p5 === p5Lv) return polarityP5Cache.value;
+        const value = Decimal.pow(2, p5Lv);
+        polarityP5Cache = { p5: p5Lv, value };
+        return value;
+      }
+
+      function getPolarityCrossCollapseMult() {
+        if (!state || !state.polarityUnlocked) return Decimal.dOne;
+        const w = state.polarityWhite;
+        if (!w || w.sign <= 0) return Decimal.dOne;
+        if (polarityCrossCollapseCache && polarityCrossCollapseCache.src === w) return polarityCrossCollapseCache.value;
+        const value = Decimal.dOne.add(w.pow(POLARITY_CONFIG.crossCollapseExp));
+        polarityCrossCollapseCache = { src: w, value };
+        return value;
+      }
+
+      function getPolarityCrossTimeMult() {
+        if (!state || !state.polarityUnlocked) return Decimal.dOne;
+        const b = state.polarityBlack;
+        if (!b || b.sign <= 0) return Decimal.dOne;
+        if (polarityCrossTimeCache && polarityCrossTimeCache.src === b) return polarityCrossTimeCache.value;
+        const value = Decimal.dOne.add(b.pow(POLARITY_CONFIG.crossTimeExp));
+        polarityCrossTimeCache = { src: b, value };
+        return value;
+      }
+
+      function getPolarityBreakdown() {
+        const w = state.polarityWhite;
+        const b = state.polarityBlack;
+        const flips = state.polarityFlips;
+        const lv = state.polarityLevels;
+        const mastery = getMasteryBonus("polarity");
+        const period = getPolarityPeriod(lv.p3);
+        const autoFlipRate = (state.autoPolarityClickEnabled && lv.p6 > 0) ? (lv.p6 * getMasteryBonus("autoClickSpeed").toNumber()) / period : 0;
+        const effectiveFlipRate = autoFlipRate > polarityFlipRate ? autoFlipRate : polarityFlipRate;
+        const isSteadyDual = period === 1 || effectiveFlipRate >= 4;
+        const c = polarityBreakdownCache;
+        if (c && c.w === w && c.b === b && c.flips === flips && c.p1 === lv.p1 && c.p2 === lv.p2 &&
+            c.p3 === lv.p3 && c.p4 === lv.p4 && c.p5 === lv.p5 && c.p7 === lv.p7 &&
+            c.mastery === mastery && c.isSteadyDual === isSteadyDual) {
+          c.effectiveFlipRate = effectiveFlipRate;
+          return c;
+        }
+        const mutualExp = getPolarityMutualExp(lv.p4);
+        const blackToWhite = b.sign > 0 ? Decimal.dOne.add(b.pow(mutualExp)) : Decimal.dOne;
+        const whiteToBlack = w.sign > 0 ? Decimal.dOne.add(w.pow(mutualExp)) : Decimal.dOne;
+        const lw = fastDecimalLog10(w);
+        const lb = fastDecimalLog10(b);
+        let resPct = 0;
+        let resMultNum = 1;
+        if (lw > 0 || lb > 0) {
+          const diff = Math.abs(lw - lb);
+          const scale = Math.max(1, Math.max(lw, lb) * 0.35);
+          const closeness = Math.exp(-(diff * POLARITY_CONFIG.resonanceTightness) / scale);
+          resPct = Math.round(closeness * 100);
+          resMultNum = 1 + (POLARITY_CONFIG.maxResonanceMult - 1) * closeness;
+        }
+        const flipMult = getPolarityFlipPermMult(flips, lv.p7);
+        const p5Mult = getPolarityP5Mult(lv.p5);
+        const burstMult = getPolarityBurstMult(lv.p7);
+        const common = Decimal.fromValue(resMultNum).mul(flipMult).mul(p5Mult).mul(mastery);
+        const whiteGain = common.mul(1 + lv.p1).mul(blackToWhite);
+        const blackGain = common.mul(1 + lv.p2).mul(whiteToBlack);
+        polarityBreakdownCache = {
+          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, mastery,
+          period, mutualExp, blackToWhite, whiteToBlack, resPct, resMultNum,
+          flipMult, p5Mult, burstMult, whiteGain, blackGain, isSteadyDual, effectiveFlipRate
+        };
+        return polarityBreakdownCache;
+      }
+
       function getTimeMultiplier() {
         const t1 = state.timeUpgrades[0].level;
         const t2 = state.timeUpgrades[1].level;
@@ -7333,25 +8007,38 @@
         const mastery = getMasteryBonus("timeMultiplier");
         const collapse = state.collapseTimeBoostLevel;
         const rebirth = state.rebirthUpg9Level;
+        const polarity = getPolarityCrossTimeMult();
         if (timeMultiplierCache?.t1 === t1 && timeMultiplierCache.t2 === t2 && timeMultiplierCache.geometry === geometry &&
-            timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse && timeMultiplierCache.rebirth === rebirth) {
+            timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse &&
+            timeMultiplierCache.rebirth === rebirth && timeMultiplierCache.polarity === polarity) {
           return timeMultiplierCache.value;
         }
         const base = Decimal.fromValue(t1).add(1).mul(Decimal.pow(2, t2)).mul(getGeometryTimeMult(geometry)).mul(mastery);
         const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost(collapse)) : base;
-        const value = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
-        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, value };
+        const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
+        const value = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
+        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, polarity, value };
         return value;
       }
 
+      let timeClickGainCache;
       function getTimeClickGain() {
-        const base = Decimal.fromValue(state.timeUpgrades[5].level).add(1)
-          .mul(Decimal.fromValue(state.timeUpgrades[6].level).add(1))
-          .mul(Decimal.pow(2, state.timeUpgrades[7].level))
-          .mul(getStarTimeCollectionMult())
-          .mul(getMasteryBonus("timeCollection"));
-        const baseWithCollapse = state.collapseTimeBoostLevel > 0 ? base.mul(getCollapseTimeBoost()) : base;
-        return state.rebirthUpg9Level > 0 ? baseWithCollapse.mul(Decimal.pow(2, state.rebirthUpg9Level)) : baseWithCollapse;
+        const { timeUpgrades, starTimeCollectionLevel: stars, collapseTimeBoostLevel: collapse, rebirthUpg9Level: rebirth } = state;
+        const t6 = timeUpgrades[5].level;
+        const t7 = timeUpgrades[6].level;
+        const t8 = timeUpgrades[7].level;
+        const mastery = getMasteryBonus("timeCollection");
+        const polarity = getPolarityCrossTimeMult();
+        const cache = timeClickGainCache;
+        if (cache?.t6 === t6 && cache.t7 === t7 && cache.t8 === t8 && cache.stars === stars &&
+            cache.collapse === collapse && cache.rebirth === rebirth && cache.mastery === mastery && cache.polarity === polarity) return cache.value;
+        const base = Decimal.fromValue(t6).add(1).mul(Decimal.fromValue(t7).add(1)).mul(Decimal.pow(2, t8))
+          .mul(getStarTimeCollectionMult()).mul(mastery);
+        const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost()) : base;
+        const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
+        const value = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
+        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, value };
+        return value;
       }
 
       const MASTERY_ATTRIBUTES = Object.freeze({
@@ -7359,6 +8046,7 @@
         starDust: "星屑", geometryPoints: "形元", collapsePoints: "坍缩点",
         // Keep the existing save key so previously assigned points carry over.
         collapseEnergy: "发动机生产倍率", timeMultiplier: "时间倍率", timeCollection: "时间收集倍率",
+        polarity: "极性获取",
         autoClickSpeed: "全局自动点击速度"
       });
       const MASTERY_KEYS = Object.keys(MASTERY_ATTRIBUTES);
@@ -7366,7 +8054,8 @@
       const MASTERY_LAYER_UNLOCKS = Object.freeze({
         rebirthPoints: "rebirthUnlocked", dimPoints: "dimUnlocked", starDust: "starSystemUnlocked",
         geometryPoints: "geometryUnlocked", collapsePoints: "collapseUnlocked", collapseEnergy: "collapseEngineUnlocked",
-        timeMultiplier: "timeUnlocked", timeCollection: "timeUnlocked"
+        timeMultiplier: "timeUnlocked", timeCollection: "timeUnlocked",
+        polarity: "polarityUnlocked"
       });
       // The total click counter is a Number. Exact decimal thresholds avoid log rounding at powers of ten.
       const MASTERY_THRESHOLDS = Array.from({ length: 304 }, (_, i) => Number(`1e${i + 5}`));
@@ -7412,7 +8101,7 @@
 
       function createDefaultState() {
         return {
-          version: 17,
+          version: 18,
           points: Decimal.dZero,
           maxPoints: Decimal.dZero,
           totalClicks: 0,
@@ -7470,6 +8159,7 @@
           dimAutoRebirthLevel: 0, // 1W 维度点起步，每秒自动点 1 次重生点击器，价格 ×5
           dimAutoCollapseLevel: 0,
           dimEngineBoostLevel: 0,
+          dimAutoSpeedLevel: 0,
           dimAutoRebirthBuyUnlocked: false, // 100W 维度点解锁自动一键购买重生升级
           dimAutoMergeUnlocked: false, // 5M 维度点解锁自动合成图元
           dimSpawnTierLevel: 0, // 1000W 维度点起步，每次获得图元阶数 +1，价格 ×100
@@ -7538,6 +8228,18 @@
           timeSeconds: Decimal.dZero,
           timeUpgrades: TIME_UPGRADES.map(() => ({ level: 0, progress: Decimal.dZero })),
           timeActiveUpgrade: -1,
+          timeParallelUnlocked: false,
+          timeActiveMask: 0,
+          timeAutoClickLevel: 0,
+          timeAutoClickEnabled: true,
+          polarityUnlocked: false,
+          polarityWhite: Decimal.dZero,
+          polarityBlack: Decimal.dZero,
+          polarityPhase: "white",
+          polarityPhaseClicks: 0,
+          polarityFlips: 0,
+          polarityLevels: createDefaultPolarityLevels(),
+          autoPolarityClickEnabled: true,
           activeTab: "normal",
           soundEnabled: true,
           backgroundRunEnabled: true,
@@ -7574,8 +8276,12 @@
       }
 
       function getAutoClickSpeedMult(preCollapse = false) {
-        const mastery = getMasteryBonus("autoClickSpeed").toNumber();
-        return preCollapse && state.collapseAutoSpeedUnlocked ? mastery * 2 : mastery;
+        const speed = getMasteryBonus("autoClickSpeed").toNumber() * getDimAutoSpeedMult();
+        return preCollapse && state.collapseAutoSpeedUnlocked ? speed * 2 : speed;
+      }
+
+      function getDimAutoSpeedMult() {
+        return 1 + state.dimAutoSpeedLevel / 10;
       }
 
       function getCollapseEnergyMult() {
@@ -7596,9 +8302,11 @@
         const collapseLevel = Math.max(0, Math.floor(state.collapseEngineBoostLevel || 0));
         const level = collapseLevel + state.timeUpgrades[4].level + state.dimEngineBoostLevel;
         const mastery = getMasteryBonus("collapseEnergy");
-        if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery) {
+        const polarity = getPolarityCrossCollapseMult();
+        if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery || collapseEngineGlobalCache.polarity !== polarity) {
           const boost = Decimal.pow(2, level);
-          collapseEngineGlobalCache = { level, mastery, value: mastery === Decimal.dOne ? boost : boost.mul(mastery) };
+          const withMastery = mastery === Decimal.dOne ? boost : boost.mul(mastery);
+          collapseEngineGlobalCache = { level, mastery, polarity, value: polarity === Decimal.dOne ? withMastery : withMastery.mul(polarity) };
         }
         return collapseEngineGlobalCache.value;
       }
@@ -7633,10 +8341,12 @@
         const selfMult = getCollapsePointSelfMult(balance);
         const timeMult = Decimal.pow(2, state.timeUpgrades[2].level);
         const masteryMult = getMasteryBonus("collapsePoints");
+        const polarityMult = getPolarityCrossCollapseMult();
         const pointMult = state.upg10Level > 0 ? Decimal.pow(2, state.upg10Level) : Decimal.dOne;
         const baseTotal = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult).mul(masteryMult);
-        const total = pointMult === Decimal.dOne ? baseTotal : baseTotal.mul(pointMult);
-        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, pointMult, total };
+        const withPoint = pointMult === Decimal.dOne ? baseTotal : baseTotal.mul(pointMult);
+        const total = polarityMult === Decimal.dOne ? withPoint : withPoint.mul(polarityMult);
+        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, pointMult, total };
       }
 
       function getGainBreakdown() {
@@ -7872,6 +8582,8 @@
       const geometryPayoutByTier = new Map();
       const GEOMETRY_TAIL_BITS = 32;
       const GEOMETRY_TAIL = 2 ** -GEOMETRY_TAIL_BITS;
+      const GEOMETRY_TAIL_SCALE = 2 ** GEOMETRY_TAIL_BITS;
+      const GEOMETRY_HALF_POWERS = Array.from({ length: GEOMETRY_TAIL_BITS }, (_, i) => 2 ** -i);
       let geometryPayoutMultiplier;
       let geometrySeenSource;
       let geometrySeen = new Set();
@@ -7919,13 +8631,11 @@
           shift += GEOMETRY_TAIL_BITS;
           tail = 1 - Math.random();
         }
-        let offset = 0;
-        if (shift || tail <= tailEdge) {
-          offset = Math.floor(Math.log2(tailEdge / tail)) + 1;
-          if (tail > tailEdge * 2 ** (1 - offset)) offset--;
-          else if (tail <= tailEdge * 2 ** -offset) offset++;
+        let offset = shift;
+        if (tail <= tailEdge && tail < 1) {
+          const band = Math.clz32(tail * GEOMETRY_TAIL_SCALE);
+          offset += band + Number(tail <= tailEdge * GEOMETRY_HALF_POWERS[band]);
         }
-        offset += shift;
         if (typeof firstTier === "number" && Number.isSafeInteger(firstTier + offset)) return firstTier + offset;
         return String(BigInt(firstTier) + BigInt(offset));
       }
@@ -7954,11 +8664,6 @@
           const tier = pickGeometryTier(distribution);
           received.set(tier, (received.get(tier) || 0) + 1);
           if (i >= recentStart) draws[i - recentStart] = tier;
-          if (!seen.has(tier)) {
-            seen.add(tier);
-            if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
-            discovered.push(tier);
-          }
         }
         // Keep every independent roll, but settle the identical rewards for a tier together.
         let totalReward = Decimal.dZero;
@@ -7966,18 +8671,22 @@
           geometryPayoutMultiplier = multiplier;
           geometryPayoutByTier.clear();
         }
-        const resultsByTier = new Map();
         for (const [tier, times] of received) {
+          if (!seen.has(tier)) {
+            seen.add(tier);
+            if (discovered === state.geometryDiscoveredTiers) discovered = discovered.slice();
+            discovered.push(tier);
+          }
           let result = geometryPayoutByTier.get(tier);
           if (!result) {
             result = { tier, reward: MathEngine.getGeometryShapeReward(tier).mul(multiplier) };
             if (geometryPayoutByTier.size >= 128) geometryPayoutByTier.delete(geometryPayoutByTier.keys().next().value);
             geometryPayoutByTier.set(tier, result);
           }
-          resultsByTier.set(tier, result);
+          received.set(tier, result);
           totalReward = totalReward.add(result.reward.mul(times));
         }
-        for (let i = 0; i < count; i++) draws[i] = resultsByTier.get(draws[i]);
+        for (let i = 0; i < count; i++) draws[i] = received.get(draws[i]);
         state.geometryPoints = MathEngine.addCurrency(state.geometryPoints, totalReward);
         state.geometryDiscoveredTiers = discovered;
         geometrySeenSource = discovered;
@@ -8439,6 +9148,9 @@
         if (state.activeTab === "time" && !state.timeUnlocked) {
           state.activeTab = "normal";
         }
+        if (state.activeTab === "polarity" && !state.polarityUnlocked) {
+          state.activeTab = "normal";
+        }
         if (state.activeTab === "mastery" && state.totalClicks < MASTERY_THRESHOLDS[0]) {
           state.activeTab = "normal";
         }
@@ -8624,6 +9336,7 @@
         base.dimAutoRebirthLevel = Math.floor(safeNum(raw.dimAutoRebirthLevel, 0));
         base.dimAutoCollapseLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimAutoCollapseLevel, 0)));
         base.dimEngineBoostLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimEngineBoostLevel, 0)));
+        base.dimAutoSpeedLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimAutoSpeedLevel, 0)));
         base.dimAutoRebirthBuyUnlocked = Boolean(raw.dimAutoRebirthBuyUnlocked);
         base.dimAutoMergeUnlocked = Boolean(raw.dimAutoMergeUnlocked);
         base.dimSpawnTierLevel = Math.floor(safeNum(raw.dimSpawnTierLevel, 0));
@@ -8686,6 +9399,9 @@
         }
 
         base.timeUnlocked = Boolean(base.collapseUnlocked && raw.timeUnlocked);
+        base.timeParallelUnlocked = raw.timeParallelUnlocked === true;
+        base.timeAutoClickLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.timeAutoClickLevel)));
+        base.timeAutoClickEnabled = raw.timeAutoClickEnabled !== false;
         if (base.timeUnlocked) {
           base.timeSeconds = Decimal.max(0, MathEngine.toSafeBig(raw.timeSeconds));
           for (const [index, upgrade] of base.timeUpgrades.entries()) {
@@ -8698,6 +9414,29 @@
           }
           const active = raw.timeActiveUpgrade;
           if (Number.isInteger(active) && active >= 0 && active < TIME_UPGRADES.length) base.timeActiveUpgrade = active;
+          if (base.timeParallelUnlocked) {
+            base.timeActiveMask = Number.isInteger(raw.timeActiveMask)
+              ? raw.timeActiveMask & ((1 << TIME_UPGRADES.length) - 1)
+              : base.timeActiveUpgrade >= 0 ? 1 << base.timeActiveUpgrade : 0;
+            base.timeActiveUpgrade = -1;
+          }
+        }
+
+        base.polarityUnlocked = Boolean(raw.polarityUnlocked);
+        if (base.polarityUnlocked) {
+          base.polarityWhite = MathEngine.toSafeBig(raw.polarityWhite, Decimal.dZero);
+          base.polarityBlack = MathEngine.toSafeBig(raw.polarityBlack, Decimal.dZero);
+          base.polarityPhase = raw.polarityPhase === "black" ? "black" : "white";
+          base.polarityFlips = Math.max(0, Math.floor(safeNum(raw.polarityFlips, 0)));
+          base.autoPolarityClickEnabled = raw.autoPolarityClickEnabled !== false;
+          for (const key of POLARITY_UPGRADE_KEYS) {
+            const def = POLARITY_UPGRADE_DEFS.find((d) => d.id === key);
+            let lv = Math.max(0, Math.floor(safeNum(raw.polarityLevels?.[key], 0)));
+            if (def?.maxLevel !== undefined) lv = Math.min(def.maxLevel, lv);
+            base.polarityLevels[key] = lv;
+          }
+          const period = getPolarityPeriod(base.polarityLevels.p3);
+          base.polarityPhaseClicks = period <= 1 ? 0 : Math.min(period - 1, Math.max(0, Math.floor(safeNum(raw.polarityPhaseClicks, 0))));
         }
 
         if (raw.activeTab === "mastery" && base.totalClicks >= MASTERY_THRESHOLDS[0]) {
@@ -8714,6 +9453,8 @@
           base.activeTab = "collapse";
         } else if (raw.activeTab === "time" && base.timeUnlocked) {
           base.activeTab = "time";
+        } else if (raw.activeTab === "polarity" && base.polarityUnlocked) {
+          base.activeTab = "polarity";
         } else {
           base.activeTab = "normal";
         }
@@ -8740,9 +9481,26 @@
         return base;
       }
 
+      const geometrySaveBatches = new WeakMap();
+      const geometrySaveRewards = new WeakMap();
+
+      function serializeGeometryDraws(draws) {
+        if (!Array.isArray(draws)) return [];
+        const cached = geometrySaveBatches.get(draws);
+        if (cached) return cached;
+        const saved = draws.map(({ tier, reward }) => {
+          let packed = geometrySaveRewards.get(reward);
+          if (packed === undefined) {
+            packed = MathEngine.serializeBig(reward);
+            geometrySaveRewards.set(reward, packed);
+          }
+          return { tier, reward: packed };
+        });
+        geometrySaveBatches.set(draws, saved);
+        return saved;
+      }
+
       function serializeStateForSave(source) {
-        // Shape batches share their Decimal reward objects between draws of the same tier.
-        const rewardEntries = new Map();
         return {
           ...source,
           points: MathEngine.serializeBig(source.points),
@@ -8760,6 +9518,9 @@
           collapseEnergy: MathEngine.serializeBig(source.collapseEnergy),
           timeSeconds: MathEngine.serializeBig(source.timeSeconds),
           timeUpgrades: source.timeUpgrades.map(({ level, progress }) => ({ level, progress: MathEngine.serializeBig(progress) })),
+          polarityWhite: MathEngine.serializeBig(source.polarityWhite),
+          polarityBlack: MathEngine.serializeBig(source.polarityBlack),
+          polarityLevels: { ...source.polarityLevels },
           collapseEngines: Array.isArray(source.collapseEngines)
             ? source.collapseEngines.map((eng) => ({
                 unlocked: Boolean(eng && eng.unlocked),
@@ -8767,16 +9528,7 @@
                 level: Math.max(0, Math.floor(eng ? eng.level || 0 : 0))
               }))
             : [],
-          geometryLastDraws: Array.isArray(source.geometryLastDraws)
-            ? source.geometryLastDraws.map(({ tier, reward }) => {
-                let packed = rewardEntries.get(reward);
-                if (packed === undefined) {
-                  packed = MathEngine.serializeBig(reward);
-                  rewardEntries.set(reward, packed);
-                }
-                return { tier, reward: packed };
-              })
-            : []
+          geometryLastDraws: serializeGeometryDraws(source.geometryLastDraws)
         };
       }
 
@@ -10018,6 +10770,7 @@
         rebirth: { x: 0, y: 0, valid: false, time: 0 },
         dimension: { x: 0, y: 0, valid: false, time: 0 },
         collapse: { x: 0, y: 0, valid: false, time: 0 },
+        polarity: { x: 0, y: 0, valid: false, time: 0 },
         level: { x: 0, y: 0, valid: false, time: 0 },
         merge: { x: 0, y: 0, valid: false, time: 0 }
       };
@@ -10106,6 +10859,8 @@
         dom.tabCollapseSub = document.getElementById("tab-collapse-sub");
         dom.tabTime = document.getElementById("tab-time");
         dom.tabTimeSub = document.getElementById("tab-time-sub");
+        dom.tabPolarity = document.getElementById("tab-polarity");
+        dom.tabPolaritySub = document.getElementById("tab-polarity-sub");
         dom.layerTabs = dom.tabTime.parentElement;
         dom.panelNormal = document.getElementById("panel-normal");
         dom.panelRebirth = document.getElementById("panel-rebirth");
@@ -10114,7 +10869,40 @@
         dom.panelGeometry = document.getElementById("panel-geometry");
         dom.panelCollapse = document.getElementById("panel-collapse");
         dom.panelTime = document.getElementById("panel-time");
+        dom.panelPolarity = document.getElementById("panel-polarity");
+        dom.cardPoleWhite = document.getElementById("card-pole-white");
+        dom.cardPoleBlack = document.getElementById("card-pole-black");
+        dom.polarityWhitePill = document.getElementById("polarity-white-pill");
+        dom.polarityBlackPill = document.getElementById("polarity-black-pill");
+        dom.polarityWhiteDisplay = document.getElementById("polarity-white-display");
+        dom.polarityBlackDisplay = document.getElementById("polarity-black-display");
+        dom.polarityWhiteGain = document.getElementById("polarity-white-gain");
+        dom.polarityBlackGain = document.getElementById("polarity-black-gain");
+        dom.polarityW2BMult = document.getElementById("polarity-w2b-mult");
+        dom.polarityB2WMult = document.getElementById("polarity-b2w-mult");
+        dom.polarityMeterCard = document.getElementById("polarity-meter-card");
+        dom.polarityPhaseBadge = document.getElementById("polarity-phase-badge");
+        dom.polarityPhaseText = document.getElementById("polarity-phase-text");
+        dom.polarityExpText = document.getElementById("polarity-exp-text");
+        dom.polarityPhaseFill = document.getElementById("polarity-phase-fill");
+        dom.polarityResonanceDisplay = document.getElementById("polarity-resonance-display");
+        dom.polarityFlipsDisplay = document.getElementById("polarity-flips-display");
+        dom.polarityBurstDisplay = document.getElementById("polarity-burst-display");
+        dom.polarityClickBtn = document.getElementById("polarity-click-btn");
+        dom.polarityEmblem = document.getElementById("polarity-emblem");
+        dom.polarityBtnTitle = document.getElementById("polarity-btn-title");
+        dom.polarityBtnSub = document.getElementById("polarity-btn-sub");
+        dom.polarityAutoPillWrap = document.getElementById("polarity-auto-pill-wrap");
+        dom.polarityAutoPill = document.getElementById("polarity-auto-pill");
+        dom.polarityAutoPillText = document.getElementById("polarity-auto-pill-text");
+        dom.polarityUpgradesList = document.getElementById("polarity-upgrades-list");
+        dom.polarityCrossCollapse = document.getElementById("polarity-cross-collapse");
+        dom.polarityCrossTime = document.getElementById("polarity-cross-time");
         dom.timeClick = document.getElementById("time-click");
+        dom.timeAutoControls = document.getElementById("time-auto-controls");
+        dom.timeAutoToggle = document.getElementById("time-auto-toggle");
+        dom.timeAutoStatus = document.getElementById("time-auto-status");
+        dom.timeAutoRate = document.getElementById("time-auto-rate");
         dom.timeClickGain = document.getElementById("time-click-gain");
         dom.timeHands = [
           { node: document.getElementById("time-dial-hour"), period: 43200 },
@@ -10136,7 +10924,9 @@
         dom.c12Meta = document.getElementById("c12-meta");
         dom.c12Cost = document.getElementById("c12-cost");
         dom.c12Progress = document.getElementById("c12-progress");
+        dom.polarityUnlock = initPostCapBoostCard("slot-polarity-unlock", "card-polarity-unlock");
         initTimeTracks();
+        initPolarityUpgrades();
         dom.collapseTriggerWrap = document.getElementById("collapse-trigger-wrap");
         dom.btnCollapse = document.getElementById("btn-collapse");
         dom.collapseHeroEmblem = document.getElementById("collapse-hero-emblem");
@@ -10381,6 +11171,7 @@
         dom.upg9Progress = document.getElementById("upg9-progress");
         dom.upg10 = initPostCapBoostCard("slot-upg-10", "card-upg-10");
         dom.upg11 = initPostCapBoostCard("slot-upg-11", "card-upg-11");
+        dom.upg12 = initPostCapBoostCard("slot-upg-12", "card-upg-12");
 
         dom.slotGeometryUnlock = document.getElementById("slot-upg-geometry");
         dom.cardGeometryUnlock = document.getElementById("card-upg-geometry");
@@ -10472,6 +11263,7 @@
         dom.rupg8Progress = document.getElementById("rupg8-progress");
         dom.rupg9 = initPostCapBoostCard("slot-rupg-9", "card-rupg-9");
         dom.rupg10 = initPostCapBoostCard("slot-rupg-10", "card-rupg-10");
+        dom.rupg11 = initPostCapBoostCard("slot-rupg-11", "card-rupg-11");
         dom.cardStarUnlock = document.getElementById("card-star-unlock");
         dom.starUnlockBadge = document.getElementById("star-unlock-badge");
         dom.starUnlockMeta = document.getElementById("star-unlock-meta");
@@ -10560,6 +11352,7 @@
         dom.dp8Meta = document.getElementById("dp8-meta");
         dom.dp8Cost = document.getElementById("dp8-cost");
         dom.dp8Progress = document.getElementById("dp8-progress");
+        dom.dp9 = initPostCapBoostCard("slot-dp-9", "card-dp-9");
         dom.dp5Progress = document.getElementById("dp5-progress");
         dom.dimCodexWrap = document.getElementById("dim-codex-wrap");
         dom.dimCodexGrid = document.getElementById("dim-codex-grid");
@@ -10706,13 +11499,14 @@
       function renderLayerNavigation(activeTab, masteryUnlocked) {
         const unlockMask = (masteryUnlocked ? 1 : 0) | (state.rebirthUnlocked ? 2 : 0) |
           (state.dimUnlocked ? 4 : 0) | (state.starSystemUnlocked ? 8 : 0) | (state.geometryUnlocked ? 16 : 0) |
-          (state.collapseUnlocked ? 32 : 0) | (state.timeUnlocked ? 64 : 0);
+          (state.collapseUnlocked ? 32 : 0) | (state.timeUnlocked ? 64 : 0) | (state.polarityUnlocked ? 128 : 0);
         if (renderedUnlockMask === unlockMask && renderedTab === activeTab) return;
         renderedUnlockMask = unlockMask;
         renderedTab = activeTab;
-        setClass(dom.layerTabsWrap, "is-visible", (unlockMask & 63) !== 0);
+        setClass(dom.layerTabsWrap, "is-visible", (unlockMask & 191) !== 0);
         setClass(dom.layerTabs, "has-mastery", masteryUnlocked);
         setClass(dom.layerTabs, "has-time", state.timeUnlocked);
+        setClass(dom.layerTabs, "has-polarity", state.polarityUnlocked);
         for (const [key, tab, panel, unlocked] of [
           ["normal", dom.tabNormal, dom.panelNormal, true],
           ["mastery", dom.tabMastery, dom.panelMastery, masteryUnlocked],
@@ -10721,7 +11515,8 @@
           ["star", dom.tabStar, dom.panelStar, state.starSystemUnlocked],
           ["geometry", dom.tabGeometry, dom.panelGeometry, state.geometryUnlocked],
           ["collapse", dom.tabCollapse, dom.panelCollapse, state.collapseUnlocked],
-          ["time", dom.tabTime, dom.panelTime, state.timeUnlocked]
+          ["time", dom.tabTime, dom.panelTime, state.timeUnlocked],
+          ["polarity", dom.tabPolarity, dom.panelPolarity, state.polarityUnlocked]
         ]) {
           const selected = unlocked && key === activeTab;
           if (key !== "normal") setClass(tab, "is-unlocked", unlocked);
@@ -10737,7 +11532,7 @@
         lastRenderTime = performance.now();
         const canRebirthNow = MathEngine.canAfford(state.points, MathEngine.REBIRTH_THRESHOLD);
         const masteryUnlocked = state.totalClicks >= MASTERY_THRESHOLDS[0];
-        const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked;
+        const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
         if (dom.backgroundRun.checked !== state.backgroundRunEnabled) dom.backgroundRun.checked = state.backgroundRunEnabled;
@@ -10757,6 +11552,7 @@
         const isGeometryTab = state.geometryUnlocked && activeTab === "geometry";
         const isCollapseTab = state.collapseUnlocked && activeTab === "collapse";
         const isTimeTab = state.timeUnlocked && activeTab === "time";
+        const isPolarityTab = state.polarityUnlocked && activeTab === "polarity";
 
         if (hasMultiLayer) {
           setTabCurrency(dom.tabNormalSub, state.points, 1, "点数");
@@ -10790,9 +11586,16 @@
           dom.tabTimeSub._seconds = state.timeSeconds;
           setText(dom.tabTimeSub, formatDuration(state.timeSeconds, true));
         }
+        if (state.polarityUnlocked && (dom.tabPolaritySub._w !== state.polarityWhite || dom.tabPolaritySub._b !== state.polarityBlack || dom.tabPolaritySub._fmt !== state.numberFormat)) {
+          dom.tabPolaritySub._w = state.polarityWhite;
+          dom.tabPolaritySub._b = state.polarityBlack;
+          dom.tabPolaritySub._fmt = state.numberFormat;
+          setText(dom.tabPolaritySub, `${MathEngine.format(state.polarityWhite, 1)}W / ${MathEngine.format(state.polarityBlack, 1)}B`);
+        }
         if (isGeometryTab) renderGeometryPanel();
         if (isCollapseTab) renderCollapsePanel();
         if (isTimeTab) renderTimePanel();
+        if (isPolarityTab) renderPolarityPanel();
 
         // 仅在多层级解锁状态变化时更新按键提示 DOM，杜绝每次点击重建 HTML 子树
         if (lastHintRebirthState !== hasMultiLayer) {
@@ -11109,6 +11912,14 @@
             setProgressFill(upg11.progress, `${bought ? 100 : (MathEngine.progressRatio(state.points, cost) * 100).toFixed(1)}%`);
           }
 
+          const parallel = dom.upg12;
+          setClass(parallel.slot, "is-visible", state.collapseBreakCapUnlocked);
+          if (state.collapseBreakCapUnlocked) {
+            const bought = state.timeParallelUnlocked;
+            const cost = MathEngine.TIME_PARALLEL_COST;
+            renderUnlockCard(parallel, bought, state.points, cost, "COST");
+          }
+
           setClass(dom.slotGeometryUnlock, "is-visible", state.geometryUnlockCardVisible);
           if (state.geometryUnlockCardVisible) {
             const cost = MathEngine.GEOMETRY_UNLOCK_COST;
@@ -11419,6 +12230,20 @@
             setProgressFill(rupg10.progress, `${bought ? 100 : (MathEngine.progressRatio(state.rebirthPoints, cost) * 100).toFixed(1)}%`);
           }
 
+          const automatic = dom.rupg11;
+          setClass(automatic.slot, "is-visible", state.collapseBreakCapUnlocked);
+          if (state.collapseBreakCapUnlocked) {
+            const level = state.timeAutoClickLevel;
+            const cost = MathEngine.getTimeAutoClickCost(level);
+            const canBuy = MathEngine.canAfford(state.rebirthPoints, cost);
+            setDisabled(automatic.button, !canBuy);
+            setClass(automatic.button, "is-affordable", canBuy);
+            setText(automatic.level, `Lv.${level}`);
+            setText(automatic.meta, `每秒 ${MathEngine.format(getTimeAutoClickRate(), 2)} 次`);
+            setText(automatic.price, MathEngine.formatBig(cost, 0));
+            setProgressFill(automatic.progress, `${(MathEngine.progressRatio(state.rebirthPoints, cost) * 100).toFixed(1)}%`);
+          }
+
           const canBuyStarUnlock = !state.starSystemUnlocked && MathEngine.canAfford(state.rebirthPoints, MathEngine.STAR_SYSTEM_UNLOCK_COST);
           setDisabled(dom.cardStarUnlock, !canBuyStarUnlock);
           setClass(dom.cardStarUnlock, "is-affordable", canBuyStarUnlock);
@@ -11699,6 +12524,16 @@
           setText(dom.dp8Meta, `产出倍率：×${MathEngine.formatMult(dp8Boost, 0)} → ×${MathEngine.formatMult(dp8Boost.mul(2), 0)}`);
           setText(dom.dp8Cost, MathEngine.formatBig(dp8Cost, 0));
           setProgressFill(dom.dp8Progress, `${(MathEngine.progressRatio(state.dimPoints, dp8Cost) * 100).toFixed(1)}%`);
+
+          const dp9 = dom.dp9;
+          const dp9Cost = MathEngine.getDimAutoSpeedCost(state.dimAutoSpeedLevel);
+          const canBuyDp9 = MathEngine.canAfford(state.dimPoints, dp9Cost);
+          setDisabled(dp9.button, !canBuyDp9);
+          setClass(dp9.button, "is-affordable", canBuyDp9);
+          setText(dp9.level, `Lv.${state.dimAutoSpeedLevel}`);
+          setText(dp9.meta, `当前速度增幅：×${MathEngine.formatMult(getDimAutoSpeedMult(), 2)}`);
+          setText(dp9.price, MathEngine.formatBig(dp9Cost, 0));
+          setProgressFill(dp9.progress, `${(MathEngine.progressRatio(state.dimPoints, dp9Cost) * 100).toFixed(1)}%`);
 
           renderDimGrid();
           renderDimCodex();
@@ -12959,6 +13794,9 @@
             const c8 = MathEngine.getDimEngineBoostCost(state.dimEngineBoostLevel);
             if (c8.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c8)) { best = "dp8"; bestCost = c8; }
 
+            const c9 = MathEngine.getDimAutoSpeedCost(state.dimAutoSpeedLevel);
+            if (c9.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c9)) { best = "dp9"; bestCost = c9; }
+
             if (!best) break;
             state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, bestCost);
             if (best === "dp1") {
@@ -12982,6 +13820,8 @@
               state.dimAutoCollapseLevel += 1;
             } else if (best === "dp8") {
               state.dimEngineBoostLevel += 1;
+            } else if (best === "dp9") {
+              state.dimAutoSpeedLevel += 1;
             }
             boughtAny = true;
           }
@@ -13215,6 +14055,16 @@
         saveGame();
       }
 
+      function buyPolarityUnlock() {
+        if (!state.collapseUnlocked || state.polarityUnlocked || !MathEngine.canAfford(state.collapsePoints, POLARITY_UNLOCK_COST)) return;
+        state.collapsePoints = MathEngine.subBig(state.collapsePoints, POLARITY_UNLOCK_COST);
+        state.polarityUnlocked = true;
+        renderUnlockCard(dom.polarityUnlock, true, state.collapsePoints, POLARITY_UNLOCK_COST, "COLLAPSE PT", true);
+        switchTab("polarity");
+        SoundEngine.playUpgrade(6);
+        showToast("P0 · 极性已解锁");
+      }
+
       function buyTimeUnlock() {
         if (!state.collapseUnlocked || state.timeUnlocked || !MathEngine.canAfford(state.collapsePoints, TIME_UNLOCK_COST)) return;
         state.collapsePoints = MathEngine.subBig(state.collapsePoints, TIME_UNLOCK_COST);
@@ -13226,24 +14076,67 @@
 
       function collectTimeSecond() {
         if (!state.timeUnlocked || CollapseEngine.isPlaying) return;
-        state.timeSeconds = state.timeSeconds.add(getTimeClickGain());
-        addTotalClicks();
+        collectTimeBatch(1);
         SoundEngine.playClick();
         scheduleRender(true);
         scheduleSave();
       }
 
-      function toggleTimeUpgrade(index) {
-        if (!state.timeUnlocked || !state.timeUpgrades[index]) return;
-        state.timeActiveUpgrade = state.timeActiveUpgrade === index ? -1 : index;
+      function collectTimeBatch(count) {
+        const gain = getTimeClickGain();
+        state.timeSeconds = state.timeSeconds.add(count === 1 ? gain : gain.mul(count));
+        addTotalClicks(count);
+      }
+
+      function getTimeAutoClickRate() {
+        return state.timeAutoClickLevel * getAutoClickSpeedMult();
+      }
+
+      function toggleTimeAutoClick() {
+        if (!state.timeUnlocked || state.timeAutoClickLevel === 0) return;
+        state.timeAutoClickEnabled = !state.timeAutoClickEnabled;
+        autoTimeClickAccum = 0;
         SoundEngine.playClick();
         flushRender();
         saveGame();
       }
 
+      function unlockParallelTime() {
+        state.timeParallelUnlocked = true;
+        if (state.timeActiveUpgrade >= 0) state.timeActiveMask = 1 << state.timeActiveUpgrade;
+        state.timeActiveUpgrade = -1;
+      }
+
+      function toggleTimeUpgrade(index) {
+        if (!state.timeUnlocked || !state.timeUpgrades[index]) return;
+        if (state.timeParallelUnlocked) {
+          state.timeActiveMask ^= 1 << index;
+          timeParallelDebt = Decimal.dZero;
+        } else state.timeActiveUpgrade = state.timeActiveUpgrade === index ? -1 : index;
+        SoundEngine.playClick();
+        flushRender();
+        saveGame();
+      }
+
+      function settleTimeDiscount() {
+        for (let index = 0; index < TIME_DISCOUNT_INDEX; index++) {
+          const pending = state.timeUpgrades[index];
+          if (pending.progress.sign <= 0) continue;
+          const cost = getTimeUpgradeCost(index);
+          if (pending.progress.lt(cost)) continue;
+          pending.level++;
+          pending.progress = pending.progress.sub(cost);
+        }
+      }
+
       function advanceTimeUpgrade(dt) {
-        if (dt <= 0 || !state.timeUnlocked || state.timeActiveUpgrade < 0 || state.timeSeconds.lte(0)) return;
+        if (dt <= 0 || !state.timeUnlocked || state.timeSeconds.sign <= 0) return;
+        if (state.timeParallelUnlocked) {
+          if (state.timeActiveMask) advanceParallelTimeUpgrades(dt);
+          return;
+        }
         const index = state.timeActiveUpgrade;
+        if (index < 0) return;
         const upgrade = state.timeUpgrades[index];
         const cost = getTimeUpgradeCost(index);
         const remaining = cost.sub(upgrade.progress);
@@ -13255,17 +14148,7 @@
         if (completed) {
           upgrade.level += 1;
           upgrade.progress = Decimal.dZero;
-          if (index === TIME_DISCOUNT_INDEX) {
-            // Already invested time can finish a paused level at its new price.
-            for (let other = 0; other < TIME_DISCOUNT_INDEX; other++) {
-              const pending = state.timeUpgrades[other];
-              if (pending.progress.sign <= 0) continue;
-              const discountedCost = getTimeUpgradeCost(other);
-              if (pending.progress.lt(discountedCost)) continue;
-              pending.level++;
-              pending.progress = pending.progress.sub(discountedCost);
-            }
-          }
+          if (index === TIME_DISCOUNT_INDEX) settleTimeDiscount();
           state.timeActiveUpgrade = -1;
           SoundEngine.playUpgrade(index + 2);
           showToast(`T${index + 1} ${TIME_UPGRADES[index].title} · Lv.${upgrade.level}`);
@@ -13275,6 +14158,55 @@
           scheduleSave(1200);
         }
         scheduleRender();
+      }
+
+      const timeRemainingByTask = [];
+      let timeParallelDebt = Decimal.dZero;
+      let timeParallelSource;
+
+      function advanceParallelTimeUpgrades(dt) {
+        if (timeParallelSource !== state) {
+          timeParallelSource = state;
+          timeParallelDebt = Decimal.dZero;
+        }
+        const mask = state.timeActiveMask;
+        const upgrades = state.timeUpgrades;
+        const count = TIME_TASK_COUNTS[mask];
+        let elapsed = timeParallelDebt.sign ? timeParallelDebt.add(dt) : Decimal.fromValue(dt);
+        // Jump to completion events; refresh rates and prices only after a level changes.
+        for (let round = 0; round < 32 && elapsed.sign > 0 && state.timeSeconds.sign > 0; round++) {
+          const rate = getTimeMultiplier();
+          const available = rate.mul(elapsed);
+          const balance = state.timeSeconds;
+          const limited = available.mul(count).gte(balance);
+          const budget = limited ? balance.div(count) : available;
+          let spend = budget;
+          for (let bits = mask; bits; bits &= bits - 1) {
+            const i = 31 - Math.clz32(bits & -bits);
+            const progress = upgrades[i].progress;
+            const cost = getTimeUpgradeCost(i);
+            const remaining = progress.sign === 0 ? cost : cost.sub(progress);
+            timeRemainingByTask[i] = remaining;
+            if (remaining.lt(spend)) spend = remaining;
+          }
+          let discountChanged = false;
+          for (let bits = mask; bits; bits &= bits - 1) {
+            const i = 31 - Math.clz32(bits & -bits);
+            const task = upgrades[i];
+            if (spend.gte(timeRemainingByTask[i])) {
+              task.level++;
+              task.progress = Decimal.dZero;
+              if (i === TIME_DISCOUNT_INDEX) discountChanged = true;
+            } else task.progress = task.progress.add(spend);
+          }
+          if (discountChanged) settleTimeDiscount();
+          const reachedBudget = spend === budget || spend.eq(budget);
+          state.timeSeconds = reachedBudget && limited ? Decimal.dZero : Decimal.max(0, balance.sub(spend.mul(count)));
+          elapsed = reachedBudget || state.timeSeconds.sign <= 0 ? Decimal.dZero : elapsed.sub(spend.div(rate));
+        }
+        timeParallelDebt = elapsed;
+        scheduleRender();
+        scheduleSave(1200);
       }
 
       function initTimeTracks() {
@@ -13300,6 +14232,8 @@
       function renderTimePanel() {
         const balance = state.timeSeconds;
         const active = state.timeActiveUpgrade;
+        const mask = state.timeParallelUnlocked ? state.timeActiveMask : active < 0 ? 0 : 1 << active;
+        const tasks = TIME_TASK_COUNTS[mask];
         const multiplier = getTimeMultiplier();
         const hasTime = balance.gt(0);
         const clickGain = getTimeClickGain();
@@ -13313,8 +14247,17 @@
         }
         setDurationText(dom.timeBalance, balance);
         setText(dom.timeMultiplier, `×${MathEngine.formatMult(multiplier)}`);
-        setDurationText(dom.timeRate, active >= 0 && hasTime ? multiplier : Decimal.dZero);
-        setText(dom.timeStatus, active < 0 ? "待机" : `T${active + 1} ${hasTime ? "计时中" : "等待秒数"}`);
+        setDurationText(dom.timeRate, tasks && hasTime ? (tasks === 1 ? multiplier : multiplier.mul(tasks)) : Decimal.dZero);
+        setText(dom.timeStatus, state.timeParallelUnlocked ? (tasks ? `并行 ${tasks} 项${hasTime ? " · 自动续升" : " · 等待时间"}` : "并行待机")
+          : active < 0 ? "待机" : `T${active + 1} ${hasTime ? "计时中" : "等待秒数"}`);
+        dom.timeAutoControls.hidden = state.timeAutoClickLevel === 0;
+        if (!dom.timeAutoControls.hidden) {
+          const enabled = state.timeAutoClickEnabled;
+          setClass(dom.timeAutoToggle, "is-paused", !enabled);
+          setAttribute(dom.timeAutoToggle, "aria-pressed", String(enabled));
+          setText(dom.timeAutoStatus, `自动采集（${enabled ? "开" : "关"}）`);
+          setText(dom.timeAutoRate, `${MathEngine.format(getTimeAutoClickRate(), 2)} 次/秒`);
+        }
         const seconds = balance.lt(Number.MAX_SAFE_INTEGER) ? balance.toNumber() : 0;
         if (dom.timeHands._seconds !== seconds) {
           dom.timeHands._seconds = seconds;
@@ -13328,7 +14271,7 @@
         for (const [index, upgrade] of state.timeUpgrades.entries()) {
           const track = dom.timeTracks[index];
           const { row, meter, fill, level, progress, eta, button } = track;
-          const selected = active === index;
+          const selected = (mask & (1 << index)) !== 0;
           if (track.renderedLevel === upgrade.level && track.renderedProgress === upgrade.progress
               && track.discountLevel === discountLevel && track.multiplier === multiplier && track.selected === selected && track.format === state.numberFormat) continue;
           track.renderedLevel = upgrade.level;
@@ -13365,6 +14308,424 @@
         setText(el, formatDuration(seconds));
       }
 
+      /* ========================================================================
+         08 极性核心交互、O(1) 批量结算与零冗余 DOM 渲染器
+         ======================================================================== */
+      let polarityMeterFlashTimer = null;
+      const polarityUpgDom = Object.create(null);
+      const polarityRenderCache = Object.create(null);
+
+      function resetPolarityRuntimeState() {
+        autoPolarityClickAccum = 0;
+        polarityRecentFlips = 0;
+        polarityFlipWindowSec = 0;
+        polarityFlipRate = 0;
+        polarityEmblemAngle = 0;
+        polarityFlipPermCache = null;
+        polarityBurstCache = null;
+        polarityP5Cache = null;
+        polarityCrossCollapseCache = null;
+        polarityCrossTimeCache = null;
+        polarityBreakdownCache = null;
+        for (const k in polarityRenderCache) delete polarityRenderCache[k];
+        for (const id of POLARITY_UPGRADE_KEYS) {
+          const ui = polarityUpgDom[id];
+          if (ui) ui.cache = null;
+        }
+      }
+
+      function triggerPolarityMeterFlash() {
+        if (polarityFlipRate >= 4 || !dom.polarityMeterCard) return;
+        dom.polarityMeterCard.classList.add("flip-flash");
+        clearTimeout(polarityMeterFlashTimer);
+        polarityMeterFlashTimer = setTimeout(() => {
+          dom.polarityMeterCard?.classList.remove("flip-flash");
+        }, 120);
+      }
+
+      /** O(1) 精确批量极性点击结算：无论点击 5 次还是 1000 万次，最多仅计算 2 次 Breakdown，杜绝循环卡顿 */
+      function performPolarityClickBatch(count, silent = true) {
+        if (!state.polarityUnlocked || CollapseEngine.isPlaying) return false;
+        const clicks = Math.floor(Number(count));
+        if (!Number.isFinite(clicks) || clicks <= 0) return false;
+
+        const period = getPolarityPeriod(state.polarityLevels.p3);
+        if (clicks <= 3) {
+          let lastWasFlip = false;
+          let lastPhase = state.polarityPhase;
+          let lastLabel = "";
+          for (let i = 0; i < clicks; i++) {
+            const bd = getPolarityBreakdown();
+            addTotalClicks(1);
+            if (period === 1) {
+              const wAdd = bd.whiteGain.mul(bd.burstMult);
+              const bAdd = bd.blackGain.mul(bd.burstMult);
+              state.polarityWhite = state.polarityWhite.add(wAdd);
+              state.polarityBlack = state.polarityBlack.add(bAdd);
+              state.polarityFlips += 1;
+              polarityRecentFlips += 1;
+              state.polarityPhaseClicks = 0;
+              lastWasFlip = true;
+              if (!silent) lastLabel = `${MathEngine.format(wAdd, 1)}W / +${MathEngine.format(bAdd, 1)}B`;
+            } else {
+              lastPhase = state.polarityPhase;
+              if (state.polarityPhase === "white") {
+                state.polarityWhite = state.polarityWhite.add(bd.whiteGain);
+                if (!silent) lastLabel = `${MathEngine.format(bd.whiteGain, 1)} W`;
+              } else {
+                state.polarityBlack = state.polarityBlack.add(bd.blackGain);
+                if (!silent) lastLabel = `${MathEngine.format(bd.blackGain, 1)} B`;
+              }
+              state.polarityPhaseClicks += 1;
+              if (!bd.isSteadyDual) polarityEmblemAngle = (polarityEmblemAngle + 360 / period) % 360000;
+              if (state.polarityPhaseClicks >= period) {
+                state.polarityPhaseClicks = 0;
+                state.polarityFlips += 1;
+                polarityRecentFlips += 1;
+                const burstBd = getPolarityBreakdown();
+                const wBurst = burstBd.whiteGain.mul(burstBd.burstMult);
+                const bBurst = burstBd.blackGain.mul(burstBd.burstMult);
+                state.polarityWhite = state.polarityWhite.add(wBurst);
+                state.polarityBlack = state.polarityBlack.add(bBurst);
+                state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
+                lastWasFlip = true;
+                if (!silent) lastLabel = `反转 ${MathEngine.format(wBurst, 1)}W/${MathEngine.format(bBurst, 1)}B`;
+              }
+            }
+          }
+          return { lastWasFlip, lastPhase, lastLabel };
+        }
+
+        // 大批量 O(1) 封闭形式结算
+        addTotalClicks(clicks);
+        if (period === 1) {
+          const bd = getPolarityBreakdown();
+          const mult = bd.burstMult.mul(clicks);
+          state.polarityWhite = state.polarityWhite.add(bd.whiteGain.mul(mult));
+          state.polarityBlack = state.polarityBlack.add(bd.blackGain.mul(mult));
+          state.polarityFlips += clicks;
+          polarityRecentFlips += clicks;
+          state.polarityPhaseClicks = 0;
+          return { lastWasFlip: true, lastPhase: state.polarityPhase, lastLabel: "" };
+        }
+
+        const rem = period - state.polarityPhaseClicks;
+        if (clicks < rem) {
+          const bd = getPolarityBreakdown();
+          if (state.polarityPhase === "white") state.polarityWhite = state.polarityWhite.add(bd.whiteGain.mul(clicks));
+          else state.polarityBlack = state.polarityBlack.add(bd.blackGain.mul(clicks));
+          state.polarityPhaseClicks += clicks;
+          if (!bd.isSteadyDual) polarityEmblemAngle = (polarityEmblemAngle + (360 / period) * clicks) % 360000;
+          return { lastWasFlip: false, lastPhase: state.polarityPhase, lastLabel: "" };
+        }
+
+        // 步骤 1：先完成当前相位并结算首次反转，确保对极货币立刻刷新进入后续乘区
+        const bd1 = getPolarityBreakdown();
+        if (state.polarityPhase === "white") state.polarityWhite = state.polarityWhite.add(bd1.whiteGain.mul(rem));
+        else state.polarityBlack = state.polarityBlack.add(bd1.blackGain.mul(rem));
+        state.polarityPhaseClicks = 0;
+        state.polarityFlips += 1;
+        polarityRecentFlips += 1;
+        const burst1 = getPolarityBreakdown();
+        state.polarityWhite = state.polarityWhite.add(burst1.whiteGain.mul(burst1.burstMult));
+        state.polarityBlack = state.polarityBlack.add(burst1.blackGain.mul(burst1.burstMult));
+        state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
+
+        // 步骤 2：精确 O(1) 整数划分结算所有剩余点击与反转
+        const left = clicks - rem;
+        if (left > 0) {
+          const bd2 = getPolarityBreakdown();
+          const full = Math.floor(left / period);
+          const tail = left % period;
+          const curClicks = Math.ceil(full / 2) * period + ((full & 1) === 0 ? tail : 0);
+          const othClicks = left - curClicks;
+          if (state.polarityPhase === "white") {
+            if (curClicks > 0) state.polarityWhite = state.polarityWhite.add(bd2.whiteGain.mul(curClicks));
+            if (othClicks > 0) state.polarityBlack = state.polarityBlack.add(bd2.blackGain.mul(othClicks));
+          } else {
+            if (curClicks > 0) state.polarityBlack = state.polarityBlack.add(bd2.blackGain.mul(curClicks));
+            if (othClicks > 0) state.polarityWhite = state.polarityWhite.add(bd2.whiteGain.mul(othClicks));
+          }
+          if (full > 0) {
+            state.polarityFlips += full;
+            polarityRecentFlips += full;
+            const bMult = bd2.burstMult.mul(full);
+            state.polarityWhite = state.polarityWhite.add(bd2.whiteGain.mul(bMult));
+            state.polarityBlack = state.polarityBlack.add(bd2.blackGain.mul(bMult));
+            if ((full & 1) === 1) state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
+          }
+          state.polarityPhaseClicks = tail;
+          if (!bd2.isSteadyDual) polarityEmblemAngle = (polarityEmblemAngle + (360 / period) * tail) % 360000;
+        }
+        return { lastWasFlip: true, lastPhase: state.polarityPhase, lastLabel: "" };
+      }
+
+      function performPolarityClick(clientX, clientY) {
+        if (!state.polarityUnlocked || CollapseEngine.isPlaying) return;
+        const result = performPolarityClickBatch(1, false);
+        if (!result) return;
+        const bd = getPolarityBreakdown();
+        if (result.lastWasFlip) {
+          if (!bd.isSteadyDual) {
+            SoundEngine.playCrit();
+            triggerPolarityMeterFlash();
+          } else {
+            SoundEngine.playClick();
+          }
+        } else {
+          SoundEngine.playClick();
+        }
+        let fxX = clientX;
+        let fxY = clientY;
+        if (typeof fxX !== "number" || typeof fxY !== "number") {
+          const center = getCachedBtnCenter(dom.polarityClickBtn, "polarity");
+          if (center) { fxX = center.x; fxY = center.y; }
+        }
+        if (typeof fxX === "number" && typeof fxY === "number" && canShowSimulationEffects()) {
+          if (result.lastWasFlip) FXEngine.spawnCrit(fxX, fxY, result.lastLabel);
+          else FXEngine.spawnClick(fxX, fxY, result.lastLabel);
+        }
+        scheduleRender(true);
+        scheduleSave();
+      }
+
+      function buyPolarityUpgrade(id) {
+        if (!state.polarityUnlocked || CollapseEngine.isPlaying) return false;
+        const def = POLARITY_UPGRADE_DEFS.find((u) => u.id === id);
+        if (!def) return false;
+        const lv = state.polarityLevels[id] || 0;
+        if (def.maxLevel !== undefined && lv >= def.maxLevel) return false;
+        const cost = getPolarityUpgradeCost(id, lv);
+        const curType = getPolarityUpgradeCurrency(id, state.polarityLevels.p5);
+        const bal = curType === "white" ? state.polarityWhite : state.polarityBlack;
+        if (!MathEngine.canAfford(bal, cost)) return false;
+
+        if (curType === "white") state.polarityWhite = MathEngine.subBig(state.polarityWhite, cost);
+        else state.polarityBlack = MathEngine.subBig(state.polarityBlack, cost);
+        state.polarityLevels[id] = lv + 1;
+        if (id === "p3") {
+          const newPeriod = getPolarityPeriod(state.polarityLevels.p3);
+          if (state.polarityPhaseClicks >= newPeriod) state.polarityPhaseClicks = newPeriod - 1;
+        }
+
+        SoundEngine.playUpgrade(Math.min(5, POLARITY_UPGRADE_KEYS.indexOf(id) + 1));
+        const ui = polarityUpgDom[id];
+        if (ui) {
+          ui.btn.classList.remove("just-bought");
+          void ui.btn.offsetWidth;
+          ui.btn.classList.add("just-bought");
+        }
+        flushRender();
+        saveGame();
+        return true;
+      }
+
+      function togglePolarityAutoClick() {
+        if (!state.polarityUnlocked || state.polarityLevels.p6 <= 0) return;
+        state.autoPolarityClickEnabled = !state.autoPolarityClickEnabled;
+        autoPolarityClickAccum = 0;
+        SoundEngine.playClick();
+        flushRender();
+        saveGame();
+      }
+
+      function initPolarityUpgrades() {
+        if (!dom.polarityUpgradesList) return;
+        dom.polarityUpgradesList.innerHTML = POLARITY_UPGRADE_DEFS.map((def) => `
+          <button id="card-polarity-${def.id}" class="upgrade-card" type="button" data-polarity-upg="${def.id}" disabled>
+            <div class="upg-row">
+              <div class="upg-main">
+                <div class="upg-header">
+                  <span class="upg-index">${def.index}</span>
+                  <span class="upg-title">${def.title}</span>
+                  <span class="upg-level-badge" data-plv>Lv.0</span>
+                </div>
+                <div class="upg-desc">${def.desc}</div>
+                <div class="upg-meta" data-pmeta></div>
+              </div>
+              <div class="upg-cost-box">
+                <span class="polarity-cost-tag polarity-cost-tag--white" data-ptag>WHITE COST</span>
+                <div class="upg-cost-val" data-pcost>1,000</div>
+              </div>
+            </div>
+            <div class="upg-progress-bar"><div class="upg-progress-fill" data-pbar></div></div>
+          </button>`).join("");
+        for (const def of POLARITY_UPGRADE_DEFS) {
+          const btn = document.getElementById(`card-polarity-${def.id}`);
+          polarityUpgDom[def.id] = {
+            def,
+            btn,
+            lv: btn.querySelector("[data-plv]"),
+            meta: btn.querySelector("[data-pmeta]"),
+            tag: btn.querySelector("[data-ptag]"),
+            cost: btn.querySelector("[data-pcost]"),
+            bar: btn.querySelector("[data-pbar]"),
+            cache: null
+          };
+        }
+      }
+
+      function getPolarityUpgradeMetaText(id, lv) {
+        if (id === "p1" || id === "p2") return `当前基础：${1 + lv} → ${2 + lv}`;
+        if (id === "p3") {
+          if (lv >= 5) return "已达满级 · 每次点击触发双态结算与零界爆发";
+          return `当前周期：${getPolarityPeriod(lv)} 次 → ${getPolarityPeriod(lv + 1)} 次`;
+        }
+        if (id === "p4") {
+          const cur = getPolarityMutualExp(lv);
+          if (cur >= POLARITY_CONFIG.maxMutualExp - 1e-9) return `已达上限：^${cur.toFixed(2)}`;
+          return `当前指数：^${cur.toFixed(2)} → ^${getPolarityMutualExp(lv + 1).toFixed(2)}`;
+        }
+        if (id === "p5") {
+          const cur = getPolarityP5Mult(lv);
+          return `当前倍率：×${MathEngine.formatMult(cur, 0)} → ×${MathEngine.formatMult(cur.mul(2), 0)}`;
+        }
+        if (id === "p6") return `当前速度：${lv} 次/秒 → ${lv + 1} 次/秒`;
+        const cur = getPolarityBurstMult(lv);
+        return `爆发倍率：×${MathEngine.formatMult(cur, 2)} → ×${MathEngine.formatMult(cur.mul(POLARITY_CONFIG.flipBurstStep), 2)}`;
+      }
+
+      /** 超级性能优化版 08 极性渲染：全字段增量脏检查 + 0.1% 进度量化，零无谓 DOM 读写 */
+      function renderPolarityPanel() {
+        if (!dom.polarityWhiteDisplay) return;
+        const fmt = state.numberFormat;
+        const bd = getPolarityBreakdown();
+        const rc = polarityRenderCache;
+        const fmtChanged = rc.fmt !== fmt;
+        const bdChanged = rc.bd !== bd || fmtChanged;
+
+        // 1. 白度与黑度主数字（仅在引用或格式变化时格式化）
+        if (rc.w !== state.polarityWhite || fmtChanged) {
+          rc.w = state.polarityWhite;
+          setText(dom.polarityWhiteDisplay, MathEngine.format(state.polarityWhite, 2));
+          setText(dom.polarityCrossCollapse, `×${MathEngine.formatMult(getPolarityCrossCollapseMult(), 2)}`);
+        }
+        if (rc.b !== state.polarityBlack || fmtChanged) {
+          rc.b = state.polarityBlack;
+          setText(dom.polarityBlackDisplay, MathEngine.format(state.polarityBlack, 2));
+          setText(dom.polarityCrossTime, `×${MathEngine.formatMult(getPolarityCrossTimeMult(), 2)}`);
+        }
+
+        // 2. Breakdown 衍生显示
+        if (bdChanged) {
+          rc.bd = bd;
+          setText(dom.polarityWhiteGain, `+${MathEngine.format(bd.whiteGain, 2)}`);
+          setText(dom.polarityBlackGain, `+${MathEngine.format(bd.blackGain, 2)}`);
+          setText(dom.polarityW2BMult, `×${MathEngine.formatMult(bd.whiteToBlack, 2)}`);
+          setText(dom.polarityB2WMult, `×${MathEngine.formatMult(bd.blackToWhite, 2)}`);
+          setText(dom.polarityExpText, `互乘指数 ^${bd.mutualExp.toFixed(2)}`);
+          setText(dom.polarityResonanceDisplay, `×${MathEngine.formatMult(bd.resMultNum, 2)} (${bd.resPct}%)`);
+          setText(dom.polarityFlipsDisplay, `${integerFormatter.format(state.polarityFlips)} 次 (×${MathEngine.formatMult(bd.flipMult, 2)})`);
+          setText(dom.polarityBurstDisplay, `×${MathEngine.formatMult(bd.burstMult, 2)} 双倍`);
+        }
+
+        // 3. 相位状态、进度条与主点击按钮三态
+        const phaseKey = bd.isSteadyDual ? "dual" : state.polarityPhase;
+        const fillPermille = bd.isSteadyDual ? 1000 : Math.round((state.polarityPhaseClicks / bd.period) * 1000);
+        const rateTenths = bd.isSteadyDual && bd.period > 1 ? Math.round(bd.effectiveFlipRate * 10) : 0;
+        if (rc.phaseKey !== phaseKey || rc.phaseClicks !== state.polarityPhaseClicks || rc.period !== bd.period ||
+            bdChanged || rc.rateTenths !== rateTenths) {
+          rc.phaseKey = phaseKey;
+          rc.phaseClicks = state.polarityPhaseClicks;
+          rc.period = bd.period;
+          rc.rateTenths = rateTenths;
+
+          if (phaseKey === "dual") {
+            setClass(dom.cardPoleWhite, "is-inactive-phase", false);
+            setClass(dom.cardPoleBlack, "is-inactive-phase", false);
+            setText(dom.polarityWhitePill, "双生稳态");
+            setText(dom.polarityBlackPill, "双生稳态");
+            setText(dom.polarityPhaseBadge, "双生稳态 · DUAL");
+            setText(dom.polarityPhaseText, bd.period === 1 ? "每击必触发零界爆发" : `高频反转 ${(rateTenths / 10).toFixed(1)} 次/秒`);
+            setClass(dom.polarityClickBtn, "is-dual-steady", true);
+            setClass(dom.polarityClickBtn, "is-black-phase", false);
+            setText(dom.polarityBtnTitle, "双生点击");
+            setText(dom.polarityBtnSub, `+${MathEngine.format(bd.whiteGain, 1)}W / +${MathEngine.format(bd.blackGain, 1)}B`);
+          } else {
+            const isW = phaseKey === "white";
+            setClass(dom.cardPoleWhite, "is-inactive-phase", !isW);
+            setClass(dom.cardPoleBlack, "is-inactive-phase", isW);
+            setText(dom.polarityWhitePill, isW ? "当前产出" : "待反转");
+            setText(dom.polarityBlackPill, !isW ? "当前产出" : "待反转");
+            setText(dom.polarityPhaseBadge, isW ? "白昼态 · WHITE" : "黑夜态 · BLACK");
+            setText(dom.polarityPhaseText, `${state.polarityPhaseClicks} / ${bd.period} 次后反转`);
+            setClass(dom.polarityClickBtn, "is-dual-steady", false);
+            setClass(dom.polarityClickBtn, "is-black-phase", !isW);
+            setText(dom.polarityBtnTitle, isW ? "白昼点击" : "黑夜点击");
+            setText(dom.polarityBtnSub, isW ? `+${MathEngine.format(bd.whiteGain, 2)} WHITE` : `+${MathEngine.format(bd.blackGain, 2)} BLACK`);
+          }
+        }
+        if (rc.fillPermille !== fillPermille) {
+          rc.fillPermille = fillPermille;
+          dom.polarityPhaseFill.style.transform = `scaleX(${fillPermille / 1000})`;
+        }
+        const emblemDeg = bd.isSteadyDual ? -1 : Math.round(polarityEmblemAngle);
+        if (rc.emblemDeg !== emblemDeg) {
+          rc.emblemDeg = emblemDeg;
+          dom.polarityEmblem.style.transform = emblemDeg < 0 ? "" : `rotate(${emblemDeg}deg)`;
+        }
+
+        // 4. 自动点击状态徽章
+        const autoRate = state.polarityLevels.p6 * getMasteryBonus("autoClickSpeed").toNumber();
+        const autoOn = state.autoPolarityClickEnabled;
+        if (rc.autoRate !== autoRate || rc.autoOn !== autoOn || fmtChanged) {
+          rc.autoRate = autoRate;
+          rc.autoOn = autoOn;
+          setClass(dom.polarityAutoPillWrap, "is-visible", autoRate > 0);
+          if (autoRate > 0) {
+            setClass(dom.polarityAutoPill, "is-paused", !autoOn);
+            setAttribute(dom.polarityAutoPill, "aria-pressed", String(autoOn));
+            setText(dom.polarityAutoPillText, `AUTO · ${MathEngine.format(autoRate, 0)} 次/秒（${autoOn ? "运行中" : "已暂停"}）`);
+          }
+        }
+
+        // 5. P1~P7 升级列表（单卡独立脏检查 + 0.1% 量化进度条）
+        for (let i = 0; i < POLARITY_UPGRADE_KEYS.length; i++) {
+          const id = POLARITY_UPGRADE_KEYS[i];
+          const ui = polarityUpgDom[id];
+          const def = ui.def;
+          const lv = state.polarityLevels[id] || 0;
+          const isMax = def.maxLevel !== undefined && lv >= def.maxLevel;
+          const curType = getPolarityUpgradeCurrency(id, state.polarityLevels.p5);
+          const cost = isMax ? Decimal.dZero : getPolarityUpgradeCost(id, lv);
+          const bal = curType === "white" ? state.polarityWhite : state.polarityBlack;
+          const affordable = !isMax && MathEngine.canAfford(bal, cost);
+          const barPermille = isMax ? 1000 : (affordable ? 1000 : Math.round(MathEngine.progressRatio(bal, cost) * 1000));
+          const prev = ui.cache;
+          if (prev && prev.lv === lv && prev.isMax === isMax && prev.affordable === affordable &&
+              prev.curType === curType && prev.barPermille === barPermille && prev.fmt === fmt) {
+            continue;
+          }
+          const structChanged = !prev || prev.lv !== lv || prev.isMax !== isMax || prev.curType !== curType || prev.fmt !== fmt;
+          if (structChanged) {
+            setClass(ui.btn, "upgrade-card--polarity-black", curType === "black" && id !== "p5");
+            setClass(ui.btn, "upgrade-card--polarity-dual", id === "p5");
+            setClass(ui.btn, "is-purchased", isMax);
+            setText(ui.lv, isMax ? `MAX · Lv.${lv}` : `Lv.${lv}`);
+            setText(ui.meta, getPolarityUpgradeMetaText(id, lv));
+            if (isMax) {
+              setText(ui.tag, "STATUS");
+              ui.tag.className = "polarity-cost-tag polarity-cost-tag--white";
+              setText(ui.cost, "MAX");
+            } else {
+              setText(ui.tag, curType === "white" ? "WHITE COST" : "BLACK COST");
+              ui.tag.className = `polarity-cost-tag ${curType === "white" ? "polarity-cost-tag--white" : "polarity-cost-tag--black"}`;
+              setText(ui.cost, MathEngine.format(cost, 2));
+            }
+          }
+          if (!prev || prev.affordable !== affordable) {
+            setClass(ui.btn, "is-affordable", affordable);
+            setDisabled(ui.btn, !affordable);
+          }
+          if (!prev || prev.barPermille !== barPermille) {
+            ui.bar.style.transform = `scaleX(${barPermille / 1000})`;
+          }
+          ui.cache = { lv, isMax, affordable, curType, barPermille, fmt };
+        }
+        rc.fmt = fmt;
+      }
+
+
       function renderCollapsePanel() {
         if (!dom.collapsePointsDisplay) return;
         const cp = MathEngine.toSafeBig(state.collapsePoints, Decimal.dZero);
@@ -13376,11 +14737,12 @@
         setText(dom.collapseBtnSubGain, `+${gainStr} COLLAPSE PT`);
 
         const fParts = [];
-        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1)) {
+        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1) || gain.polarityMult.gt(1)) {
           fParts.push(`基础 ${MathEngine.format(gain.base, 0)}`);
           if (state.collapseUpg2Level > 0) fParts.push(`×${MathEngine.formatMult(gain.mult2, 0)}`);
           if (gain.energyMult.gt(1)) fParts.push(`×能量${MathEngine.formatMult(gain.energyMult, 2)}`);
           if (gain.timeMult.gt(1)) fParts.push(`×时间${MathEngine.formatMult(gain.timeMult, 2)}`);
+          if (gain.polarityMult.gt(1)) fParts.push(`×极性${MathEngine.formatMult(gain.polarityMult, 2)}`);
         }
         setText(dom.collapseFormulaLine, fParts.join(" "));
         setClass(dom.collapseCapBadge, "is-visible", state.collapseBreakCapUnlocked);
@@ -13555,6 +14917,7 @@
         setText(dom.t0CostLabel, state.timeUnlocked ? "STATUS" : "COLLAPSE PT");
         setText(dom.t0Cost, state.timeUnlocked ? "ACTIVE" : MathEngine.format(TIME_UNLOCK_COST, 0));
         setProgressFill(dom.t0Progress, state.timeUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, TIME_UNLOCK_COST) * 100).toFixed(1)}%`);
+        renderUnlockCard(dom.polarityUnlock, state.polarityUnlocked, cp, POLARITY_UNLOCK_COST, "COLLAPSE PT", true);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -13673,6 +15036,7 @@
         else if (tabName === "geometry" && state.geometryUnlocked) next = "geometry";
         else if (tabName === "collapse" && state.collapseUnlocked) next = "collapse";
         else if (tabName === "time" && state.timeUnlocked) next = "time";
+        else if (tabName === "polarity" && state.polarityUnlocked) next = "polarity";
 
         if (state.activeTab === next) return;
         state.activeTab = next;
@@ -13697,6 +15061,7 @@
         if (state.geometryUnlocked) tabs.push("geometry");
         if (state.collapseUnlocked) tabs.push("collapse");
         if (state.timeUnlocked) tabs.push("time");
+        if (state.polarityUnlocked) tabs.push("polarity");
         if (tabs.length <= 1) return;
         const curIdx = tabs.indexOf(state.activeTab);
         const nextTab = tabs[(curIdx + 1) % tabs.length];
@@ -14039,6 +15404,16 @@
         }
       }
 
+      function buyTimeAutoClickUpgrade() {
+        const cost = MathEngine.getTimeAutoClickCost(state.timeAutoClickLevel);
+        if (!state.rebirthUnlocked || !state.collapseBreakCapUnlocked || !MathEngine.canAfford(state.rebirthPoints, cost)) return;
+        state.rebirthPoints = MathEngine.spendUpgradeCurrency(state.rebirthPoints, cost);
+        state.timeAutoClickLevel++;
+        flushRender();
+        saveGame();
+        SoundEngine.playUpgrade(6);
+      }
+
       function buyStarCubeUpgrade() {
         const cost = MathEngine.STAR_CUBE_UPGRADE_COST;
         if (!state.rebirthUnlocked || !state.collapseBreakCapUnlocked || state.rebirthUpg10Purchased || !MathEngine.canAfford(state.rebirthPoints, cost)) return;
@@ -14134,6 +15509,11 @@
               bestType = 10;
               bestCost = cubeCost;
             }
+            const timeAutoCost = MathEngine.getTimeAutoClickCost(state.timeAutoClickLevel);
+            if (timeAutoCost.lt(bestCost) && MathEngine.canAfford(state.rebirthPoints, timeAutoCost)) {
+              bestType = 11;
+              bestCost = timeAutoCost;
+            }
           }
 
           if (bestType === 0) break;
@@ -14161,7 +15541,7 @@
             state.rebirthUpg9Level += 1;
           } else if (bestType === 10) {
             state.rebirthUpg10Purchased = true;
-          }
+          } else if (bestType === 11) state.timeAutoClickLevel++;
           boughtAny = true;
         }
 
@@ -14383,6 +15763,16 @@
         FXEngine.spawnUpgradeBurst(dom.cardDp7, 6);
       }
 
+      function buyDimAutoSpeed() {
+        const cost = MathEngine.getDimAutoSpeedCost(state.dimAutoSpeedLevel);
+        if (!state.dimUnlocked || !MathEngine.canAfford(state.dimPoints, cost)) return;
+        state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, cost);
+        state.dimAutoSpeedLevel++;
+        flushRender();
+        saveGame();
+        SoundEngine.playUpgrade(6);
+      }
+
       function buyDimEngineBoost() {
         if (!state.dimUnlocked) return;
         const cost = MathEngine.getDimEngineBoostCost(state.dimEngineBoostLevel);
@@ -14554,7 +15944,28 @@
         FXEngine.spawnUpgradeBurst(dom.upg11.button, 6);
       }
 
-      /** 自动一键购买所有买得起的常规点数升级（01~11、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
+      function renderUnlockCard(card, bought, balance, cost, label, unlock = false) {
+        const affordable = !bought && MathEngine.canAfford(balance, cost);
+        setDisabled(card.button, !affordable);
+        setClass(card.button, "is-affordable", affordable);
+        setClass(card.button, "is-purchased", bought);
+        setText(card.level, unlock ? (bought ? "已解锁" : "未解锁") : (bought ? "已购买" : "未购买"));
+        setText(card.costLabel, bought ? "STATUS" : label);
+        setText(card.price, bought ? "ACTIVE" : MathEngine.formatBig(cost, 0));
+        setProgressFill(card.progress, `${bought ? 100 : (MathEngine.progressRatio(balance, cost) * 100).toFixed(1)}%`);
+      }
+
+      function buyParallelTimeUpgrade() {
+        const cost = MathEngine.TIME_PARALLEL_COST;
+        if (!state.collapseBreakCapUnlocked || state.timeParallelUnlocked || !MathEngine.canAfford(state.points, cost)) return;
+        state.points = MathEngine.spendUpgradeCurrency(state.points, cost);
+        unlockParallelTime();
+        flushRender();
+        saveGame();
+        SoundEngine.playUpgrade(6);
+      }
+
+      /** 自动一键购买所有买得起的常规点数升级（01~12、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
       function runAutoBuyUpgrades() {
         if (!state.rebirthAutoBuyUnlocked || !state.autoBuyEnabled) {
           return false;
@@ -14676,6 +16087,11 @@
               bestType = 11;
               bestCost = levelCost;
             }
+            const parallelCost = MathEngine.TIME_PARALLEL_COST;
+            if (!state.timeParallelUnlocked && parallelCost.lt(bestCost) && MathEngine.canAfford(state.points, parallelCost)) {
+              bestType = 12;
+              bestCost = parallelCost;
+            }
           }
 
           if (bestType === 0) break;
@@ -14690,6 +16106,7 @@
           else if (bestType === 9) state.upg9Level += 1;
           else if (bestType === 10) state.upg10Level += 1;
           else if (bestType === 11) state.upg11Purchased = true;
+          else if (bestType === 12) unlockParallelTime();
           boughtAny = true;
         }
 
@@ -14857,6 +16274,10 @@
         next.autoCollapseClickEnabled = prev.autoCollapseClickEnabled;
         next.autoRebirthBuyEnabled = Boolean(prev.autoRebirthBuyEnabled);
         next.autoMergeEnabled = Boolean(prev.autoMergeEnabled);
+        next.dimAutoSpeedLevel = prev.dimAutoSpeedLevel;
+        next.timeParallelUnlocked = prev.timeParallelUnlocked;
+        next.timeAutoClickLevel = prev.timeAutoClickLevel;
+        next.timeAutoClickEnabled = prev.timeAutoClickEnabled;
 
         // 5. 保留星象与星图全部自动化与自动倍率升级（无任何遗漏）
         const prevMilestones = Array.isArray(prev.starDustMilestones) ? prev.starDustMilestones : [];
@@ -14907,6 +16328,9 @@
       let autoBuyAccum = 0;
       let autoRebirthClickAccum = 0;
       let autoCollapseClickAccum = 0;
+      let autoTimeClickAccum = 0;
+      let autoTimeClickSource;
+      let autoPolarityClickAccum = 0;
       let autoRebirthBuyAccum = 0;
       let autoCollapseLayersBuyAccum = 0;
       let autoStarExchangeAccum = 0;
@@ -14945,7 +16369,9 @@
           (state.collapseUnlocked && (state.collapseEngineUnlocked ||
             (state.autoCollapseClickEnabled && state.dimAutoCollapseLevel > 0) ||
             (state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled))) ||
-          (state.timeUnlocked && state.timeActiveUpgrade >= 0 && state.timeSeconds.gt(0));
+          (state.timeUnlocked && ((state.timeAutoClickLevel > 0 && state.timeAutoClickEnabled) ||
+            ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && state.timeSeconds.sign > 0))) ||
+          (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0);
       }
 
       function advanceAutoCollapseClicks(dt) {
@@ -14983,9 +16409,47 @@
 
       function advanceAutomation(dt) {
         if (dt <= 0 || CollapseEngine.isPlaying) return;
-        if (state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
+        if (state.timeUnlocked) {
+          if (state.timeAutoClickLevel > 0 && state.timeAutoClickEnabled) {
+            if (autoTimeClickSource !== state) {
+              autoTimeClickSource = state;
+              autoTimeClickAccum = 0;
+            }
+            autoTimeClickAccum += dt * getTimeAutoClickRate();
+            const count = Math.floor(autoTimeClickAccum + 1e-12);
+            if (count > 0) {
+              autoTimeClickAccum = Math.max(0, autoTimeClickAccum - count);
+              collectTimeBatch(count);
+              scheduleRender();
+              scheduleSave(1200);
+            }
+          }
+          if (state.timeActiveMask || state.timeActiveUpgrade >= 0) advanceTimeUpgrade(dt);
+        }
         scriptAutoClickStep?.(dt);
         advanceAutoCollapseClicks(dt);
+        if (state.polarityUnlocked) {
+          polarityFlipWindowSec += dt;
+          if (polarityFlipWindowSec >= 0.5) {
+            polarityFlipRate = polarityRecentFlips / polarityFlipWindowSec;
+            polarityRecentFlips = 0;
+            polarityFlipWindowSec = 0;
+          }
+          if (state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0) {
+            autoPolarityClickAccum += dt * (state.polarityLevels.p6 * getMasteryBonus("autoClickSpeed").toNumber());
+            const pDue = Math.floor(autoPolarityClickAccum);
+            if (pDue > 0) {
+              autoPolarityClickAccum -= pDue;
+              performPolarityClickBatch(pDue, true);
+              scheduleRender();
+              scheduleSave(1800);
+            }
+          } else {
+            autoPolarityClickAccum = 0;
+          }
+        } else {
+          autoPolarityClickAccum = 0;
+        }
 
         const autoSpeedMult = getAutoClickSpeedMult(true);
 
@@ -15293,6 +16757,7 @@
           const parsed = decodeSaveCode(dom.saveCodeInput.value);
           state = hydrateState(parsed);
           autoCollapseClickAccum = 0;
+          resetPolarityRuntimeState();
           dimSelectedIndex = -1;
           dimGridDirty = true;
           dimCodexDirty = true;
@@ -15331,6 +16796,7 @@
         const keepNumberFormat = state.numberFormat;
         state = createDefaultState();
         autoCollapseClickAccum = 0;
+        resetPolarityRuntimeState();
         state.soundEnabled = keepSound;
         state.backgroundRunEnabled = keepBackgroundRun;
         state.numberFormat = keepNumberFormat;
@@ -16939,9 +18405,34 @@
           dom.timeClick.focus({ preventScroll: true });
         });
         dom.timeClick.addEventListener("click", collectTimeSecond);
+        dom.timeAutoToggle.addEventListener("click", toggleTimeAutoClick);
         dom.timeUpgrades.addEventListener("click", (event) => {
           const button = event.target.closest("[data-time-upgrade]");
           if (button) toggleTimeUpgrade(Number(button.dataset.timeUpgrade));
+        });
+        dom.tabPolarity.addEventListener("click", () => {
+          switchTab("polarity");
+          dom.tabPolarity.blur();
+        });
+        dom.polarityClickBtn.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          dom.polarityClickBtn.classList.add("is-pressed");
+          performPolarityClick(e.clientX, e.clientY);
+        });
+        const releasePolarityBtn = () => {
+          if (!isKeyboardPressed) dom.polarityClickBtn.classList.remove("is-pressed");
+        };
+        dom.polarityClickBtn.addEventListener("pointerup", releasePolarityBtn);
+        dom.polarityClickBtn.addEventListener("pointercancel", releasePolarityBtn);
+        dom.polarityClickBtn.addEventListener("pointerleave", releasePolarityBtn);
+        dom.polarityAutoPill.addEventListener("click", () => {
+          togglePolarityAutoClick();
+          dom.polarityAutoPill.blur();
+        });
+        dom.polarityUpgradesList.addEventListener("click", (event) => {
+          const card = event.target.closest("[data-polarity-upg]");
+          if (card) buyPolarityUpgrade(card.dataset.polarityUpg);
         });
         dom.btnCollapse.addEventListener("pointerenter", () => CollapseEngine.setHover(true));
         dom.btnCollapse.addEventListener("pointerleave", () => CollapseEngine.setHover(false));
@@ -17072,6 +18563,7 @@
         bindCard(dom.card9, buyUpgrade9);
         bindCard(dom.upg10.button, () => buyPostCapBoost("upg10Level", "points", dom.upg10));
         bindCard(dom.upg11.button, buyLevelFormulaUpgrade);
+        bindCard(dom.upg12.button, buyParallelTimeUpgrade);
         bindCard(dom.cardGeometryUnlock, buyGeometryUnlock);
         bindCard(dom.cardDim, buyUnlockDimension);
         bindCard(dom.cardPointRebirthBonus, buyPointRebirthBonus);
@@ -17085,6 +18577,7 @@
         bindCard(dom.cardDp6, buyDimPointGain);
         bindCard(dom.cardDp7, buyDimAutoCollapse);
         bindCard(dom.cardDp8, buyDimEngineBoost);
+        bindCard(dom.dp9.button, buyDimAutoSpeed);
         dom.collapseAutoStatusPill.addEventListener("click", toggleAutoCollapseClick);
         bindCard(dom.cardRebirth, openRebirthModal);
         bindCard(dom.btnTriggerRebirth, openRebirthModal);
@@ -17098,6 +18591,7 @@
         bindCard(dom.cardR8, buyRebirthUpgrade8);
         bindCard(dom.rupg9.button, () => buyPostCapBoost("rebirthUpg9Level", "rebirthPoints", dom.rupg9));
         bindCard(dom.rupg10.button, buyStarCubeUpgrade);
+        bindCard(dom.rupg11.button, buyTimeAutoClickUpgrade);
         bindCard(dom.cardStarUnlock, buyStarSystemUnlock);
 
         // 坍缩点击器、坍缩升级与 10 阶坍缩发动机事件绑定
@@ -17126,6 +18620,7 @@
         bindCard(dom.cardCFree, buyCollapseFreePre5Upgrades);
         bindCard(dom.cardC9, buyCollapsePointSelfBonus);
         bindCard(dom.cardT0, buyTimeUnlock);
+        bindCard(dom.polarityUnlock.button, buyPolarityUnlock);
         bindCard(dom.cardC7, buyCollapseEngineBoost);
         bindCard(dom.cardC8, buyCollapseBreakCap);
         bindCard(dom.cardC12, buyCollapseTimeBoost);
@@ -17234,7 +18729,7 @@
           // 解锁多层级后按 Tab 键快速循环切换
           const onTimeTab = state.timeUnlocked && state.activeTab === "time";
           const onMasteryTab = state.activeTab === "mastery";
-          if (!onTimeTab && !onMasteryTab && e.key === "Tab" && (state.totalClicks >= MASTERY_THRESHOLDS[0] || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked)) {
+          if (!onTimeTab && !onMasteryTab && e.key === "Tab" && (state.totalClicks >= MASTERY_THRESHOLDS[0] || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked)) {
             e.preventDefault();
             if (e.repeat) return;
             cycleUnlockedTab();
@@ -17271,6 +18766,9 @@
           } else if (onTimeTab) {
             dom.timeClick.classList.add("is-pressed");
             collectTimeSecond();
+          } else if (state.polarityUnlocked && state.activeTab === "polarity") {
+            dom.polarityClickBtn.classList.add("is-pressed");
+            performPolarityClick();
           } else if (state.collapseUnlocked && state.activeTab === "collapse") {
             dom.collapseClickBtn.classList.add("is-pressed");
             performCollapseClick();
@@ -17297,6 +18795,7 @@
           dom.dimClickBtn.classList.remove("is-pressed");
           dom.collapseClickBtn.classList.remove("is-pressed");
           dom.timeClick.classList.remove("is-pressed");
+          dom.polarityClickBtn.classList.remove("is-pressed");
         });
 
         window.addEventListener("blur", () => {
@@ -17306,6 +18805,7 @@
           dom.dimClickBtn.classList.remove("is-pressed");
           dom.collapseClickBtn.classList.remove("is-pressed");
           dom.timeClick.classList.remove("is-pressed");
+          dom.polarityClickBtn.classList.remove("is-pressed");
           flushPendingSave();
         });
 
@@ -17335,6 +18835,7 @@
             case "geometry": return state.geometryUnlocked;
             case "collapse": return state.collapseUnlocked;
             case "time": return state.timeUnlocked;
+            case "polarity": return state.polarityUnlocked;
             default: return false;
           }
         };
@@ -17376,8 +18877,10 @@
                   if (!drawGeometryShapeBatch(count)) return 0;
                   break;
                 case "time":
-                  state.timeSeconds = state.timeSeconds.add(getTimeClickGain().mul(count));
-                  addTotalClicks(count);
+                  collectTimeBatch(count);
+                  break;
+                case "polarity":
+                  if (!performPolarityClickBatch(count, true)) return 0;
                   break;
                 default: return 0;
               }
@@ -17395,6 +18898,7 @@
                 case "geometry": drawGeometryShape(); return true;
                 case "collapse": performCollapseClick(); return true;
                 case "time": collectTimeSecond(); return true;
+                case "polarity": performPolarityClick(); return true;
                 default: return false;
               }
             }
