@@ -5152,6 +5152,18 @@
             </button>
           </div>
         </div>
+        <div id="slot-star-time-collection" class="upgrade-slot is-visible">
+          <div class="upgrade-slot-inner">
+            <button id="star-time-collection-upgrade" class="upgrade-card" type="button" disabled>
+              <div class="upg-row"><div class="upg-main">
+                <div class="upg-header"><span class="upg-index">S5</span><span class="upg-title">星时采集</span><span class="upg-level-badge">Lv.0</span></div>
+                <div class="upg-desc">时间收集倍率 +1</div>
+                <div class="upg-meta">当前时间收集增幅：×1</div>
+              </div><div class="upg-cost-box"><div class="upg-cost-label">DUST COST</div><div class="upg-cost-val"></div></div></div>
+              <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+            </button>
+          </div>
+        </div>
       </section>
       </div>
       <div id="star-collection-view" class="star-view" role="tabpanel" aria-labelledby="star-collection-tab" hidden="">
@@ -6586,6 +6598,14 @@
         return MathEngine.exponentialCost(1e12, 1000, level);
       }
 
+      function getStarTimeCollectionCost(level = state.starTimeCollectionLevel) {
+        return MathEngine.exponentialCost("1e50", 10, level);
+      }
+
+      function getStarTimeCollectionMult() {
+        return Decimal.fromValue(state.starTimeCollectionLevel + 1);
+      }
+
       function getStarExchange() {
         const base = Decimal.fromValue(
           1 + (state.starConstellationCenterPurchased ? 9 : 0)
@@ -7227,6 +7247,11 @@
       }
 
       const TIME_UNLOCK_COST = Decimal.fromValue(1e12);
+      const TIME_DAY = 86400;
+      const TIME_YEAR = TIME_DAY * 365;
+      const TIME_HUI = TIME_YEAR * 10800;
+      const TIME_YUAN = TIME_YEAR * 129600;
+      const TIME_DISCOUNT_INDEX = 8;
       const TIME_UPGRADES = [
         { title: "校准钟摆", base: 60, growth: 2, effect: "时间倍率 +1" },
         { title: "加速齿轮", base: 180, growth: 20, effect: "时间倍率 ×2" },
@@ -7235,13 +7260,11 @@
         { title: "发动机增幅", base: 1200, growth: 5, effect: "全部发动机产出 ×2" },
         { title: "时间采集", base: 1800, growth: 2, effect: "每次收集 +1 秒" },
         { title: "时间采集倍率", base: 6000, growth: 10, effect: "采集倍率 +1" },
-        { title: "双倍采集", base: 36000, growth: 100, effect: "每次收集 ×2" }
+        { title: "双倍采集", base: 36000, growth: 100, effect: "每次收集 ×2" },
+        { title: "时间折叠", base: TIME_HUI, growth: 100, effect: "时间升级所需减半" }
       ];
-      const TIME_DAY = 86400;
-      const TIME_YEAR = TIME_DAY * 365;
-      const TIME_YUAN = TIME_YEAR * 129600;
       const TIME_UNITS = [
-        [TIME_YUAN * 50000, "量劫"], [TIME_YUAN, "元"], [TIME_YEAR * 10800, "会"],
+        [TIME_YUAN * 50000, "量劫"], [TIME_YUAN, "元"], [TIME_HUI, "会"],
         [TIME_YEAR * 360, "运"], [TIME_YEAR * 30, "世"],
         [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
         [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
@@ -7272,9 +7295,20 @@
         return parts.join(" ");
       }
 
-      function getTimeUpgradeCost(index, level = state.timeUpgrades[index].level) {
+      const timeUpgradeCostCache = [];
+
+      function getTimeUpgradeCost(index, upgrades = state.timeUpgrades) {
         const { base, growth } = TIME_UPGRADES[index];
-        return MathEngine.exponentialCost(base, growth, level);
+        const level = upgrades[index].level;
+        // T9's own growth is already net of its discount, so its displayed cost still grows by 100.
+        const discount = index === TIME_DISCOUNT_INDEX ? 0 : upgrades[TIME_DISCOUNT_INDEX].level;
+        if (!discount) return MathEngine.exponentialCost(base, growth, level);
+        const cached = timeUpgradeCostCache[index];
+        if (cached?.level === level && cached.discount === discount) return cached.cost;
+        const cost = growth === 2 ? Decimal.fromValue(base).mul(Decimal.pow(2, level - discount))
+          : MathEngine.exponentialCost(base, growth, level).mul(Decimal.pow(0.5, discount));
+        timeUpgradeCostCache[index] = { level, discount, cost };
+        return cost;
       }
 
       function getGeometryTimeMult(level = state.geometryTimeMultLevel) {
@@ -7314,6 +7348,7 @@
         const base = Decimal.fromValue(state.timeUpgrades[5].level).add(1)
           .mul(Decimal.fromValue(state.timeUpgrades[6].level).add(1))
           .mul(Decimal.pow(2, state.timeUpgrades[7].level))
+          .mul(getStarTimeCollectionMult())
           .mul(getMasteryBonus("timeCollection"));
         const baseWithCollapse = state.collapseTimeBoostLevel > 0 ? base.mul(getCollapseTimeBoost()) : base;
         return state.rebirthUpg9Level > 0 ? baseWithCollapse.mul(Decimal.pow(2, state.rebirthUpg9Level)) : baseWithCollapse;
@@ -7456,6 +7491,7 @@
           starDustPeak: Decimal.dZero,
           starDustMilestones: [],
           starDustGainLevel: 0,
+          starTimeCollectionLevel: 0,
           starAutoExchangeEnabled: true,
           starAutoGeometryEnabled: true,
           starAutoDrawLevel: 0,
@@ -8482,6 +8518,7 @@
           ? [...new Set(raw.starDustMilestones.filter((id) => Number.isInteger(id) && id >= 1 && id <= STAR_DUST_MILESTONES.length))]
           : [];
         base.starDustGainLevel = Math.floor(safeNum(raw.starDustGainLevel, 0));
+        base.starTimeCollectionLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.starTimeCollectionLevel, 0)));
         base.starAutoExchangeEnabled = raw.starAutoExchangeEnabled !== undefined ? Boolean(raw.starAutoExchangeEnabled) : true;
         base.starAutoGeometryEnabled = raw.starAutoGeometryEnabled !== undefined ? Boolean(raw.starAutoGeometryEnabled) : true;
         base.starAutoDrawLevel = Math.floor(safeNum(raw.starAutoDrawLevel, 0));
@@ -8654,8 +8691,10 @@
           for (const [index, upgrade] of base.timeUpgrades.entries()) {
             const entry = raw.timeUpgrades?.[index];
             upgrade.level = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(entry?.level)));
-            const progress = MathEngine.toSafeBig(entry?.progress);
-            if (progress.gt(0) && progress.lt(getTimeUpgradeCost(index, upgrade.level))) upgrade.progress = progress;
+          }
+          for (const [index, upgrade] of base.timeUpgrades.entries()) {
+            const progress = MathEngine.toSafeBig(raw.timeUpgrades?.[index]?.progress);
+            if (progress.gt(0) && progress.lt(getTimeUpgradeCost(index, base.timeUpgrades))) upgrade.progress = progress;
           }
           const active = raw.timeActiveUpgrade;
           if (Number.isInteger(active) && active >= 0 && active < TIME_UPGRADES.length) base.timeActiveUpgrade = active;
@@ -10227,6 +10266,7 @@
         dom.starDustGainMeta = document.getElementById("star-dust-gain-meta");
         dom.starDustGainCost = document.getElementById("star-dust-gain-cost");
         dom.starDustGainProgress = document.getElementById("star-dust-gain-progress");
+        dom.starTimeCollection = initPostCapBoostCard("slot-star-time-collection", "star-time-collection-upgrade");
         dom.starExchangeBtn = document.getElementById("star-exchange-btn");
         dom.starExchangeSub = dom.starExchangeBtn.querySelector(".btn-sub");
         dom.starPoolBasicBtn = document.getElementById("star-pool-basic-btn");
@@ -12279,6 +12319,15 @@
         setProgressFill(dom.starDustGainProgress, `${(MathEngine.progressRatio(state.geometryPoints, dustGainCost) * 100).toFixed(1)}%`);
         setClass(dom.starDustGainUpgrade, "is-affordable", canBuyDustGain);
         setDisabled(dom.starDustGainUpgrade, !canBuyDustGain);
+        const timeCollection = dom.starTimeCollection;
+        const collectionCost = getStarTimeCollectionCost();
+        const canBuyCollection = MathEngine.canAfford(state.starDust, collectionCost);
+        setText(timeCollection.level, `Lv.${state.starTimeCollectionLevel}`);
+        setText(timeCollection.meta, `当前时间收集增幅：×${MathEngine.formatMult(getStarTimeCollectionMult(), 2)}`);
+        setText(timeCollection.price, MathEngine.format(collectionCost, 0));
+        setProgressFill(timeCollection.progress, `${(MathEngine.progressRatio(state.starDust, collectionCost) * 100).toFixed(1)}%`);
+        setClass(timeCollection.button, "is-affordable", canBuyCollection);
+        setDisabled(timeCollection.button, !canBuyCollection);
         const { cost, reward } = getStarExchange();
         const exchangeLabel = `消耗 ${MathEngine.format(cost, 4)} 点数 · 获得 ${MathEngine.format(reward, 4)} 星屑`;
         setDisabled(dom.starExchangeBtn, !MathEngine.canAfford(state.points, cost));
@@ -12447,6 +12496,16 @@
         state.geometryPoints = MathEngine.spendUpgradeCurrency(state.geometryPoints, cost);
         state.starDustGainLevel++;
         renderUI();
+        saveGame();
+        SoundEngine.playUpgrade(4);
+      }
+
+      function buyStarTimeCollectionUpgrade() {
+        const cost = getStarTimeCollectionCost();
+        if (!state.starSystemUnlocked || !MathEngine.canAfford(state.starDust, cost)) return;
+        state.starDust = MathEngine.spendUpgradeCurrency(state.starDust, cost);
+        state.starTimeCollectionLevel++;
+        flushRender();
         saveGame();
         SoundEngine.playUpgrade(4);
       }
@@ -12928,7 +12987,7 @@
           }
         }
 
-        // 2. 形谱升级（点数升级 + 形元升级 + 星宿系统解锁 + S5 星屑获取倍率）
+        // 2. 形谱升级（点数升级 + 形元升级 + 星宿系统解锁 + S3 星屑获取倍率）
         if (state.geometryUnlocked) {
           if (buyLayerPointLevels("geometryShapeGainLevel", MathEngine.getGeometryShapeGainCost)) boughtAny = true;
 
@@ -12953,10 +13012,10 @@
             }
 
             if (state.starSystemUnlocked) {
-              const s5Cost = getStarDustGainUpgradeCost(state.starDustGainLevel);
-              if (s5Cost.lt(bestCost) && MathEngine.canAfford(state.geometryPoints, s5Cost)) {
+              const s3Cost = getStarDustGainUpgradeCost(state.starDustGainLevel);
+              if (s3Cost.lt(bestCost) && MathEngine.canAfford(state.geometryPoints, s3Cost)) {
                 bestKey = "starDustGainLevel";
-                bestCost = s5Cost;
+                bestCost = s3Cost;
               }
             }
 
@@ -12967,7 +13026,7 @@
           }
         }
 
-        // 3. 星宿 / 星痕升级（星核 + 全部 20 个星宿节点 + 星痕槽位 + S4 自动抽取速度）
+        // 3. 星宿 / 星痕升级（星核 + 全部 20 个星宿节点 + 星痕槽位 + S4 和 S5）
         if (state.starSystemUnlocked) {
           if (state.starConstellationUnlocked && !state.starConstellationCenterPurchased && MathEngine.canAfford(state.starDust, MathEngine.STAR_CONSTELLATION_CENTER_COST)) {
             state.starDust = MathEngine.spendUpgradeCurrency(state.starDust, MathEngine.STAR_CONSTELLATION_CENTER_COST);
@@ -12997,6 +13056,12 @@
                 bestAction = "s4";
                 bestCost = s4Cost;
               }
+            }
+
+            const s5Cost = getStarTimeCollectionCost();
+            if (s5Cost.lt(bestCost) && MathEngine.canAfford(state.starDust, s5Cost)) {
+              bestAction = "s5";
+              bestCost = s5Cost;
             }
 
             // 星宿全部 20 个星图节点
@@ -13033,6 +13098,8 @@
               if (buyDrawSpeed) autoEquipBestStars();
             } else if (bestAction === "s4") {
               state.starAutoDrawLevel += 1;
+            } else if (bestAction === "s5") {
+              state.starTimeCollectionLevel += 1;
             } else {
               const bestNode = nodeCandidates[bestNodeIndex];
               const level = ++bestNode.level;
@@ -13188,6 +13255,17 @@
         if (completed) {
           upgrade.level += 1;
           upgrade.progress = Decimal.dZero;
+          if (index === TIME_DISCOUNT_INDEX) {
+            // Already invested time can finish a paused level at its new price.
+            for (let other = 0; other < TIME_DISCOUNT_INDEX; other++) {
+              const pending = state.timeUpgrades[other];
+              if (pending.progress.sign <= 0) continue;
+              const discountedCost = getTimeUpgradeCost(other);
+              if (pending.progress.lt(discountedCost)) continue;
+              pending.level++;
+              pending.progress = pending.progress.sub(discountedCost);
+            }
+          }
           state.timeActiveUpgrade = -1;
           SoundEngine.playUpgrade(index + 2);
           showToast(`T${index + 1} ${TIME_UPGRADES[index].title} · Lv.${upgrade.level}`);
@@ -13246,14 +13324,16 @@
           }
         }
 
+        const discountLevel = state.timeUpgrades[TIME_DISCOUNT_INDEX].level;
         for (const [index, upgrade] of state.timeUpgrades.entries()) {
           const track = dom.timeTracks[index];
           const { row, meter, fill, level, progress, eta, button } = track;
           const selected = active === index;
           if (track.renderedLevel === upgrade.level && track.renderedProgress === upgrade.progress
-              && track.multiplier === multiplier && track.selected === selected && track.format === state.numberFormat) continue;
+              && track.discountLevel === discountLevel && track.multiplier === multiplier && track.selected === selected && track.format === state.numberFormat) continue;
           track.renderedLevel = upgrade.level;
           track.renderedProgress = upgrade.progress;
+          track.discountLevel = discountLevel;
           track.multiplier = multiplier;
           track.selected = selected;
           track.format = state.numberFormat;
@@ -16932,6 +17012,7 @@
         });
         dom.starAutoDrawUpgrade.addEventListener("click", buyStarAutoDrawUpgrade);
         dom.starDustGainUpgrade.addEventListener("click", buyStarDustGainUpgrade);
+        dom.starTimeCollection.button.addEventListener("click", buyStarTimeCollectionUpgrade);
         dom.starSlotUpgradeBtn.addEventListener("click", upgradeStarSlot);
         dom.starSlotList.addEventListener("click", (event) => {
           const button = event.target.closest("[data-star-unequip]");
