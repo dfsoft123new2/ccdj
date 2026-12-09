@@ -7764,12 +7764,21 @@
         { title: "双倍采集", base: 36000, growth: 100, effect: "每次收集 ×2" },
         { title: "时间折叠", base: TIME_HUI, growth: 100, effect: "时间升级所需减半" }
       ];
+      const TIME_LIANGJIE = TIME_YUAN * 50000;
+      // Game-specific tiers above 量劫, each worth 10,000 of the preceding unit.
+      const TIME_EON_NAMES = [
+        "大劫", "无量劫", "星陨劫", "星河劫", "星海劫", "星渊劫", "星界劫", "天域劫",
+        "虚空劫", "无垠劫", "界河劫", "界海劫", "诸天劫", "寰宇劫", "归墟劫", "混元劫",
+        "玄黄劫", "太极劫", "太素劫", "太始劫", "太初劫", "太易劫", "混沌劫", "鸿蒙劫",
+        "无相劫", "无间劫", "无始劫", "无终劫", "无极劫", "永恒劫", "超脱劫", "彼岸劫"
+      ];
       const TIME_UNITS = [
-        [TIME_YUAN * 50000, "量劫"], [TIME_YUAN, "元"], [TIME_HUI, "会"],
+        ...TIME_EON_NAMES.map((name, i) => [`${TIME_LIANGJIE}e${4 * (i + 1)}`, name]).reverse(),
+        [TIME_LIANGJIE, "量劫"], [TIME_YUAN, "元"], [TIME_HUI, "会"],
         [TIME_YEAR * 360, "运"], [TIME_YEAR * 30, "世"],
         [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
         [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
-      ];
+      ].map(([seconds, name]) => [Decimal.fromValue(seconds), name]);
       const TIME_TASK_COUNTS = new Uint8Array(1 << TIME_UPGRADES.length);
       for (let mask = 1; mask < TIME_TASK_COUNTS.length; mask++) TIME_TASK_COUNTS[mask] = 1 + TIME_TASK_COUNTS[mask & (mask - 1)];
 
@@ -7781,12 +7790,23 @@
           return `${Math.floor(value.toNumber() * 100) / 100} 秒`;
         }
         let remaining = value.floor();
-        // Keep logarithmic Decimal rounding from dropping a whole display unit at a boundary.
-        const slack = remaining.layer === 1 ? remaining.mul(1e-14) : Decimal.dZero;
+        // Layer 1 stores log10(seconds); the rounding allowance grows with that exponent.
+        const slack = remaining.layer === 1
+          ? remaining.mul(Math.max(1e-14, 2 * Number.EPSILON * Math.abs(remaining.mag) * Math.LN10))
+          : Decimal.dZero;
         let displayRemaining = slack.sign > 0 ? remaining.add(slack) : remaining;
         const parts = [];
-        for (const [seconds, unit] of TIME_UNITS) {
-          if (displayRemaining.lt(seconds)) continue;
+        let nextUnit = 0;
+        while (nextUnit < TIME_UNITS.length && displayRemaining.gte(1)) {
+          let lo = nextUnit;
+          let hi = TIME_UNITS.length - 1;
+          while (lo < hi) {
+            const mid = (lo + hi) >>> 1;
+            if (displayRemaining.gte(TIME_UNITS[mid][0])) hi = mid;
+            else lo = mid + 1;
+          }
+          const [seconds, unit] = TIME_UNITS[lo];
+          if (displayRemaining.lt(seconds)) break;
           const count = displayRemaining.div(seconds).floor();
           if (count.gte(1e6)) return `${MathEngine.formatScientific(count, 2)} ${unit}`;
           parts.push(`${integerFormatter.format(count.toNumber())} ${unit}`);
@@ -7794,6 +7814,7 @@
           remaining = remaining.sub(count.mul(seconds));
           if (remaining.lte(slack)) break;
           displayRemaining = slack.sign > 0 ? remaining.add(slack) : remaining;
+          nextUnit = lo + 1;
         }
         return parts.join(" ");
       }
@@ -10155,7 +10176,7 @@
         },
 
         /** 点击墨点飞溅 + 飘字（根据当前负载自适应降载粒子数量） */
-        spawnClick(x, y, gainText) {
+        spawnClick(x, y, gainText, prefix = "+") {
           const busy = this.particles.length > 65;
           const count = busy ? 3 : 7;
           for (let i = 0; i < count; i++) {
@@ -10194,7 +10215,7 @@
             y: y - 10,
             vx: (Math.random() - 0.5) * 20,
             vy: -68 - Math.random() * 24,
-            text: "+" + gainText,
+            text: prefix + gainText,
             size: 15,
             isCrit: false,
             life: 0,
@@ -11667,8 +11688,8 @@
             setText(
               dom.autoPillText,
               state.autoClickEnabled
-                ? `AUTO · ${autoRate} 次/秒（运行中）`
-                : `AUTO · ${autoRate} 次/秒（已暂停）`
+                ? `AUTO · ${MathEngine.format(autoRate, 2)} 次/秒（运行中）`
+                : `AUTO · ${MathEngine.format(autoRate, 2)} 次/秒（已暂停）`
             );
           }
 
@@ -12025,8 +12046,8 @@
             setText(
               dom.rbAutoPillText,
               state.autoRebirthClickEnabled
-                ? `AUTO · ${rbAutoRate} 次/秒（运行中）`
-                : `AUTO · ${rbAutoRate} 次/秒（已暂停）`
+                ? `AUTO · ${MathEngine.format(rbAutoRate, 2)} 次/秒（运行中）`
+                : `AUTO · ${MathEngine.format(rbAutoRate, 2)} 次/秒（已暂停）`
             );
           }
 
@@ -12112,7 +12133,7 @@
           setClass(dom.cardR3, "is-affordable", canBuyR3);
           setText(dom.rupg3Lv, state.rebirthUpg3Level === 0 ? "未解锁" : `Lv.${state.rebirthUpg3Level}`);
           const r3Mult = getConstellationRateMult("outer-6") * getAutoClickSpeedMult(true);
-          setText(dom.rupg3Meta, `当前速度：${state.rebirthUpg3Level * r3Mult} 次/秒 → ${(state.rebirthUpg3Level + 1) * r3Mult} 次/秒`);
+          setText(dom.rupg3Meta, `当前速度：${MathEngine.format(state.rebirthUpg3Level * r3Mult, 2)} 次/秒 → ${MathEngine.format((state.rebirthUpg3Level + 1) * r3Mult, 2)} 次/秒`);
           setText(dom.rupg3Cost, MathEngine.format(rCost3, 0));
           setProgressFill(dom.rupg3Progress, (MathEngine.progressRatio(state.rebirthPoints, rCost3) * 100).toFixed(1) + "%");
 
@@ -12318,7 +12339,7 @@
 
           const isFull = !state.dimGrid.includes(0);
           const dimProgressRate = getDimProgressRate();
-          setText(dom.dimProgressRate, `+${MathEngine.format(dimProgressRate, 0)}`);
+          setText(dom.dimProgressRate, `+${MathEngine.format(dimProgressRate, 2)}`);
           const spawnTier = 1 + state.dimSpawnTierLevel;
           const spawnInfo = DimArt.getInfo(spawnTier);
           const nextSpawnInfo = DimArt.getInfo(spawnTier + 1);
@@ -12403,7 +12424,7 @@
           const dp1Mult = getConstellationRateMult("outer-7") * getAutoClickSpeedMult(true);
           setText(
             dom.dp1Meta,
-            `当前速度：${state.dimAutoRebirthLevel * dp1Mult} 次/秒 → ${(state.dimAutoRebirthLevel + 1) * dp1Mult} 次/秒`
+            `当前速度：${MathEngine.format(state.dimAutoRebirthLevel * dp1Mult, 2)} 次/秒 → ${MathEngine.format((state.dimAutoRebirthLevel + 1) * dp1Mult, 2)} 次/秒`
           );
           setText(dom.dp1Cost, MathEngine.format(dp1Cost, 0));
           setProgressFill(dom.dp1Progress, `${(MathEngine.progressRatio(state.dimPoints, dp1Cost) * 100).toFixed(1)}%`);
@@ -12489,7 +12510,7 @@
           setDisabled(dom.cardDp5, !canBuyDp5);
           setClass(dom.cardDp5, "is-affordable", canBuyDp5);
           setText(dom.dp5Lv, `Lv.${state.dimProgressLevel}`);
-          setText(dom.dp5Meta, `当前速度：${MathEngine.format(currentProgressRate, 0)}/秒 → ${MathEngine.format(getDimProgressRate(state.dimProgressLevel + 1), 0)}/秒`);
+          setText(dom.dp5Meta, `当前速度：${MathEngine.format(currentProgressRate, 2)}/秒 → ${MathEngine.format(getDimProgressRate(state.dimProgressLevel + 1), 2)}/秒`);
           setText(dom.dp5Cost, MathEngine.format(dp5Cost, 0));
           setProgressFill(dom.dp5Progress, `${(MathEngine.progressRatio(state.dimPoints, dp5Cost) * 100).toFixed(1)}%`);
 
@@ -12509,7 +12530,7 @@
           setClass(dom.cardDp7, "is-affordable", canBuyDp7);
           setText(dom.dp7Lv, `Lv.${dp7Level}`);
           const dp7Mult = getAutoClickSpeedMult();
-          const dp7Rate = `${MathEngine.format(dp7Level * dp7Mult, 0)} → ${MathEngine.format((dp7Level + 1) * dp7Mult, 0)} 次/秒`;
+          const dp7Rate = `${MathEngine.format(dp7Level * dp7Mult, 2)} → ${MathEngine.format((dp7Level + 1) * dp7Mult, 2)} 次/秒`;
           setText(dom.dp7Meta, `${state.collapseUnlocked ? "点击速度" : "坍缩解锁后生效"}：${dp7Rate}`);
           setText(dom.dp7Cost, MathEngine.formatBig(dp7Cost, 0));
           setProgressFill(dom.dp7Progress, `${(MathEngine.progressRatio(state.dimPoints, dp7Cost) * 100).toFixed(1)}%`);
@@ -13130,17 +13151,18 @@
         setAttribute(dom.starAutoDrawToggle, "aria-pressed", String(state.starAutoDrawEnabled));
         setText(dom.starAutoDrawToggleText, `自动抽取（${state.starAutoDrawEnabled ? "开" : "关"}）`);
         const autoRate = (1 + (state.starAutoDrawLevel || 0)) * autoSpeedMult;
+        const autoRateText = MathEngine.format(autoRate, 2);
         const autoPool = state.starAutoDrawPool || "basic";
         const autoPoolLabels = { basic: "基础星池", advanced: "高阶星池", transcendent: "超凡星池" };
         const transcendentPoolUnlocked = getStarConstellationLevel("outer-2") > 0;
         setDisabled(dom.starAutoDrawTranscendent, !transcendentPoolUnlocked);
         if (autoPool === "transcendent" && !transcendentPoolUnlocked) state.starAutoDrawPool = "basic";
         if (dom.starAutoDrawPool.value !== state.starAutoDrawPool) dom.starAutoDrawPool.value = state.starAutoDrawPool;
-        setText(dom.starAutoDrawRate, `${autoRate} 次/秒 · ${autoPoolLabels[state.starAutoDrawPool]}`);
+        setText(dom.starAutoDrawRate, `${autoRateText} 次/秒 · ${autoPoolLabels[state.starAutoDrawPool]}`);
         const autoCost = getStarAutoDrawCost();
         const canBuyAutoDraw = automationUnlocked && MathEngine.canAfford(state.starDust, autoCost);
         setText(dom.starAutoDrawLevel, `Lv.${state.starAutoDrawLevel || 0}`);
-        setText(dom.starAutoDrawMeta, `当前速度：${autoRate} 次/秒`);
+        setText(dom.starAutoDrawMeta, `当前速度：${autoRateText} 次/秒`);
         setText(dom.starAutoDrawCost, MathEngine.format(autoCost, 0));
         setProgressFill(dom.starAutoDrawProgress, `${(MathEngine.progressRatio(state.starDust, autoCost) * 100).toFixed(1)}%`);
         setClass(dom.starAutoDrawUpgrade, "is-affordable", canBuyAutoDraw);
@@ -14366,15 +14388,15 @@
               polarityRecentFlips += 1;
               state.polarityPhaseClicks = 0;
               lastWasFlip = true;
-              if (!silent) lastLabel = `${MathEngine.format(wAdd, 1)}W / +${MathEngine.format(bAdd, 1)}B`;
+              if (!silent) lastLabel = `+${MathEngine.format(wAdd, 1)} W / +${MathEngine.format(bAdd, 1)} B`;
             } else {
               lastPhase = state.polarityPhase;
               if (state.polarityPhase === "white") {
                 state.polarityWhite = state.polarityWhite.add(bd.whiteGain);
-                if (!silent) lastLabel = `${MathEngine.format(bd.whiteGain, 1)} W`;
+                if (!silent) lastLabel = `+${MathEngine.format(bd.whiteGain, 1)} W`;
               } else {
                 state.polarityBlack = state.polarityBlack.add(bd.blackGain);
-                if (!silent) lastLabel = `${MathEngine.format(bd.blackGain, 1)} B`;
+                if (!silent) lastLabel = `+${MathEngine.format(bd.blackGain, 1)} B`;
               }
               state.polarityPhaseClicks += 1;
               if (!bd.isSteadyDual) polarityEmblemAngle = (polarityEmblemAngle + 360 / period) % 360000;
@@ -14389,7 +14411,7 @@
                 state.polarityBlack = state.polarityBlack.add(bBurst);
                 state.polarityPhase = state.polarityPhase === "white" ? "black" : "white";
                 lastWasFlip = true;
-                if (!silent) lastLabel = `反转 ${MathEngine.format(wBurst, 1)}W/${MathEngine.format(bBurst, 1)}B`;
+                if (!silent) lastLabel = `反转 +${MathEngine.format(wBurst, 1)} W / +${MathEngine.format(bBurst, 1)} B`;
               }
             }
           }
@@ -14464,17 +14486,8 @@
         if (!state.polarityUnlocked || CollapseEngine.isPlaying) return;
         const result = performPolarityClickBatch(1, false);
         if (!result) return;
-        const bd = getPolarityBreakdown();
-        if (result.lastWasFlip) {
-          if (!bd.isSteadyDual) {
-            SoundEngine.playCrit();
-            triggerPolarityMeterFlash();
-          } else {
-            SoundEngine.playClick();
-          }
-        } else {
-          SoundEngine.playClick();
-        }
+        SoundEngine.playClick();
+        if (result.lastWasFlip && !getPolarityBreakdown().isSteadyDual) triggerPolarityMeterFlash();
         let fxX = clientX;
         let fxY = clientY;
         if (typeof fxX !== "number" || typeof fxY !== "number") {
@@ -14482,8 +14495,7 @@
           if (center) { fxX = center.x; fxY = center.y; }
         }
         if (typeof fxX === "number" && typeof fxY === "number" && canShowSimulationEffects()) {
-          if (result.lastWasFlip) FXEngine.spawnCrit(fxX, fxY, result.lastLabel);
-          else FXEngine.spawnClick(fxX, fxY, result.lastLabel);
+          FXEngine.spawnClick(fxX, fxY, result.lastLabel, "");
         }
         scheduleRender(true);
         scheduleSave();
@@ -14756,7 +14768,7 @@
           if (dom.collapseAutoStatusPill.getAttribute("aria-pressed") !== pressed) {
             dom.collapseAutoStatusPill.setAttribute("aria-pressed", pressed);
           }
-          setText(dom.collapseAutoPillText, `AUTO · ${MathEngine.format(autoRate, 0)} 次/秒（${autoEnabled ? "运行中" : "已暂停"}）`);
+          setText(dom.collapseAutoPillText, `AUTO · ${MathEngine.format(autoRate, 2)} 次/秒（${autoEnabled ? "运行中" : "已暂停"}）`);
         }
 
         // C1: 每次点击坍缩点 +1（10 起步，×2）
@@ -15400,7 +15412,7 @@
         FXEngine.spawnUpgradeBurst(dom.cardDp1, 4);
         if (wasLocked) {
           const rate = getConstellationRateMult("outer-7") * getAutoClickSpeedMult(true);
-          showToast(`自动重生点击已解锁 · ${rate} 次/秒`);
+          showToast(`自动重生点击已解锁 · ${MathEngine.format(rate, 2)} 次/秒`);
         }
       }
 
@@ -15733,7 +15745,7 @@
         triggerCardPulse(dom.cardDp5);
         SoundEngine.playUpgrade(5);
         FXEngine.spawnUpgradeBurst(dom.cardDp5, 5);
-        showToast(`构筑充能速度提升至 ${MathEngine.format(getDimProgressRate(), 0)}/秒`);
+        showToast(`构筑充能速度提升至 ${MathEngine.format(getDimProgressRate(), 2)}/秒`);
       }
 
       function buyDimPointGain() {
@@ -15901,7 +15913,7 @@
         FXEngine.spawnUpgradeBurst(dom.cardR3, 4);
         if (wasLocked) {
           const rate = getConstellationRateMult("outer-6") * getAutoClickSpeedMult(true);
-          showToast(`自动点击已解锁 · ${rate} 次/秒`);
+          showToast(`自动点击已解锁 · ${MathEngine.format(rate, 2)} 次/秒`);
         }
       }
 
@@ -18922,4 +18934,5 @@
 
 
 </body></html>
- 
+
+                                                    
