@@ -4196,6 +4196,258 @@
     @media (prefers-reduced-motion: reduce) {
       .polarity-click-btn.is-dual-steady .polarity-emblem { animation: none; }
     }
+
+    /* 09 / 叠折：瑞士极简折纸仪与高性能增量面板 */
+    .layer-tabs.has-layer09 .layer-tab { flex-basis: 94px; }
+    @media (max-width: 560px) {
+      .layer-tabs.has-layer09 .layer-tab { flex-basis: calc(33.333% - 2px); }
+    }
+
+    .fold-panel {
+      max-width: 560px;
+      align-items: stretch;
+      contain: layout style;
+    }
+
+    .fold-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink-black);
+      padding: 0 0 9px;
+      margin-bottom: 18px;
+    }
+    .fold-header h2 { margin: 0; font-size: 25px; line-height: 1.2; }
+    .fold-header > span { font: 700 11px var(--font-mono); color: var(--ink-secondary); }
+
+    .fold-counter { margin-bottom: 22px; }
+
+    .fold-stage-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--ink-black);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--ink-black);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      contain: layout style paint;
+    }
+    .fold-stage-card.unfold-flash { background: var(--ink-black); color: var(--bg-card); }
+    .fold-stage-card.unfold-flash .fold-badge { background: var(--bg-card); color: var(--ink-black); }
+    .fold-stage-card.unfold-flash .fold-meta-sub,
+    .fold-stage-card.unfold-flash .fold-stat-label { color: rgba(255, 255, 255, 0.72); }
+    .fold-stage-card.unfold-flash .fold-stat-val,
+    .fold-stage-card.unfold-flash .fold-pot-val { color: var(--bg-card); }
+    .fold-stage-card.unfold-flash .fold-track { border-color: var(--bg-card); background: rgba(255, 255, 255, 0.16); }
+    .fold-stage-card.unfold-flash .fold-fill { background: var(--bg-card); }
+    .fold-stage-card.unfold-flash .fold-svg-box { border-color: rgba(255, 255, 255, 0.35); background: #141414; color: #FFFFFF; }
+    .fold-stage-card.unfold-flash .fold-layer-sheet { fill: #0A0A0A; }
+
+    .fold-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .fold-top-left { display: flex; align-items: center; gap: 8px; }
+    .fold-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: var(--ink-black);
+      color: var(--bg-card);
+      font-variant-numeric: tabular-nums;
+    }
+    .fold-meta-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fold-visual-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .fold-svg-box {
+      width: 112px;
+      height: 84px;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 2px;
+      background: var(--bg-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-black);
+      overflow: hidden;
+    }
+    .fold-svg-box svg { width: 100%; height: 100%; display: block; }
+    .fold-layer-sheet { fill: var(--bg-card); stroke: currentColor; stroke-width: 1.5; }
+    .fold-layer-sheet.is-solid { fill: currentColor; }
+
+    .fold-pot-readout { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .fold-pot-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+    .fold-pot-val {
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fold-pot-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fold-track {
+      position: relative;
+      width: 100%;
+      height: 9px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 1px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .fold-retention-mark {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(10, 10, 10, 0.16),
+        rgba(10, 10, 10, 0.16) 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    .fold-fill {
+      position: relative;
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--ink-black);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .fold-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-mid);
+    }
+    .fold-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .fold-stat-label { font-size: 10.5px; color: var(--ink-muted); }
+    .fold-stat-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fold-click-btn {
+      max-width: 300px;
+      height: 116px;
+      flex-direction: row;
+      gap: 16px;
+      padding: 0 22px;
+    }
+    .fold-click-btn.is-critical {
+      box-shadow: 6px 6px 0 var(--ink-black), inset 0 0 0 3px var(--bg-card), inset 0 0 0 5px var(--ink-black);
+    }
+    .fold-click-btn.is-steady {
+      background: var(--ink-black);
+      color: var(--bg-card);
+      box-shadow: 6px 6px 0 rgba(10, 10, 10, 0.3), inset 0 0 0 3px var(--ink-black), inset 0 0 0 4.5px rgba(255, 255, 255, 0.65);
+    }
+    .fold-click-btn.is-steady::before { border-color: rgba(255, 255, 255, 0.22); }
+    .fold-click-btn.is-steady .btn-sub { color: rgba(255, 255, 255, 0.78); }
+    .fold-click-btn.is-steady:active,
+    .fold-click-btn.is-steady.is-pressed {
+      transform: translate(5px, 5px);
+      box-shadow: 1px 1px 0 rgba(10, 10, 10, 0.3), inset 0 0 0 3px var(--ink-black), inset 0 0 0 4.5px rgba(255, 255, 255, 0.85);
+    }
+    .fold-btn-icon { width: 40px; height: 40px; flex-shrink: 0; }
+    .fold-btn-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+      min-width: 0;
+    }
+    .fold-btn-copy .btn-title { font-size: 20px; letter-spacing: 0.14em; padding-left: 0; }
+
+    .fold-upgrades-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      contain: layout style;
+    }
+    .fold-upgrades-list .upgrade-card { contain: layout style paint; }
+    .fold-upgrades-list .upg-progress-fill { transition: none; }
+    .upgrade-card--fold-accent {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(10, 10, 10, 0.028) 10px,
+        rgba(10, 10, 10, 0.028) 11px
+      );
+    }
+
+    .fold-cross-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .fold-cross-grid .dim-milestone-item { min-width: 0; }
+    .fold-cross-grid .dim-ms-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .fold-cross-grid .dim-ms-left { flex-wrap: wrap; min-width: 0; }
+    .fold-cross-grid .dim-ms-title { white-space: normal; overflow: visible; }
+    .fold-cross-grid .dim-ms-val { width: 100%; font-size: 16px; white-space: normal; overflow-wrap: anywhere; }
+
+    @media (max-width: 520px) {
+      .fold-visual-row { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+      .fold-svg-box { width: 92px; height: 74px; }
+      .fold-cross-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -4267,6 +4519,10 @@
         <button id="tab-polarity" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-polarity">
           <span class="layer-tab-title">08 极性</span>
           <span id="tab-polarity-sub" class="layer-tab-sub">0W / 0B</span>
+        </button>
+        <button id="tab-layer09" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-layer09">
+          <span class="layer-tab-title">09 叠折</span>
+          <span id="tab-layer09-sub" class="layer-tab-sub">0 折度</span>
         </button>
       </div>
     </nav>
@@ -6273,6 +6529,20 @@
               </button>
             </div>
           </div>
+          <div id="slot-c16" class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-c16" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header"><span class="upg-index">C16</span><span class="upg-title">解锁 09 · 叠折</span><span class="upg-level-badge">未解锁</span></div>
+                    <div class="upg-desc">解锁第九层：叠折（每击指数翻倍，满折临界展开）</div>
+                  </div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -6431,6 +6701,118 @@
         </div>
       </section>
     </div>
+    <!-- ======================== 面板 09：叠折层 ======================== -->
+    <section id="panel-layer09" class="tab-panel fold-panel" role="tabpanel" aria-labelledby="tab-layer09">
+      <header class="fold-header"><h2>叠折</h2><span>09 / FOLD</span></header>
+
+      <section class="counter-section fold-counter" aria-live="polite">
+        <div class="points-label">FOLD ESSENCE · 折度</div>
+        <div id="fold-points-display" class="points-display">0</div>
+        <div class="stats-line">
+          单轮满折 <strong id="fold-round-yield">+1,024</strong>
+          <span class="stats-sep">/</span>
+          每折底数 <strong id="fold-base-display">×2</strong>
+          <span class="stats-sep">/</span>
+          展开 <strong id="fold-unfold-count">0</strong> 次
+        </div>
+      </section>
+
+      <section id="fold-stage-card" class="fold-stage-card" aria-label="本轮叠折状态">
+        <div class="fold-top-row">
+          <div class="fold-top-left">
+            <span id="fold-step-badge" class="fold-badge">0 / 10 折</span>
+            <span id="fold-remain-text" class="fold-meta-sub">还差 10 击临界展开</span>
+          </div>
+          <span id="fold-retention-text" class="fold-meta-sub">折痕保留 0 折</span>
+        </div>
+
+        <div class="fold-visual-row">
+          <div class="fold-svg-box" aria-hidden="true">
+            <svg id="fold-stack-svg" viewBox="0 0 112 84" fill="none">
+              <line x1="10" y1="74" x2="102" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.35"/>
+              <g id="fold-sheets-group"></g>
+            </svg>
+          </div>
+          <div class="fold-pot-readout">
+            <span class="fold-pot-label">CURRENT FOLD MULTIPLIER · 当前蓄力</span>
+            <div id="fold-current-pot" class="fold-pot-val">×1</div>
+            <div id="fold-next-pot" class="fold-pot-sub">下一折：×2 → 满折 ×1,024</div>
+          </div>
+        </div>
+
+        <div class="fold-track">
+          <span id="fold-retention-bar" class="fold-retention-mark"></span>
+          <span id="fold-progress-fill" class="fold-fill"></span>
+        </div>
+
+        <div class="fold-stats-row">
+          <div class="fold-stat">
+            <span class="fold-stat-label">起始底值</span>
+            <span id="fold-base-val" class="fold-stat-val">1</span>
+          </div>
+          <div class="fold-stat">
+            <span class="fold-stat-label">展开共鸣</span>
+            <span id="fold-unfold-mult" class="fold-stat-val">×1</span>
+          </div>
+          <div class="fold-stat">
+            <span class="fold-stat-label">折度每秒期望</span>
+            <span id="fold-dps-val" class="fold-stat-val">0 / 秒</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="click-zone">
+        <button id="fold-click-btn" class="main-click-btn fold-click-btn" type="button" aria-label="对折">
+          <svg class="fold-btn-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <polygon points="6,28 22,18 38,28 22,38" stroke="currentColor" stroke-width="2" fill="none"/>
+            <polygon points="6,21 22,11 38,21 22,31" stroke="currentColor" stroke-width="1.8" fill="none" opacity="0.72"/>
+            <polygon points="6,14 22,4 38,14 22,24" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12"/>
+            <line x1="22" y1="4" x2="22" y2="38" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+          </svg>
+          <span class="fold-btn-copy">
+            <span id="fold-btn-title" class="btn-title">对折</span>
+            <span id="fold-btn-sub" class="btn-sub">折数 +1 · 当前 ×1</span>
+          </span>
+        </button>
+
+        <div id="fold-auto-pill-wrap" class="auto-pill-wrap">
+          <button id="fold-auto-pill" class="auto-pill is-visible" type="button" aria-pressed="true" title="点击切换自动对折开关">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="fold-auto-pill-text">AUTO · 0 次/秒</span>
+          </button>
+        </div>
+        <div class="key-hint">支持按键 <span class="key-cap">Space</span> / <span class="key-cap">Enter</span> · 按 <span class="key-cap">Tab</span> 切换层级</div>
+      </section>
+
+      <section class="upgrades-wrapper is-open" aria-label="叠折升级列表">
+        <div class="upgrades-inner">
+          <div class="section-divider"><span>FOLD UPGRADES · 折度升级</span></div>
+          <div id="fold-upgrades-list" class="fold-upgrades-list"></div>
+
+          <div class="section-divider" style="margin-top: 22px;"><span>CROSS-LAYER · 跨层反哺与软上限</span></div>
+          <div class="fold-cross-grid">
+            <div class="dim-milestone-item">
+              <div class="dim-ms-top">
+                <div class="dim-ms-left"><span class="dim-ms-tag">09→08</span><span class="dim-ms-title">极性产出</span></div>
+                <span id="fold-cross-polarity" class="dim-ms-val">×1</span>
+              </div>
+            </div>
+            <div class="dim-milestone-item">
+              <div class="dim-ms-top">
+                <div class="dim-ms-left"><span class="dim-ms-tag">09→06/07</span><span class="dim-ms-title">坍缩与时间</span></div>
+                <span id="fold-cross-ct" class="dim-ms-val">×1</span>
+              </div>
+            </div>
+            <div class="dim-milestone-item">
+              <div class="dim-ms-top">
+                <div class="dim-ms-left"><span class="dim-ms-tag">CAP</span><span class="dim-ms-title">e308 软上限</span></div>
+                <span id="fold-cross-softcap" class="dim-ms-val">^0.500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
   </main>
   </div>
 
@@ -6615,26 +6997,30 @@
           return parsed;
         },
 
-        /** 软上限映射：超过约 e308 的部分 ^0.5（保持单调且与帧率/批次无关） */
-        softcapAboveCap(value) {
+        /** 软上限映射：超过约 e308 的部分 ^exp（默认 0.5，09 叠折可渐进放宽至 0.6；保持单调且与帧率/批次无关） */
+        softcapAboveCap(value, exp) {
           const v = this.toSafeBig(value, Decimal.dZero);
           if (v.lte(this.MAX_CURRENCY_DECIMAL)) return v;
-          return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqrt());
+          const e = exp ?? (typeof getFoldSoftcapExp === "function" ? getFoldSoftcapExp() : 0.5);
+          if (e === 0.5) return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqrt());
+          return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).pow(e));
         },
 
         /** 软上限逆映射：将已软上限化的余额还原到原始增量空间 */
-        invSoftcapAboveCap(value) {
+        invSoftcapAboveCap(value, exp) {
           const v = this.toSafeBig(value, Decimal.dZero);
           if (v.lte(this.MAX_CURRENCY_DECIMAL)) return v;
-          return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqr());
+          const e = exp ?? (typeof getFoldSoftcapExp === "function" ? getFoldSoftcapExp() : 0.5);
+          if (e === 0.5) return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).sqr());
+          return this.MAX_CURRENCY_DECIMAL.mul(v.mul(currencyCapReciprocal).pow(1 / e));
         },
 
-        softcapLateResource(value) {
-          return this.softcapAboveCap(value);
+        softcapLateResource(value, exp) {
+          return this.softcapAboveCap(value, exp);
         },
 
-        invSoftcapLateResource(value) {
-          return this.invSoftcapAboveCap(value);
+        invSoftcapLateResource(value, exp) {
+          return this.invSoftcapAboveCap(value, exp);
         },
 
         /** 后续资源与前五种基础货币统一使用 e308 以上的 ^0.5 软上限。 */
@@ -6680,9 +7066,14 @@
           if (!amount.isFinite()) return breakCap ? balance : this.MAX_CURRENCY_DECIMAL;
           const cap = this.MAX_CURRENCY_DECIMAL;
           if (!breakCap) return balance === cap ? cap : this.capCurrency(balance.add(amount), false);
-          const rawBefore = balance.lte(cap) ? balance : cap.mul(balance.mul(currencyCapReciprocal).sqr());
+          if (balance.lte(cap)) {
+            const sum = balance.add(amount);
+            return sum.lte(cap) ? sum : this.softcapAboveCap(sum);
+          }
+          const e = typeof getFoldSoftcapExp === "function" ? getFoldSoftcapExp() : 0.5;
+          const rawBefore = e === 0.5 ? cap.mul(balance.mul(currencyCapReciprocal).sqr()) : cap.mul(balance.mul(currencyCapReciprocal).pow(1 / e));
           const rawAfter = rawBefore.add(amount);
-          return this.softcapAboveCap(rawAfter);
+          return this.softcapAboveCap(rawAfter, e);
         },
 
         /** 5 个基本货币专用安全减法 */
@@ -7949,6 +8340,7 @@
 
       const TIME_UNLOCK_COST = Decimal.fromValue(1e12);
       const POLARITY_UNLOCK_COST = Decimal.fromValue("1e60");
+      const LAYER09_UNLOCK_COST = Decimal.fromString("1e600");
       const COLLAPSE_AUTO_BUY_COST = Decimal.fromValue("1e100");
       const COLLAPSE_FREE_UPGRADES_COST = Decimal.fromValue("1e150");
       const TIME_DAY = 86400;
@@ -8236,6 +8628,7 @@
         const layerBoostLevel = state.upg13Level + state.collapsePolarityBoostLevel + state.timeUpgrades[TIME_POLARITY_BOOST_INDEX].level;
         const dimBoostLevel = state.dimPolarityBoostLevel;
         const mastery = getMasteryBonus("polarity");
+        const foldBoost = getFoldCrossPolarityMult();
         const period = getPolarityPeriod(lv.p3);
         const autoFlipRate = (state.autoPolarityClickEnabled && lv.p6 > 0) ? (lv.p6 * getMasteryBonus("autoClickSpeed").toNumber()) / period : 0;
         const effectiveFlipRate = autoFlipRate > polarityFlipRate ? autoFlipRate : polarityFlipRate;
@@ -8243,7 +8636,7 @@
         const c = polarityBreakdownCache;
         if (c && c.w === w && c.b === b && c.flips === flips && c.p1 === lv.p1 && c.p2 === lv.p2 &&
             c.p3 === lv.p3 && c.p4 === lv.p4 && c.p5 === lv.p5 && c.p7 === lv.p7 && c.p8 === lv.p8 &&
-            c.layerBoostLevel === layerBoostLevel && c.dimBoostLevel === dimBoostLevel && c.mastery === mastery && c.isSteadyDual === isSteadyDual) {
+            c.layerBoostLevel === layerBoostLevel && c.dimBoostLevel === dimBoostLevel && c.mastery === mastery && c.foldBoost === foldBoost && c.isSteadyDual === isSteadyDual) {
           c.effectiveFlipRate = effectiveFlipRate;
           return c;
         }
@@ -8275,14 +8668,193 @@
           common = common.mul(polarityLayerBoostCache.value);
         }
         if (dimBoostLevel > 0) common = common.mul(getDimPolarityBoost(dimBoostLevel));
+        if (foldBoost !== Decimal.dOne) common = common.mul(foldBoost);
         const whiteGain = common.mul(1 + lv.p1).mul(blackToWhite);
         const blackGain = common.mul(1 + lv.p2).mul(whiteToBlack);
         polarityBreakdownCache = {
-          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery, layerBoostLevel, dimBoostLevel,
+          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery, foldBoost, layerBoostLevel, dimBoostLevel,
           period, mutualExp, blackToWhite, whiteToBlack, resPct, resMultNum,
           flipMult, p5Mult, burstMult, whiteGain, blackGain, isSteadyDual, effectiveFlipRate
         };
         return polarityBreakdownCache;
+      }
+
+
+      /* ========================================================================
+         09 叠折（FOLD）：锁定数值配置与全链路 O(1) 零分配缓存数学引擎
+         ======================================================================== */
+      const FOLD_CONFIG = Object.freeze({
+        initialMaxFolds: 10,
+        maxFoldsCap: 120,
+        initialFoldBase: 2,
+        foldBaseStep: 0.1,
+        maxFoldBase: 20,
+        unfoldBonusExp: 0.5,
+        unfoldF6Mult: 2,
+        unfoldF6ExpBoost: 0.2,
+        crossPolarityExp: 0.4,
+        crossCTExp: 0.6,
+        softcapMaxBoost: 0.1,
+        softcapHalfLog: 100,
+        costs: Object.freeze({
+          f1: Object.freeze({ base: 2000, growth: 10 }),
+          f2: Object.freeze({ base: 10000, growth: 50 }),
+          f3: Object.freeze({ base: 100000, growth: 100 }),
+          f4: Object.freeze({ base: 25000, growth: 40 }),
+          f5: Object.freeze({ base: 50000, growth: 10 }),
+          f6: Object.freeze({ base: 200000, growth: 40 }),
+          f7: Object.freeze({ base: 500000, growth: 40 })
+        })
+      });
+      const FOLD_UPGRADE_KEYS = Object.freeze(["f1", "f2", "f3", "f4", "f5", "f6", "f7"]);
+      const FOLD_UPGRADE_DEFS = Object.freeze([
+        { id: "f1", index: "F1", title: "基础折度 +1", desc: "每轮对折的起始底值永久 +1" },
+        { id: "f2", index: "F2", title: "最大可折数 +1", desc: "提高单轮可对折上限，每 +1 折让单轮收益再乘一次底数", accent: true },
+        { id: "f3", index: "F3", title: "对折底数提升", desc: "提高每一折的指数倍增底数，直接抬高整轮指数斜率", accent: true },
+        { id: "f4", index: "F4", title: "折痕保留 +1", desc: "展开后直接保留初始折数起步（最高保留至满折前 1 折）" },
+        { id: "f5", index: "F5", title: "自动对折", desc: "每秒自动执行对折 +1 次，持续推动临界展开" },
+        { id: "f6", index: "F6", title: "展开共鸣", desc: "展开收益独立翻倍，并强化累计展开次数的常驻加成" },
+        { id: "f7", index: "F7", title: "叠折倍增 ×2", desc: "折度总获取量独立 ×2" }
+      ]);
+
+      let foldCrossPolarityCache = null;
+      let foldCrossCTCache = null;
+      let foldSoftcapCache = null;
+      let foldStaticRoundCache = null;
+      let foldPowCache = null;
+      let foldBreakdownCache = null;
+      let foldRecentUnfolds = 0;
+      let foldUnfoldWindowSec = 0;
+      let foldUnfoldRate = 0;
+
+      function createDefaultFoldLevels() {
+        return { f1: 0, f2: 0, f3: 0, f4: 0, f5: 0, f6: 0, f7: 0 };
+      }
+
+      function getFoldMaxFolds(f2Lv = state.foldLevels.f2) {
+        const raw = FOLD_CONFIG.initialMaxFolds + Math.max(0, f2Lv);
+        return raw >= FOLD_CONFIG.maxFoldsCap ? FOLD_CONFIG.maxFoldsCap : raw;
+      }
+
+      function getFoldRetention(f4Lv = state.foldLevels.f4, maxFolds = getFoldMaxFolds()) {
+        const cap = maxFolds > 1 ? maxFolds - 1 : 0;
+        const lv = Math.max(0, f4Lv);
+        return lv >= cap ? cap : lv;
+      }
+
+      function getFoldBase(f3Lv = state.foldLevels.f3) {
+        const raw = FOLD_CONFIG.initialFoldBase + Math.max(0, f3Lv) * FOLD_CONFIG.foldBaseStep;
+        return raw >= FOLD_CONFIG.maxFoldBase ? FOLD_CONFIG.maxFoldBase : raw;
+      }
+
+      function isFoldUpgradeMaxed(id, lv = state.foldLevels[id]) {
+        if (id === "f2") return getFoldMaxFolds(lv) >= FOLD_CONFIG.maxFoldsCap;
+        if (id === "f3") return getFoldBase(lv) >= FOLD_CONFIG.maxFoldBase - 1e-9;
+        if (id === "f4") return lv >= Math.max(0, getFoldMaxFolds() - 1);
+        return false;
+      }
+
+      function getFoldUpgradeCost(id, lv = state.foldLevels[id]) {
+        const cfg = FOLD_CONFIG.costs[id];
+        return MathEngine.exponentialCost(cfg.base, cfg.growth, lv);
+      }
+
+      function getFoldUnfoldPermMultNum(unfolds, f6Lv) {
+        if (unfolds <= 0) return 1;
+        return 1 + Math.pow(unfolds, FOLD_CONFIG.unfoldBonusExp) * (1 + f6Lv * FOLD_CONFIG.unfoldF6ExpBoost);
+      }
+
+      /** O(1) 动态 e308 软上限指数（未解锁 09 时直接返回 0.5 走原生 sqrt/sqr 快路径） */
+      function getFoldSoftcapExp() {
+        if (typeof state === "undefined" || !state || !state.layer09Unlocked) return 0.5;
+        const fp = state.foldPoints;
+        if (!fp || fp.sign <= 0) return 0.5;
+        if (foldSoftcapCache && foldSoftcapCache.src === fp) return foldSoftcapCache.value;
+        const lf = fastDecimalLog10(fp);
+        const value = lf > 0 ? 0.5 + FOLD_CONFIG.softcapMaxBoost * (lf / (lf + FOLD_CONFIG.softcapHalfLog)) : 0.5;
+        foldSoftcapCache = { src: fp, value };
+        return value;
+      }
+
+      function getFoldCrossPolarityMult() {
+        if (!state || !state.layer09Unlocked) return Decimal.dOne;
+        const fp = state.foldPoints;
+        if (!fp || fp.sign <= 0) return Decimal.dOne;
+        if (foldCrossPolarityCache && foldCrossPolarityCache.src === fp) return foldCrossPolarityCache.value;
+        const value = Decimal.dOne.add(fp.pow(FOLD_CONFIG.crossPolarityExp));
+        foldCrossPolarityCache = { src: fp, value };
+        return value;
+      }
+
+      function getFoldCrossCTMult() {
+        if (!state || !state.layer09Unlocked) return Decimal.dOne;
+        const fp = state.foldPoints;
+        if (!fp || fp.sign <= 0) return Decimal.dOne;
+        if (foldCrossCTCache && foldCrossCTCache.src === fp) return foldCrossCTCache.value;
+        const value = Decimal.dOne.add(fp.pow(FOLD_CONFIG.crossCTExp));
+        foldCrossCTCache = { src: fp, value };
+        return value;
+      }
+
+      /** 仅在升级等级或精通变化时重算每轮静态基数与满折乘方 */
+      function getFoldStaticRoundInfo() {
+        const lv = state.foldLevels;
+        const mastery = getMasteryBonus("fold");
+        const c = foldStaticRoundCache;
+        if (c && c.f1 === lv.f1 && c.f2 === lv.f2 && c.f3 === lv.f3 && c.f6 === lv.f6 && c.f7 === lv.f7 && c.mastery === mastery) {
+          return c;
+        }
+        const maxFolds = getFoldMaxFolds(lv.f2);
+        const foldBase = getFoldBase(lv.f3);
+        const foldBaseDec = Decimal.fromValue(foldBase);
+        const fullPow = foldBaseDec.pow(maxFolds);
+        const baseVal = Decimal.fromValue(1 + lv.f1);
+        const f6Mult = lv.f6 > 0 ? Decimal.pow(FOLD_CONFIG.unfoldF6Mult, lv.f6) : Decimal.dOne;
+        const f7Mult = lv.f7 > 0 ? Decimal.pow(2, lv.f7) : Decimal.dOne;
+        const staticBase = baseVal.mul(f6Mult).mul(f7Mult).mul(mastery);
+        const staticFullYield = staticBase.mul(fullPow);
+        foldStaticRoundCache = {
+          f1: lv.f1, f2: lv.f2, f3: lv.f3, f6: lv.f6, f7: lv.f7, mastery,
+          maxFolds, foldBase, foldBaseDec, fullPow, baseVal, f6Mult, f7Mult, staticBase, staticFullYield
+        };
+        return foldStaticRoundCache;
+      }
+
+      function getFoldBreakdown() {
+        const lv = state.foldLevels;
+        const staticInfo = getFoldStaticRoundInfo();
+        const maxFolds = staticInfo.maxFolds;
+        const retention = getFoldRetention(lv.f4, maxFolds);
+        const stepsPerRound = Math.max(1, maxFolds - retention);
+        const autoRate = (state.autoFoldClickEnabled && lv.f5 > 0) ? lv.f5 * getMasteryBonus("autoClickSpeed").toNumber() : 0;
+        const effectiveUnfoldRate = Math.max(foldUnfoldRate, autoRate / stepsPerRound);
+        const isSteady = stepsPerRound === 1 || effectiveUnfoldRate >= 4;
+        const cur = state.foldCurrent;
+        const unfolds = state.foldUnfolds;
+        const c = foldBreakdownCache;
+        if (c && c.staticInfo === staticInfo && c.cur === cur && c.unfolds === unfolds &&
+            c.retention === retention && c.autoRate === autoRate && c.isSteady === isSteady) {
+          c.effectiveUnfoldRate = effectiveUnfoldRate;
+          return c;
+        }
+        if (!foldPowCache || foldPowCache.foldBase !== staticInfo.foldBase || foldPowCache.cur !== cur || foldPowCache.maxFolds !== maxFolds) {
+          const currentPow = cur > 0 ? staticInfo.foldBaseDec.pow(cur) : Decimal.dOne;
+          const nextStep = cur + 1 < maxFolds ? cur + 1 : maxFolds;
+          const nextPow = nextStep === maxFolds ? staticInfo.fullPow : currentPow.mul(staticInfo.foldBaseDec);
+          foldPowCache = { foldBase: staticInfo.foldBase, cur, maxFolds, currentPow, nextPow };
+        }
+        const unfoldPermNum = getFoldUnfoldPermMultNum(unfolds, lv.f6);
+        const unfoldPermDec = unfoldPermNum === 1 ? Decimal.dOne : Decimal.fromValue(unfoldPermNum);
+        const fullRoundYield = staticInfo.staticFullYield.mul(unfoldPermDec);
+        const dps = autoRate > 0 ? fullRoundYield.mul(autoRate / stepsPerRound) : Decimal.dZero;
+        foldBreakdownCache = {
+          staticInfo, cur, unfolds, maxFolds, retention, stepsPerRound,
+          foldBase: staticInfo.foldBase, baseVal: staticInfo.baseVal,
+          f6Mult: staticInfo.f6Mult, unfoldPermNum, unfoldPermDec,
+          currentPow: foldPowCache.currentPow, nextPow: foldPowCache.nextPow, fullPow: staticInfo.fullPow,
+          fullRoundYield, autoRate, effectiveUnfoldRate, isSteady, dps
+        };
+        return foldBreakdownCache;
       }
 
       function getTimeMultiplier() {
@@ -8293,16 +8865,19 @@
         const collapse = state.collapseTimeBoostLevel;
         const rebirth = state.rebirthUpg9Level;
         const polarity = getPolarityCrossTimeMult();
+        const fold = getFoldCrossCTMult();
         if (timeMultiplierCache?.t1 === t1 && timeMultiplierCache.t2 === t2 && timeMultiplierCache.geometry === geometry &&
             timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse &&
-            timeMultiplierCache.rebirth === rebirth && timeMultiplierCache.polarity === polarity) {
+            timeMultiplierCache.rebirth === rebirth && timeMultiplierCache.polarity === polarity &&
+            timeMultiplierCache.fold === fold) {
           return timeMultiplierCache.value;
         }
         const base = Decimal.fromValue(t1).add(1).mul(Decimal.pow(2, t2)).mul(getGeometryTimeMult(geometry)).mul(mastery);
         const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost(collapse)) : base;
         const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
-        const value = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
-        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, polarity, value };
+        const withPolarity = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
+        const value = fold === Decimal.dOne ? withPolarity : withPolarity.mul(fold);
+        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, polarity, fold, value };
         return value;
       }
 
@@ -8315,17 +8890,19 @@
         const mastery = getMasteryBonus("timeCollection");
         const polarity = getPolarityCrossTimeMult();
         const production = getPolarityProductionMult();
+        const fold = getFoldCrossCTMult();
         const cache = timeClickGainCache;
         if (cache?.t6 === t6 && cache.t7 === t7 && cache.t8 === t8 && cache.stars === stars &&
             cache.collapse === collapse && cache.rebirth === rebirth && cache.mastery === mastery &&
-            cache.polarity === polarity && cache.production === production) return cache.value;
+            cache.polarity === polarity && cache.production === production && cache.fold === fold) return cache.value;
         const base = Decimal.fromValue(t6).add(1).mul(Decimal.fromValue(t7).add(1)).mul(Decimal.pow(2, t8))
           .mul(getStarTimeCollectionMult()).mul(mastery);
         const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost()) : base;
         const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
         const withPolarity = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
-        const value = production === Decimal.dOne ? withPolarity : withPolarity.mul(production);
-        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, production, value };
+        const withProduction = production === Decimal.dOne ? withPolarity : withPolarity.mul(production);
+        const value = fold === Decimal.dOne ? withProduction : withProduction.mul(fold);
+        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, production, fold, value };
         return value;
       }
 
@@ -8335,6 +8912,7 @@
         // Keep the existing save key so previously assigned points carry over.
         collapseEnergy: "发动机生产倍率", timeMultiplier: "时间倍率", timeCollection: "时间收集倍率",
         polarity: "极性获取",
+        fold: "折度获取",
         autoClickSpeed: "全局自动点击速度"
       });
       const MASTERY_KEYS = Object.keys(MASTERY_ATTRIBUTES);
@@ -8343,7 +8921,8 @@
         rebirthPoints: "rebirthUnlocked", dimPoints: "dimUnlocked", starDust: "starSystemUnlocked",
         geometryPoints: "geometryUnlocked", collapsePoints: "collapseUnlocked", collapseEnergy: "collapseEngineUnlocked",
         timeMultiplier: "timeUnlocked", timeCollection: "timeUnlocked",
-        polarity: "polarityUnlocked"
+        polarity: "polarityUnlocked",
+        fold: "layer09Unlocked"
       });
       // The total click counter is a Number. Exact decimal thresholds avoid log rounding at powers of ten.
       const MASTERY_THRESHOLDS = Array.from({ length: 304 }, (_, i) => Number(`1e${i + 5}`));
@@ -8527,6 +9106,12 @@
           timeAutoClickLevel: 0,
           timeAutoClickEnabled: true,
           polarityUnlocked: false,
+          layer09Unlocked: false,
+          foldPoints: Decimal.dZero,
+          foldCurrent: 0,
+          foldUnfolds: 0,
+          foldLevels: createDefaultFoldLevels(),
+          autoFoldClickEnabled: true,
           polarityWhite: Decimal.dZero,
           polarityBlack: Decimal.dZero,
           polarityPhase: "white",
@@ -8602,10 +9187,13 @@
         const level = collapseLevel + state.timeUpgrades[4].level + state.dimEngineBoostLevel + state.polarityLevels.p10;
         const mastery = getMasteryBonus("collapseEnergy");
         const polarity = getPolarityCrossCollapseMult();
-        if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery || collapseEngineGlobalCache.polarity !== polarity) {
+        const fold = getFoldCrossCTMult();
+        if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery ||
+            collapseEngineGlobalCache.polarity !== polarity || collapseEngineGlobalCache.fold !== fold) {
           const boost = Decimal.pow(2, level);
           const withMastery = mastery === Decimal.dOne ? boost : boost.mul(mastery);
-          collapseEngineGlobalCache = { level, mastery, polarity, value: polarity === Decimal.dOne ? withMastery : withMastery.mul(polarity) };
+          const withPolarity = polarity === Decimal.dOne ? withMastery : withMastery.mul(polarity);
+          collapseEngineGlobalCache = { level, mastery, polarity, fold, value: fold === Decimal.dOne ? withPolarity : withPolarity.mul(fold) };
         }
         return collapseEngineGlobalCache.value;
       }
@@ -8644,13 +9232,15 @@
         const timeMult = Decimal.pow(2, state.timeUpgrades[2].level);
         const masteryMult = getMasteryBonus("collapsePoints");
         const polarityMult = getPolarityCrossCollapseMult();
+        const foldMult = getFoldCrossCTMult();
         const pointMult = state.upg10Level > 0 ? Decimal.pow(2, state.upg10Level) : Decimal.dOne;
         const baseTotal = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult).mul(masteryMult);
         const withPoint = pointMult === Decimal.dOne ? baseTotal : baseTotal.mul(pointMult);
         const withPolarity = polarityMult === Decimal.dOne ? withPoint : withPoint.mul(polarityMult);
+        const withFold = foldMult === Decimal.dOne ? withPolarity : withPolarity.mul(foldMult);
         const production = getPolarityProductionMult();
-        const total = production === Decimal.dOne ? withPolarity : withPolarity.mul(production);
-        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, pointMult, production, total };
+        const total = production === Decimal.dOne ? withFold : withFold.mul(production);
+        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, foldMult, pointMult, production, total };
       }
 
       function getGainBreakdown() {
@@ -9454,6 +10044,9 @@
         if (state.activeTab === "polarity" && !state.polarityUnlocked) {
           state.activeTab = "normal";
         }
+        if (state.activeTab === "layer09" && !state.layer09Unlocked) {
+          state.activeTab = "normal";
+        }
         if (state.activeTab === "mastery" && state.totalClicks < MASTERY_THRESHOLDS[0]) {
           state.activeTab = "normal";
         }
@@ -9498,7 +10091,7 @@
           const parsed = MathEngine.toSafeBig(value, fallback);
           if (saveVersion >= LATE_RESOURCE_FORMAT_VERSION || parsed.lte(legacyLateResourceCap)) return parsed;
           const restored = legacyLateResourceCap.mul(parsed.div(legacyLateResourceCap).sqr());
-          return MathEngine.softcapLateResource(restored);
+          return MathEngine.softcapLateResource(restored, 0.5);
         };
 
         // 提前读取坍缩破限标志，确保打破 e308 上限后的大数基础货币在读档时不被截断
@@ -9740,6 +10333,25 @@
         }
 
         base.polarityUnlocked = Boolean(raw.polarityUnlocked);
+        base.layer09Unlocked = base.collapseUnlocked && Boolean(raw.layer09Unlocked);
+        if (base.layer09Unlocked) {
+          base.foldPoints = migrateLateResource(raw.foldPoints, Decimal.dZero);
+          base.foldUnfolds = Math.max(0, Math.floor(safeNum(raw.foldUnfolds, 0)));
+          base.autoFoldClickEnabled = raw.autoFoldClickEnabled !== false;
+          for (const key of FOLD_UPGRADE_KEYS) {
+            base.foldLevels[key] = Math.max(0, Math.floor(safeNum(raw.foldLevels?.[key], 0)));
+          }
+          const maxF = getFoldMaxFolds(base.foldLevels.f2);
+          if (base.foldLevels.f2 > FOLD_CONFIG.maxFoldsCap - FOLD_CONFIG.initialMaxFolds) {
+            base.foldLevels.f2 = FOLD_CONFIG.maxFoldsCap - FOLD_CONFIG.initialMaxFolds;
+          }
+          const maxF3 = Math.round((FOLD_CONFIG.maxFoldBase - FOLD_CONFIG.initialFoldBase) / FOLD_CONFIG.foldBaseStep);
+          if (base.foldLevels.f3 > maxF3) base.foldLevels.f3 = maxF3;
+          const ret = getFoldRetention(base.foldLevels.f4, maxF);
+          if (base.foldLevels.f4 > maxF - 1) base.foldLevels.f4 = Math.max(0, maxF - 1);
+          const rawCur = Math.floor(safeNum(raw.foldCurrent, ret));
+          base.foldCurrent = Math.max(ret, Math.min(maxF - 1, rawCur));
+        }
         if (base.polarityUnlocked) {
           base.polarityWhite = migrateLateResource(raw.polarityWhite, Decimal.dZero);
           base.polarityBlack = migrateLateResource(raw.polarityBlack, Decimal.dZero);
@@ -9773,6 +10385,8 @@
           base.activeTab = "time";
         } else if (raw.activeTab === "polarity" && base.polarityUnlocked) {
           base.activeTab = "polarity";
+        } else if (raw.activeTab === "layer09" && base.layer09Unlocked) {
+          base.activeTab = "layer09";
         } else {
           base.activeTab = "normal";
         }
@@ -9841,6 +10455,8 @@
           polarityWhite: MathEngine.serializeBig(source.polarityWhite),
           polarityBlack: MathEngine.serializeBig(source.polarityBlack),
           polarityLevels: { ...source.polarityLevels },
+          foldPoints: MathEngine.serializeBig(source.foldPoints),
+          foldLevels: { ...source.foldLevels },
           collapseEngines: Array.isArray(source.collapseEngines)
             ? source.collapseEngines.map((eng) => ({
                 unlocked: Boolean(eng && eng.unlocked),
@@ -10175,6 +10791,28 @@
             noiseGain.connect(ctx.destination);
             noise.start(now);
           }
+        },
+
+        /** 09 叠折专属递增音高机械折击声（共享点击防过载节流） */
+        playFoldClick(ratio = 0) {
+          const perfNow = performance.now();
+          if (perfNow - this.lastClickSoundAt < 28) return;
+          this.lastClickSoundAt = perfNow;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const baseFreq = 260 + Math.min(1, Math.max(0, ratio)) * 420;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, now + 0.042);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.048);
         },
 
         /** 暴击打击音效：清脆瞬态叠加高频双音金属共鸣 */
@@ -11091,6 +11729,7 @@
         dimension: { x: 0, y: 0, valid: false, time: 0 },
         collapse: { x: 0, y: 0, valid: false, time: 0 },
         polarity: { x: 0, y: 0, valid: false, time: 0 },
+        layer09: { x: 0, y: 0, valid: false, time: 0 },
         level: { x: 0, y: 0, valid: false, time: 0 },
         merge: { x: 0, y: 0, valid: false, time: 0 }
       };
@@ -11189,6 +11828,8 @@
         dom.tabTimeSub = document.getElementById("tab-time-sub");
         dom.tabPolarity = document.getElementById("tab-polarity");
         dom.tabPolaritySub = document.getElementById("tab-polarity-sub");
+        dom.tabLayer09 = document.getElementById("tab-layer09");
+        dom.tabLayer09Sub = document.getElementById("tab-layer09-sub");
         dom.layerTabs = dom.tabTime.parentElement;
         dom.panelNormal = document.getElementById("panel-normal");
         dom.panelRebirth = document.getElementById("panel-rebirth");
@@ -11198,6 +11839,7 @@
         dom.panelCollapse = document.getElementById("panel-collapse");
         dom.panelTime = document.getElementById("panel-time");
         dom.panelPolarity = document.getElementById("panel-polarity");
+        dom.panelLayer09 = document.getElementById("panel-layer09");
         dom.cardPoleWhite = document.getElementById("card-pole-white");
         dom.cardPoleBlack = document.getElementById("card-pole-black");
         dom.polarityWhitePill = document.getElementById("polarity-white-pill");
@@ -11226,6 +11868,32 @@
         dom.polarityUpgradesList = document.getElementById("polarity-upgrades-list");
         dom.polarityCrossCollapse = document.getElementById("polarity-cross-collapse");
         dom.polarityCrossTime = document.getElementById("polarity-cross-time");
+        dom.foldPointsDisplay = document.getElementById("fold-points-display");
+        dom.foldRoundYield = document.getElementById("fold-round-yield");
+        dom.foldBaseDisplay = document.getElementById("fold-base-display");
+        dom.foldUnfoldCount = document.getElementById("fold-unfold-count");
+        dom.foldStageCard = document.getElementById("fold-stage-card");
+        dom.foldStepBadge = document.getElementById("fold-step-badge");
+        dom.foldRemainText = document.getElementById("fold-remain-text");
+        dom.foldRetentionText = document.getElementById("fold-retention-text");
+        dom.foldSheetsGroup = document.getElementById("fold-sheets-group");
+        dom.foldCurrentPot = document.getElementById("fold-current-pot");
+        dom.foldNextPot = document.getElementById("fold-next-pot");
+        dom.foldRetentionBar = document.getElementById("fold-retention-bar");
+        dom.foldProgressFill = document.getElementById("fold-progress-fill");
+        dom.foldBaseVal = document.getElementById("fold-base-val");
+        dom.foldUnfoldMult = document.getElementById("fold-unfold-mult");
+        dom.foldDpsVal = document.getElementById("fold-dps-val");
+        dom.foldClickBtn = document.getElementById("fold-click-btn");
+        dom.foldBtnTitle = document.getElementById("fold-btn-title");
+        dom.foldBtnSub = document.getElementById("fold-btn-sub");
+        dom.foldAutoPillWrap = document.getElementById("fold-auto-pill-wrap");
+        dom.foldAutoPill = document.getElementById("fold-auto-pill");
+        dom.foldAutoPillText = document.getElementById("fold-auto-pill-text");
+        dom.foldUpgradesList = document.getElementById("fold-upgrades-list");
+        dom.foldCrossPolarity = document.getElementById("fold-cross-polarity");
+        dom.foldCrossCT = document.getElementById("fold-cross-ct");
+        dom.foldCrossSoftcap = document.getElementById("fold-cross-softcap");
         dom.timeClick = document.getElementById("time-click");
         dom.timeAutoControls = document.getElementById("time-auto-controls");
         dom.timeAutoToggle = document.getElementById("time-auto-toggle");
@@ -11257,8 +11925,11 @@
         dom.collapseAutoBuyUpgrades = initPostCapBoostCard("slot-c13", "card-c13");
         dom.collapseFreeUpgrades = initPostCapBoostCard("slot-c14", "card-c14");
         dom.collapsePolarityBoost = initPostCapBoostCard("slot-c15", "card-c15");
+        dom.layer09Unlock = initPostCapBoostCard("slot-c16", "card-c16");
         initTimeTracks();
         initPolarityUpgrades();
+        initFoldSheets();
+        initFoldUpgrades();
         dom.collapseTriggerWrap = document.getElementById("collapse-trigger-wrap");
         dom.btnCollapse = document.getElementById("btn-collapse");
         dom.collapseHeroEmblem = document.getElementById("collapse-hero-emblem");
@@ -11835,7 +12506,8 @@
       function renderLayerNavigation(activeTab, masteryUnlocked) {
         const unlockMask = (masteryUnlocked ? 1 : 0) | (state.rebirthUnlocked ? 2 : 0) |
           (state.dimUnlocked ? 4 : 0) | (state.starSystemUnlocked ? 8 : 0) | (state.geometryUnlocked ? 16 : 0) |
-          (state.collapseUnlocked ? 32 : 0) | (state.timeUnlocked ? 64 : 0) | (state.polarityUnlocked ? 128 : 0);
+          (state.collapseUnlocked ? 32 : 0) | (state.timeUnlocked ? 64 : 0) | (state.polarityUnlocked ? 128 : 0) |
+          (state.layer09Unlocked ? 256 : 0);
         if (renderedUnlockMask === unlockMask && renderedTab === activeTab) return;
         renderedUnlockMask = unlockMask;
         renderedTab = activeTab;
@@ -11843,6 +12515,7 @@
         setClass(dom.layerTabs, "has-mastery", masteryUnlocked);
         setClass(dom.layerTabs, "has-time", state.timeUnlocked);
         setClass(dom.layerTabs, "has-polarity", state.polarityUnlocked);
+        setClass(dom.layerTabs, "has-layer09", state.layer09Unlocked);
         for (const [key, tab, panel, unlocked] of [
           ["normal", dom.tabNormal, dom.panelNormal, true],
           ["mastery", dom.tabMastery, dom.panelMastery, masteryUnlocked],
@@ -11852,7 +12525,8 @@
           ["geometry", dom.tabGeometry, dom.panelGeometry, state.geometryUnlocked],
           ["collapse", dom.tabCollapse, dom.panelCollapse, state.collapseUnlocked],
           ["time", dom.tabTime, dom.panelTime, state.timeUnlocked],
-          ["polarity", dom.tabPolarity, dom.panelPolarity, state.polarityUnlocked]
+          ["polarity", dom.tabPolarity, dom.panelPolarity, state.polarityUnlocked],
+          ["layer09", dom.tabLayer09, dom.panelLayer09, state.layer09Unlocked]
         ]) {
           const selected = unlocked && key === activeTab;
           if (key !== "normal") setClass(tab, "is-unlocked", unlocked);
@@ -12020,7 +12694,18 @@
           MathEngine.TIME_PARALLEL_COST, "点数", "normal", "#card-upg-12"),
         guidePolarity(10, "提升所有阶发动机产出"),
         guidePolarity(9, "解锁自动购买极性升级"),
-        guideTime(TIME_POLARITY_BOOST_INDEX)
+        guideTime(TIME_POLARITY_BOOST_INDEX),
+        guidePurchase("购买 C16，解锁 09 叠折", () => state.layer09Unlocked, "collapsePoints", LAYER09_UNLOCK_COST,
+          "坍缩点", "collapse", "#card-c16"),
+        { title: "完成首次临界展开，获得折度", done: () => state.foldUnfolds > 0, field: "foldCurrent",
+          need: () => getFoldMaxFolds(), unit: "折", tab: "layer09", target: "#fold-click-btn" },
+        guidePurchase("购买 F1：基础折度 +1", () => state.foldLevels.f1 > 0, "foldPoints", getFoldUpgradeCost("f1", 0), "折度", "layer09", "#card-fold-f1"),
+        guidePurchase("购买 F2：最大可折数 +1", () => state.foldLevels.f2 > 0, "foldPoints", getFoldUpgradeCost("f2", 0), "折度", "layer09", "#card-fold-f2"),
+        guidePurchase("购买 F4：折痕保留 +1", () => state.foldLevels.f4 > 0, "foldPoints", getFoldUpgradeCost("f4", 0), "折度", "layer09", "#card-fold-f4"),
+        guidePurchase("购买 F5：开启自动对折", () => state.foldLevels.f5 > 0, "foldPoints", getFoldUpgradeCost("f5", 0), "折度", "layer09", "#card-fold-f5"),
+        guidePurchase("购买 F3：提升对折底数", () => state.foldLevels.f3 > 0, "foldPoints", getFoldUpgradeCost("f3", 0), "折度", "layer09", "#card-fold-f3"),
+        guidePurchase("购买 F6：展开共鸣", () => state.foldLevels.f6 > 0, "foldPoints", getFoldUpgradeCost("f6", 0), "折度", "layer09", "#card-fold-f6"),
+        guidePurchase("购买 F7：叠折倍增 ×2", () => state.foldLevels.f7 > 0, "foldPoints", getFoldUpgradeCost("f7", 0), "折度", "layer09", "#card-fold-f7")
       ];
 
       const PROGRESSION_GUIDE = [...PRE_COLLAPSE_GUIDE, ...POST_COLLAPSE_GUIDE];
@@ -12102,7 +12787,7 @@
         lastRenderTime = performance.now();
         const canRebirthNow = MathEngine.canAfford(state.points, MathEngine.REBIRTH_THRESHOLD);
         const masteryUnlocked = state.totalClicks >= MASTERY_THRESHOLDS[0];
-        const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked;
+        const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked || state.layer09Unlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
         if (dom.backgroundRun.checked !== state.backgroundRunEnabled) dom.backgroundRun.checked = state.backgroundRunEnabled;
@@ -12124,6 +12809,7 @@
         const isCollapseTab = state.collapseUnlocked && activeTab === "collapse";
         const isTimeTab = state.timeUnlocked && activeTab === "time";
         const isPolarityTab = state.polarityUnlocked && activeTab === "polarity";
+        const isLayer09Tab = state.layer09Unlocked && activeTab === "layer09";
 
         if (hasMultiLayer) {
           setTabCurrency(dom.tabNormalSub, state.points, 1, "点数");
@@ -12166,7 +12852,11 @@
         if (isGeometryTab) renderGeometryPanel();
         if (isCollapseTab) renderCollapsePanel();
         if (isTimeTab) renderTimePanel();
+        if (state.layer09Unlocked) {
+          setTabCurrency(dom.tabLayer09Sub, state.foldPoints, 1, "折度");
+        }
         if (isPolarityTab) renderPolarityPanel();
+        if (isLayer09Tab) renderFoldPanel();
 
         // 仅在多层级解锁状态变化时更新按键提示 DOM，杜绝每次点击重建 HTML 子树
         if (lastHintRebirthState !== hasMultiLayer) {
@@ -14681,6 +15371,17 @@
         return true;
       }
 
+      function buyLayer09Unlock(silent = false) {
+        if (!state.collapseUnlocked || state.layer09Unlocked || !spendCollapseUpgrade(LAYER09_UNLOCK_COST)) return false;
+        state.layer09Unlocked = true;
+        if (!silent) {
+          switchTab("layer09");
+          SoundEngine.playUpgrade(6);
+          showToast("C16 · 09 叠折已解锁");
+        }
+        return true;
+      }
+
       function buyCollapseFreeUpgrades(silent = false) {
         if (!state.collapseUnlocked || state.collapseFreeUpgradesUnlocked || !spendCollapseUpgrade(COLLAPSE_FREE_UPGRADES_COST)) return;
         state.collapseFreeUpgradesUnlocked = true;
@@ -14694,7 +15395,7 @@
 
       const collapseAutoBuyCards = [buyCollapseFreeUpgrades, buyCollapseEngineUnlock, buyCollapseAutoSpeed,
         buyOrToggleCollapseAutoBuyLayers, buyCollapseFreePre5Upgrades, buyCollapsePointSelfBonus,
-        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock];
+        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock, buyLayer09Unlock];
       const collapseAutoBuyRepeatables = [buyCollapseUpgrade1, buyCollapseUpgrade2, buyCollapseUpgrade3,
         buyCollapseUpgrade5, buyCollapseEngineBoost, buyCollapseTimeBoost, buyCollapsePolarityBoost];
 
@@ -15463,6 +16164,372 @@
       }
 
 
+
+      /* ========================================================================
+         09 叠折核心交互、O(1) 封闭形式批量结算与零冗余 DOM 渲染器
+         ======================================================================== */
+      let foldFlashTimer = null;
+      const foldUpgDom = Object.create(null);
+      const foldRenderCache = Object.create(null);
+      const foldSheetNodes = [];
+      const FOLD_VISUAL_SHEETS = 10;
+
+      function resetFoldRuntimeState() {
+        autoFoldClickAccum = 0;
+        foldRecentUnfolds = 0;
+        foldUnfoldWindowSec = 0;
+        foldUnfoldRate = 0;
+        foldCrossPolarityCache = null;
+        foldCrossCTCache = null;
+        foldSoftcapCache = null;
+        foldStaticRoundCache = null;
+        foldPowCache = null;
+        foldBreakdownCache = null;
+        for (const k in foldRenderCache) delete foldRenderCache[k];
+        for (const id of FOLD_UPGRADE_KEYS) {
+          const ui = foldUpgDom[id];
+          if (ui) ui.cache = null;
+        }
+      }
+
+      function triggerFoldStageFlash() {
+        if (!dom.foldStageCard) return;
+        dom.foldStageCard.classList.add("unfold-flash");
+        clearTimeout(foldFlashTimer);
+        foldFlashTimer = setTimeout(() => {
+          dom.foldStageCard?.classList.remove("unfold-flash");
+        }, 115);
+      }
+
+      /** O(1) 封闭形式批量对折结算：无论单帧结算 1 次还是 1 亿次均零循环、零中间对象风暴 */
+      function performFoldClickBatch(count, silent = true) {
+        if (!state.layer09Unlocked || CollapseEngine.isPlaying) return false;
+        const clicks = Math.floor(Number(count));
+        if (!Number.isFinite(clicks) || clicks <= 0) return false;
+
+        const lv = state.foldLevels;
+        const maxFolds = getFoldMaxFolds(lv.f2);
+        const retention = getFoldRetention(lv.f4, maxFolds);
+        const stepsPerRound = Math.max(1, maxFolds - retention);
+
+        if (state.foldCurrent < retention) state.foldCurrent = retention;
+        if (state.foldCurrent >= maxFolds) state.foldCurrent = maxFolds - 1;
+
+        addTotalClicks(clicks);
+        const needed = maxFolds - state.foldCurrent;
+
+        if (clicks < needed) {
+          state.foldCurrent += clicks;
+          return { unfolded: false, ratio: state.foldCurrent / maxFolds, gain: Decimal.dZero };
+        }
+
+        const staticInfo = getFoldStaticRoundInfo();
+        const remAfterFirst = clicks - needed;
+        const totalUnfolds = 1 + Math.floor(remAfterFirst / stepsPerRound);
+        const newFolds = retention + (remAfterFirst % stepsPerRound);
+
+        const uStart = state.foldUnfolds + 1;
+        const uEnd = state.foldUnfolds + totalUnfolds;
+        const f6Lv = lv.f6;
+        let avgPermMult;
+        if (totalUnfolds === 1) {
+          avgPermMult = getFoldUnfoldPermMultNum(uStart, f6Lv);
+        } else {
+          // Simpson 数值均值积分：精确捕捉多次展开期间展开共鸣的平滑递增
+          const m1 = getFoldUnfoldPermMultNum(uStart, f6Lv);
+          const mMid = getFoldUnfoldPermMultNum((uStart + uEnd) * 0.5, f6Lv);
+          const m2 = getFoldUnfoldPermMultNum(uEnd, f6Lv);
+          avgPermMult = (m1 + 4 * mMid + m2) / 6;
+        }
+
+        const totalGain = staticInfo.staticFullYield.mul(avgPermMult).mul(totalUnfolds);
+        state.foldUnfolds = uEnd;
+        state.foldCurrent = newFolds;
+        foldRecentUnfolds += totalUnfolds;
+        state.foldPoints = MathEngine.addLateResource(state.foldPoints, totalGain);
+
+        return { unfolded: true, ratio: 1, gain: totalGain, stepsPerRound };
+      }
+
+      function performFoldClick(clientX, clientY) {
+        if (!state.layer09Unlocked || CollapseEngine.isPlaying) return;
+        const res = performFoldClickBatch(1, false);
+        if (!res) return;
+        const bd = getFoldBreakdown();
+        if (res.unfolded) {
+          if (!bd.isSteady) {
+            SoundEngine.playCrit();
+            triggerFoldStageFlash();
+          } else {
+            SoundEngine.playFoldClick(1);
+          }
+        } else {
+          SoundEngine.playFoldClick(res.ratio);
+        }
+        let fxX = clientX;
+        let fxY = clientY;
+        if (typeof fxX !== "number" || typeof fxY !== "number") {
+          const center = getCachedBtnCenter(dom.foldClickBtn, "layer09");
+          if (center) { fxX = center.x; fxY = center.y; }
+        }
+        if (typeof fxX === "number" && typeof fxY === "number" && canShowSimulationEffects()) {
+          if (res.unfolded) {
+            FXEngine.spawnCrit(fxX, fxY, `展开 ${MathEngine.format(res.gain, 2)}`);
+          } else {
+            FXEngine.spawnClick(fxX, fxY, `折 ${state.foldCurrent}/${bd.maxFolds} (×${MathEngine.formatMult(bd.currentPow, 1)})`);
+          }
+        }
+        scheduleRender(true);
+        scheduleSave();
+      }
+
+      function buyFoldUpgrade(id) {
+        if (!state.layer09Unlocked || CollapseEngine.isPlaying) return false;
+        const lv = state.foldLevels[id] || 0;
+        if (isFoldUpgradeMaxed(id, lv)) return false;
+        const cost = getFoldUpgradeCost(id, lv);
+        if (!MathEngine.canAfford(state.foldPoints, cost)) return false;
+
+        state.foldPoints = MathEngine.subBig(state.foldPoints, cost);
+        state.foldLevels[id] = lv + 1;
+        if (id === "f4" || id === "f2") {
+          const maxF = getFoldMaxFolds();
+          const ret = getFoldRetention(state.foldLevels.f4, maxF);
+          if (state.foldCurrent < ret) state.foldCurrent = ret;
+        }
+        SoundEngine.playUpgrade(Math.min(5, FOLD_UPGRADE_KEYS.indexOf(id) + 1));
+        const ui = foldUpgDom[id];
+        if (ui) {
+          ui.btn.classList.remove("just-bought");
+          void ui.btn.offsetWidth;
+          ui.btn.classList.add("just-bought");
+        }
+        flushRender();
+        saveGame();
+        return true;
+      }
+
+      function toggleFoldAutoClick() {
+        if (!state.layer09Unlocked || state.foldLevels.f5 <= 0) return;
+        state.autoFoldClickEnabled = !state.autoFoldClickEnabled;
+        autoFoldClickAccum = 0;
+        SoundEngine.playClick();
+        flushRender();
+        saveGame();
+      }
+
+      function initFoldSheets() {
+        if (!dom.foldSheetsGroup) return;
+        let html = "";
+        for (let i = 0; i < FOLD_VISUAL_SHEETS; i++) {
+          const y = 66 - i * 5.6;
+          const shrink = i * 2.2;
+          const x1 = 16 + shrink;
+          const x2 = 96 - shrink;
+          html += `<polygon class="fold-layer-sheet" data-fold-sheet="${i}" points="${x1},${y} 56,${y - 8} ${x2},${y} 56,${y + 6}" style="opacity:0"/>`;
+        }
+        dom.foldSheetsGroup.innerHTML = html;
+        foldSheetNodes.length = 0;
+        for (let i = 0; i < FOLD_VISUAL_SHEETS; i++) {
+          foldSheetNodes.push(dom.foldSheetsGroup.querySelector(`[data-fold-sheet="${i}"]`));
+        }
+      }
+
+      function initFoldUpgrades() {
+        if (!dom.foldUpgradesList) return;
+        dom.foldUpgradesList.innerHTML = FOLD_UPGRADE_DEFS.map((def) => `
+          <button id="card-fold-${def.id}" class="upgrade-card ${def.accent ? "upgrade-card--fold-accent" : ""}" type="button" data-fold-upg="${def.id}" disabled>
+            <div class="upg-row">
+              <div class="upg-main">
+                <div class="upg-header">
+                  <span class="upg-index">${def.index}</span>
+                  <span class="upg-title">${def.title}</span>
+                  <span class="upg-level-badge" data-flv>Lv.0</span>
+                </div>
+                <div class="upg-desc">${def.desc}</div>
+                <div class="upg-meta" data-fmeta></div>
+              </div>
+              <div class="upg-cost-box">
+                <div class="upg-cost-label" data-flabel>FOLD COST</div>
+                <div class="upg-cost-val" data-fcost>0</div>
+              </div>
+            </div>
+            <div class="upg-progress-bar"><div class="upg-progress-fill" data-fbar></div></div>
+          </button>`).join("");
+        for (const def of FOLD_UPGRADE_DEFS) {
+          const btn = document.getElementById(`card-fold-${def.id}`);
+          foldUpgDom[def.id] = {
+            def, btn,
+            lv: btn.querySelector("[data-flv]"),
+            meta: btn.querySelector("[data-fmeta]"),
+            label: btn.querySelector("[data-flabel]"),
+            cost: btn.querySelector("[data-fcost]"),
+            bar: btn.querySelector("[data-fbar]"),
+            cache: null
+          };
+        }
+      }
+
+      function getFoldUpgradeMetaText(id, lv) {
+        if (id === "f1") return `起始底值：${1 + lv} → ${2 + lv}`;
+        if (id === "f2") {
+          const cur = getFoldMaxFolds(lv);
+          if (isFoldUpgradeMaxed("f2", lv)) return `已达上限：${cur} 折`;
+          return `最大折数：${cur} 折 → ${cur + 1} 折`;
+        }
+        if (id === "f3") {
+          const cur = getFoldBase(lv);
+          if (isFoldUpgradeMaxed("f3", lv)) return `已达上限：×${cur.toFixed(1)} / 折`;
+          return `每折底数：×${cur.toFixed(1)} → ×${getFoldBase(lv + 1).toFixed(1)}`;
+        }
+        if (id === "f4") {
+          const maxF = getFoldMaxFolds();
+          if (lv >= maxF - 1) return `已达当前上限：${maxF - 1} 折（每击必展开，升 F2 可继续提升）`;
+          return `展开后保留：${lv} 折 → ${lv + 1} 折（每轮 ${maxF - lv} → ${maxF - lv - 1} 击）`;
+        }
+        if (id === "f5") return `当前自动：${lv} 次/秒 → ${lv + 1} 次/秒`;
+        if (id === "f6") {
+          const cur = Decimal.pow(FOLD_CONFIG.unfoldF6Mult, lv);
+          return `展开倍率：×${MathEngine.formatMult(cur, 0)} → ×${MathEngine.formatMult(cur.mul(FOLD_CONFIG.unfoldF6Mult), 0)} · 次数加成 +${Math.round(FOLD_CONFIG.unfoldF6ExpBoost * 100)}%`;
+        }
+        const cur7 = Decimal.pow(2, lv);
+        return `独立倍率：×${MathEngine.formatMult(cur7, 0)} → ×${MathEngine.formatMult(cur7.mul(2), 0)}`;
+      }
+
+      /** 超级性能优化版 09 叠折渲染：全字段脏检查 + 0.1% 进度量化 + 预建 SVG 零重建 */
+      function renderFoldPanel() {
+        if (!dom.foldPointsDisplay) return;
+        const fmt = state.numberFormat;
+        const bd = getFoldBreakdown();
+        const rc = foldRenderCache;
+        const fmtChanged = rc.fmt !== fmt;
+
+        // 1. 折度主计数与跨层反哺（仅在 foldPoints 引用或格式变更时更新）
+        if (rc.fp !== state.foldPoints || fmtChanged) {
+          rc.fp = state.foldPoints;
+          setText(dom.foldPointsDisplay, MathEngine.format(state.foldPoints, 2));
+          setText(dom.foldCrossPolarity, `×${MathEngine.formatMult(getFoldCrossPolarityMult(), 2)}`);
+          setText(dom.foldCrossCT, `×${MathEngine.formatMult(getFoldCrossCTMult(), 2)}`);
+          setText(dom.foldCrossSoftcap, `^${getFoldSoftcapExp().toFixed(3)}`);
+        }
+
+        // 2. Breakdown 衍生数据与折纸仪
+        const rateTenths = bd.isSteady && bd.stepsPerRound > 1 ? Math.round(bd.effectiveUnfoldRate * 10) : 0;
+        if (rc.bd !== bd || rc.rateTenths !== rateTenths || fmtChanged) {
+          rc.bd = bd;
+          rc.rateTenths = rateTenths;
+          setText(dom.foldRoundYield, `+${MathEngine.format(bd.fullRoundYield, 2)}`);
+          setText(dom.foldBaseDisplay, `×${bd.foldBase.toFixed(1).replace(/\.0$/, "")}`);
+          setText(dom.foldUnfoldCount, integerFormatter.format(state.foldUnfolds));
+          setText(dom.foldBaseVal, MathEngine.format(bd.baseVal, 0));
+          setText(dom.foldUnfoldMult, `×${MathEngine.formatMult(bd.unfoldPermDec.mul(bd.f6Mult), 2)}`);
+          setText(dom.foldDpsVal, `${MathEngine.format(bd.dps, 2)} / 秒`);
+          setText(dom.foldRetentionText, `折痕保留 ${bd.retention} 折`);
+
+          const fillPm = bd.isSteady ? 1000 : Math.round((state.foldCurrent / bd.maxFolds) * 1000);
+          const retPm = Math.round((bd.retention / bd.maxFolds) * 1000);
+          if (rc.fillPm !== fillPm) {
+            rc.fillPm = fillPm;
+            dom.foldProgressFill.style.transform = `scaleX(${fillPm / 1000})`;
+          }
+          if (rc.retPm !== retPm) {
+            rc.retPm = retPm;
+            dom.foldRetentionBar.style.transform = `scaleX(${retPm / 1000})`;
+          }
+
+          const activeSheets = bd.isSteady
+            ? FOLD_VISUAL_SHEETS
+            : Math.max(1, Math.min(FOLD_VISUAL_SHEETS, Math.ceil((state.foldCurrent / bd.maxFolds) * FOLD_VISUAL_SHEETS)));
+          if (rc.activeSheets !== activeSheets || rc.steadySheet !== bd.isSteady) {
+            rc.activeSheets = activeSheets;
+            rc.steadySheet = bd.isSteady;
+            for (let i = 0; i < FOLD_VISUAL_SHEETS; i++) {
+              const node = foldSheetNodes[i];
+              if (!node) continue;
+              node.style.opacity = i < activeSheets ? "1" : "0";
+              setClass(node, "is-solid", bd.isSteady && i === activeSheets - 1);
+            }
+          }
+
+          const remain = bd.maxFolds - state.foldCurrent;
+          if (bd.isSteady) {
+            setText(dom.foldStepBadge, `${bd.maxFolds} / ${bd.maxFolds} 折 · 稳态`);
+            setText(dom.foldRemainText, bd.stepsPerRound === 1 ? "每击直接触发临界展开" : `高频展开 ${(rateTenths / 10).toFixed(1)} 次/秒`);
+            setText(dom.foldCurrentPot, `×${MathEngine.formatMult(bd.fullPow, 2)}`);
+            setText(dom.foldNextPot, `单轮结算：+${MathEngine.format(bd.fullRoundYield, 2)} 折度`);
+            setClass(dom.foldClickBtn, "is-steady", true);
+            setClass(dom.foldClickBtn, "is-critical", false);
+            setText(dom.foldBtnTitle, "临界对折");
+            setText(dom.foldBtnSub, `+${MathEngine.format(bd.fullRoundYield, 2)} / 轮`);
+          } else {
+            setText(dom.foldStepBadge, `${state.foldCurrent} / ${bd.maxFolds} 折`);
+            setText(dom.foldRemainText, remain === 1 ? "下一击触发临界展开" : `还差 ${remain} 击临界展开`);
+            setText(dom.foldCurrentPot, `×${MathEngine.formatMult(bd.currentPow, 2)}`);
+            setText(dom.foldNextPot, remain === 1
+              ? `下一击展开：+${MathEngine.format(bd.fullRoundYield, 2)} 折度`
+              : `下一折：×${MathEngine.formatMult(bd.nextPow, 2)} → 满折 ×${MathEngine.formatMult(bd.fullPow, 2)}`);
+            setClass(dom.foldClickBtn, "is-steady", false);
+            setClass(dom.foldClickBtn, "is-critical", remain === 1);
+            setText(dom.foldBtnTitle, remain === 1 ? "临界展开" : "对折");
+            setText(dom.foldBtnSub, remain === 1
+              ? `结算 +${MathEngine.format(bd.fullRoundYield, 2)} FOLD`
+              : `折数 +1 · ×${MathEngine.formatMult(bd.currentPow, 1)} → ×${MathEngine.formatMult(bd.nextPow, 1)}`);
+          }
+        }
+
+        // 3. 自动对折胶囊
+        const autoRate = state.foldLevels.f5 * getMasteryBonus("autoClickSpeed").toNumber();
+        const autoOn = state.autoFoldClickEnabled;
+        if (rc.autoRate !== autoRate || rc.autoOn !== autoOn || fmtChanged) {
+          rc.autoRate = autoRate;
+          rc.autoOn = autoOn;
+          setClass(dom.foldAutoPillWrap, "is-visible", autoRate > 0);
+          if (autoRate > 0) {
+            setClass(dom.foldAutoPill, "is-paused", !autoOn);
+            setAttribute(dom.foldAutoPill, "aria-pressed", String(autoOn));
+            setText(dom.foldAutoPillText, `AUTO · ${MathEngine.format(autoRate, 0)} 次/秒（${autoOn ? "运行中" : "已暂停"}）`);
+          }
+        }
+
+        // 4. F1 ~ F7 升级列表（单卡独立脏检查 + 0.1% 量化）
+        const maxFNow = bd.maxFolds;
+        const balance = state.foldPoints;
+        for (let i = 0; i < FOLD_UPGRADE_KEYS.length; i++) {
+          const id = FOLD_UPGRADE_KEYS[i];
+          const ui = foldUpgDom[id];
+          const lv = state.foldLevels[id] || 0;
+          const extraKey = id === "f4" ? maxFNow : 0;
+          const prev = ui.cache;
+          if (prev && prev.balance === balance && prev.lv === lv && prev.fmt === fmt && prev.extraKey === extraKey) continue;
+          const isMax = isFoldUpgradeMaxed(id, lv);
+          const cost = isMax ? Decimal.dZero : getFoldUpgradeCost(id, lv);
+          const affordable = !isMax && MathEngine.canAfford(state.foldPoints, cost);
+          const barPm = isMax ? 1000 : (affordable ? 1000 : Math.round(MathEngine.progressRatio(state.foldPoints, cost) * 1000));
+          if (prev && prev.lv === lv && prev.isMax === isMax && prev.affordable === affordable &&
+              prev.barPm === barPm && prev.fmt === fmt && prev.extraKey === extraKey) {
+            prev.balance = balance;
+            continue;
+          }
+          const structChanged = !prev || prev.lv !== lv || prev.isMax !== isMax || prev.fmt !== fmt || prev.extraKey !== extraKey;
+          if (structChanged) {
+            setClass(ui.btn, "is-purchased", isMax);
+            setText(ui.lv, isMax ? `MAX · Lv.${lv}` : `Lv.${lv}`);
+            setText(ui.meta, getFoldUpgradeMetaText(id, lv));
+            setText(ui.label, isMax ? "STATUS" : "FOLD COST");
+            setText(ui.cost, isMax ? "MAX" : MathEngine.format(cost, 2));
+          }
+          if (!prev || prev.affordable !== affordable) {
+            setClass(ui.btn, "is-affordable", affordable);
+            setDisabled(ui.btn, !affordable);
+          }
+          if (!prev || prev.barPm !== barPm) {
+            ui.bar.style.transform = `scaleX(${barPm / 1000})`;
+          }
+          ui.cache = { lv, isMax, affordable, barPm, fmt, extraKey, balance };
+        }
+        rc.fmt = fmt;
+      }
+
       function renderCollapsePanel() {
         if (!dom.collapsePointsDisplay) return;
         const cp = MathEngine.toSafeBig(state.collapsePoints, Decimal.dZero);
@@ -15474,12 +16541,13 @@
         setText(dom.collapseBtnSubGain, `+${gainStr} COLLAPSE PT`);
 
         const fParts = [];
-        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1) || gain.polarityMult.gt(1)) {
+        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1) || gain.polarityMult.gt(1) || gain.foldMult.gt(1)) {
           fParts.push(`基础 ${MathEngine.format(gain.base, 0)}`);
           if (state.collapseUpg2Level > 0) fParts.push(`×${MathEngine.formatMult(gain.mult2, 0)}`);
           if (gain.energyMult.gt(1)) fParts.push(`×能量${MathEngine.formatMult(gain.energyMult, 2)}`);
           if (gain.timeMult.gt(1)) fParts.push(`×时间${MathEngine.formatMult(gain.timeMult, 2)}`);
           if (gain.polarityMult.gt(1)) fParts.push(`×极性${MathEngine.formatMult(gain.polarityMult, 2)}`);
+          if (gain.foldMult.gt(1)) fParts.push(`×叠折${MathEngine.formatMult(gain.foldMult, 2)}`);
         }
         setText(dom.collapseFormulaLine, fParts.join(" "));
         setClass(dom.collapseCapBadge, "is-visible", state.collapseBreakCapUnlocked);
@@ -15684,6 +16752,7 @@
         setText(polarityCard.meta, `当前增幅：×${MathEngine.formatMult(polarityBoost, 0)} → ×${MathEngine.formatMult(polarityBoost.mul(2), 0)}`);
         setText(polarityCard.price, MathEngine.format(polarityCost, 2));
         setProgressFill(polarityCard.progress, `${(MathEngine.progressRatio(cp, polarityCost) * 100).toFixed(1)}%`);
+        renderUnlockCard(dom.layer09Unlock, state.layer09Unlocked, cp, LAYER09_UNLOCK_COST, "COLLAPSE PT", true);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -15803,6 +16872,7 @@
         else if (tabName === "collapse" && state.collapseUnlocked) next = "collapse";
         else if (tabName === "time" && state.timeUnlocked) next = "time";
         else if (tabName === "polarity" && state.polarityUnlocked) next = "polarity";
+        else if (tabName === "layer09" && state.layer09Unlocked) next = "layer09";
 
         if (state.activeTab === next) return;
         state.activeTab = next;
@@ -15828,6 +16898,7 @@
         if (state.collapseUnlocked) tabs.push("collapse");
         if (state.timeUnlocked) tabs.push("time");
         if (state.polarityUnlocked) tabs.push("polarity");
+        if (state.layer09Unlocked) tabs.push("layer09");
         if (tabs.length <= 1) return;
         const curIdx = tabs.indexOf(state.activeTab);
         const nextTab = tabs[(curIdx + 1) % tabs.length];
@@ -17117,6 +18188,7 @@
       let autoTimeClickAccum = 0;
       let autoTimeClickSource;
       let autoPolarityClickAccum = 0;
+      let autoFoldClickAccum = 0;
       let autoPolarityBuyAccum = 0;
       let polarityAutoBuyIdle = null;
       let autoRebirthBuyAccum = 0;
@@ -17160,7 +18232,8 @@
             (state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled) || isCollapseAutoBuyRunning())) ||
           (state.timeUnlocked && ((state.timeAutoClickLevel > 0 && state.timeAutoClickEnabled) ||
             ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && (state.collapseFreeUpgradesUnlocked || state.timeSeconds.sign > 0)))) ||
-          (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0) || hasPolarityAutoBuyWork();
+          (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0) || hasPolarityAutoBuyWork() ||
+          (state.layer09Unlocked && state.autoFoldClickEnabled && state.foldLevels.f5 > 0);
       }
 
       function advanceAutoCollapseClicks(dt) {
@@ -17239,6 +18312,28 @@
           advancePolarityAutoBuy(dt);
         } else {
           autoPolarityClickAccum = 0;
+        }
+        if (state.layer09Unlocked) {
+          foldUnfoldWindowSec += dt;
+          if (foldUnfoldWindowSec >= 0.5) {
+            foldUnfoldRate = foldRecentUnfolds / foldUnfoldWindowSec;
+            foldRecentUnfolds = 0;
+            foldUnfoldWindowSec = 0;
+          }
+          if (state.autoFoldClickEnabled && state.foldLevels.f5 > 0) {
+            autoFoldClickAccum += dt * (state.foldLevels.f5 * getMasteryBonus("autoClickSpeed").toNumber());
+            const fDue = Math.floor(autoFoldClickAccum);
+            if (fDue > 0) {
+              autoFoldClickAccum -= fDue;
+              performFoldClickBatch(fDue, true);
+              scheduleRender();
+              scheduleSave(1800);
+            }
+          } else {
+            autoFoldClickAccum = 0;
+          }
+        } else {
+          autoFoldClickAccum = 0;
         }
 
         const autoSpeedMult = getAutoClickSpeedMult(true);
@@ -17556,6 +18651,7 @@
           state = hydrateState(parsed);
           autoCollapseClickAccum = 0;
           resetPolarityRuntimeState();
+          resetFoldRuntimeState();
           dimSelectedIndex = -1;
           dimGridDirty = true;
           dimCodexDirty = true;
@@ -17595,6 +18691,7 @@
         state = createDefaultState();
         autoCollapseClickAccum = 0;
         resetPolarityRuntimeState();
+        resetFoldRuntimeState();
         state.soundEnabled = keepSound;
         state.backgroundRunEnabled = keepBackgroundRun;
         state.numberFormat = keepNumberFormat;
@@ -19213,6 +20310,30 @@
           switchTab("polarity");
           dom.tabPolarity.blur();
         });
+        dom.tabLayer09.addEventListener("click", () => {
+          switchTab("layer09");
+          dom.tabLayer09.blur();
+        });
+        dom.foldClickBtn.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          dom.foldClickBtn.classList.add("is-pressed");
+          performFoldClick(e.clientX, e.clientY);
+        });
+        const releaseFoldBtn = () => {
+          if (!isKeyboardPressed) dom.foldClickBtn.classList.remove("is-pressed");
+        };
+        dom.foldClickBtn.addEventListener("pointerup", releaseFoldBtn);
+        dom.foldClickBtn.addEventListener("pointercancel", releaseFoldBtn);
+        dom.foldClickBtn.addEventListener("pointerleave", releaseFoldBtn);
+        dom.foldAutoPill.addEventListener("click", () => {
+          toggleFoldAutoClick();
+          dom.foldAutoPill.blur();
+        });
+        dom.foldUpgradesList.addEventListener("click", (event) => {
+          const card = event.target.closest("[data-fold-upg]");
+          if (card) buyFoldUpgrade(card.dataset.foldUpg);
+        });
         dom.polarityClickBtn.addEventListener("pointerdown", (e) => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
           e.preventDefault();
@@ -19428,6 +20549,7 @@
         bindCard(dom.collapseAutoBuyUpgrades.button, buyOrToggleCollapseAutoBuyUpgrades);
         bindCard(dom.collapseFreeUpgrades.button, buyCollapseFreeUpgrades);
         bindCard(dom.collapsePolarityBoost.button, buyCollapsePolarityBoost);
+        bindCard(dom.layer09Unlock.button, buyLayer09Unlock);
 
         dom.collapseEngineList.addEventListener("click", (event) => {
           const btn = event.target.closest("[data-engine-action]");
@@ -19533,7 +20655,7 @@
           // 解锁多层级后按 Tab 键快速循环切换
           const onTimeTab = state.timeUnlocked && state.activeTab === "time";
           const onMasteryTab = state.activeTab === "mastery";
-          if (!onTimeTab && !onMasteryTab && e.key === "Tab" && (state.totalClicks >= MASTERY_THRESHOLDS[0] || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked)) {
+          if (!onTimeTab && !onMasteryTab && e.key === "Tab" && (state.totalClicks >= MASTERY_THRESHOLDS[0] || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked || state.layer09Unlocked)) {
             e.preventDefault();
             if (e.repeat) return;
             cycleUnlockedTab();
@@ -19573,6 +20695,9 @@
           } else if (state.polarityUnlocked && state.activeTab === "polarity") {
             dom.polarityClickBtn.classList.add("is-pressed");
             performPolarityClick();
+          } else if (state.layer09Unlocked && state.activeTab === "layer09") {
+            dom.foldClickBtn.classList.add("is-pressed");
+            performFoldClick();
           } else if (state.collapseUnlocked && state.activeTab === "collapse") {
             dom.collapseClickBtn.classList.add("is-pressed");
             performCollapseClick();
@@ -19600,6 +20725,7 @@
           dom.collapseClickBtn.classList.remove("is-pressed");
           dom.timeClick.classList.remove("is-pressed");
           dom.polarityClickBtn.classList.remove("is-pressed");
+          dom.foldClickBtn.classList.remove("is-pressed");
         });
 
         window.addEventListener("blur", () => {
@@ -19610,6 +20736,7 @@
           dom.collapseClickBtn.classList.remove("is-pressed");
           dom.timeClick.classList.remove("is-pressed");
           dom.polarityClickBtn.classList.remove("is-pressed");
+          dom.foldClickBtn.classList.remove("is-pressed");
           flushPendingSave();
         });
 
@@ -19640,6 +20767,7 @@
             case "collapse": return state.collapseUnlocked;
             case "time": return state.timeUnlocked;
             case "polarity": return state.polarityUnlocked;
+            case "layer09": return state.layer09Unlocked;
             default: return false;
           }
         };
@@ -19686,6 +20814,9 @@
                 case "polarity":
                   if (!performPolarityClickBatch(count, true)) return 0;
                   break;
+                case "layer09":
+                  if (!performFoldClickBatch(count, true)) return 0;
+                  break;
                 default: return 0;
               }
               scheduleRender();
@@ -19703,6 +20834,7 @@
                 case "collapse": performCollapseClick(); return true;
                 case "time": collectTimeSecond(); return true;
                 case "polarity": performPolarityClick(); return true;
+                case "layer09": performFoldClick(); return true;
                 default: return false;
               }
             }
