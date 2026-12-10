@@ -6282,14 +6282,14 @@
                 <div class="dim-ms-left"><span class="dim-ms-tag">W→06</span><span class="dim-ms-title">坍缩点与发动机增幅</span></div>
                 <span id="polarity-cross-collapse" class="dim-ms-val">×1</span>
               </div>
-              <div class="dim-ms-sub"><span>源自白度</span><span>1 + 白度^0.1</span></div>
+              <div class="dim-ms-sub"><span>源自白度</span><span>1 + 白度^0.5</span></div>
             </div>
             <div class="dim-milestone-item">
               <div class="dim-ms-top">
                 <div class="dim-ms-left"><span class="dim-ms-tag">B→07</span><span class="dim-ms-title">时间倍率与收集增幅</span></div>
                 <span id="polarity-cross-time" class="dim-ms-val">×1</span>
               </div>
-              <div class="dim-ms-sub"><span>源自黑度</span><span>1 + 黑度^0.1</span></div>
+              <div class="dim-ms-sub"><span>源自黑度</span><span>1 + 黑度^0.5</span></div>
             </div>
           </div>
         </div>
@@ -7830,20 +7830,26 @@
         { title: "时间折叠", base: TIME_HUI, growth: 100, effect: "时间升级所需减半" }
       ];
       const TIME_LIANGJIE = TIME_YUAN * 50000;
-      // Game-specific tiers above 量劫, each worth 10,000 of the preceding unit.
+      // Each tier above 量劫 squares the preceding tier's duration in seconds.
       const TIME_EON_NAMES = [
         "大劫", "无量劫", "星陨劫", "星河劫", "星海劫", "星渊劫", "星界劫", "天域劫",
         "虚空劫", "无垠劫", "界河劫", "界海劫", "诸天劫", "寰宇劫", "归墟劫", "混元劫",
         "玄黄劫", "太极劫", "太素劫", "太始劫", "太初劫", "太易劫", "混沌劫", "鸿蒙劫",
         "无相劫", "无间劫", "无始劫", "无终劫", "无极劫", "永恒劫", "超脱劫", "彼岸劫"
       ];
-      const TIME_UNITS = [
-        ...TIME_EON_NAMES.map((name, i) => [`${TIME_LIANGJIE}e${4 * (i + 1)}`, name]).reverse(),
-        [TIME_LIANGJIE, "量劫"], [TIME_YUAN, "元"], [TIME_HUI, "会"],
-        [TIME_YEAR * 360, "运"], [TIME_YEAR * 30, "世"],
-        [TIME_YEAR, "年"], [TIME_DAY * 30, "月"],
-        [TIME_DAY * 7, "周"], [TIME_DAY, "日"], [3600, "时"], [60, "分"], [1, "秒"]
-      ].map(([seconds, name]) => [Decimal.fromValue(seconds), name]);
+      const TIME_UNITS = (() => {
+        const units = [
+          [1, "秒"], [60, "分"], [3600, "时"], [TIME_DAY, "日"], [TIME_DAY * 7, "周"],
+          [TIME_DAY * 30, "月"], [TIME_YEAR, "年"], [TIME_YEAR * 30, "世"], [TIME_YEAR * 360, "运"],
+          [TIME_HUI, "会"], [TIME_YUAN, "元"], [TIME_LIANGJIE, "量劫"]
+        ].map(([seconds, name]) => [Decimal.fromValue(seconds), name]);
+        let eonSeconds = units.at(-1)[0];
+        for (const name of TIME_EON_NAMES) {
+          eonSeconds = eonSeconds.sqr();
+          units.push([eonSeconds, name]);
+        }
+        return units.reverse();
+      })();
       const TIME_TASK_COUNTS = new Uint8Array(1 << TIME_UPGRADES.length);
       for (let mask = 1; mask < TIME_TASK_COUNTS.length; mask++) TIME_TASK_COUNTS[mask] = 1 + TIME_TASK_COUNTS[mask & (mask - 1)];
 
@@ -7873,7 +7879,10 @@
           const [seconds, unit] = TIME_UNITS[lo];
           if (displayRemaining.lt(seconds)) break;
           const count = displayRemaining.div(seconds).floor();
-          if (count.gte(1e6)) return `${MathEngine.formatScientific(count, 2)} ${unit}`;
+          if (count.gte(1e6)) {
+            parts.push(`${MathEngine.formatScientific(count, 2)} ${unit}`);
+            break;
+          }
           parts.push(`${integerFormatter.format(count.toNumber())} ${unit}`);
           if (compact || parts.length === 2) break;
           remaining = remaining.sub(count.mul(seconds));
@@ -7929,8 +7938,8 @@
         flipBonusExp: 0.4,
         flipBurstBase: 2,
         flipBurstStep: 1.5,
-        crossCollapseExp: 0.1,
-        crossTimeExp: 0.1,
+        crossCollapseExp: 0.5,
+        crossTimeExp: 0.5,
         costs: Object.freeze({
           p1: Object.freeze({ base: 1000, growth: 5 }),
           p2: Object.freeze({ base: 1000, growth: 5 }),
