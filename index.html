@@ -1173,13 +1173,79 @@
       width: min(940px, calc(100vw - 32px));
       max-width: none;
       align-self: center;
-      margin: 0 0 28px;
+      margin: 0 0 14px;
       display: none;
     }
 
     .layer-tabs-wrap.is-visible {
       display: block;
     }
+
+    .progress-guide {
+      width: 100%;
+      margin: 0 0 26px;
+      padding: 10px 0 12px;
+      border-block: 1px solid var(--border-mid);
+    }
+
+    .progress-guide__top, .progress-guide__reading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .progress-guide__top { min-height: 41px; }
+
+    .progress-guide__heading {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 15px;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .progress-guide__number {
+      flex: 0 0 auto;
+      padding: 2px 5px;
+      color: var(--bg-card);
+      background: var(--ink-black);
+      font: 700 11px/1.4 var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-guide__action {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 0 8px;
+      border: 1px solid var(--border-mid);
+      border-radius: 3px;
+      background: var(--bg-card);
+      color: var(--ink-black);
+      font: 700 12px/1 var(--font-sans);
+      cursor: pointer;
+    }
+
+    .progress-guide__action[hidden], .progress-guide__status[hidden] { display: none; }
+    .progress-guide__action:hover { border-color: var(--ink-black); }
+    .progress-guide__action:focus-visible { outline: 2px solid var(--ink-black); outline-offset: 2px; }
+    .progress-guide.is-ready .progress-guide__action { color: var(--bg-card); background: var(--ink-black); border-color: var(--ink-black); }
+
+    .progress-guide__reading {
+      margin: 4px 0 7px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .progress-guide__value { min-width: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .progress-guide__status { flex: 0 0 auto; color: var(--ink-black); font-weight: 700; }
+    .progress-guide__track { height: 4px; background: var(--border-light); }
+    .progress-guide__fill { display: block; height: 100%; background: var(--ink-black); transform: scaleX(0); transform-origin: left; }
 
     .layer-tabs {
       display: flex;
@@ -4204,6 +4270,26 @@
         </button>
       </div>
     </nav>
+
+    <section id="progress-guide" class="progress-guide" aria-labelledby="progress-guide-heading">
+      <div class="progress-guide__top">
+        <h2 id="progress-guide-heading" class="progress-guide__heading" aria-live="polite" aria-atomic="true">
+          <span id="progress-guide-number" class="progress-guide__number">目标 01</span>
+          <span id="progress-guide-title">解锁基础点数升级</span>
+        </h2>
+        <button id="progress-guide-action" class="progress-guide__action" type="button">
+          前往
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </button>
+      </div>
+      <div class="progress-guide__reading">
+        <span id="progress-guide-value" class="progress-guide__value">0 / 10 次点击</span>
+        <span id="progress-guide-status" class="progress-guide__status" hidden>可完成</span>
+      </div>
+      <div id="progress-guide-track" class="progress-guide__track" role="progressbar" aria-labelledby="progress-guide-heading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 / 10 次点击">
+        <span id="progress-guide-fill" class="progress-guide__fill"></span>
+      </div>
+    </section>
 
     <section id="panel-mastery" class="tab-panel mastery-panel" role="tabpanel" aria-labelledby="tab-mastery">
       <header class="mastery-heading"><h2>点击精通</h2><span>00</span></header>
@@ -10944,6 +11030,14 @@
         dom.topbar = document.querySelector(".topbar");
         dom.totalClickCounter = document.getElementById("total-click-counter");
         dom.totalClickCount = document.getElementById("total-click-count");
+        dom.progressGuide = document.getElementById("progress-guide");
+        dom.guideNumber = document.getElementById("progress-guide-number");
+        dom.guideTitle = document.getElementById("progress-guide-title");
+        dom.guideAction = document.getElementById("progress-guide-action");
+        dom.guideValue = document.getElementById("progress-guide-value");
+        dom.guideStatus = document.getElementById("progress-guide-status");
+        dom.guideTrack = document.getElementById("progress-guide-track");
+        dom.guideFill = document.getElementById("progress-guide-fill");
         // 层级切换与面板
         dom.layerTabsWrap = document.getElementById("layer-tabs-wrap");
         dom.tabMastery = document.getElementById("tab-mastery");
@@ -11643,6 +11737,106 @@
         }
       }
 
+      const PRE_COLLAPSE_GUIDE = [
+        { title: "解锁基础点数升级", done: () => state.upg1Unlocked, field: "totalClicks", need: 10,
+          unit: "次点击", tab: "normal", target: "#main-click-btn" },
+        { title: "购买基础点数升级 01", done: () => state.upg1Level > 0 || state.rebirthUnlocked,
+          field: "points", need: MathEngine.getUpg1Cost(0), unit: "点数", tab: "normal", target: "#card-upg-1" },
+        { title: "首次重生，解锁重生层", done: () => state.rebirthUnlocked, field: "points",
+          need: MathEngine.REBIRTH_THRESHOLD, unit: "点数", tab: "normal", target: "#card-upg-rebirth", fallback: "#main-click-btn" },
+        { title: "购买 D0，解锁维度构筑", done: () => state.dimUnlocked, field: "points",
+          need: MathEngine.DIM_UNLOCK_COST, unit: "点数", tab: "normal", target: "#card-upg-dim", fallback: "#main-click-btn" },
+        { title: "购买 S0，解锁星痕", done: () => state.starSystemUnlocked, field: "rebirthPoints",
+          need: MathEngine.STAR_SYSTEM_UNLOCK_COST, unit: "重生点", tab: "rebirth", target: "#card-star-unlock" },
+        { title: "购买 G0，解锁形谱", done: () => state.geometryUnlocked, field: "points",
+          need: MathEngine.GEOMETRY_UNLOCK_COST, unit: "点数", tab: "normal", target: "#card-upg-geometry", fallback: "#main-click-btn" },
+        { title: "购买 S2，解锁星宿", done: () => state.starConstellationUnlocked, field: "geometryPoints",
+          need: MathEngine.STAR_CONSTELLATION_UNLOCK_COST, unit: "形元", tab: "geometry", target: "#geometry-constellation-upgrade" },
+        { title: "点亮星核，开启星图升级", done: () => state.starConstellationCenterPurchased, field: "starDust",
+          need: MathEngine.STAR_CONSTELLATION_CENTER_COST, unit: "星屑", tab: "star", view: "constellation", target: "#star-constellation-center" },
+        { title: "点数达到上限，触发坍缩", done: () => state.collapseUnlocked, field: "points",
+          need: MathEngine.MAX_CURRENCY_DECIMAL, unit: "点数", ready: (value) => MathEngine.isAtCurrencyCap(value),
+          tab: "normal", target: "#btn-collapse", fallback: "#main-click-btn" }
+      ];
+
+      const POST_COLLAPSE_GUIDE = [
+        { title: "购买 C6，启动坍缩发动机", done: () => state.collapseEngineUnlocked, field: "collapsePoints",
+          need: MathEngine.getCollapseEngineUnlockCost(), unit: "坍缩点", tab: "collapse", target: "#card-c6" },
+        { title: "购买 T0，解锁时间层", done: () => state.timeUnlocked, field: "collapsePoints",
+          need: TIME_UNLOCK_COST, unit: "坍缩点", tab: "collapse", target: "#card-t0" },
+        { title: "完成第一级时间升级 T1", done: () => state.timeUpgrades[0].level > 0,
+          read: () => state.timeUpgrades[0].progress, need: () => getTimeUpgradeCost(0), unit: "投入时间",
+          format: (value) => formatDuration(value, true), tab: "time", target: '[data-time-upgrade="0"]' },
+        { title: "购买 C11，解除硬上限", done: () => state.collapseBreakCapUnlocked, field: "collapsePoints",
+          need: MathEngine.getCollapseBreakCapCost(), unit: "坍缩点", tab: "collapse", target: "#card-c8" },
+        { title: "购买 P0，解锁极性层", done: () => state.polarityUnlocked, field: "collapsePoints",
+          need: POLARITY_UNLOCK_COST, unit: "坍缩点", tab: "collapse", target: "#card-polarity-unlock" },
+        { title: "点击极性，触发首次反转", done: () => state.polarityFlips > 0 || state.polarityLevels.p3 >= 5 || state.polarityLevels.p6 > 0,
+          field: "polarityPhaseClicks", need: getPolarityPeriod, unit: "次极性点击", tab: "polarity", target: "#polarity-click-btn" },
+        { title: "购买 P6，开启极性自动点击", done: () => state.polarityLevels.p6 > 0, field: "polarityBlack",
+          need: getPolarityUpgradeCost("p6", 0), unit: "黑度", tab: "polarity", target: '[data-polarity-upg="p6"]' }
+      ];
+
+      const PROGRESSION_GUIDE = [...PRE_COLLAPSE_GUIDE, ...POST_COLLAPSE_GUIDE];
+      const guideRenderCache = {};
+
+      function getCurrentGuideIndex() {
+        // 坍缩会清空前五层解锁记录，不把玩家送回开局引导。
+        if (!state.collapseUnlocked) return PRE_COLLAPSE_GUIDE.findIndex((goal) => !goal.done());
+        const index = POST_COLLAPSE_GUIDE.findIndex((goal) => !goal.done());
+        return index === -1 ? -1 : PRE_COLLAPSE_GUIDE.length + index;
+      }
+
+      function renderProgressGuide() {
+        const index = getCurrentGuideIndex();
+        const goal = PROGRESSION_GUIDE[index];
+        const current = goal ? (goal.read ? goal.read() : state[goal.field]) : 0;
+        const need = goal ? (typeof goal.need === "function" ? goal.need() : goal.need) : 0;
+        const cache = guideRenderCache;
+        if (cache.index === index && cache.current === current && cache.need === need && cache.format === state.numberFormat) return;
+        if (cache.index !== index) {
+          setText(dom.guideNumber, goal ? `目标 ${String(index + 1).padStart(2, "0")}` : `目标 ${PROGRESSION_GUIDE.length}/${PROGRESSION_GUIDE.length}`);
+          setText(dom.guideTitle, goal ? goal.title : "当前版本的引导目标已完成");
+          dom.guideAction.hidden = !goal;
+          if (goal) setAttribute(dom.guideAction, "aria-label", `前往：${goal.title}`);
+        }
+        cache.index = index;
+        cache.current = current;
+        cache.need = need;
+        cache.format = state.numberFormat;
+
+        const value = Decimal.fromValue(current);
+        const target = Decimal.fromValue(need);
+        const ready = Boolean(goal && (goal.ready ? goal.ready(value) : MathEngine.canAfford(value, target)));
+        const logTarget = fastDecimalLog10(target);
+        // 大跨度目标的进度条按数量级推进，数字仍显示实际余额与门槛。
+        const logarithmic = logTarget >= 9;
+        const ratio = !goal || ready ? 1 : logarithmic ? fastDecimalLog10(value) / logTarget : MathEngine.progressRatio(value, target);
+        const percent = ratio >= 1 ? "100" : (Math.floor(ratio * 1000) / 10).toString();
+        const reading = !goal ? "已解锁极性自动点击" : goal.format
+          ? `${goal.unit}：${goal.format(value)} / ${goal.format(target)}`
+          : `${MathEngine.format(value, 2)} / ${MathEngine.format(target, 2)} ${goal.unit}`;
+        setText(dom.guideValue, reading);
+        dom.guideStatus.hidden = !ready;
+        setClass(dom.progressGuide, "is-ready", ready);
+        setProgressFill(dom.guideFill, percent);
+        setAttribute(dom.guideTrack, "aria-valuenow", percent);
+        setAttribute(dom.guideTrack, "aria-valuetext", ready ? `${reading}，可完成` : reading);
+        setAttribute(dom.guideTrack, "title", logarithmic ? "进度条按数量级显示" : "");
+      }
+
+      function goToProgressGuideTarget() {
+        const goal = PROGRESSION_GUIDE[getCurrentGuideIndex()];
+        if (!goal) return;
+        switchTab(goal.tab);
+        if (goal.view) switchStarView(goal.view);
+        let target = document.querySelector(goal.target);
+        if (goal.fallback && (!target?.getClientRects().length || target.closest(".upgrade-slot:not(.is-visible)"))) {
+          target = document.querySelector(goal.fallback);
+        }
+        target?.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+
       function renderUI() {
         cancelScheduledRender();
         startAutoClickLoop();
@@ -11661,6 +11855,7 @@
 
         const activeTab = state.activeTab;
         renderLayerNavigation(activeTab, masteryUnlocked);
+        renderProgressGuide();
         const isMasteryTab = masteryUnlocked && activeTab === "mastery";
         const isNormalTab = activeTab === "normal";
         const isRebirthTab = state.rebirthUnlocked && activeTab === "rebirth";
@@ -18360,6 +18555,7 @@
          7. 事件绑定与无冲突键鼠触控处理
          ======================================================================== */
       function bindEvents() {
+        dom.guideAction.addEventListener("click", goToProgressGuideTarget);
         const scheduleCollectionRender = () => {
           if (starCollectionScrollFrame) return;
           starCollectionScrollFrame = requestAnimationFrame(() => {
@@ -18957,7 +19153,7 @@
           const isEnter = e.code === "Enter" || e.code === "NumpadEnter" || e.key === "Enter";
           if (!isSpace && !isEnter) return;
 
-          if ((onTimeTab || onMasteryTab) && active?.closest("button")) {
+          if (active === dom.guideAction || ((onTimeTab || onMasteryTab) && active?.closest("button"))) {
             if (e.repeat) e.preventDefault();
             return;
           }
