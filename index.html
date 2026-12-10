@@ -6360,6 +6360,10 @@
               <div class="section-divider"><span id="polarity-black-heading">BLACK UPGRADES · 黑度升级</span></div>
               <div id="polarity-black-upgrades" class="polarity-upgrades-list"></div>
             </section>
+            <section class="upgrade-currency-group" aria-labelledby="polarity-dual-heading">
+              <div class="section-divider"><span id="polarity-dual-heading">DUAL UPGRADES · 双极升级</span></div>
+              <div id="polarity-dual-upgrades" class="polarity-upgrades-list"></div>
+            </section>
           </div>
           <div class="section-divider" style="margin-top: 22px;"><span>CROSS-LAYER · 跨层反哺</span></div>
           <div class="polarity-cross-grid">
@@ -8033,10 +8037,12 @@
           p4: Object.freeze({ base: 200000000, growth: 400 }),
           p5: Object.freeze({ base: 5000000000, growth: 100 }),
           p6: Object.freeze({ base: 1000000, growth: 10 }),
-          p7: Object.freeze({ base: 5000000000000, growth: 50 })
+          p7: Object.freeze({ base: 5000000000000, growth: 50 }),
+          p8: Object.freeze({ base: "1e45", growth: 1e3 }),
+          p9: Object.freeze({ base: "1e200", growth: 1 })
         })
       });
-      const POLARITY_UPGRADE_KEYS = Object.freeze(["p1", "p2", "p3", "p4", "p5", "p6", "p7"]);
+      const POLARITY_UPGRADE_KEYS = Object.freeze(["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"]);
       const POLARITY_UPGRADE_DEFS = Object.freeze([
         { id: "p1", index: "P1", title: "白度基数 +1", desc: "白昼态每次点击获得的基础白度永久 +1" },
         { id: "p2", index: "P2", title: "黑度基数 +1", desc: "黑夜态每次点击获得的基础黑度永久 +1" },
@@ -8044,12 +8050,15 @@
         { id: "p4", index: "P4", title: "互乘指数提升", maxLevel: Math.round((POLARITY_CONFIG.maxMutualExp - POLARITY_CONFIG.baseMutualExp) / POLARITY_CONFIG.mutualExpStep), desc: "提升白度与黑度互相增幅的幂次指数，放大滚雪球斜率" },
         { id: "p5", index: "P5", title: "极性倍增 ×2", desc: "白度与黑度的总获取量独立 ×2（交替消耗白度与黑度）" },
         { id: "p6", index: "P6", title: "自动极性点击", desc: "每秒自动点击极性按钮 +1 次，推动黑白自动轮转" },
-        { id: "p7", index: "P7", title: "零界爆发增幅", desc: "提升每次黑白反转瞬间的爆发倍率，并强化累计反转加成" }
+        { id: "p7", index: "P7", title: "零界爆发增幅", desc: "提升每次黑白反转瞬间的爆发倍率，并强化累计反转加成" },
+        { id: "p8", index: "P8", title: "全层产出 ×2", desc: "极性及此前各层的所有货币产出翻倍" },
+        { id: "p9", index: "P9", title: "自动购买极性升级", maxLevel: 1, desc: "P1–P8 · 按原价购买" }
       ]);
 
       let polarityFlipPermCache = null;
       let polarityBurstCache = null;
       let polarityP5Cache = null;
+      let polarityProductionCache = null;
       let polarityCrossCollapseCache = null;
       let polarityCrossTimeCache = null;
       let polarityBreakdownCache = null;
@@ -8059,7 +8068,7 @@
       let polarityEmblemAngle = 0;
 
       function createDefaultPolarityLevels() {
-        return { p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, p7: 0 };
+        return { p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, p7: 0, p8: 0, p9: 0 };
       }
 
       /** O(1) 纯浮点 log10 读取，零中间 Decimal 分配 */
@@ -8086,9 +8095,23 @@
       }
 
       function getPolarityUpgradeCurrency(id, p5Lv = state.polarityLevels.p5) {
+        if (id === "p8" || id === "p9") return "both";
         if (id === "p1" || id === "p3" || id === "p7") return "white";
         if (id === "p2" || id === "p4" || id === "p6") return "black";
         return (p5Lv & 1) === 0 ? "white" : "black";
+      }
+
+      function getPolarityUpgradeBalance(currency) {
+        if (currency === "both") return Decimal.min(state.polarityWhite, state.polarityBlack);
+        return currency === "white" ? state.polarityWhite : state.polarityBlack;
+      }
+
+      function getPolarityProductionMult(level = state.polarityLevels.p8) {
+        if (level <= 0) return Decimal.dOne;
+        if (polarityProductionCache?.level !== level) {
+          polarityProductionCache = { level, value: Decimal.pow(2, level) };
+        }
+        return polarityProductionCache.value;
       }
 
       function getPolarityFlipPermMult(flips = state.polarityFlips, p7Lv = state.polarityLevels.p7) {
@@ -8148,7 +8171,7 @@
         const isSteadyDual = period === 1 || effectiveFlipRate >= 4;
         const c = polarityBreakdownCache;
         if (c && c.w === w && c.b === b && c.flips === flips && c.p1 === lv.p1 && c.p2 === lv.p2 &&
-            c.p3 === lv.p3 && c.p4 === lv.p4 && c.p5 === lv.p5 && c.p7 === lv.p7 &&
+            c.p3 === lv.p3 && c.p4 === lv.p4 && c.p5 === lv.p5 && c.p7 === lv.p7 && c.p8 === lv.p8 &&
             c.mastery === mastery && c.isSteadyDual === isSteadyDual) {
           c.effectiveFlipRate = effectiveFlipRate;
           return c;
@@ -8170,11 +8193,13 @@
         const flipMult = getPolarityFlipPermMult(flips, lv.p7);
         const p5Mult = getPolarityP5Mult(lv.p5);
         const burstMult = getPolarityBurstMult(lv.p7);
-        const common = Decimal.fromValue(resMultNum).mul(flipMult).mul(p5Mult).mul(mastery);
+        const production = getPolarityProductionMult(lv.p8);
+        const baseCommon = Decimal.fromValue(resMultNum).mul(flipMult).mul(p5Mult).mul(mastery);
+        const common = production === Decimal.dOne ? baseCommon : baseCommon.mul(production);
         const whiteGain = common.mul(1 + lv.p1).mul(blackToWhite);
         const blackGain = common.mul(1 + lv.p2).mul(whiteToBlack);
         polarityBreakdownCache = {
-          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, mastery,
+          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery,
           period, mutualExp, blackToWhite, whiteToBlack, resPct, resMultNum,
           flipMult, p5Mult, burstMult, whiteGain, blackGain, isSteadyDual, effectiveFlipRate
         };
@@ -8210,15 +8235,18 @@
         const t8 = timeUpgrades[7].level;
         const mastery = getMasteryBonus("timeCollection");
         const polarity = getPolarityCrossTimeMult();
+        const production = getPolarityProductionMult();
         const cache = timeClickGainCache;
         if (cache?.t6 === t6 && cache.t7 === t7 && cache.t8 === t8 && cache.stars === stars &&
-            cache.collapse === collapse && cache.rebirth === rebirth && cache.mastery === mastery && cache.polarity === polarity) return cache.value;
+            cache.collapse === collapse && cache.rebirth === rebirth && cache.mastery === mastery &&
+            cache.polarity === polarity && cache.production === production) return cache.value;
         const base = Decimal.fromValue(t6).add(1).mul(Decimal.fromValue(t7).add(1)).mul(Decimal.pow(2, t8))
           .mul(getStarTimeCollectionMult()).mul(mastery);
         const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost()) : base;
         const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
-        const value = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
-        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, value };
+        const withPolarity = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
+        const value = production === Decimal.dOne ? withPolarity : withPolarity.mul(production);
+        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, production, value };
         return value;
       }
 
@@ -8424,6 +8452,7 @@
           polarityFlips: 0,
           polarityLevels: createDefaultPolarityLevels(),
           autoPolarityClickEnabled: true,
+          autoPolarityBuyEnabled: true,
           activeTab: "normal",
           soundEnabled: true,
           backgroundRunEnabled: true,
@@ -8452,10 +8481,14 @@
       function getCollapseBaseCurrencyMult() {
         const level = Math.max(0, Math.floor(state.collapseUpg3Level || 0));
         const timeLevel = state.timeUpgrades[3].level;
-        if (collapseBaseMultCache?.level === level && collapseBaseMultCache.timeLevel === timeLevel) return collapseBaseMultCache.value;
+        const polarityLevel = state.polarityLevels.p8;
+        if (collapseBaseMultCache?.level === level && collapseBaseMultCache.timeLevel === timeLevel &&
+            collapseBaseMultCache.polarityLevel === polarityLevel) return collapseBaseMultCache.value;
         const collapseMult = Decimal.pow(2, level);
-        const value = timeLevel > 0 ? collapseMult.mul(Decimal.pow(5, timeLevel)) : collapseMult;
-        collapseBaseMultCache = { level, timeLevel, value };
+        const withTime = timeLevel > 0 ? collapseMult.mul(Decimal.pow(5, timeLevel)) : collapseMult;
+        const polarity = getPolarityProductionMult(polarityLevel);
+        const value = polarity === Decimal.dOne ? withTime : withTime.mul(polarity);
+        collapseBaseMultCache = { level, timeLevel, polarityLevel, value };
         return value;
       }
 
@@ -8504,13 +8537,16 @@
 
       function getEngineRate(index, eng, boost) {
         const entry = engineProductionCache[index] ??= {};
-        if (entry.count === eng.count && entry.level === eng.level && entry.boost === boost) return entry.rate;
-        const production = MathEngine.toSafeBig(eng.count, Decimal.dZero)
+        // Only tier one produces a currency; higher tiers produce other engines.
+        const polarity = index === 0 ? getPolarityProductionMult() : Decimal.dOne;
+        if (entry.count === eng.count && entry.level === eng.level && entry.boost === boost && entry.polarity === polarity) return entry.rate;
+        const base = MathEngine.toSafeBig(eng.count, Decimal.dZero)
           .mul(getCollapseEngineLevelMultiplier(eng.level)).mul(boost);
         entry.count = eng.count;
         entry.level = eng.level;
         entry.boost = boost;
-        return entry.rate = production;
+        entry.polarity = polarity;
+        return entry.rate = polarity === Decimal.dOne ? base : base.mul(polarity);
       }
 
       function getCollapsePointSelfMult(balance) {
@@ -8529,8 +8565,10 @@
         const pointMult = state.upg10Level > 0 ? Decimal.pow(2, state.upg10Level) : Decimal.dOne;
         const baseTotal = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult).mul(masteryMult);
         const withPoint = pointMult === Decimal.dOne ? baseTotal : baseTotal.mul(pointMult);
-        const total = polarityMult === Decimal.dOne ? withPoint : withPoint.mul(polarityMult);
-        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, pointMult, total };
+        const withPolarity = polarityMult === Decimal.dOne ? withPoint : withPoint.mul(polarityMult);
+        const production = getPolarityProductionMult();
+        const total = production === Decimal.dOne ? withPolarity : withPolarity.mul(production);
+        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, pointMult, production, total };
       }
 
       function getGainBreakdown() {
@@ -9625,6 +9663,7 @@
           base.polarityPhase = raw.polarityPhase === "black" ? "black" : "white";
           base.polarityFlips = Math.max(0, Math.floor(safeNum(raw.polarityFlips, 0)));
           base.autoPolarityClickEnabled = raw.autoPolarityClickEnabled !== false;
+          base.autoPolarityBuyEnabled = raw.autoPolarityBuyEnabled !== false;
           for (const key of POLARITY_UPGRADE_KEYS) {
             const def = POLARITY_UPGRADE_DEFS.find((d) => d.id === key);
             let lv = Math.max(0, Math.floor(safeNum(raw.polarityLevels?.[key], 0)));
@@ -14013,7 +14052,7 @@
       }
 
       function performAutoCollapseClickBatch(count) {
-        const { base, mult2, energyMult, timeMult, masteryMult, pointMult, total } = getCollapseGainBreakdown();
+        const { base, mult2, energyMult, timeMult, masteryMult, pointMult, polarityMult, production, total } = getCollapseGainBreakdown();
         const balance = MathEngine.toSafeBig(state.collapsePoints);
         if (count === 1 || !state.collapsePointSelfBonusUnlocked) {
           state.collapsePoints = MathEngine.addLateResource(balance, count === 1 ? total : total.mul(count));
@@ -14022,8 +14061,11 @@
           const baseGain = base.mul(mult2).mul(energyMult);
           let updated = MathEngine.addLateResource(balance, total);
           for (let i = 1; i < count; i++) {
-            const gain = baseGain.mul(getCollapsePointSelfMult(updated)).mul(timeMult).mul(masteryMult);
-            const next = MathEngine.addLateResource(updated, pointMult === Decimal.dOne ? gain : gain.mul(pointMult));
+            let gain = baseGain.mul(getCollapsePointSelfMult(updated)).mul(timeMult).mul(masteryMult);
+            if (pointMult !== Decimal.dOne) gain = gain.mul(pointMult);
+            if (polarityMult !== Decimal.dOne) gain = gain.mul(polarityMult);
+            if (production !== Decimal.dOne) gain = gain.mul(production);
+            const next = MathEngine.addLateResource(updated, gain);
             if (next.eq(updated)) break;
             updated = next;
           }
@@ -14820,6 +14862,8 @@
 
       function resetPolarityRuntimeState() {
         autoPolarityClickAccum = 0;
+        autoPolarityBuyAccum = 0;
+        polarityAutoBuyIdle = null;
         polarityRecentFlips = 0;
         polarityFlipWindowSec = 0;
         polarityFlipRate = 0;
@@ -14982,35 +15026,73 @@
         scheduleSave();
       }
 
-      function buyPolarityUpgrade(id) {
-        if (!state.polarityUnlocked || CollapseEngine.isPlaying) return false;
-        const def = POLARITY_UPGRADE_DEFS.find((u) => u.id === id);
-        if (!def) return false;
+      function purchasePolarityUpgrade(def) {
+        const id = def.id;
         const lv = state.polarityLevels[id] || 0;
-        if (def.maxLevel !== undefined && lv >= def.maxLevel) return false;
+        if (lv >= (def.maxLevel ?? Number.MAX_SAFE_INTEGER)) return false;
         const cost = getPolarityUpgradeCost(id, lv);
         const curType = getPolarityUpgradeCurrency(id, state.polarityLevels.p5);
-        const bal = curType === "white" ? state.polarityWhite : state.polarityBlack;
-        if (!MathEngine.canAfford(bal, cost)) return false;
+        if (!MathEngine.canAfford(getPolarityUpgradeBalance(curType), cost)) return false;
 
-        if (curType === "white") state.polarityWhite = MathEngine.subBig(state.polarityWhite, cost);
-        else state.polarityBlack = MathEngine.subBig(state.polarityBlack, cost);
+        if (curType !== "black") state.polarityWhite = MathEngine.subBig(state.polarityWhite, cost);
+        if (curType !== "white") state.polarityBlack = MathEngine.subBig(state.polarityBlack, cost);
         state.polarityLevels[id] = lv + 1;
         if (id === "p3") {
           const newPeriod = getPolarityPeriod(state.polarityLevels.p3);
           if (state.polarityPhaseClicks >= newPeriod) state.polarityPhaseClicks = newPeriod - 1;
         }
+        return true;
+      }
 
-        SoundEngine.playUpgrade(Math.min(5, POLARITY_UPGRADE_KEYS.indexOf(id) + 1));
-        const ui = polarityUpgDom[id];
-        if (ui) {
-          ui.btn.classList.remove("just-bought");
-          void ui.btn.offsetWidth;
-          ui.btn.classList.add("just-bought");
+      function buyPolarityUpgrade(id) {
+        if (!state.polarityUnlocked || CollapseEngine.isPlaying) return false;
+        if (id === "p9" && state.polarityLevels.p9 > 0) {
+          state.autoPolarityBuyEnabled = !state.autoPolarityBuyEnabled;
+          autoPolarityBuyAccum = 0;
+          SoundEngine.playClick();
+        } else {
+          const def = POLARITY_UPGRADE_DEFS.find((u) => u.id === id);
+          if (!def || !purchasePolarityUpgrade(def)) return false;
+          if (id === "p9") {
+            state.autoPolarityBuyEnabled = true;
+            autoPolarityBuyAccum = 0;
+          }
+          SoundEngine.playUpgrade(Math.min(5, POLARITY_UPGRADE_KEYS.indexOf(id) + 1));
+          const ui = polarityUpgDom[id];
+          if (ui) {
+            ui.btn.classList.remove("just-bought");
+            void ui.btn.offsetWidth;
+            ui.btn.classList.add("just-bought");
+          }
         }
+        polarityAutoBuyIdle = null;
         flushRender();
         saveGame();
         return true;
+      }
+
+      function hasPolarityAutoBuyWork() {
+        if (!state.polarityUnlocked || state.polarityLevels.p9 <= 0 || !state.autoPolarityBuyEnabled) return false;
+        const idle = polarityAutoBuyIdle;
+        return !idle || idle.levels !== state.polarityLevels || idle.white !== state.polarityWhite || idle.black !== state.polarityBlack;
+      }
+
+      function advancePolarityAutoBuy(dt) {
+        if (!hasPolarityAutoBuyWork()) return;
+        autoPolarityBuyAccum += dt;
+        if (autoPolarityBuyAccum + 1e-12 < 0.1) return;
+        autoPolarityBuyAccum = 0;
+        let bought = false;
+        for (const def of POLARITY_UPGRADE_DEFS) {
+          if (def.id !== "p9" && purchasePolarityUpgrade(def)) bought = true;
+        }
+        if (bought) {
+          scheduleRender();
+          scheduleSave(1200);
+        } else {
+          // Sleep until a balance changes, so this alone does not keep the frame loop running.
+          polarityAutoBuyIdle = { levels: state.polarityLevels, white: state.polarityWhite, black: state.polarityBlack };
+        }
       }
 
       function togglePolarityAutoClick() {
@@ -15026,8 +15108,9 @@
         if (!dom.polarityUpgradesList) return;
         dom.polarityWhiteUpgrades = document.getElementById("polarity-white-upgrades");
         dom.polarityBlackUpgrades = document.getElementById("polarity-black-upgrades");
+        const dualUpgrades = document.getElementById("polarity-dual-upgrades");
         const renderCard = (def) => `
-          <button id="card-polarity-${def.id}" class="upgrade-card" type="button" data-polarity-upg="${def.id}" disabled>
+          <button id="card-polarity-${def.id}" class="upgrade-card${def.id === "p9" ? " is-toggleable" : ""}" type="button" data-polarity-upg="${def.id}" disabled>
             <div class="upg-row">
               <div class="upg-main">
                 <div class="upg-header">
@@ -15045,7 +15128,7 @@
             </div>
             <div class="upg-progress-bar"><div class="upg-progress-fill" data-pbar></div></div>
           </button>`;
-        for (const [currency, list] of [["white", dom.polarityWhiteUpgrades], ["black", dom.polarityBlackUpgrades]]) {
+        for (const [currency, list] of [["white", dom.polarityWhiteUpgrades], ["black", dom.polarityBlackUpgrades], ["both", dualUpgrades]]) {
           list.innerHTML = POLARITY_UPGRADE_DEFS.filter((def) => getPolarityUpgradeCurrency(def.id, 0) === currency).map(renderCard).join("");
         }
         for (const def of POLARITY_UPGRADE_DEFS) {
@@ -15064,6 +15147,7 @@
       }
 
       function getPolarityUpgradeMetaText(id, lv) {
+        if (id === "p9") return "";
         if (id === "p1" || id === "p2") return `当前基础：${1 + lv} → ${2 + lv}`;
         if (id === "p3") {
           if (lv >= 5) return "已达满级 · 每次点击触发双态结算与零界爆发";
@@ -15074,8 +15158,8 @@
           if (cur >= POLARITY_CONFIG.maxMutualExp - 1e-9) return `已达上限：^${cur.toFixed(2)}`;
           return `当前指数：^${cur.toFixed(2)} → ^${getPolarityMutualExp(lv + 1).toFixed(2)}`;
         }
-        if (id === "p5") {
-          const cur = getPolarityP5Mult(lv);
+        if (id === "p5" || id === "p8") {
+          const cur = id === "p5" ? getPolarityP5Mult(lv) : getPolarityProductionMult(lv);
           return `当前倍率：×${MathEngine.formatMult(cur, 0)} → ×${MathEngine.formatMult(cur.mul(2), 0)}`;
         }
         if (id === "p6") return `当前速度：${lv} 次/秒 → ${lv + 1} 次/秒`;
@@ -15177,16 +15261,33 @@
           }
         }
 
-        // 5. P1~P7 升级列表（单卡独立脏检查 + 0.1% 量化进度条）
+        // 5. 极性升级列表（单卡独立脏检查 + 0.1% 量化进度条）
         for (let i = 0; i < POLARITY_UPGRADE_KEYS.length; i++) {
           const id = POLARITY_UPGRADE_KEYS[i];
           const ui = polarityUpgDom[id];
           const def = ui.def;
           const lv = state.polarityLevels[id] || 0;
-          const isMax = def.maxLevel !== undefined && lv >= def.maxLevel;
+          if (id === "p9" && lv > 0) {
+            const autoBuyOn = state.autoPolarityBuyEnabled;
+            if (ui.cache?.autoBuyOn !== autoBuyOn) {
+              setClass(ui.btn, "upgrade-card--polarity-dual", true);
+              setClass(ui.btn, "is-affordable", false);
+              setClass(ui.btn, "is-purchased", !autoBuyOn);
+              setClass(ui.btn, "is-toggle-on", autoBuyOn);
+              setDisabled(ui.btn, false);
+              setAttribute(ui.btn, "aria-pressed", String(autoBuyOn));
+              setText(ui.lv, autoBuyOn ? "运行中" : "已暂停");
+              setText(ui.tag, "STATUS");
+              setText(ui.cost, autoBuyOn ? "ON" : "OFF");
+              ui.bar.style.transform = "scaleX(1)";
+              ui.cache = { autoBuyOn };
+            }
+            continue;
+          }
+          const isMax = lv >= (def.maxLevel ?? Number.MAX_SAFE_INTEGER);
           const curType = getPolarityUpgradeCurrency(id, state.polarityLevels.p5);
           const cost = isMax ? Decimal.dZero : getPolarityUpgradeCost(id, lv);
-          const bal = curType === "white" ? state.polarityWhite : state.polarityBlack;
+          const bal = getPolarityUpgradeBalance(curType);
           const affordable = !isMax && MathEngine.canAfford(bal, cost);
           const barPermille = isMax ? 1000 : (affordable ? 1000 : Math.round(MathEngine.progressRatio(bal, cost) * 1000));
           const prev = ui.cache;
@@ -15196,6 +15297,10 @@
           }
           const structChanged = !prev || prev.lv !== lv || prev.isMax !== isMax || prev.curType !== curType || prev.fmt !== fmt;
           if (structChanged) {
+            if (id === "p9") {
+              setClass(ui.btn, "is-toggle-on", false);
+              ui.btn.removeAttribute("aria-pressed");
+            }
             if (id === "p5" && prev?.curType !== curType) {
               const nextCard = (curType === "white" ? polarityUpgDom.p7 : polarityUpgDom.p6).btn;
               if (ui.btn.nextElementSibling !== nextCard) {
@@ -15205,7 +15310,7 @@
               }
             }
             setClass(ui.btn, "upgrade-card--polarity-black", curType === "black" && id !== "p5");
-            setClass(ui.btn, "upgrade-card--polarity-dual", id === "p5");
+            setClass(ui.btn, "upgrade-card--polarity-dual", id === "p5" || curType === "both");
             setClass(ui.btn, "is-purchased", isMax);
             setText(ui.lv, isMax ? `MAX · Lv.${lv}` : `Lv.${lv}`);
             setText(ui.meta, getPolarityUpgradeMetaText(id, lv));
@@ -15214,8 +15319,8 @@
               ui.tag.className = "polarity-cost-tag polarity-cost-tag--white";
               setText(ui.cost, "MAX");
             } else {
-              setText(ui.tag, curType === "white" ? "WHITE COST" : "BLACK COST");
-              ui.tag.className = `polarity-cost-tag ${curType === "white" ? "polarity-cost-tag--white" : "polarity-cost-tag--black"}`;
+              setText(ui.tag, curType === "both" ? "白度、黑度各" : curType === "white" ? "WHITE COST" : "BLACK COST");
+              ui.tag.className = `polarity-cost-tag ${curType === "black" ? "polarity-cost-tag--black" : "polarity-cost-tag--white"}`;
               setText(ui.cost, MathEngine.format(cost, 2));
             }
           }
@@ -16855,6 +16960,8 @@
       let autoTimeClickAccum = 0;
       let autoTimeClickSource;
       let autoPolarityClickAccum = 0;
+      let autoPolarityBuyAccum = 0;
+      let polarityAutoBuyIdle = null;
       let autoRebirthBuyAccum = 0;
       let autoCollapseLayersBuyAccum = 0;
       let autoCollapseUpgradesBuyAccum = 0;
@@ -16896,7 +17003,7 @@
             (state.collapseAutoBuyLayersUnlocked && state.collapseAutoBuyLayersEnabled) || isCollapseAutoBuyRunning())) ||
           (state.timeUnlocked && ((state.timeAutoClickLevel > 0 && state.timeAutoClickEnabled) ||
             ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && (state.collapseFreeUpgradesUnlocked || state.timeSeconds.sign > 0)))) ||
-          (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0);
+          (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0) || hasPolarityAutoBuyWork();
       }
 
       function advanceAutoCollapseClicks(dt) {
@@ -16972,6 +17079,7 @@
           } else {
             autoPolarityClickAccum = 0;
           }
+          advancePolarityAutoBuy(dt);
         } else {
           autoPolarityClickAccum = 0;
         }
