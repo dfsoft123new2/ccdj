@@ -549,6 +549,15 @@
       flex-direction: column;
     }
 
+    .upgrade-currency-group + .upgrade-currency-group {
+      margin-top: 22px;
+    }
+
+    .upgrade-currency-group[hidden],
+    .upgrade-currency-group .upgrade-slot[hidden] {
+      display: none;
+    }
+
     .upgrade-slot {
       display: grid;
       grid-template-rows: 0fr;
@@ -1524,10 +1533,6 @@
       font-size: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
-    }
-
-    .geometry-point-upgrade-divider {
-      margin-top: 10px;
     }
 
     @keyframes geometryReveal {
@@ -4286,7 +4291,7 @@
       <section id="upgrades-wrapper" class="upgrades-wrapper is-open" aria-label="升级列表">
         <div class="upgrades-inner">
           <div class="section-divider">
-            <span>UPGRADES · 升级</span>
+            <span>POINT UPGRADES · 点数升级</span>
           </div>
 
           <div class="upgrades-list">
@@ -4720,7 +4725,7 @@
       <section class="upgrades-wrapper is-open" aria-label="重生升级列表">
         <div class="upgrades-inner">
           <div class="section-divider">
-            <span>REBIRTH UPGRADES · 重生升级</span>
+            <span>REBIRTH UPGRADES · 重生点升级</span>
           </div>
 
           <div class="upgrades-list">
@@ -5113,11 +5118,11 @@
         </div>
       </section>
 
-      <!-- 矩阵扩容升级区 -->
-      <section class="upgrades-wrapper is-open" aria-label="矩阵扩容升级">
+      <!-- 维度构筑升级区 -->
+      <section class="upgrades-wrapper is-open" aria-label="维度构筑升级">
         <div class="upgrades-inner">
           <div class="section-divider">
-            <span>MATRIX UPGRADE · 矩阵扩容</span>
+            <span>POINT UPGRADES · 点数升级</span>
           </div>
           <div class="upgrades-list">
             <div class="upgrade-slot is-visible">
@@ -5144,9 +5149,7 @@
                 </button>
               </div>
             </div>
-          </div>
-
-          <div class="upgrade-slot is-visible">
+            <div class="upgrade-slot is-visible">
             <div class="upgrade-slot-inner">
               <button id="card-dim-point-mult" class="upgrade-card upgrade-card--tier6" type="button" disabled="">
                 <div class="upg-row">
@@ -5166,6 +5169,7 @@
                 </div>
                 <div class="upg-progress-bar"><div id="dim-point-mult-progress" class="upg-progress-fill" style="transform: scaleX(0.001);"></div></div>
               </button>
+            </div>
             </div>
           </div>
 
@@ -5470,18 +5474,6 @@
             <option value="transcendent" disabled>超凡星池 · 10,000 星屑</option>
           </select>
         </label>
-        <div class="upgrade-slot is-visible">
-          <div class="upgrade-slot-inner">
-            <button id="star-auto-draw-upgrade" class="upgrade-card" type="button">
-              <div class="upg-row"><div class="upg-main">
-                <div class="upg-header"><span class="upg-index">S4</span><span class="upg-title">自动抽取速度</span><span id="star-auto-draw-level" class="upg-level-badge">Lv.0</span></div>
-                <div class="upg-desc">所选星池每秒额外抽取 1 次</div>
-                <div id="star-auto-draw-meta" class="upg-meta">当前速度：1 次/秒</div>
-              </div><div class="upg-cost-box"><div class="upg-cost-label">DUST COST</div><div id="star-auto-draw-cost" class="upg-cost-val">100M</div></div></div>
-              <div class="upg-progress-bar"><div id="star-auto-draw-progress" class="upg-progress-fill"></div></div>
-            </button>
-          </div>
-        </div>
         </div>
       </section>
       <section class="star-slots" aria-labelledby="star-slots-title">
@@ -5491,8 +5483,9 @@
         </div>
         <div id="star-slot-list" class="star-slot-list"></div>
       </section>
-      <section class="star-upgrade-area" aria-labelledby="star-upgrade-heading">
-        <div class="section-divider"><span id="star-upgrade-heading">UPGRADES · 升级</span></div>
+      <div class="star-upgrade-area">
+      <section class="upgrade-currency-group" aria-labelledby="star-upgrade-heading">
+        <div class="section-divider"><span id="star-upgrade-heading">STARDUST UPGRADES · 星屑升级</span></div>
         <div class="upgrade-slot is-visible">
           <div class="upgrade-slot-inner">
             <button id="star-slot-upgrade-btn" class="upgrade-card" type="button" disabled="">
@@ -5514,15 +5507,15 @@
             </button>
           </div>
         </div>
-        <div class="upgrade-slot is-visible">
+        <div id="slot-star-auto-draw" class="upgrade-slot is-visible" hidden>
           <div class="upgrade-slot-inner">
-            <button id="star-dust-gain-upgrade" class="upgrade-card" type="button">
+            <button id="star-auto-draw-upgrade" class="upgrade-card" type="button">
               <div class="upg-row"><div class="upg-main">
-                <div class="upg-header"><span class="upg-index">S3</span><span class="upg-title">星屑增幅</span><span id="star-dust-gain-level" class="upg-level-badge">Lv.0</span></div>
-                <div class="upg-desc">星屑获取翻倍，兑换所需点数同步提升</div>
-                <div id="star-dust-gain-meta" class="upg-meta">当前星屑获取倍率：×1</div>
-              </div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div id="star-dust-gain-cost" class="upg-cost-val">1T</div></div></div>
-              <div class="upg-progress-bar"><div id="star-dust-gain-progress" class="upg-progress-fill"></div></div>
+                <div class="upg-header"><span class="upg-index">S4</span><span class="upg-title">自动抽取速度</span><span id="star-auto-draw-level" class="upg-level-badge">Lv.0</span></div>
+                <div class="upg-desc">所选星池每秒额外抽取 1 次</div>
+                <div id="star-auto-draw-meta" class="upg-meta">当前速度：1 次/秒</div>
+              </div><div class="upg-cost-box"><div class="upg-cost-label">DUST COST</div><div id="star-auto-draw-cost" class="upg-cost-val">100M</div></div></div>
+              <div class="upg-progress-bar"><div id="star-auto-draw-progress" class="upg-progress-fill"></div></div>
             </button>
           </div>
         </div>
@@ -5539,6 +5532,22 @@
           </div>
         </div>
       </section>
+      <section id="star-shape-upgrade-group" class="upgrade-currency-group" aria-labelledby="star-shape-upgrade-heading" hidden>
+        <div class="section-divider"><span id="star-shape-upgrade-heading">SHAPE UPGRADES · 形元升级</span></div>
+        <div class="upgrade-slot is-visible">
+          <div class="upgrade-slot-inner">
+            <button id="star-dust-gain-upgrade" class="upgrade-card" type="button">
+              <div class="upg-row"><div class="upg-main">
+                <div class="upg-header"><span class="upg-index">S3</span><span class="upg-title">星屑增幅</span><span id="star-dust-gain-level" class="upg-level-badge">Lv.0</span></div>
+                <div class="upg-desc">星屑获取翻倍，兑换所需点数同步提升</div>
+                <div id="star-dust-gain-meta" class="upg-meta">当前星屑获取倍率：×1</div>
+              </div><div class="upg-cost-box"><div class="upg-cost-label">SHAPE COST</div><div id="star-dust-gain-cost" class="upg-cost-val">1T</div></div></div>
+              <div class="upg-progress-bar"><div id="star-dust-gain-progress" class="upg-progress-fill"></div></div>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
       </div>
       <div id="star-collection-view" class="star-view" role="tabpanel" aria-labelledby="star-collection-tab" hidden="">
         <section class="star-collection" aria-labelledby="star-collection-title">
@@ -5645,33 +5654,10 @@
         </div>
         <div id="geometry-odds-list" class="geometry-odds-list"></div>
       </section>
-      <section class="geometry-upgrades" aria-labelledby="geometry-upgrades-title">
-        <div class="section-divider"><span id="geometry-upgrades-title">UPGRADES · 形谱升级</span></div>
+      <div class="geometry-upgrades">
+      <section class="upgrade-currency-group" aria-labelledby="geometry-upgrades-title">
+        <div class="section-divider"><span id="geometry-upgrades-title">SHAPE UPGRADES · 形元升级</span></div>
         <div id="geometry-upgrade-list" class="upgrades-list"></div>
-        <div class="section-divider geometry-point-upgrade-divider"><span>POINT UPGRADE · 点数升级</span></div>
-        <div class="upgrade-slot is-visible">
-          <div class="upgrade-slot-inner">
-            <button id="geometry-shape-gain-upgrade" class="upgrade-card upgrade-card--tier6" type="button" disabled="">
-              <div class="upg-row">
-                <div class="upg-main">
-                  <div class="upg-header">
-                    <span class="upg-index">G8</span>
-                    <span class="upg-title">形元获取增幅</span>
-                    <span id="geometry-shape-gain-level" class="upg-level-badge">Lv.19</span>
-                  </div>
-                  <div class="upg-desc">形状抽取的形元获取提升</div>
-                  <div id="geometry-shape-gain-meta" class="upg-meta">当前：×2,216.84 → ×3,325.26</div>
-                </div>
-                <div class="upg-cost-box">
-                  <div class="upg-cost-label">POINT COST</div>
-                  <div id="geometry-shape-gain-cost" class="upg-cost-val">19.07DVg</div>
-                </div>
-              </div>
-              <div class="upg-progress-bar"><div id="geometry-shape-gain-progress" class="upg-progress-fill" style="transform: scaleX(0.812);"></div></div>
-            </button>
-          </div>
-        </div>
-        <div class="section-divider geometry-point-upgrade-divider"><span>SHAPE UPGRADE · 形元升级</span></div>
         <div class="upgrade-slot is-visible">
           <div class="upgrade-slot-inner">
             <button id="geometry-constellation-upgrade" class="upgrade-card upgrade-card--tier6" type="button" disabled="">
@@ -5694,6 +5680,32 @@
           </div>
         </div>
       </section>
+      <section class="upgrade-currency-group" aria-labelledby="geometry-point-upgrades-title">
+        <div class="section-divider"><span id="geometry-point-upgrades-title">POINT UPGRADES · 点数升级</span></div>
+        <div class="upgrade-slot is-visible">
+          <div class="upgrade-slot-inner">
+            <button id="geometry-shape-gain-upgrade" class="upgrade-card upgrade-card--tier6" type="button" disabled="">
+              <div class="upg-row">
+                <div class="upg-main">
+                  <div class="upg-header">
+                    <span class="upg-index">G8</span>
+                    <span class="upg-title">形元获取增幅</span>
+                    <span id="geometry-shape-gain-level" class="upg-level-badge">Lv.19</span>
+                  </div>
+                  <div class="upg-desc">形状抽取的形元获取提升</div>
+                  <div id="geometry-shape-gain-meta" class="upg-meta">当前：×2,216.84 → ×3,325.26</div>
+                </div>
+                <div class="upg-cost-box">
+                  <div class="upg-cost-label">POINT COST</div>
+                  <div id="geometry-shape-gain-cost" class="upg-cost-val">19.07DVg</div>
+                </div>
+              </div>
+              <div class="upg-progress-bar"><div id="geometry-shape-gain-progress" class="upg-progress-fill" style="transform: scaleX(0.812);"></div></div>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
     </div>
 
     <!-- ======================== 面板 06：坍缩层 ======================== -->
@@ -5778,7 +5790,7 @@
       <!-- 坍缩升级区 -->
       <section class="collapse-upgrades-section" aria-label="坍缩升级列表">
         <div class="section-divider">
-          <span>COLLAPSE UPGRADES · 坍缩升级</span>
+          <span>COLLAPSE POINT UPGRADES · 坍缩点升级</span>
         </div>
 
         <div class="upgrades-list">
@@ -6253,8 +6265,16 @@
 
       <section class="upgrades-wrapper is-open" aria-label="极性升级列表">
         <div class="upgrades-inner">
-          <div class="section-divider"><span>POLARITY UPGRADES · 极性升级</span></div>
-          <div id="polarity-upgrades-list" class="polarity-upgrades-list"></div>
+          <div id="polarity-upgrades-list">
+            <section class="upgrade-currency-group" aria-labelledby="polarity-white-heading">
+              <div class="section-divider"><span id="polarity-white-heading">WHITE UPGRADES · 白度升级</span></div>
+              <div id="polarity-white-upgrades" class="polarity-upgrades-list"></div>
+            </section>
+            <section class="upgrade-currency-group" aria-labelledby="polarity-black-heading">
+              <div class="section-divider"><span id="polarity-black-heading">BLACK UPGRADES · 黑度升级</span></div>
+              <div id="polarity-black-upgrades" class="polarity-upgrades-list"></div>
+            </section>
+          </div>
           <div class="section-divider" style="margin-top: 22px;"><span>CROSS-LAYER · 跨层反哺</span></div>
           <div class="polarity-cross-grid">
             <div class="dim-milestone-item">
@@ -6376,9 +6396,9 @@
       const integerFormatter = new Intl.NumberFormat("en-US");
       // Above the cap, Decimal.div uses multiplication by the reciprocal.
       const currencyCapReciprocal = Decimal.dNumberMax.recip();
-      const lateResourceCap = Decimal.fromValue("1e10000");
-      const lateResourceCapReciprocal = lateResourceCap.recip();
-      const lateResourceExponent = 0.5;
+      const LATE_RESOURCE_FORMAT_VERSION = 19;
+      // Kept only to migrate saves written while the temporary e10000 soft cap existed.
+      const legacyLateResourceCap = Decimal.fromValue("1e10000");
 
       const MathEngine = {
         MAX_CURRENCY_VALUE: Number.MAX_VALUE,
@@ -6474,22 +6494,16 @@
         },
 
         softcapLateResource(value) {
-          if (value.lte(lateResourceCap)) return value;
-          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(lateResourceExponent));
+          return this.softcapAboveCap(value);
         },
 
         invSoftcapLateResource(value) {
-          if (value.lte(lateResourceCap)) return value;
-          return lateResourceCap.mul(value.mul(lateResourceCapReciprocal).pow(1 / lateResourceExponent));
+          return this.invSoftcapAboveCap(value);
         },
 
-        /** 原本无 e308 上限的累计资源只进入第二段；余额先还原，避免每帧重复压缩。 */
+        /** 后续资源与前五种基础货币统一使用 e308 以上的 ^0.5 软上限。 */
         addLateResource(balance, gain) {
-          if (gain.sign <= 0 || !gain.isFinite()) return balance;
-          if (balance.lte(lateResourceCap)) return this.softcapLateResource(balance.add(gain));
-          const raw = this.invSoftcapLateResource(balance);
-          const next = raw.add(gain);
-          return next.eq(raw) ? balance : Decimal.max(balance, this.softcapLateResource(next));
+          return this.addCurrency(balance, gain, true);
         },
 
         /** 5 个基本货币专用：未打破上限时钳制在 ~e308，打破上限后取消硬上限 */
@@ -6522,7 +6536,7 @@
           return price;
         },
 
-        /** 5 个基本货币依次应用 e308 和 e10000 软上限。 */
+        /** 5 个基本货币专用安全加法：打破上限后对超过 e308 的部分施加 ^0.5 软上限。 */
         addCurrency(current, gain, breakCap = (typeof state !== "undefined" && Boolean(state.collapseBreakCapUnlocked))) {
           const balance = this.capCurrency(current, breakCap);
           const amount = this.toBig(gain, Decimal.dZero);
@@ -6530,13 +6544,9 @@
           if (!amount.isFinite()) return breakCap ? balance : this.MAX_CURRENCY_DECIMAL;
           const cap = this.MAX_CURRENCY_DECIMAL;
           if (!breakCap) return balance === cap ? cap : this.capCurrency(balance.add(amount), false);
-          // Invert the stages in reverse order before adding production.
-          const firstStage = this.invSoftcapLateResource(balance);
-          const rawBefore = firstStage.lte(cap) ? firstStage : cap.mul(firstStage.mul(currencyCapReciprocal).sqr());
+          const rawBefore = balance.lte(cap) ? balance : cap.mul(balance.mul(currencyCapReciprocal).sqr());
           const rawAfter = rawBefore.add(amount);
-          if (firstStage !== balance && rawAfter.eq(rawBefore)) return balance;
-          const result = this.softcapLateResource(this.softcapAboveCap(rawAfter));
-          return firstStage === balance ? result : Decimal.max(balance, result);
+          return this.softcapAboveCap(rawAfter);
         },
 
         /** 5 个基本货币专用安全减法 */
@@ -8177,7 +8187,7 @@
 
       function createDefaultState() {
         return {
-          version: 18,
+          version: LATE_RESOURCE_FORMAT_VERSION,
           points: Decimal.dZero,
           maxPoints: Decimal.dZero,
           totalClicks: 0,
@@ -9269,6 +9279,13 @@
           const n = Number(v);
           return Number.isFinite(n) && n >= 0 ? n : fallback;
         };
+        const saveVersion = Number.isFinite(Number(raw.version)) ? Number(raw.version) : LATE_RESOURCE_FORMAT_VERSION;
+        const migrateLateResource = (value, fallback = Decimal.dZero) => {
+          const parsed = MathEngine.toSafeBig(value, fallback);
+          if (saveVersion >= LATE_RESOURCE_FORMAT_VERSION || parsed.lte(legacyLateResourceCap)) return parsed;
+          const restored = legacyLateResourceCap.mul(parsed.div(legacyLateResourceCap).sqr());
+          return MathEngine.softcapLateResource(restored);
+        };
 
         // 提前读取坍缩破限标志，确保打破 e308 上限后的大数基础货币在读档时不被截断
         base.collapseUnlocked = Boolean(raw.collapseUnlocked || safeNum(raw.collapseCount, 0) > 0);
@@ -9279,7 +9296,9 @@
         base.maxPoints = Decimal.max(base.points, MathEngine.capCurrency(raw.maxPoints ?? base.points, breakCap));
         base.totalClicks = Math.floor(safeNum(raw.totalClicks, 0));
         base.totalClicksHistoryMigrated = Boolean(raw.totalClicksHistoryMigrated);
-        base.totalPointsEarned = MathEngine.toSafeBig(raw.totalPointsEarned ?? base.maxPoints, base.maxPoints);
+        base.totalPointsEarned = raw.totalPointsEarned === undefined
+          ? base.maxPoints
+          : migrateLateResource(raw.totalPointsEarned, base.maxPoints);
         base.upg1Level = Math.floor(safeNum(raw.upg1Level, 0));
         base.upg2Level = Math.floor(safeNum(raw.upg2Level, 0));
         base.upg3Level = Math.floor(safeNum(raw.upg3Level, 0));
@@ -9440,8 +9459,8 @@
         base.dimMaxTier = Math.max(maxTierFound, Math.floor(safeNum(raw.dimMaxTier, 0)));
 
         // 坍缩层数据恢复
-        base.collapsePoints = base.collapseUnlocked ? MathEngine.toSafeBig(raw.collapsePoints ?? 0, Decimal.dZero) : Decimal.dZero;
-        base.collapseEnergy = base.collapseUnlocked ? MathEngine.toSafeBig(raw.collapseEnergy ?? 0, Decimal.dZero) : Decimal.dZero;
+        base.collapsePoints = base.collapseUnlocked ? migrateLateResource(raw.collapsePoints ?? 0) : Decimal.dZero;
+        base.collapseEnergy = base.collapseUnlocked ? migrateLateResource(raw.collapseEnergy ?? 0) : Decimal.dZero;
         base.collapseUpg1Level = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseUpg1Level, 0)) : 0;
         base.collapseUpg2Level = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseUpg2Level, 0)) : 0;
         base.collapseUpg3Level = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseUpg3Level, 0)) : 0;
@@ -9463,14 +9482,14 @@
           for (let i = 0; i < MathEngine.COLLAPSE_MAX_ENGINE_TIER; i++) {
             const entry = rawEngines[i];
             if (i === 0) {
-              const cnt = MathEngine.toSafeBig(entry?.count, Decimal.dOne);
+              const cnt = migrateLateResource(entry?.count, Decimal.dOne);
               base.collapseEngines[0] = {
                 unlocked: true,
                 count: cnt.lt(1) ? Decimal.dOne : cnt,
                 level: Math.max(1, Math.floor(safeNum(entry?.level, 1)))
               };
             } else if (entry && entry.unlocked) {
-              const cnt = MathEngine.toSafeBig(entry.count, Decimal.dOne);
+              const cnt = migrateLateResource(entry.count, Decimal.dOne);
               base.collapseEngines[i] = {
                 unlocked: true,
                 count: cnt.lt(1) ? Decimal.dOne : cnt,
@@ -9485,7 +9504,7 @@
         base.timeAutoClickLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.timeAutoClickLevel)));
         base.timeAutoClickEnabled = raw.timeAutoClickEnabled !== false;
         if (base.timeUnlocked) {
-          base.timeSeconds = Decimal.max(0, MathEngine.toSafeBig(raw.timeSeconds));
+          base.timeSeconds = Decimal.max(0, migrateLateResource(raw.timeSeconds));
           for (const [index, upgrade] of base.timeUpgrades.entries()) {
             const entry = raw.timeUpgrades?.[index];
             upgrade.level = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(entry?.level)));
@@ -9506,8 +9525,8 @@
 
         base.polarityUnlocked = Boolean(raw.polarityUnlocked);
         if (base.polarityUnlocked) {
-          base.polarityWhite = MathEngine.toSafeBig(raw.polarityWhite, Decimal.dZero);
-          base.polarityBlack = MathEngine.toSafeBig(raw.polarityBlack, Decimal.dZero);
+          base.polarityWhite = migrateLateResource(raw.polarityWhite, Decimal.dZero);
+          base.polarityBlack = migrateLateResource(raw.polarityBlack, Decimal.dZero);
           base.polarityPhase = raw.polarityPhase === "black" ? "black" : "white";
           base.polarityFlips = Math.max(0, Math.floor(safeNum(raw.polarityFlips, 0)));
           base.autoPolarityClickEnabled = raw.autoPolarityClickEnabled !== false;
@@ -9552,7 +9571,9 @@
         base.rebirthPortalUnlocked = Boolean(raw.rebirthPortalUnlocked || MathEngine.canAfford(base.maxPoints, MathEngine.REBIRTH_THRESHOLD) || base.rebirthUnlocked);
 
         base.levelUnlocked = Boolean(raw.levelUnlocked);
-        base.levelPoints = base.levelUnlocked ? MathEngine.toSafeBig(raw.levelPoints ?? Decimal.dZero, base.maxPoints) : Decimal.dZero;
+        base.levelPoints = base.levelUnlocked
+          ? raw.levelPoints === undefined ? base.maxPoints : migrateLateResource(raw.levelPoints, base.maxPoints)
+          : Decimal.dZero;
         base.level = base.levelUnlocked
           ? MathEngine.computeLevelFromPoints(base.levelPoints)
           : Decimal.dOne;
@@ -11131,11 +11152,13 @@
         dom.starAutoDrawRate = document.getElementById("star-auto-draw-rate");
         dom.starAutoDrawPool = document.getElementById("star-auto-draw-pool");
         dom.starAutoDrawTranscendent = dom.starAutoDrawPool.querySelector('[value="transcendent"]');
+        dom.starAutoDrawUpgradeSlot = document.getElementById("slot-star-auto-draw");
         dom.starAutoDrawUpgrade = document.getElementById("star-auto-draw-upgrade");
         dom.starAutoDrawLevel = document.getElementById("star-auto-draw-level");
         dom.starAutoDrawMeta = document.getElementById("star-auto-draw-meta");
         dom.starAutoDrawCost = document.getElementById("star-auto-draw-cost");
         dom.starAutoDrawProgress = document.getElementById("star-auto-draw-progress");
+        dom.starShapeUpgradeGroup = document.getElementById("star-shape-upgrade-group");
         dom.starDustGainUpgrade = document.getElementById("star-dust-gain-upgrade");
         dom.starDustGainLevel = document.getElementById("star-dust-gain-level");
         dom.starDustGainMeta = document.getElementById("star-dust-gain-meta");
@@ -13211,6 +13234,7 @@
         setText(dom.starAutoGeometryRate, `${MathEngine.format(geometryRate, 2)} 次/秒`);
         dom.starAutoEquipStatus.hidden = !automationUnlocked;
         dom.starAutoDrawControls.hidden = !automationUnlocked;
+        if (dom.starAutoDrawUpgradeSlot.hidden === automationUnlocked) dom.starAutoDrawUpgradeSlot.hidden = !automationUnlocked;
         setClass(dom.starAutoDrawToggle, "is-paused", !state.starAutoDrawEnabled);
         setAttribute(dom.starAutoDrawToggle, "aria-pressed", String(state.starAutoDrawEnabled));
         setText(dom.starAutoDrawToggleText, `自动抽取（${state.starAutoDrawEnabled ? "开" : "关"}）`);
@@ -13232,14 +13256,18 @@
         setClass(dom.starAutoDrawUpgrade, "is-affordable", canBuyAutoDraw);
         setDisabled(dom.starAutoDrawUpgrade, !canBuyAutoDraw);
 
-        const dustGainCost = getStarDustGainUpgradeCost();
-        const canBuyDustGain = state.geometryUnlocked && MathEngine.canAfford(state.geometryPoints, dustGainCost);
-        setText(dom.starDustGainLevel, `Lv.${state.starDustGainLevel || 0}`);
-        setText(dom.starDustGainMeta, `当前星屑获取倍率：×${MathEngine.formatMult(Decimal.pow(2, state.starDustGainLevel || 0), 2)}`);
-        setText(dom.starDustGainCost, MathEngine.format(dustGainCost, 0));
-        setProgressFill(dom.starDustGainProgress, `${(MathEngine.progressRatio(state.geometryPoints, dustGainCost) * 100).toFixed(1)}%`);
-        setClass(dom.starDustGainUpgrade, "is-affordable", canBuyDustGain);
-        setDisabled(dom.starDustGainUpgrade, !canBuyDustGain);
+        const hideShapeUpgrades = !state.geometryUnlocked;
+        if (dom.starShapeUpgradeGroup.hidden !== hideShapeUpgrades) dom.starShapeUpgradeGroup.hidden = hideShapeUpgrades;
+        if (!hideShapeUpgrades) {
+          const dustGainCost = getStarDustGainUpgradeCost();
+          const canBuyDustGain = MathEngine.canAfford(state.geometryPoints, dustGainCost);
+          setText(dom.starDustGainLevel, `Lv.${state.starDustGainLevel || 0}`);
+          setText(dom.starDustGainMeta, `当前星屑获取倍率：×${MathEngine.formatMult(Decimal.pow(2, state.starDustGainLevel || 0), 2)}`);
+          setText(dom.starDustGainCost, MathEngine.format(dustGainCost, 0));
+          setProgressFill(dom.starDustGainProgress, `${(MathEngine.progressRatio(state.geometryPoints, dustGainCost) * 100).toFixed(1)}%`);
+          setClass(dom.starDustGainUpgrade, "is-affordable", canBuyDustGain);
+          setDisabled(dom.starDustGainUpgrade, !canBuyDustGain);
+        }
         const timeCollection = dom.starTimeCollection;
         const collectionCost = getStarTimeCollectionCost();
         const canBuyCollection = MathEngine.canAfford(state.starDust, collectionCost);
@@ -14669,7 +14697,9 @@
 
       function initPolarityUpgrades() {
         if (!dom.polarityUpgradesList) return;
-        dom.polarityUpgradesList.innerHTML = POLARITY_UPGRADE_DEFS.map((def) => `
+        dom.polarityWhiteUpgrades = document.getElementById("polarity-white-upgrades");
+        dom.polarityBlackUpgrades = document.getElementById("polarity-black-upgrades");
+        const renderCard = (def) => `
           <button id="card-polarity-${def.id}" class="upgrade-card" type="button" data-polarity-upg="${def.id}" disabled>
             <div class="upg-row">
               <div class="upg-main">
@@ -14687,7 +14717,10 @@
               </div>
             </div>
             <div class="upg-progress-bar"><div class="upg-progress-fill" data-pbar></div></div>
-          </button>`).join("");
+          </button>`;
+        for (const [currency, list] of [["white", dom.polarityWhiteUpgrades], ["black", dom.polarityBlackUpgrades]]) {
+          list.innerHTML = POLARITY_UPGRADE_DEFS.filter((def) => getPolarityUpgradeCurrency(def.id, 0) === currency).map(renderCard).join("");
+        }
         for (const def of POLARITY_UPGRADE_DEFS) {
           const btn = document.getElementById(`card-polarity-${def.id}`);
           polarityUpgDom[def.id] = {
@@ -14836,6 +14869,14 @@
           }
           const structChanged = !prev || prev.lv !== lv || prev.isMax !== isMax || prev.curType !== curType || prev.fmt !== fmt;
           if (structChanged) {
+            if (id === "p5" && prev?.curType !== curType) {
+              const nextCard = (curType === "white" ? polarityUpgDom.p7 : polarityUpgDom.p6).btn;
+              if (ui.btn.nextElementSibling !== nextCard) {
+                const restoreFocus = document.activeElement === ui.btn;
+                nextCard.before(ui.btn);
+                if (restoreFocus) ui.btn.focus({ preventScroll: true });
+              }
+            }
             setClass(ui.btn, "upgrade-card--polarity-black", curType === "black" && id !== "p5");
             setClass(ui.btn, "upgrade-card--polarity-dual", id === "p5");
             setClass(ui.btn, "is-purchased", isMax);
