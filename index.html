@@ -11737,44 +11737,160 @@
         }
       }
 
+      function guidePurchase(title, done, field, need, unit, tab, target, options = {}) {
+        return { title, done, field, need, unit, tab, target, ...options };
+      }
+
+      function guideTime(index, skip) {
+        return { title: `完成 T${index + 1}：${TIME_UPGRADES[index].title}`, done: () => state.timeUpgrades[index].level > 0,
+          skip, read: () => state.timeUpgrades[index].progress, need: () => getTimeUpgradeCost(index), unit: "投入时间",
+          format: (value) => formatDuration(value, true), tab: "time", target: `[data-time-upgrade="${index}"]` };
+      }
+
+      function guideEngine(tier) {
+        const level = MathEngine.COLLAPSE_ENGINE_UNLOCK_LEVEL_REQ;
+        const unlocked = () => state.collapseEngines[tier - 1]?.unlocked;
+        const previousLevel = () => state.collapseEngines[tier - 2]?.level || 0;
+        return [
+          { title: `将 ${tier - 1} 阶发动机升到 ${level} 级`, done: () => unlocked() || previousLevel() >= level,
+            read: previousLevel, need: level, unit: "级", tab: "collapse", target: `[data-engine-action="upgrade"][data-engine-tier="${tier - 1}"]` },
+          guidePurchase(`部署 ${tier} 阶坍缩发动机`, unlocked, "collapsePoints",
+            MathEngine.getCollapseEngineTierUnlockCost(tier), "坍缩点", "collapse", `[data-engine-action="unlock"][data-engine-tier="${tier}"]`)
+        ];
+      }
+
+      function guideConstellation(id, title, skip) {
+        return guidePurchase(title, () => getStarConstellationLevel(id) > 0, "starDust",
+          getStarConstellationCost(STAR_CONSTELLATION_BY_ID.get(id), 0), "星屑", "star", "#constellation-buy-btn",
+          { view: "constellation", node: id, skip });
+      }
+
+      function guideGeometry(index) {
+        const upgrade = GEOMETRY_UPGRADES[index];
+        return guidePurchase(`购买 G${upgrade.number ?? index + 1}：${upgrade.title}`, () => state[upgrade.key] > 0,
+          "geometryPoints", upgrade.base, "形元", "geometry", `[data-geometry-upgrade="${upgrade.key}"]`,
+          { skip: () => state.starConstellationUnlocked });
+      }
+
+      function guidePolarity(index, title) {
+        const key = `p${index}`;
+        const white = getPolarityUpgradeCurrency(key, 0) === "white";
+        return guidePurchase(`购买 P${index}：${title}`, () => state.polarityLevels[key] > 0,
+          white ? "polarityWhite" : "polarityBlack", getPolarityUpgradeCost(key, 0), white ? "白度" : "黑度",
+          "polarity", `[data-polarity-upg="${key}"]`);
+      }
+
+      const beforeRebirthSkip = () => state.rebirthPortalUnlocked;
+      const afterStarSkip = () => state.starSystemUnlocked;
+      const afterGeometrySkip = () => state.geometryUnlocked;
       const PRE_COLLAPSE_GUIDE = [
         { title: "解锁基础点数升级", done: () => state.upg1Unlocked, field: "totalClicks", need: 10,
           unit: "次点击", tab: "normal", target: "#main-click-btn" },
         { title: "购买基础点数升级 01", done: () => state.upg1Level > 0 || state.rebirthUnlocked,
           field: "points", need: MathEngine.getUpg1Cost(0), unit: "点数", tab: "normal", target: "#card-upg-1" },
+        guidePurchase("购买 02，提升点数倍率", () => state.upg2Level > 0, "points", MathEngine.getUpg2Cost(0), "点数", "normal", "#card-upg-2",
+          { skip: beforeRebirthSkip, fallback: "#main-click-btn" }),
+        guidePurchase("购买 03，解锁收益累乘", () => state.upg3Level > 0, "points", MathEngine.getUpg3Cost(0), "点数", "normal", "#card-upg-3",
+          { skip: beforeRebirthSkip, fallback: "#main-click-btn" }),
+        guidePurchase("购买 04，解锁等级系统", () => state.levelUnlocked, "points", MathEngine.getUpg4Cost(), "点数", "normal", "#card-upg-4",
+          { skip: beforeRebirthSkip, fallback: "#main-click-btn" }),
         { title: "首次重生，解锁重生层", done: () => state.rebirthUnlocked, field: "points",
           need: MathEngine.REBIRTH_THRESHOLD, unit: "点数", tab: "normal", target: "#card-upg-rebirth", fallback: "#main-click-btn" },
+        guidePurchase("购买 R1，提高重生点基础收益", () => state.rebirthUpg1Level > 0, "rebirthPoints",
+          MathEngine.getRebirthUpg1Cost(0), "重生点", "rebirth", "#card-rupg-1", { skip: () => state.dimUnlocked }),
+        guidePurchase("购买 R3，解锁点数自动点击", () => state.rebirthUpg3Level > 0, "rebirthPoints",
+          MathEngine.getRebirthUpg3Cost(0), "重生点", "rebirth", "#card-rupg-3", { skip: afterStarSkip }),
         { title: "购买 D0，解锁维度构筑", done: () => state.dimUnlocked, field: "points",
           need: MathEngine.DIM_UNLOCK_COST, unit: "点数", tab: "normal", target: "#card-upg-dim", fallback: "#main-click-btn" },
+        { title: "充满构筑进度，生成首个图元", done: () => state.dimMaxTier > 0, skip: afterStarSkip,
+          field: "dimProgress", need: MathEngine.DIM_PROGRESS_MAX, unit: "构筑进度", tab: "dimension", target: "#dim-click-btn" },
+        { title: "合成两个相同图元，获得 2 阶图元", done: () => state.dimMaxTier >= 2, skip: afterStarSkip,
+          field: "dimMaxTier", need: 2, unit: "最高图元阶数", tab: "dimension", target: "#dim-grid" },
+        guidePurchase("购买 D1，扩为 3×3 矩阵", () => state.dimGridSize >= 3, "points", MathEngine.getDimGridUpgradeCost(2), "点数", "dimension", "#card-dim-grid",
+          { skip: afterStarSkip }),
+        guidePurchase("购买 DP1，自动点击重生", () => state.dimAutoRebirthLevel > 0, "dimPoints", MathEngine.getDimAutoRebirthCost(0),
+          "维度点", "dimension", "#card-dp-1", { skip: afterStarSkip }),
+        { title: "分配第一个点击精通点", done: () => getAvailableMasteryPoints() < getEarnedMasteryPoints(),
+          skip: () => state.totalClicks < MASTERY_THRESHOLDS[0] || state.starSystemUnlocked,
+          read: () => getEarnedMasteryPoints() - getAvailableMasteryPoints(), need: 1, unit: "已分配精通点",
+          tab: "mastery", target: "#mastery-attributes" },
+        guidePurchase("达到 M2，让维度点加成重生点", () => state.dimRebirthBonusUnlocked, "dimPoints", MathEngine.DIM_REBIRTH_BONUS_THRESHOLD,
+          "维度点", "dimension", "#dim-rebirth-ms", { skip: afterStarSkip }),
         { title: "购买 S0，解锁星痕", done: () => state.starSystemUnlocked, field: "rebirthPoints",
           need: MathEngine.STAR_SYSTEM_UNLOCK_COST, unit: "重生点", tab: "rebirth", target: "#card-star-unlock" },
+        guidePurchase("兑换第一批星屑", () => state.starDustPeak.sign > 0 || state.starDust.sign > 0 || state.starMarks.length > 0 || state.starSlotCount > 1,
+          "points", () => getStarExchange().cost, "点数", "star", "#star-exchange-btn", { view: "system", skip: afterGeometrySkip }),
+        guidePurchase("从基础星池抽取第一枚星痕", () => state.starMarks.length > 0, "starDust", MathEngine.STAR_BASIC_COST,
+          "星屑", "star", "#star-pool-basic-btn", { view: "system", skip: afterGeometrySkip }),
+        { title: "在收藏中激活一枚星痕", done: () => state.starEquippedIds.length > 0, skip: () => afterGeometrySkip() || state.starSlotCount > 1,
+          read: () => state.starEquippedIds.length, need: 1, unit: "枚已装备星痕", tab: "star", view: "collection", target: "#star-item-list" },
+        guidePurchase("扩展第二个星痕装备槽", () => getStarSlotCapacity() >= 2, "starDust", MathEngine.STAR_SLOT_COSTS[0],
+          "星屑", "star", "#star-slot-upgrade-btn", { view: "system", skip: afterGeometrySkip }),
         { title: "购买 G0，解锁形谱", done: () => state.geometryUnlocked, field: "points",
           need: MathEngine.GEOMETRY_UNLOCK_COST, unit: "点数", tab: "normal", target: "#card-upg-geometry", fallback: "#main-click-btn" },
+        { title: "抽取第一个形状", done: () => state.geometryDiscoveredTiers.length > 0, skip: () => state.starConstellationUnlocked,
+          read: () => state.geometryDiscoveredTiers.length, need: 1, unit: "种已发现形状", tab: "geometry", target: "#geometry-draw-btn" },
+        ...[0, 1, 2, 3, 4, 5, 6].map(guideGeometry),
         { title: "购买 S2，解锁星宿", done: () => state.starConstellationUnlocked, field: "geometryPoints",
           need: MathEngine.STAR_CONSTELLATION_UNLOCK_COST, unit: "形元", tab: "geometry", target: "#geometry-constellation-upgrade" },
         { title: "点亮星核，开启星图升级", done: () => state.starConstellationCenterPurchased, field: "starDust",
           need: MathEngine.STAR_CONSTELLATION_CENTER_COST, unit: "星屑", tab: "star", view: "constellation", target: "#star-constellation-center" },
+        guideConstellation("inner-0", "点亮星屑自动兑换节点"),
+        guideConstellation("inner-5", "点亮形谱自动抽取节点"),
+        guideConstellation("outer-0", "点亮外圈的兑换基数节点"),
+        guideConstellation("outer-11", "点亮外圈的星屑增幅节点"),
+        guideConstellation("outer-10", "解锁星屑里程碑"),
+        ...STAR_DUST_MILESTONES.slice(0, 2).map(({ id, title, threshold }) =>
+          guidePurchase(`达到星屑里程碑：${title}`, () => state.starDustMilestones.includes(id), "starDustPeak", threshold, "星屑峰值",
+            "star", "#star-dust-milestones", { view: "constellation" })),
         { title: "点数达到上限，触发坍缩", done: () => state.collapseUnlocked, field: "points",
           need: MathEngine.MAX_CURRENCY_DECIMAL, unit: "点数", ready: (value) => MathEngine.isAtCurrencyCap(value),
           tab: "normal", target: "#btn-collapse", fallback: "#main-click-btn" }
       ];
 
       const POST_COLLAPSE_GUIDE = [
+        guidePurchase("购买 C4，让前五层自动点击加速", () => state.collapseAutoSpeedUnlocked, "collapsePoints",
+          MathEngine.getCollapseAutoSpeedCost(), "坍缩点", "collapse", "#card-c4", { skip: () => state.collapseEngineUnlocked }),
         { title: "购买 C6，启动坍缩发动机", done: () => state.collapseEngineUnlocked, field: "collapsePoints",
           need: MathEngine.getCollapseEngineUnlockCost(), unit: "坍缩点", tab: "collapse", target: "#card-c6" },
+        guidePurchase("解锁前五层自动购买", () => state.collapseAutoBuyLayersUnlocked, "collapsePoints",
+          MathEngine.getCollapseAutoBuyLayersCost(), "坍缩点", "collapse", "#card-c-autobuy", { skip: () => state.timeUnlocked }),
+        guidePurchase("购买 C8，让前五层升级不扣货币", () => state.collapseFreePre5UpgradesUnlocked, "collapsePoints",
+          MathEngine.getCollapseFreePre5UpgradesCost(), "坍缩点", "collapse", "#card-c-free", { skip: () => state.timeUnlocked }),
+        guidePurchase("购买 C9，开启坍缩点自我增幅", () => state.collapsePointSelfBonusUnlocked, "collapsePoints",
+          MathEngine.getCollapsePointSelfBonusCost(), "坍缩点", "collapse", "#card-c9", { skip: () => state.timeUnlocked }),
         { title: "购买 T0，解锁时间层", done: () => state.timeUnlocked, field: "collapsePoints",
           need: TIME_UNLOCK_COST, unit: "坍缩点", tab: "collapse", target: "#card-t0" },
-        { title: "完成第一级时间升级 T1", done: () => state.timeUpgrades[0].level > 0,
-          read: () => state.timeUpgrades[0].progress, need: () => getTimeUpgradeCost(0), unit: "投入时间",
-          format: (value) => formatDuration(value, true), tab: "time", target: '[data-time-upgrade="0"]' },
+        ...[0, 1, 2, 3].map((index) => guideTime(index, () => state.collapseBreakCapUnlocked)),
+        ...guideEngine(2),
         { title: "购买 C11，解除硬上限", done: () => state.collapseBreakCapUnlocked, field: "collapsePoints",
           need: MathEngine.getCollapseBreakCapCost(), unit: "坍缩点", tab: "collapse", target: "#card-c8" },
+        ...guideEngine(3),
         { title: "购买 P0，解锁极性层", done: () => state.polarityUnlocked, field: "collapsePoints",
           need: POLARITY_UNLOCK_COST, unit: "坍缩点", tab: "collapse", target: "#card-polarity-unlock" },
         { title: "点击极性，触发首次反转", done: () => state.polarityFlips > 0 || state.polarityLevels.p3 >= 5 || state.polarityLevels.p6 > 0,
           field: "polarityPhaseClicks", need: getPolarityPeriod, unit: "次极性点击", tab: "polarity", target: "#polarity-click-btn" },
-        { title: "购买 P6，开启极性自动点击", done: () => state.polarityLevels.p6 > 0, field: "polarityBlack",
-          need: getPolarityUpgradeCost("p6", 0), unit: "黑度", tab: "polarity", target: '[data-polarity-upg="p6"]' }
+        guidePolarity(1, "提升白度基数"), guidePolarity(2, "提升黑度基数"),
+        guidePolarity(6, "开启极性自动点击"),
+        ...guideEngine(4),
+        guidePolarity(3, "缩短相变周期"),
+        ...[5, 6, 4, 7].map((index) => guideTime(index)),
+        guidePurchase("购买 C13，自动购买坍缩升级", () => state.collapseAutoBuyUpgradesUnlocked,
+          "collapsePoints", COLLAPSE_AUTO_BUY_COST, "坍缩点", "collapse", "#card-c13"),
+        ...guideEngine(5),
+        guidePolarity(4, "提升黑白互乘指数"), guidePolarity(5, "翻倍白度与黑度"),
+        guidePurchase("购买 C14，坍缩与时间升级不扣货币", () => state.collapseFreeUpgradesUnlocked,
+          "collapsePoints", COLLAPSE_FREE_UPGRADES_COST, "坍缩点", "collapse", "#card-c14"),
+        ...guideEngine(6), ...guideEngine(7), ...guideEngine(8), ...guideEngine(9),
+        guidePolarity(7, "强化反转爆发"),
+        ...guideEngine(10),
+        guideTime(8),
+        guidePurchase("重新解锁重生层，为时间自动化做准备", () => state.rebirthUnlocked || state.timeAutoClickLevel > 0,
+          "points", MathEngine.REBIRTH_THRESHOLD, "点数", "normal", "#card-upg-rebirth", { fallback: "#main-click-btn" }),
+        guidePurchase("购买 R11，开启时间自动点击", () => state.timeAutoClickLevel > 0, "rebirthPoints",
+          MathEngine.getTimeAutoClickCost(0), "重生点", "rebirth", "#card-rupg-11"),
+        guidePurchase("解锁时间多任务并行与自动续升", () => state.timeParallelUnlocked, "points",
+          MathEngine.TIME_PARALLEL_COST, "点数", "normal", "#card-upg-12")
       ];
 
       const PROGRESSION_GUIDE = [...PRE_COLLAPSE_GUIDE, ...POST_COLLAPSE_GUIDE];
@@ -11782,8 +11898,11 @@
 
       function getCurrentGuideIndex() {
         // 坍缩会清空前五层解锁记录，不把玩家送回开局引导。
-        if (!state.collapseUnlocked) return PRE_COLLAPSE_GUIDE.findIndex((goal) => !goal.done());
-        const index = POST_COLLAPSE_GUIDE.findIndex((goal) => !goal.done());
+        if (!state.collapseUnlocked) {
+          if (MathEngine.isAtCurrencyCap(state.points)) return PRE_COLLAPSE_GUIDE.length - 1;
+          return PRE_COLLAPSE_GUIDE.findIndex((goal) => !goal.skip?.() && !goal.done());
+        }
+        const index = POST_COLLAPSE_GUIDE.findIndex((goal) => !goal.skip?.() && !goal.done());
         return index === -1 ? -1 : PRE_COLLAPSE_GUIDE.length + index;
       }
 
@@ -11813,7 +11932,7 @@
         const logarithmic = logTarget >= 9;
         const ratio = !goal || ready ? 1 : logarithmic ? fastDecimalLog10(value) / logTarget : MathEngine.progressRatio(value, target);
         const percent = ratio >= 1 ? "100" : (Math.floor(ratio * 1000) / 10).toString();
-        const reading = !goal ? "已解锁极性自动点击" : goal.format
+        const reading = !goal ? "已完成全部编号目标" : goal.format
           ? `${goal.unit}：${goal.format(value)} / ${goal.format(target)}`
           : `${MathEngine.format(value, 2)} / ${MathEngine.format(target, 2)} ${goal.unit}`;
         setText(dom.guideValue, reading);
@@ -11830,6 +11949,10 @@
         if (!goal) return;
         switchTab(goal.tab);
         if (goal.view) switchStarView(goal.view);
+        if (goal.node) {
+          selectedConstellationId = goal.node;
+          renderConstellation();
+        }
         let target = document.querySelector(goal.target);
         if (goal.fallback && (!target?.getClientRects().length || target.closest(".upgrade-slot:not(.is-visible)"))) {
           target = document.querySelector(goal.fallback);
@@ -19323,7 +19446,7 @@
         } catch (err) {
           console.error("Initial render error:", err);
         }
-      } 
+      }
 
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initGame);
