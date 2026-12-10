@@ -4722,6 +4722,22 @@
               </div>
             </div>
 
+            <div id="slot-upg-13" class="upgrade-slot">
+              <div class="upgrade-slot-inner">
+                <button id="card-upg-13" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header"><span class="upg-index">13</span><span class="upg-title">极性增幅</span><span class="upg-level-badge">Lv.0</span></div>
+                      <div class="upg-desc">白度与黑度获取每级翻倍</div>
+                      <div class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box"><div class="upg-cost-label">COST</div><div class="upg-cost-val"></div></div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+
             <div id="slot-upg-geometry" class="upgrade-slot is-visible">
               <div class="upgrade-slot-inner">
                 <button id="card-upg-geometry" class="upgrade-card upgrade-card--tier6 is-purchased" type="button" disabled="">
@@ -5466,6 +5482,21 @@
                     <div class="upg-main">
                       <div class="upg-header"><span class="upg-index">DP9</span><span class="upg-title">自动化加速</span><span class="upg-level-badge">Lv.0</span></div>
                       <div class="upg-desc">01–07 自动点击速度倍率 +0.1</div>
+                      <div class="upg-meta"></div>
+                    </div>
+                    <div class="upg-cost-box"><div class="upg-cost-label">DIM COST</div><div class="upg-cost-val"></div></div>
+                  </div>
+                  <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+                </button>
+              </div>
+            </div>
+            <div id="slot-dp-10" class="upgrade-slot is-visible">
+              <div class="upgrade-slot-inner">
+                <button id="card-dp-10" class="upgrade-card upgrade-card--tier6" type="button" disabled>
+                  <div class="upg-row">
+                    <div class="upg-main">
+                      <div class="upg-header"><span class="upg-index">DP10</span><span class="upg-title">极性增幅</span><span class="upg-level-badge">Lv.0</span></div>
+                      <div class="upg-desc">每级 ×10 白度与黑度获取</div>
                       <div class="upg-meta"></div>
                     </div>
                     <div class="upg-cost-box"><div class="upg-cost-label">DIM COST</div><div class="upg-cost-val"></div></div>
@@ -6227,6 +6258,21 @@
               </button>
             </div>
           </div>
+          <div id="slot-c15" class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-c15" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header"><span class="upg-index">C15</span><span class="upg-title">极性增幅</span><span class="upg-level-badge">Lv.0</span></div>
+                    <div class="upg-desc">白度与黑度产出每级翻倍</div>
+                    <div class="upg-meta"></div>
+                  </div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -6372,14 +6418,14 @@
                 <div class="dim-ms-left"><span class="dim-ms-tag">W→06</span><span class="dim-ms-title">坍缩点与发动机增幅</span></div>
                 <span id="polarity-cross-collapse" class="dim-ms-val">×1</span>
               </div>
-              <div class="dim-ms-sub"><span>源自白度</span><span>1 + 白度^0.5</span></div>
+              <div class="dim-ms-sub"><span>源自白度</span></div>
             </div>
             <div class="dim-milestone-item">
               <div class="dim-ms-top">
                 <div class="dim-ms-left"><span class="dim-ms-tag">B→07</span><span class="dim-ms-title">时间倍率与收集增幅</span></div>
                 <span id="polarity-cross-time" class="dim-ms-val">×1</span>
               </div>
-              <div class="dim-ms-sub"><span>源自黑度</span><span>1 + 黑度^0.5</span></div>
+              <div class="dim-ms-sub"><span>源自黑度</span></div>
             </div>
           </div>
         </div>
@@ -6683,6 +6729,7 @@
         getCollapseEngineBoostCost(lv) { return this.exponentialCost(1e12, 1000, lv); },
         getCollapseBreakCapCost() { return Decimal.fromValue(1e20); },
         getCollapseTimeBoostCost(lv) { return this.exponentialCost(1e15, 1e3, lv); },
+        getCollapsePolarityBoostCost(lv) { return this.exponentialCost("1e200", 1e10, lv); },
 
         /** 第 n 阶（1~10）坍缩发动机解锁价格：1阶=1e6，2阶=1e15，3阶=1e35，4阶=1e65，5阶=1e105，…，10阶=1e455 */
         getCollapseEngineTierUnlockExp(tier) {
@@ -6916,6 +6963,7 @@
         getUpg8Cost(lv) { return this.exponentialCost(1e24, 10, lv); },
         getUpg9Cost(lv) { return Decimal.pow(10, 213 + 30 * Math.max(0, Math.floor(lv || 0))); },
         getPostCapBoostCost(lv) { return this.exponentialCost("1e333", 1e30, lv); },
+        getPointPolarityBoostCost(lv) { return this.exponentialCost("1e1500", 1e5, lv); },
         LEVEL_FORMULA_UPGRADE_COST: Decimal.fromValue("1e430"),
         TIME_PARALLEL_COST: Decimal.fromValue("1e660"),
         getTimeAutoClickCost(level) { return this.exponentialCost("1e500", 1e10, level); },
@@ -6945,7 +6993,6 @@
         GEOMETRY_UPGRADE_GROWTH: [2, 10, 20, 30, 100, 200, 50],
         GEOMETRY_SHAPE_GAIN_COST: Decimal.fromValue(1e38),
         GEOMETRY_SHAPE_GAIN_GROWTH: 50,
-        GEOMETRY_MAX_MULTI_LEVEL: 306,
 
         getGeometryUpgradeCost(type, level) {
           const index = Math.max(0, Math.min(this.GEOMETRY_UPGRADE_BASE_COSTS.length - 1, Math.floor(type)));
@@ -6989,6 +7036,7 @@
         getDimAutoCollapseCost(lv) { return this.exponentialCost("1e150", 10, lv); },
         getDimEngineBoostCost(lv) { return this.exponentialCost("1e180", 1e10, lv); },
         getDimAutoSpeedCost(lv) { return this.exponentialCost("1e300", 1e10, lv); },
+        getDimPolarityBoostCost(lv) { return this.exponentialCost("1e500", 1e10, lv); },
 
         /** 图元秒产：点=1，线=3，每升一阶 ×3 */
         getDimTierProduction(tier) {
@@ -7907,18 +7955,6 @@
       const TIME_YEAR = TIME_DAY * 365;
       const TIME_HUI = TIME_YEAR * 10800;
       const TIME_YUAN = TIME_YEAR * 129600;
-      const TIME_DISCOUNT_INDEX = 8;
-      const TIME_UPGRADES = [
-        { title: "校准钟摆", base: 60, growth: 2, effect: "时间倍率 +1" },
-        { title: "加速齿轮", base: 180, growth: 20, effect: "时间倍率 ×2" },
-        { title: "坍缩共振", base: 600, growth: 10, effect: "坍缩点获取 ×2" },
-        { title: "五层同步", base: 900, growth: 30, effect: "前五层货币获取 ×5" },
-        { title: "发动机增幅", base: 1200, growth: 5, effect: "全部发动机产出 ×2" },
-        { title: "时间采集", base: 1800, growth: 2, effect: "每次收集 +1 秒" },
-        { title: "时间采集倍率", base: 6000, growth: 10, effect: "采集倍率 +1" },
-        { title: "双倍采集", base: 36000, growth: 100, effect: "每次收集 ×2" },
-        { title: "时间折叠", base: TIME_HUI, growth: 100, effect: "时间升级所需减半" }
-      ];
       const TIME_LIANGJIE = TIME_YUAN * 50000;
       // Each tier above 量劫 squares the preceding tier's duration in seconds.
       const TIME_EON_NAMES = [
@@ -7940,6 +7976,20 @@
         }
         return units.reverse();
       })();
+      const TIME_DISCOUNT_INDEX = 8;
+      const TIME_POLARITY_BOOST_INDEX = 9;
+      const TIME_UPGRADES = [
+        { title: "校准钟摆", base: 60, growth: 2, effect: "时间倍率 +1" },
+        { title: "加速齿轮", base: 180, growth: 20, effect: "时间倍率 ×2" },
+        { title: "坍缩共振", base: 600, growth: 10, effect: "坍缩点获取 ×2" },
+        { title: "五层同步", base: 900, growth: 30, effect: "前五层货币获取 ×5" },
+        { title: "发动机增幅", base: 1200, growth: 5, effect: "全部发动机产出 ×2" },
+        { title: "时间采集", base: 1800, growth: 2, effect: "每次收集 +1 秒" },
+        { title: "时间采集倍率", base: 6000, growth: 10, effect: "采集倍率 +1" },
+        { title: "双倍采集", base: 36000, growth: 100, effect: "每次收集 ×2" },
+        { title: "时间折叠", base: TIME_HUI, growth: 100, effect: "时间升级所需减半" },
+        { title: "极性共振", base: TIME_UNITS.find(([, name]) => name === "星河劫")[0], growth: 100, effect: "白度与黑度获取 ×2" }
+      ];
       const TIME_TASK_COUNTS = new Uint8Array(1 << TIME_UPGRADES.length);
       for (let mask = 1; mask < TIME_TASK_COUNTS.length; mask++) TIME_TASK_COUNTS[mask] = 1 + TIME_TASK_COUNTS[mask & (mask - 1)];
 
@@ -8014,6 +8064,22 @@
         return value;
       }
 
+      let collapsePolarityBoostCache;
+      function getCollapsePolarityBoost(level = state.collapsePolarityBoostLevel) {
+        if (level === 0) return Decimal.dOne;
+        if (collapsePolarityBoostCache?.level !== level) {
+          collapsePolarityBoostCache = { level, value: Decimal.pow(2, level) };
+        }
+        return collapsePolarityBoostCache.value;
+      }
+
+      let dimPolarityBoostCache;
+      function getDimPolarityBoost(level = state.dimPolarityBoostLevel) {
+        if (level === 0) return Decimal.dOne;
+        if (dimPolarityBoostCache?.level !== level) dimPolarityBoostCache = { level, value: Decimal.pow(10, level) };
+        return dimPolarityBoostCache.value;
+      }
+
       /* ========================================================================
          08 极性（POLARITY）：锁定数值配置与全链路零分配缓存数学引擎
          ======================================================================== */
@@ -8039,10 +8105,11 @@
           p6: Object.freeze({ base: 1000000, growth: 10 }),
           p7: Object.freeze({ base: 5000000000000, growth: 50 }),
           p8: Object.freeze({ base: "1e45", growth: 1e3 }),
-          p9: Object.freeze({ base: "1e200", growth: 1 })
+          p9: Object.freeze({ base: "1e200", growth: 1 }),
+          p10: Object.freeze({ base: "1e100", growth: 1e5 })
         })
       });
-      const POLARITY_UPGRADE_KEYS = Object.freeze(["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"]);
+      const POLARITY_UPGRADE_KEYS = Object.freeze(["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10"]);
       const POLARITY_UPGRADE_DEFS = Object.freeze([
         { id: "p1", index: "P1", title: "白度基数 +1", desc: "白昼态每次点击获得的基础白度永久 +1" },
         { id: "p2", index: "P2", title: "黑度基数 +1", desc: "黑夜态每次点击获得的基础黑度永久 +1" },
@@ -8052,7 +8119,8 @@
         { id: "p6", index: "P6", title: "自动极性点击", desc: "每秒自动点击极性按钮 +1 次，推动黑白自动轮转" },
         { id: "p7", index: "P7", title: "零界爆发增幅", desc: "提升每次黑白反转瞬间的爆发倍率，并强化累计反转加成" },
         { id: "p8", index: "P8", title: "全层产出 ×2", desc: "极性及此前各层的所有货币产出翻倍" },
-        { id: "p9", index: "P9", title: "自动购买极性升级", maxLevel: 1, desc: "P1–P8 · 按原价购买" }
+        { id: "p9", index: "P9", title: "自动购买极性升级", maxLevel: 1, desc: "P1–P8、P10 · 按原价购买" },
+        { id: "p10", index: "P10", title: "极性发动机增幅", desc: "所有阶发动机产出翻倍" }
       ]);
 
       let polarityFlipPermCache = null;
@@ -8062,13 +8130,14 @@
       let polarityCrossCollapseCache = null;
       let polarityCrossTimeCache = null;
       let polarityBreakdownCache = null;
+      let polarityLayerBoostCache = null;
       let polarityRecentFlips = 0;
       let polarityFlipWindowSec = 0;
       let polarityFlipRate = 0;
       let polarityEmblemAngle = 0;
 
       function createDefaultPolarityLevels() {
-        return { p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, p7: 0, p8: 0, p9: 0 };
+        return { p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, p7: 0, p8: 0, p9: 0, p10: 0 };
       }
 
       /** O(1) 纯浮点 log10 读取，零中间 Decimal 分配 */
@@ -8095,7 +8164,7 @@
       }
 
       function getPolarityUpgradeCurrency(id, p5Lv = state.polarityLevels.p5) {
-        if (id === "p8" || id === "p9") return "both";
+        if (id === "p8" || id === "p9" || id === "p10") return "both";
         if (id === "p1" || id === "p3" || id === "p7") return "white";
         if (id === "p2" || id === "p4" || id === "p6") return "black";
         return (p5Lv & 1) === 0 ? "white" : "black";
@@ -8164,6 +8233,8 @@
         const b = state.polarityBlack;
         const flips = state.polarityFlips;
         const lv = state.polarityLevels;
+        const layerBoostLevel = state.upg13Level + state.collapsePolarityBoostLevel + state.timeUpgrades[TIME_POLARITY_BOOST_INDEX].level;
+        const dimBoostLevel = state.dimPolarityBoostLevel;
         const mastery = getMasteryBonus("polarity");
         const period = getPolarityPeriod(lv.p3);
         const autoFlipRate = (state.autoPolarityClickEnabled && lv.p6 > 0) ? (lv.p6 * getMasteryBonus("autoClickSpeed").toNumber()) / period : 0;
@@ -8172,7 +8243,7 @@
         const c = polarityBreakdownCache;
         if (c && c.w === w && c.b === b && c.flips === flips && c.p1 === lv.p1 && c.p2 === lv.p2 &&
             c.p3 === lv.p3 && c.p4 === lv.p4 && c.p5 === lv.p5 && c.p7 === lv.p7 && c.p8 === lv.p8 &&
-            c.mastery === mastery && c.isSteadyDual === isSteadyDual) {
+            c.layerBoostLevel === layerBoostLevel && c.dimBoostLevel === dimBoostLevel && c.mastery === mastery && c.isSteadyDual === isSteadyDual) {
           c.effectiveFlipRate = effectiveFlipRate;
           return c;
         }
@@ -8195,11 +8266,19 @@
         const burstMult = getPolarityBurstMult(lv.p7);
         const production = getPolarityProductionMult(lv.p8);
         const baseCommon = Decimal.fromValue(resMultNum).mul(flipMult).mul(p5Mult).mul(mastery);
-        const common = production === Decimal.dOne ? baseCommon : baseCommon.mul(production);
+        const withProduction = production === Decimal.dOne ? baseCommon : baseCommon.mul(production);
+        let common = withProduction;
+        if (layerBoostLevel > 0) {
+          if (polarityLayerBoostCache?.level !== layerBoostLevel) {
+            polarityLayerBoostCache = { level: layerBoostLevel, value: Decimal.pow(2, layerBoostLevel) };
+          }
+          common = common.mul(polarityLayerBoostCache.value);
+        }
+        if (dimBoostLevel > 0) common = common.mul(getDimPolarityBoost(dimBoostLevel));
         const whiteGain = common.mul(1 + lv.p1).mul(blackToWhite);
         const blackGain = common.mul(1 + lv.p2).mul(whiteToBlack);
         polarityBreakdownCache = {
-          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery,
+          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery, layerBoostLevel, dimBoostLevel,
           period, mutualExp, blackToWhite, whiteToBlack, resPct, resMultNum,
           flipMult, p5Mult, burstMult, whiteGain, blackGain, isSteadyDual, effectiveFlipRate
         };
@@ -8326,6 +8405,7 @@
           upg9Level: 0,
           upg10Level: 0,
           upg11Purchased: false,
+          upg13Level: 0,
           upg1Unlocked: false,
           upg2Unlocked: false,
           upg3Unlocked: false,
@@ -8369,6 +8449,7 @@
           dimAutoCollapseLevel: 0,
           dimEngineBoostLevel: 0,
           dimAutoSpeedLevel: 0,
+          dimPolarityBoostLevel: 0,
           dimAutoRebirthBuyUnlocked: false, // 100W 维度点解锁自动一键购买重生升级
           dimAutoMergeUnlocked: false, // 5M 维度点解锁自动合成图元
           dimSpawnTierLevel: 0, // 1000W 维度点起步，每次获得图元阶数 +1，价格 ×100
@@ -8432,6 +8513,7 @@
           collapseEngineBoostLevel: 0,
           collapseBreakCapUnlocked: false,
           collapseTimeBoostLevel: 0,
+          collapsePolarityBoostLevel: 0,
           collapseAutoBuyUpgradesUnlocked: false,
           collapseAutoBuyUpgradesEnabled: true,
           collapseFreeUpgradesUnlocked: false,
@@ -8517,7 +8599,7 @@
 
       function getCollapseEngineGlobalMult() {
         const collapseLevel = Math.max(0, Math.floor(state.collapseEngineBoostLevel || 0));
-        const level = collapseLevel + state.timeUpgrades[4].level + state.dimEngineBoostLevel;
+        const level = collapseLevel + state.timeUpgrades[4].level + state.dimEngineBoostLevel + state.polarityLevels.p10;
         const mastery = getMasteryBonus("collapseEnergy");
         const polarity = getPolarityCrossCollapseMult();
         if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery || collapseEngineGlobalCache.polarity !== polarity) {
@@ -8929,7 +9011,6 @@
         const upgrade = GEOMETRY_UPGRADES.find((item) => item.key === key);
         if (!upgrade) return;
         const level = state[key] || 0;
-        if (key === "geometryMultiLevel" && level >= MathEngine.GEOMETRY_MAX_MULTI_LEVEL) return;
         const cost = upgrade.getCost ? upgrade.getCost(level) : MathEngine.exponentialCost(upgrade.base, upgrade.growth, level);
         if (!MathEngine.canAfford(state.geometryPoints, cost)) return;
         state.geometryPoints = MathEngine.spendUpgradeCurrency(state.geometryPoints, cost);
@@ -9441,6 +9522,7 @@
         base.upg9Level = Math.floor(safeNum(raw.upg9Level, raw.upg9Purchased ? 1 : 0));
         base.upg10Level = base.collapseBreakCapUnlocked ? Math.floor(safeNum(raw.upg10Level, 0)) : 0;
         base.upg11Purchased = base.collapseBreakCapUnlocked && raw.upg11Purchased === true;
+        base.upg13Level = base.collapseBreakCapUnlocked ? Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.upg13Level, 0))) : 0;
 
         base.rebirthUnlocked = Boolean(raw.rebirthUnlocked);
         base.rebirthCount = Math.floor(safeNum(raw.rebirthCount, base.rebirthUnlocked ? 1 : 0));
@@ -9481,7 +9563,7 @@
         base.geometryPoints = MathEngine.capCurrency(raw.geometryPoints ?? 0, breakCap);
         base.dimPointGainLevel = Math.floor(safeNum(raw.dimPointGainLevel, 0));
         base.geometryLuckLevel = Math.floor(safeNum(raw.geometryLuckLevel, 0));
-        base.geometryMultiLevel = Math.min(MathEngine.GEOMETRY_MAX_MULTI_LEVEL, Math.floor(safeNum(raw.geometryMultiLevel, 0)));
+        base.geometryMultiLevel = Math.floor(safeNum(raw.geometryMultiLevel, 0));
         base.geometryPointMultLevel = Math.floor(safeNum(raw.geometryPointMultLevel, 0));
         base.geometryRebirthMultLevel = Math.floor(safeNum(raw.geometryRebirthMultLevel, 0));
         base.geometryGainMultLevel = Math.floor(safeNum(raw.geometryGainMultLevel, 0));
@@ -9492,7 +9574,6 @@
         const isGeometryTier = (tier) => (Number.isSafeInteger(tier) && tier >= 0) ||
           (typeof tier === "string" && /^[1-9]\d{15,308}$/.test(tier) && BigInt(tier) > BigInt(Number.MAX_SAFE_INTEGER));
         base.geometryLastDraws = Array.isArray(raw.geometryLastDraws) ? raw.geometryLastDraws
-          .slice(-(MathEngine.GEOMETRY_MAX_MULTI_LEVEL + 1))
           .filter((draw) => draw && isGeometryTier(draw.tier))
           .map((draw) => ({ tier: draw.tier, reward: MathEngine.toSafeBig(draw.reward, Decimal.dZero) })) : [];
         const savedTiers = Array.isArray(raw.geometryDiscoveredTiers) ? raw.geometryDiscoveredTiers.filter(isGeometryTier) : [];
@@ -9568,6 +9649,7 @@
         base.dimAutoCollapseLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimAutoCollapseLevel, 0)));
         base.dimEngineBoostLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimEngineBoostLevel, 0)));
         base.dimAutoSpeedLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimAutoSpeedLevel, 0)));
+        base.dimPolarityBoostLevel = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.dimPolarityBoostLevel, 0)));
         base.dimAutoRebirthBuyUnlocked = Boolean(raw.dimAutoRebirthBuyUnlocked);
         base.dimAutoMergeUnlocked = Boolean(raw.dimAutoMergeUnlocked);
         base.dimSpawnTierLevel = Math.floor(safeNum(raw.dimSpawnTierLevel, 0));
@@ -9606,6 +9688,7 @@
         base.collapsePointSelfBonusUnlocked = Boolean(base.collapseUnlocked && raw.collapsePointSelfBonusUnlocked);
         base.collapseEngineBoostLevel = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseEngineBoostLevel, 0)) : 0;
         base.collapseTimeBoostLevel = base.collapseUnlocked ? Math.floor(safeNum(raw.collapseTimeBoostLevel, 0)) : 0;
+        base.collapsePolarityBoostLevel = base.collapseUnlocked ? Math.min(Number.MAX_SAFE_INTEGER, Math.floor(safeNum(raw.collapsePolarityBoostLevel, 0))) : 0;
         base.collapseAutoBuyUpgradesUnlocked = Boolean(base.collapseUnlocked && raw.collapseAutoBuyUpgradesUnlocked);
         base.collapseAutoBuyUpgradesEnabled = raw.collapseAutoBuyUpgradesEnabled !== false;
         base.collapseFreeUpgradesUnlocked = Boolean(base.collapseUnlocked && raw.collapseFreeUpgradesUnlocked);
@@ -10977,11 +11060,11 @@
           price: button.querySelector(".upg-cost-val"), progress: button.querySelector(".upg-progress-fill") };
       }
 
-      function renderPostCapBoostCard(card, level, balance) {
+      function renderPostCapBoostCard(card, level, balance, costAt = MathEngine.getPostCapBoostCost) {
         setClass(card.slot, "is-visible", state.collapseBreakCapUnlocked);
         if (!state.collapseBreakCapUnlocked) return;
-        const cost = MathEngine.getPostCapBoostCost(level);
-        const canBuy = MathEngine.canAfford(balance, cost);
+        const cost = costAt.call(MathEngine, level);
+        const canBuy = level < Number.MAX_SAFE_INTEGER && MathEngine.canAfford(balance, cost);
         setDisabled(card.button, !canBuy);
         setClass(card.button, "is-affordable", canBuy);
         setText(card.level, `Lv.${level}`);
@@ -11173,6 +11256,7 @@
         dom.polarityUnlock = initPostCapBoostCard("slot-polarity-unlock", "card-polarity-unlock");
         dom.collapseAutoBuyUpgrades = initPostCapBoostCard("slot-c13", "card-c13");
         dom.collapseFreeUpgrades = initPostCapBoostCard("slot-c14", "card-c14");
+        dom.collapsePolarityBoost = initPostCapBoostCard("slot-c15", "card-c15");
         initTimeTracks();
         initPolarityUpgrades();
         dom.collapseTriggerWrap = document.getElementById("collapse-trigger-wrap");
@@ -11422,6 +11506,7 @@
         dom.upg10 = initPostCapBoostCard("slot-upg-10", "card-upg-10");
         dom.upg11 = initPostCapBoostCard("slot-upg-11", "card-upg-11");
         dom.upg12 = initPostCapBoostCard("slot-upg-12", "card-upg-12");
+        dom.upg13 = initPostCapBoostCard("slot-upg-13", "card-upg-13");
 
         dom.slotGeometryUnlock = document.getElementById("slot-upg-geometry");
         dom.cardGeometryUnlock = document.getElementById("card-upg-geometry");
@@ -11603,6 +11688,7 @@
         dom.dp8Cost = document.getElementById("dp8-cost");
         dom.dp8Progress = document.getElementById("dp8-progress");
         dom.dp9 = initPostCapBoostCard("slot-dp-9", "card-dp-9");
+        dom.dp10 = initPostCapBoostCard("slot-dp-10", "card-dp-10");
         dom.dp5Progress = document.getElementById("dp5-progress");
         dom.dimCodexWrap = document.getElementById("dim-codex-wrap");
         dom.dimCodexGrid = document.getElementById("dim-codex-grid");
@@ -11813,10 +11899,12 @@
 
       function guidePolarity(index, title) {
         const key = `p${index}`;
-        const white = getPolarityUpgradeCurrency(key, 0) === "white";
+        const currency = getPolarityUpgradeCurrency(key, 0);
+        const white = currency !== "black";
         return guidePurchase(`购买 P${index}：${title}`, () => state.polarityLevels[key] > 0,
           white ? "polarityWhite" : "polarityBlack", getPolarityUpgradeCost(key, 0), white ? "白度" : "黑度",
-          "polarity", `[data-polarity-upg="${key}"]`);
+          "polarity", `[data-polarity-upg="${key}"]`,
+          currency === "both" ? { secondaryField: "polarityBlack", secondaryUnit: "黑度" } : undefined);
       }
 
       const beforeRebirthSkip = () => state.rebirthPortalUnlocked;
@@ -11929,7 +12017,10 @@
         guidePurchase("购买 R11，开启时间自动点击", () => state.timeAutoClickLevel > 0, "rebirthPoints",
           MathEngine.getTimeAutoClickCost(0), "重生点", "rebirth", "#card-rupg-11"),
         guidePurchase("解锁时间多任务并行与自动续升", () => state.timeParallelUnlocked, "points",
-          MathEngine.TIME_PARALLEL_COST, "点数", "normal", "#card-upg-12")
+          MathEngine.TIME_PARALLEL_COST, "点数", "normal", "#card-upg-12"),
+        guidePolarity(10, "提升所有阶发动机产出"),
+        guidePolarity(9, "解锁自动购买极性升级"),
+        guideTime(TIME_POLARITY_BOOST_INDEX)
       ];
 
       const PROGRESSION_GUIDE = [...PRE_COLLAPSE_GUIDE, ...POST_COLLAPSE_GUIDE];
@@ -11949,9 +12040,11 @@
         const index = getCurrentGuideIndex();
         const goal = PROGRESSION_GUIDE[index];
         const current = goal ? (goal.read ? goal.read() : state[goal.field]) : 0;
+        const secondary = goal?.secondaryField ? state[goal.secondaryField] : undefined;
         const need = goal ? (typeof goal.need === "function" ? goal.need() : goal.need) : 0;
         const cache = guideRenderCache;
-        if (cache.index === index && cache.current === current && cache.need === need && cache.format === state.numberFormat) return;
+        if (cache.index === index && cache.current === current && cache.secondary === secondary &&
+            cache.need === need && cache.format === state.numberFormat) return;
         if (cache.index !== index) {
           setText(dom.guideNumber, goal ? `目标 ${String(index + 1).padStart(2, "0")}` : `目标 ${PROGRESSION_GUIDE.length}/${PROGRESSION_GUIDE.length}`);
           setText(dom.guideTitle, goal ? goal.title : "当前版本的引导目标已完成");
@@ -11960,18 +12053,22 @@
         }
         cache.index = index;
         cache.current = current;
+        cache.secondary = secondary;
         cache.need = need;
         cache.format = state.numberFormat;
 
         const value = Decimal.fromValue(current);
         const target = Decimal.fromValue(need);
-        const ready = Boolean(goal && (goal.ready ? goal.ready(value) : MathEngine.canAfford(value, target)));
+        const progressValue = secondary === undefined ? value : Decimal.min(value, secondary);
+        const ready = Boolean(goal && (goal.ready ? goal.ready(progressValue) : MathEngine.canAfford(progressValue, target)));
         const logTarget = fastDecimalLog10(target);
         // 大跨度目标的进度条按数量级推进，数字仍显示实际余额与门槛。
         const logarithmic = logTarget >= 9;
-        const ratio = !goal || ready ? 1 : logarithmic ? fastDecimalLog10(value) / logTarget : MathEngine.progressRatio(value, target);
+        const ratio = !goal || ready ? 1 : logarithmic ? fastDecimalLog10(progressValue) / logTarget : MathEngine.progressRatio(progressValue, target);
         const percent = ratio >= 1 ? "100" : (Math.floor(ratio * 1000) / 10).toString();
-        const reading = !goal ? "已完成全部编号目标" : goal.format
+        const reading = !goal ? "已完成全部编号目标" : secondary !== undefined
+          ? `${goal.unit} ${MathEngine.format(value, 2)} / ${MathEngine.format(target, 2)} · ${goal.secondaryUnit} ${MathEngine.format(secondary, 2)} / ${MathEngine.format(target, 2)}`
+          : goal.format
           ? `${goal.unit}：${goal.format(value)} / ${goal.format(target)}`
           : `${MathEngine.format(value, 2)} / ${MathEngine.format(target, 2)} ${goal.unit}`;
         setText(dom.guideValue, reading);
@@ -12393,6 +12490,7 @@
             const cost = MathEngine.TIME_PARALLEL_COST;
             renderUnlockCard(parallel, bought, state.points, cost, "COST");
           }
+          renderPostCapBoostCard(dom.upg13, state.upg13Level, state.points, MathEngine.getPointPolarityBoostCost);
 
           setClass(dom.slotGeometryUnlock, "is-visible", state.geometryUnlockCardVisible);
           if (state.geometryUnlockCardVisible) {
@@ -13008,6 +13106,18 @@
           setText(dp9.meta, `当前速度增幅：×${MathEngine.formatMult(getDimAutoSpeedMult(), 2)}`);
           setText(dp9.price, MathEngine.formatBig(dp9Cost, 0));
           setProgressFill(dp9.progress, `${(MathEngine.progressRatio(state.dimPoints, dp9Cost) * 100).toFixed(1)}%`);
+
+          const dp10 = dom.dp10;
+          const dp10Level = state.dimPolarityBoostLevel;
+          const dp10Cost = MathEngine.getDimPolarityBoostCost(dp10Level);
+          const canBuyDp10 = dp10Level < Number.MAX_SAFE_INTEGER && MathEngine.canAfford(state.dimPoints, dp10Cost);
+          const dp10Boost = getDimPolarityBoost(dp10Level);
+          setDisabled(dp10.button, !canBuyDp10);
+          setClass(dp10.button, "is-affordable", canBuyDp10);
+          setText(dp10.level, `Lv.${dp10Level}`);
+          setText(dp10.meta, `当前增幅：×${MathEngine.formatMult(dp10Boost, 0)} → ×${MathEngine.formatMult(dp10Boost.mul(10), 0)}`);
+          setText(dp10.price, MathEngine.formatBig(dp10Cost, 0));
+          setProgressFill(dp10.progress, `${(MathEngine.progressRatio(state.dimPoints, dp10Cost) * 100).toFixed(1)}%`);
 
           renderDimGrid();
           renderDimCodex();
@@ -14124,6 +14234,7 @@
       const collapseUpgrade5Cost = (level) => MathEngine.getCollapseUpg5Cost(level);
       const collapseEngineBoostCost = (level) => MathEngine.getCollapseEngineBoostCost(level);
       const collapseTimeBoostCost = (level) => MathEngine.getCollapseTimeBoostCost(level);
+      const collapsePolarityBoostCost = (level) => MathEngine.getCollapsePolarityBoostCost(level);
       const collapseEngineTierCosts = Array.from({ length: MathEngine.COLLAPSE_MAX_ENGINE_TIER }, (_, index) =>
         (level) => MathEngine.getCollapseEngineTierUpgradeCost(index + 1, level));
 
@@ -14255,7 +14366,7 @@
           boughtAny = true;
         }
 
-        // 1. 维度构筑升级（点数升级：扩容矩阵 + 维度点倍率；维度点升级：DP1~DP8）
+        // 1. 维度构筑升级（点数升级：扩容矩阵 + 维度点倍率；维度点升级：DP1~DP10）
         if (state.dimUnlocked) {
           while (expandDimGrid(true)) {
             boughtAny = true;
@@ -14297,6 +14408,11 @@
             const c9 = MathEngine.getDimAutoSpeedCost(state.dimAutoSpeedLevel);
             if (c9.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c9)) { best = "dp9"; bestCost = c9; }
 
+            if (state.dimPolarityBoostLevel < Number.MAX_SAFE_INTEGER) {
+              const c10 = MathEngine.getDimPolarityBoostCost(state.dimPolarityBoostLevel);
+              if (c10.lt(bestCost) && MathEngine.canAfford(state.dimPoints, c10)) { best = "dp10"; bestCost = c10; }
+            }
+
             if (!best) break;
             state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, bestCost);
             if (best === "dp1") {
@@ -14322,6 +14438,8 @@
               state.dimEngineBoostLevel += 1;
             } else if (best === "dp9") {
               state.dimAutoSpeedLevel += 1;
+            } else if (best === "dp10") {
+              state.dimPolarityBoostLevel += 1;
             }
             boughtAny = true;
           }
@@ -14343,7 +14461,6 @@
 
             for (const upgrade of GEOMETRY_UPGRADES) {
               const lv = state[upgrade.key] || 0;
-              if (upgrade.key === "geometryMultiLevel" && lv >= MathEngine.GEOMETRY_MAX_MULTI_LEVEL) continue;
               const cost = upgrade.getCost ? upgrade.getCost(lv) : MathEngine.exponentialCost(upgrade.base, upgrade.growth, lv);
               if (cost.lt(bestCost) && MathEngine.canAfford(state.geometryPoints, cost)) {
                 bestKey = upgrade.key;
@@ -14511,6 +14628,10 @@
         return state.collapseUnlocked && buyCollapseLevels(state, "collapseTimeBoostLevel", collapseTimeBoostCost, silent, 6);
       }
 
+      function buyCollapsePolarityBoost(silent = false) {
+        return state.collapseUnlocked && buyCollapseLevels(state, "collapsePolarityBoostLevel", collapsePolarityBoostCost, silent, 6);
+      }
+
       function unlockCollapseEngineTier(tier, silent = false) {
         const n = Math.floor(Number(tier));
         if (!state.collapseUnlocked || !state.collapseEngineUnlocked) return;
@@ -14575,7 +14696,7 @@
         buyOrToggleCollapseAutoBuyLayers, buyCollapseFreePre5Upgrades, buyCollapsePointSelfBonus,
         buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock];
       const collapseAutoBuyRepeatables = [buyCollapseUpgrade1, buyCollapseUpgrade2, buyCollapseUpgrade3,
-        buyCollapseUpgrade5, buyCollapseEngineBoost, buyCollapseTimeBoost];
+        buyCollapseUpgrade5, buyCollapseEngineBoost, buyCollapseTimeBoost, buyCollapsePolarityBoost];
 
       function isCollapseAutoBuyRunning() {
         return state.collapseUnlocked && state.collapseAutoBuyUpgradesUnlocked && state.collapseAutoBuyUpgradesEnabled;
@@ -14660,7 +14781,8 @@
       }
 
       function settleTimeDiscount() {
-        for (let index = 0; index < TIME_DISCOUNT_INDEX; index++) {
+        for (let index = 0; index < state.timeUpgrades.length; index++) {
+          if (index === TIME_DISCOUNT_INDEX) continue;
           const pending = state.timeUpgrades[index];
           if (pending.progress.sign <= 0) continue;
           const cost = getTimeUpgradeCost(index);
@@ -15162,6 +15284,10 @@
           const cur = id === "p5" ? getPolarityP5Mult(lv) : getPolarityProductionMult(lv);
           return `当前倍率：×${MathEngine.formatMult(cur, 0)} → ×${MathEngine.formatMult(cur.mul(2), 0)}`;
         }
+        if (id === "p10") {
+          const cur = Decimal.pow(2, lv);
+          return `当前倍率：×${MathEngine.formatMult(cur, 0)} → ×${MathEngine.formatMult(cur.mul(2), 0)}`;
+        }
         if (id === "p6") return `当前速度：${lv} 次/秒 → ${lv + 1} 次/秒`;
         const cur = getPolarityBurstMult(lv);
         return `爆发倍率：×${MathEngine.formatMult(cur, 2)} → ×${MathEngine.formatMult(cur.mul(POLARITY_CONFIG.flipBurstStep), 2)}`;
@@ -15547,6 +15673,17 @@
           renderUnlockCard(autoCard, false, cp, COLLAPSE_AUTO_BUY_COST, "COLLAPSE PT", true);
         }
         renderUnlockCard(dom.collapseFreeUpgrades, state.collapseFreeUpgradesUnlocked, cp, COLLAPSE_FREE_UPGRADES_COST, "COLLAPSE PT", true);
+        const polarityCard = dom.collapsePolarityBoost;
+        const polarityLevel = state.collapsePolarityBoostLevel;
+        const polarityCost = collapsePolarityBoostCost(polarityLevel);
+        const polarityBoost = getCollapsePolarityBoost(polarityLevel);
+        const canBuyPolarityBoost = polarityLevel < Number.MAX_SAFE_INTEGER && MathEngine.canAfford(cp, polarityCost);
+        setDisabled(polarityCard.button, !canBuyPolarityBoost);
+        setClass(polarityCard.button, "is-affordable", canBuyPolarityBoost);
+        setText(polarityCard.level, `Lv.${polarityLevel}`);
+        setText(polarityCard.meta, `当前增幅：×${MathEngine.formatMult(polarityBoost, 0)} → ×${MathEngine.formatMult(polarityBoost.mul(2), 0)}`);
+        setText(polarityCard.price, MathEngine.format(polarityCost, 2));
+        setProgressFill(polarityCard.progress, `${(MathEngine.progressRatio(cp, polarityCost) * 100).toFixed(1)}%`);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -15867,9 +16004,9 @@
         showToast(`暴击倍率提升至 ${formatEffectiveCritMultiplier()}×`);
       }
 
-      function buyPostCapBoost(key, currency, card) {
-        if (!state.collapseBreakCapUnlocked) return;
-        const cost = MathEngine.getPostCapBoostCost(state[key]);
+      function buyPostCapBoost(key, currency, card, costAt = MathEngine.getPostCapBoostCost) {
+        if (!state.collapseBreakCapUnlocked || !Number.isSafeInteger(state[key] + 1)) return;
+        const cost = costAt.call(MathEngine, state[key]);
         if (!MathEngine.canAfford(state[currency], cost)) return;
         state[currency] = MathEngine.spendUpgradeCurrency(state[currency], cost);
         state[key] += 1;
@@ -16415,6 +16552,17 @@
         FXEngine.spawnUpgradeBurst(dom.cardDp8, 6);
       }
 
+      function buyDimPolarityBoost() {
+        if (!state.dimUnlocked || state.dimPolarityBoostLevel >= Number.MAX_SAFE_INTEGER) return;
+        const cost = MathEngine.getDimPolarityBoostCost(state.dimPolarityBoostLevel);
+        if (!MathEngine.canAfford(state.dimPoints, cost)) return;
+        state.dimPoints = MathEngine.spendUpgradeCurrency(state.dimPoints, cost);
+        state.dimPolarityBoostLevel += 1;
+        flushRender();
+        saveGame();
+        SoundEngine.playUpgrade(6);
+      }
+
       function buyUpgrade1() {
         const cost = MathEngine.getUpg1Cost(state.upg1Level);
         if (!MathEngine.canAfford(state.points, cost)) return;
@@ -16594,7 +16742,7 @@
         SoundEngine.playUpgrade(6);
       }
 
-      /** 自动一键购买所有买得起的常规点数升级（01~12、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
+      /** 自动一键购买所有买得起的常规点数升级（01~13、D0 维度解锁、G0 形谱解锁，不含重生 R0） */
       function runAutoBuyUpgrades() {
         if (!state.rebirthAutoBuyUnlocked || !state.autoBuyEnabled) {
           return false;
@@ -16721,6 +16869,13 @@
               bestType = 12;
               bestCost = parallelCost;
             }
+            if (state.upg13Level < Number.MAX_SAFE_INTEGER) {
+              const polarityCost = MathEngine.getPointPolarityBoostCost(state.upg13Level);
+              if (polarityCost.lt(bestCost) && MathEngine.canAfford(state.points, polarityCost)) {
+                bestType = 13;
+                bestCost = polarityCost;
+              }
+            }
           }
 
           if (bestType === 0) break;
@@ -16736,6 +16891,7 @@
           else if (bestType === 10) state.upg10Level += 1;
           else if (bestType === 11) state.upg11Purchased = true;
           else if (bestType === 12) unlockParallelTime();
+          else if (bestType === 13) state.upg13Level += 1;
           boughtAny = true;
         }
 
@@ -16849,6 +17005,7 @@
         state.upg9Level = 0;
         state.upg10Level = 0;
         state.upg11Purchased = false;
+        state.upg13Level = 0;
         state.upg2Unlocked = false;
         state.upg3Unlocked = false;
         state.upg4Unlocked = false;
@@ -19206,6 +19363,7 @@
         bindCard(dom.upg10.button, () => buyPostCapBoost("upg10Level", "points", dom.upg10));
         bindCard(dom.upg11.button, buyLevelFormulaUpgrade);
         bindCard(dom.upg12.button, buyParallelTimeUpgrade);
+        bindCard(dom.upg13.button, () => buyPostCapBoost("upg13Level", "points", dom.upg13, MathEngine.getPointPolarityBoostCost));
         bindCard(dom.cardGeometryUnlock, buyGeometryUnlock);
         bindCard(dom.cardDim, buyUnlockDimension);
         bindCard(dom.cardPointRebirthBonus, buyPointRebirthBonus);
@@ -19220,6 +19378,7 @@
         bindCard(dom.cardDp7, buyDimAutoCollapse);
         bindCard(dom.cardDp8, buyDimEngineBoost);
         bindCard(dom.dp9.button, buyDimAutoSpeed);
+        bindCard(dom.dp10.button, buyDimPolarityBoost);
         dom.collapseAutoStatusPill.addEventListener("click", toggleAutoCollapseClick);
         bindCard(dom.cardRebirth, openRebirthModal);
         bindCard(dom.btnTriggerRebirth, openRebirthModal);
@@ -19268,6 +19427,7 @@
         bindCard(dom.cardC12, buyCollapseTimeBoost);
         bindCard(dom.collapseAutoBuyUpgrades.button, buyOrToggleCollapseAutoBuyUpgrades);
         bindCard(dom.collapseFreeUpgrades.button, buyCollapseFreeUpgrades);
+        bindCard(dom.collapsePolarityBoost.button, buyCollapsePolarityBoost);
 
         dom.collapseEngineList.addEventListener("click", (event) => {
           const btn = event.target.closest("[data-engine-action]");
