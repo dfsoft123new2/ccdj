@@ -4448,6 +4448,584 @@
       .fold-svg-box { width: 92px; height: 74px; }
       .fold-cross-grid { grid-template-columns: 1fr; }
     }
+
+    /* 10 / 分形：宽幅黑曜石递归观测室 + 二列蓝图模块（专属样式，彻底区别于 09 叠折） */
+    .layer-tabs.has-layer10 .layer-tab { flex-basis: 86px; }
+    @media (max-width: 560px) {
+      .layer-tabs.has-layer10 .layer-tab { flex-basis: calc(33.333% - 2px); }
+    }
+
+    .fractal-panel {
+      width: min(720px, calc(100vw - 32px));
+      max-width: none;
+      align-self: center;
+      align-items: stretch;
+      gap: 20px;
+      contain: layout style;
+    }
+
+    .fractal-hero-head {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink-black);
+    }
+
+    .fractal-hero-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fractal-hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-secondary);
+    }
+
+    .fractal-hero-tag {
+      padding: 2px 6px;
+      background: var(--ink-black);
+      color: var(--bg-card);
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+
+    .fractal-hero-balance {
+      font-family: var(--font-mono);
+      font-size: clamp(36px, 7.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fractal-hero-right {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      padding-left: 18px;
+      border-left: 1.5px solid var(--border-mid);
+      text-align: right;
+      margin: 0;
+    }
+
+    .fractal-hero-kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .fractal-hero-kpi dt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .fractal-hero-kpi dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .fractal-obs-shell {
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--ink-black);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--ink-black);
+      overflow: hidden;
+      contain: layout style paint;
+    }
+
+    .fractal-obs-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #141414;
+      color: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      flex-wrap: wrap;
+    }
+
+    .fractal-obs-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fractal-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 7px;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      font-weight: 800;
+      border-radius: 2px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fractal-obs-chamber {
+      position: relative;
+      width: 100%;
+      height: 248px;
+      background-color: #0E0E0E;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .fractal-obs-chamber.is-full-flash {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+    }
+    .fractal-obs-chamber.is-full-flash .fractal-obs-svg { color: #0A0A0A; }
+    .fractal-obs-chamber.is-full-flash .fractal-corner-label { color: rgba(10, 10, 10, 0.65); }
+
+    .fractal-obs-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: #FFFFFF;
+      pointer-events: none;
+    }
+
+    .fractal-corner-label {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .fractal-corner-label--tl { top: 9px; left: 12px; }
+    .fractal-corner-label--tr { top: 9px; right: 12px; }
+    .fractal-corner-label--bl { bottom: 9px; left: 12px; }
+    .fractal-corner-label--br { bottom: 9px; right: 12px; }
+
+    .f-stratum line,
+    .f-stratum path,
+    .f-stratum polygon {
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1;
+      opacity: 0.11;
+    }
+    .f-stratum circle,
+    .f-stratum rect {
+      fill: #0E0E0E;
+      stroke: currentColor;
+      stroke-width: 1;
+      opacity: 0.16;
+    }
+    .f-stratum.is-lit line,
+    .f-stratum.is-lit path { stroke-width: 1.55; opacity: 0.88; }
+    .f-stratum.is-lit polygon { stroke-width: 1.4; opacity: 0.72; }
+    .f-stratum.is-lit circle,
+    .f-stratum.is-lit rect { fill: currentColor; stroke-width: 1.2; opacity: 1; }
+    .f-stratum--outer.is-lit line,
+    .f-stratum--outer.is-lit path,
+    .f-stratum--outer.is-lit polygon { stroke-width: 2; opacity: 1; }
+
+    .fractal-obs-svg[data-wave="a"] .f-stratum.is-lit {
+      animation: fractalWaveA 0.38s var(--ease-out-expo) both;
+      animation-delay: calc(var(--tier, 0) * 26ms);
+    }
+    .fractal-obs-svg[data-wave="b"] .f-stratum.is-lit {
+      animation: fractalWaveB 0.38s var(--ease-out-expo) both;
+      animation-delay: calc(var(--tier, 0) * 26ms);
+    }
+    @keyframes fractalWaveA {
+      0% { opacity: 0.35; }
+      45% { opacity: 1; }
+      100% { opacity: 0.92; }
+    }
+    @keyframes fractalWaveB {
+      0% { opacity: 0.35; }
+      45% { opacity: 1; }
+      100% { opacity: 0.92; }
+    }
+    .fractal-obs-chamber.is-steady .fractal-obs-svg .f-stratum.is-lit {
+      animation: none;
+      opacity: 0.95;
+    }
+
+    .fractal-core-btn {
+      position: relative;
+      z-index: 4;
+      appearance: none;
+      width: 178px;
+      height: 92px;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 2px solid #FFFFFF;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 12px;
+      box-shadow: 0 0 0 4px #0E0E0E, 0 0 0 5.5px rgba(255, 255, 255, 0.82);
+      transition: transform 0.08s var(--ease-snappy), background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .fractal-core-btn::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(10, 10, 10, 0.22);
+      pointer-events: none;
+    }
+    .fractal-core-btn:hover {
+      box-shadow: 0 0 0 5px #0E0E0E, 0 0 0 7px #FFFFFF;
+    }
+    .fractal-core-btn:active,
+    .fractal-core-btn.is-pressed {
+      transform: scale(0.95);
+      background: #0A0A0A;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 2px #0E0E0E, 0 0 0 4px #FFFFFF;
+    }
+    .fractal-core-btn:active::before,
+    .fractal-core-btn.is-pressed::before { border-color: rgba(255, 255, 255, 0.35); }
+    .fractal-core-btn.is-steady {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 4px #0E0E0E, 0 0 0 5.5px #FFFFFF;
+    }
+    .fractal-core-btn.is-steady::before { border-color: rgba(255, 255, 255, 0.32); }
+    .fractal-core-btn.is-steady .fractal-core-sub { color: rgba(255, 255, 255, 0.78); }
+
+    .fractal-core-kicker {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      opacity: 0.62;
+    }
+    .fractal-core-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      line-height: 1.1;
+    }
+    .fractal-core-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fractal-core-btn:active .fractal-core-sub,
+    .fractal-core-btn.is-pressed .fractal-core-sub { color: rgba(255, 255, 255, 0.78); }
+
+    .fractal-strata-bar {
+      padding: 12px 16px 10px;
+      background: var(--bg-card);
+      border-top: 2px solid var(--ink-black);
+    }
+    .fractal-strata-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .fractal-strata-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+    }
+    .fractal-strata-yield {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+    }
+    .fractal-strata-pips {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .fractal-strata-pip {
+      height: 8px;
+      background: #ECECEC;
+      border: 1px solid #D4D4D4;
+      border-radius: 1px;
+    }
+    .fractal-strata-pip.is-active { background: var(--ink-black); border-color: var(--ink-black); }
+    .fractal-strata-pip.is-peak { background: var(--ink-black); border-color: var(--ink-black); box-shadow: inset 0 0 0 1.5px #FFFFFF; }
+
+    .fractal-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-paper);
+    }
+    .fractal-tele-cell {
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .fractal-tele-cell + .fractal-tele-cell { border-left: 1px solid var(--border-light); }
+    .fractal-tele-label { font-size: 10.5px; color: var(--ink-muted); }
+    .fractal-tele-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fractal-control-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: -10px;
+    }
+    .fractal-control-strip .auto-pill-wrap { margin-top: 0; justify-content: flex-start; }
+    .fractal-control-strip .key-hint { margin-top: 0; margin-left: auto; }
+
+    .fractal-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink-black);
+      margin-bottom: 14px;
+    }
+    .fractal-section-head h3 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; }
+    .fractal-section-head span { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); letter-spacing: 0.1em; }
+
+    .fractal-upgrade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      contain: layout style;
+    }
+
+    .fr-card {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 3px;
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: not-allowed;
+      overflow: hidden;
+      outline: none;
+      contain: layout style paint;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .fr-card--wide {
+      grid-column: 1 / -1;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(10, 10, 10, 0.025) 10px,
+        rgba(10, 10, 10, 0.025) 11px
+      );
+    }
+    .fr-card--accent { border-top-width: 3px; }
+    .fr-card.is-affordable {
+      border-color: var(--ink-black);
+      box-shadow: 3.5px 3.5px 0 var(--ink-black);
+      cursor: pointer;
+    }
+    .fr-card.is-affordable:hover {
+      background-color: var(--ink-black);
+      color: var(--bg-card);
+      box-shadow: 5px 5px 0 rgba(10, 10, 10, 0.24);
+    }
+    .fr-card.is-affordable:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink-black);
+    }
+    .fr-card.is-affordable:hover .fr-icon-box { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+    .fr-card.is-affordable:hover .fr-title,
+    .fr-card.is-affordable:hover .fr-cost-val { color: var(--bg-card); }
+    .fr-card.is-affordable:hover .fr-desc,
+    .fr-card.is-affordable:hover .fr-meta,
+    .fr-card.is-affordable:hover .fr-code,
+    .fr-card.is-affordable:hover .fr-cost-label { color: rgba(255, 255, 255, 0.72); }
+    .fr-card.is-affordable:hover .fr-lv { border-color: rgba(255, 255, 255, 0.45); color: var(--bg-card); }
+    .fr-card.is-affordable:hover .fr-foot { border-top-color: rgba(255, 255, 255, 0.18); }
+    .fr-card.is-affordable:hover .fr-bar-fill { background: rgba(255, 255, 255, 0.92); }
+    .fr-card.is-purchased {
+      border: 1.5px dashed var(--border-mid);
+      box-shadow: none;
+      background-color: var(--bg-paper);
+      background-image: none;
+      cursor: default;
+      opacity: 0.76;
+    }
+    .fr-card.is-purchased .fr-bar { display: none; }
+    .fr-card.just-bought { animation: cardPulse 0.26s var(--ease-out-expo); }
+
+    .fr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .fr-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .fr-icon-box {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-mid);
+      border-radius: 2px;
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+    }
+    .fr-card.is-affordable .fr-icon-box { border-color: var(--ink-black); color: var(--ink-black); background: var(--bg-card); }
+    .fr-title-group { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .fr-code { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-muted); }
+    .fr-title { font-size: 14px; font-weight: 700; color: var(--ink-black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fr-card:not(.is-affordable):not(.is-purchased) .fr-title { color: var(--ink-secondary); }
+    .fr-lv {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: 1px solid var(--border-mid);
+      border-radius: 2px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .fr-body { display: flex; flex-direction: column; gap: 4px; }
+    .fr-desc { font-size: 11.5px; color: var(--ink-secondary); line-height: 1.45; }
+    .fr-meta { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .fr-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+    }
+    .fr-cost-label { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-muted); }
+    .fr-cost-val { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; color: var(--ink-black); font-variant-numeric: tabular-nums; }
+    .fr-card:not(.is-affordable):not(.is-purchased) .fr-cost-val { color: var(--ink-muted); }
+    .fr-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #F0F0F0; overflow: hidden; }
+    .fr-bar-fill { height: 100%; width: 100%; background: var(--ink-black); transform-origin: left center; transform: scaleX(0); }
+
+    .fractal-cross-ledger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--bg-card);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 3px;
+      box-shadow: 3px 3px 0 var(--ink-black);
+      overflow: hidden;
+    }
+    .fractal-cross-cell {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .fractal-cross-cell + .fractal-cross-cell { border-left: 1px solid var(--border-mid); }
+    .fractal-cross-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .fractal-cross-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      background: var(--ink-black);
+      color: var(--bg-card);
+      border-radius: 2px;
+    }
+    .fractal-cross-title { font-size: 12px; font-weight: 700; color: var(--ink-black); }
+    .fractal-cross-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-black);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 620px) {
+      .fractal-hero-head { grid-template-columns: 1fr; gap: 12px; }
+      .fractal-hero-right { border-left: none; border-top: 1px dashed var(--border-mid); padding-left: 0; padding-top: 10px; text-align: left; }
+      .fractal-obs-chamber { height: 210px; }
+      .fractal-core-btn { width: 152px; height: 82px; }
+      .fractal-telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fractal-tele-cell:nth-child(3) { border-left: none; border-top: 1px solid var(--border-light); }
+      .fractal-tele-cell:nth-child(4) { border-top: 1px solid var(--border-light); }
+      .fractal-upgrade-grid { grid-template-columns: 1fr; }
+      .fractal-cross-ledger { grid-template-columns: 1fr; }
+      .fractal-cross-cell + .fractal-cross-cell { border-left: none; border-top: 1px solid var(--border-mid); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fractal-obs-svg[data-wave] .f-stratum.is-lit { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -4523,6 +5101,10 @@
         <button id="tab-layer09" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-layer09">
           <span class="layer-tab-title">09 叠折</span>
           <span id="tab-layer09-sub" class="layer-tab-sub">0 折度</span>
+        </button>
+        <button id="tab-layer10" class="layer-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-layer10">
+          <span class="layer-tab-title">10 分形</span>
+          <span id="tab-layer10-sub" class="layer-tab-sub">0 分形点</span>
         </button>
       </div>
     </nav>
@@ -6543,6 +7125,30 @@
               </button>
             </div>
           </div>
+          <div id="slot-c17" class="upgrade-slot is-visible">
+            <div class="upgrade-slot-inner">
+              <button id="card-c17" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main">
+                    <div class="upg-header"><span class="upg-index">C17</span><span class="upg-title">解锁 10 · 分形</span><span class="upg-level-badge">未解锁</span></div>
+                  </div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
+          <div id="slot-c18" class="upgrade-slot">
+            <div class="upgrade-slot-inner">
+              <button id="card-c18" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main"><div class="upg-header"><span class="upg-index">C18</span><span class="upg-title">自动购买叠折升级</span><span class="upg-level-badge">未解锁</span></div></div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -6809,6 +7415,124 @@
                 <span id="fold-cross-softcap" class="dim-ms-val">^0.500</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <!-- ======================== 面板 10：分形层 ======================== -->
+    <section id="panel-layer10" class="tab-panel fractal-panel" role="tabpanel" aria-labelledby="tab-layer10">
+      <header class="fractal-hero-head" aria-live="polite">
+        <div class="fractal-hero-left">
+          <div class="fractal-hero-kicker">
+            <span class="fractal-hero-tag">10 / FRACTAL</span>
+            <span>分形点 · FRACTAL POINTS</span>
+          </div>
+          <div id="fractal-points-display" class="fractal-hero-balance">0</div>
+        </div>
+        <dl class="fractal-hero-right">
+          <div class="fractal-hero-kpi"><dt>单击期望</dt><dd id="fractal-exp-yield">+9.48</dd></div>
+          <div class="fractal-hero-kpi"><dt>最大深度</dt><dd id="fractal-max-depth">6 层</dd></div>
+          <div class="fractal-hero-kpi"><dt>累计触底</dt><dd id="fractal-full-hits">0 次</dd></div>
+          <div class="fractal-hero-kpi"><dt>触底概率</dt><dd id="fractal-pfull">2.2%</dd></div>
+        </dl>
+      </header>
+
+      <section class="fractal-obs-shell" aria-label="分形递归观测室">
+        <div class="fractal-obs-topbar">
+          <div class="fractal-obs-topbar-left">
+            <span id="fractal-obs-depth-chip" class="fractal-status-chip">DEPTH 00 / 06</span>
+            <span id="fractal-obs-nodes-text">点击观测室或核心激发分形</span>
+          </div>
+          <span id="fractal-obs-mode-tag">RECURSIVE-10</span>
+        </div>
+
+        <div id="fractal-obs-chamber" class="fractal-obs-chamber">
+          <svg id="fractal-obs-svg" class="fractal-obs-svg" viewBox="0 0 680 248" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+
+          <span class="fractal-corner-label fractal-corner-label--tl">SYS // RECURSIVE-10</span>
+          <span id="fractal-corner-tr" class="fractal-corner-label fractal-corner-label--tr">BOTTOM ×32</span>
+          <span id="fractal-corner-bl" class="fractal-corner-label fractal-corner-label--bl">SPLIT 90% · DAMP 0.350</span>
+          <span id="fractal-corner-br" class="fractal-corner-label fractal-corner-label--br">α=0.65 · BURST ×2</span>
+
+          <button id="fractal-click-btn" class="fractal-core-btn" type="button" aria-label="分裂激发">
+            <span class="fractal-core-kicker">GEN-0 ORIGIN</span>
+            <span id="fractal-btn-title" class="fractal-core-title">分裂激发</span>
+            <span id="fractal-btn-sub" class="fractal-core-sub">期望 +9.48</span>
+          </button>
+        </div>
+
+        <div class="fractal-strata-bar">
+          <div class="fractal-strata-head">
+            <span id="fractal-strata-label" class="fractal-strata-title">LAST CASCADE · 等待首次递归级联</span>
+            <span id="fractal-strata-yield" class="fractal-strata-yield">+0</span>
+          </div>
+          <div id="fractal-strata-pips" class="fractal-strata-pips" aria-hidden="true"></div>
+        </div>
+
+        <div class="fractal-telemetry">
+          <div class="fractal-tele-cell">
+            <span class="fractal-tele-label">起始分裂率</span>
+            <span id="fractal-tele-split" class="fractal-tele-val">90%</span>
+          </div>
+          <div class="fractal-tele-cell">
+            <span class="fractal-tele-label">深度阻尼 k</span>
+            <span id="fractal-tele-damp" class="fractal-tele-val">0.350</span>
+          </div>
+          <div class="fractal-tele-cell">
+            <span class="fractal-tele-label">触底共鸣倍率</span>
+            <span id="fractal-tele-perm" class="fractal-tele-val">×1</span>
+          </div>
+          <div class="fractal-tele-cell">
+            <span class="fractal-tele-label">自动每秒期望</span>
+            <span id="fractal-tele-dps" class="fractal-tele-val">0 / 秒</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="fractal-control-strip">
+        <div id="fractal-auto-pill-wrap" class="auto-pill-wrap">
+          <button id="fractal-auto-pill" class="auto-pill is-visible" type="button" aria-pressed="true" title="点击切换自动分裂点击开关">
+            <span class="auto-dot" aria-hidden="true"></span>
+            <span id="fractal-auto-pill-text">AUTO · 0 次/秒</span>
+          </button>
+        </div>
+        <div class="key-hint">支持按键 <span class="key-cap">Space</span> / <span class="key-cap">Enter</span> · 按 <span class="key-cap">Tab</span> 切换层级</div>
+      </div>
+
+      <section aria-label="分形模块升级">
+        <div class="fractal-section-head">
+          <h3>分形模块升级</h3>
+          <span>MODULAR UPGRADES · FR1–FR7</span>
+        </div>
+        <div id="fractal-upgrades-list" class="fractal-upgrade-grid"></div>
+      </section>
+
+      <section aria-label="分形跨层反哺">
+        <div class="fractal-section-head">
+          <h3>跨层反哺</h3>
+          <span>CROSS-LAYER SYNERGY</span>
+        </div>
+        <div class="fractal-cross-ledger">
+          <div class="fractal-cross-cell">
+            <div class="fractal-cross-head">
+              <span class="fractal-cross-title">叠折增幅</span>
+              <span class="fractal-cross-tag">10→09</span>
+            </div>
+            <span id="fractal-cross-fold" class="fractal-cross-val">×1</span>
+          </div>
+          <div class="fractal-cross-cell">
+            <div class="fractal-cross-head">
+              <span class="fractal-cross-title">极性增幅</span>
+              <span class="fractal-cross-tag">10→08</span>
+            </div>
+            <span id="fractal-cross-polarity" class="fractal-cross-val">×1</span>
+          </div>
+          <div class="fractal-cross-cell">
+            <div class="fractal-cross-head">
+              <span class="fractal-cross-title">坍缩与时间</span>
+              <span class="fractal-cross-tag">10→06/07</span>
+            </div>
+            <span id="fractal-cross-ct" class="fractal-cross-val">×1</span>
           </div>
         </div>
       </section>
@@ -8341,6 +9065,8 @@
       const TIME_UNLOCK_COST = Decimal.fromValue(1e12);
       const POLARITY_UNLOCK_COST = Decimal.fromValue("1e60");
       const LAYER09_UNLOCK_COST = Decimal.fromString("1e600");
+      const LAYER10_UNLOCK_COST = Decimal.fromString("1e2400");
+      const FOLD_AUTO_BUY_COST = Decimal.fromString("1e1200");
       const COLLAPSE_AUTO_BUY_COST = Decimal.fromValue("1e100");
       const COLLAPSE_FREE_UPGRADES_COST = Decimal.fromValue("1e150");
       const TIME_DAY = 86400;
@@ -8629,6 +9355,7 @@
         const dimBoostLevel = state.dimPolarityBoostLevel;
         const mastery = getMasteryBonus("polarity");
         const foldBoost = getFoldCrossPolarityMult();
+        const fractalBoost = getFractalCrossPolarityMult();
         const period = getPolarityPeriod(lv.p3);
         const autoFlipRate = (state.autoPolarityClickEnabled && lv.p6 > 0) ? (lv.p6 * getMasteryBonus("autoClickSpeed").toNumber()) / period : 0;
         const effectiveFlipRate = autoFlipRate > polarityFlipRate ? autoFlipRate : polarityFlipRate;
@@ -8636,7 +9363,8 @@
         const c = polarityBreakdownCache;
         if (c && c.w === w && c.b === b && c.flips === flips && c.p1 === lv.p1 && c.p2 === lv.p2 &&
             c.p3 === lv.p3 && c.p4 === lv.p4 && c.p5 === lv.p5 && c.p7 === lv.p7 && c.p8 === lv.p8 &&
-            c.layerBoostLevel === layerBoostLevel && c.dimBoostLevel === dimBoostLevel && c.mastery === mastery && c.foldBoost === foldBoost && c.isSteadyDual === isSteadyDual) {
+            c.layerBoostLevel === layerBoostLevel && c.dimBoostLevel === dimBoostLevel && c.mastery === mastery &&
+            c.foldBoost === foldBoost && c.fractalBoost === fractalBoost && c.isSteadyDual === isSteadyDual) {
           c.effectiveFlipRate = effectiveFlipRate;
           return c;
         }
@@ -8669,10 +9397,11 @@
         }
         if (dimBoostLevel > 0) common = common.mul(getDimPolarityBoost(dimBoostLevel));
         if (foldBoost !== Decimal.dOne) common = common.mul(foldBoost);
+        if (fractalBoost !== Decimal.dOne) common = common.mul(fractalBoost);
         const whiteGain = common.mul(1 + lv.p1).mul(blackToWhite);
         const blackGain = common.mul(1 + lv.p2).mul(whiteToBlack);
         polarityBreakdownCache = {
-          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery, foldBoost, layerBoostLevel, dimBoostLevel,
+          w, b, flips, p1: lv.p1, p2: lv.p2, p3: lv.p3, p4: lv.p4, p5: lv.p5, p7: lv.p7, p8: lv.p8, mastery, foldBoost, fractalBoost, layerBoostLevel, dimBoostLevel,
           period, mutualExp, blackToWhite, whiteToBlack, resPct, resMultNum,
           flipMult, p5Mult, burstMult, whiteGain, blackGain, isSteadyDual, effectiveFlipRate
         };
@@ -8796,12 +9525,14 @@
         return value;
       }
 
-      /** 仅在升级等级或精通变化时重算每轮静态基数与满折乘方 */
+      /** 仅在升级等级、精通或 10 分形反哺变化时重算每轮静态基数与满折乘方 */
       function getFoldStaticRoundInfo() {
         const lv = state.foldLevels;
         const mastery = getMasteryBonus("fold");
+        const fractalBoost = getFractalCrossFoldMult();
         const c = foldStaticRoundCache;
-        if (c && c.f1 === lv.f1 && c.f2 === lv.f2 && c.f3 === lv.f3 && c.f6 === lv.f6 && c.f7 === lv.f7 && c.mastery === mastery) {
+        if (c && c.f1 === lv.f1 && c.f2 === lv.f2 && c.f3 === lv.f3 && c.f6 === lv.f6 && c.f7 === lv.f7 &&
+            c.mastery === mastery && c.fractalBoost === fractalBoost) {
           return c;
         }
         const maxFolds = getFoldMaxFolds(lv.f2);
@@ -8811,10 +9542,11 @@
         const baseVal = Decimal.fromValue(1 + lv.f1);
         const f6Mult = lv.f6 > 0 ? Decimal.pow(FOLD_CONFIG.unfoldF6Mult, lv.f6) : Decimal.dOne;
         const f7Mult = lv.f7 > 0 ? Decimal.pow(2, lv.f7) : Decimal.dOne;
-        const staticBase = baseVal.mul(f6Mult).mul(f7Mult).mul(mastery);
+        const baseWithMastery = baseVal.mul(f6Mult).mul(f7Mult).mul(mastery);
+        const staticBase = fractalBoost === Decimal.dOne ? baseWithMastery : baseWithMastery.mul(fractalBoost);
         const staticFullYield = staticBase.mul(fullPow);
         foldStaticRoundCache = {
-          f1: lv.f1, f2: lv.f2, f3: lv.f3, f6: lv.f6, f7: lv.f7, mastery,
+          f1: lv.f1, f2: lv.f2, f3: lv.f3, f6: lv.f6, f7: lv.f7, mastery, fractalBoost,
           maxFolds, foldBase, foldBaseDec, fullPow, baseVal, f6Mult, f7Mult, staticBase, staticFullYield
         };
         return foldStaticRoundCache;
@@ -8857,6 +9589,243 @@
         return foldBreakdownCache;
       }
 
+
+      /* ========================================================================
+         10 分形（FRACTAL）：锁定平滑数值配置与全链路 O(1) 缓存数学引擎
+         ======================================================================== */
+      const FRACTAL_CONFIG = Object.freeze({
+        initialSplitRate: 0.9,
+        splitRateStep: 0.15,
+        maxSplitRate: 10,
+        initialDecay: 0.35,
+        decayMultPerLv: 0.9,
+        minDecay: 0.005,
+        initialMaxDepth: 6,
+        maxDepthCap: 100,
+        initialDepthMult: 2,
+        depthMultStep: 0.2,
+        maxDepthMult: 20,
+        nodeYieldExp: 0.65,
+        fullDepthBurst: 2,
+        fullDepthExp: 0.5,
+        fr7Mult: 3,
+        fr7FullBoost: 0.25,
+        crossFoldExp: 0.4,
+        crossPolarityExp: 0.6,
+        crossCTExp: 0.8,
+        costs: Object.freeze({
+          fr1: Object.freeze({ base: 50, growth: 5, accel: 1 }),
+          fr2: Object.freeze({ base: 200, growth: 1200, accel: 1.06 }),
+          fr3: Object.freeze({ base: 500, growth: 1440, accel: 1.06 }),
+          fr4: Object.freeze({ base: 2000, growth: 5000, accel: 1.06 }),
+          fr5: Object.freeze({ base: 10000, growth: 1800, accel: 1.06 }),
+          fr6: Object.freeze({ base: 1000, growth: 10, accel: 1 }),
+          fr7: Object.freeze({ base: 15000, growth: 8.1, accel: 1 })
+        })
+      });
+      const FRACTAL_UPGRADE_KEYS = Object.freeze(["fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7"]);
+      const FRACTAL_UPGRADE_DEFS = Object.freeze([
+        {
+          id: "fr1", code: "FR-01", title: "分形基数 +1", desc: "每个分形节点产出的基础分形点 +1",
+          icon: '<circle cx="9" cy="9" r="3" fill="currentColor"/><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>'
+        },
+        {
+          id: "fr2", code: "FR-02", title: "分裂率提升", desc: "提高起始分裂率，突破 100% 后分支逐代扩张", accent: true,
+          icon: '<line x1="9" y1="3" x2="4" y2="14" stroke="currentColor" stroke-width="1.5"/><line x1="9" y1="3" x2="14" y2="14" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="1.5" width="4" height="4" fill="currentColor"/><circle cx="4" cy="14" r="2" fill="currentColor"/><circle cx="14" cy="14" r="2" fill="currentColor"/>'
+        },
+        {
+          id: "fr3", code: "FR-03", title: "衰减抑制", desc: "按比例降低深度阻尼 k，平滑减缓深层分裂衰减",
+          icon: '<path d="M2 13 L6 9 L10 10 L16 4" stroke="currentColor" stroke-width="1.5" fill="none"/><polyline points="12,4 16,4 16,8" stroke="currentColor" stroke-width="1.5" fill="none"/>'
+        },
+        {
+          id: "fr4", code: "FR-04", title: "最大深度 +1", desc: "解锁更深一层分形树与底端指数乘区", accent: true,
+          icon: '<line x1="3" y1="4" x2="15" y2="4" stroke="currentColor" stroke-width="1.5"/><line x1="4.5" y1="9" x2="13.5" y2="9" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="14" x2="12" y2="14" stroke="currentColor" stroke-width="1.5"/><line x1="9" y1="2" x2="9" y2="16" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 1.5"/>'
+        },
+        {
+          id: "fr5", code: "FR-05", title: "深度倍率底数", desc: "提高每深入一层获得的独立倍率底数 M", accent: true,
+          icon: '<polygon points="9,2 16,15 2,15" stroke="currentColor" stroke-width="1.4" fill="none"/><polygon points="9,6.5 12.5,13 5.5,13" fill="currentColor"/>'
+        },
+        {
+          id: "fr6", code: "FR-06", title: "自动分裂点击", desc: "每秒自动激发一次完整分形级联",
+          icon: '<circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.4" fill="none"/><polyline points="9,5 9,9 12.2,10.8" stroke="currentColor" stroke-width="1.5" fill="none"/>'
+        },
+        {
+          id: "fr7", code: "FR-07", title: "触底共鸣 & 倍增", desc: "分形点总获取独立 ×3，并强化累计触底次数的常驻加成", wide: true,
+          icon: '<polygon points="9,1.5 16.5,9 9,16.5 1.5,9" stroke="currentColor" stroke-width="1.4" fill="none"/><polygon points="9,5 13,9 9,13 5,9" fill="currentColor"/>'
+        }
+      ]);
+
+      const fractalCostCache = Object.create(null);
+      let fractalCrossFoldCache = null;
+      let fractalCrossPolarityCache = null;
+      let fractalCrossCTCache = null;
+      let fractalDepthProfileCache = null;
+      let fractalExpectedTreeCache = null;
+      let fractalBreakdownCache = null;
+      let fractalRecentClicks = 0;
+      let fractalClickWindowSec = 0;
+      let fractalClickRate = 0;
+
+      function createDefaultFractalLevels() {
+        return { fr1: 0, fr2: 0, fr3: 0, fr4: 0, fr5: 0, fr6: 0, fr7: 0 };
+      }
+
+      function getFractalSplitRate(lv = state.fractalLevels.fr2) {
+        const raw = FRACTAL_CONFIG.initialSplitRate + Math.max(0, lv) * FRACTAL_CONFIG.splitRateStep;
+        return raw >= FRACTAL_CONFIG.maxSplitRate ? FRACTAL_CONFIG.maxSplitRate : raw;
+      }
+
+      function getFractalDecay(lv = state.fractalLevels.fr3) {
+        const raw = FRACTAL_CONFIG.initialDecay * Math.pow(FRACTAL_CONFIG.decayMultPerLv, Math.max(0, lv));
+        return raw <= FRACTAL_CONFIG.minDecay ? FRACTAL_CONFIG.minDecay : raw;
+      }
+
+      function getFractalMaxDepth(lv = state.fractalLevels.fr4) {
+        const raw = FRACTAL_CONFIG.initialMaxDepth + Math.max(0, lv);
+        return raw >= FRACTAL_CONFIG.maxDepthCap ? FRACTAL_CONFIG.maxDepthCap : raw;
+      }
+
+      function getFractalDepthMult(lv = state.fractalLevels.fr5) {
+        const raw = FRACTAL_CONFIG.initialDepthMult + Math.max(0, lv) * FRACTAL_CONFIG.depthMultStep;
+        return raw >= FRACTAL_CONFIG.maxDepthMult ? FRACTAL_CONFIG.maxDepthMult : raw;
+      }
+
+      function getFractalFullHitPermNum(hits, fr7Lv) {
+        if (hits <= 0) return 1;
+        return 1 + Math.pow(hits, FRACTAL_CONFIG.fullDepthExp) * (1 + fr7Lv * FRACTAL_CONFIG.fr7FullBoost);
+      }
+
+      function isFractalUpgradeMaxed(id, lv = state.fractalLevels[id]) {
+        if (id === "fr2") return getFractalSplitRate(lv) >= FRACTAL_CONFIG.maxSplitRate - 1e-9;
+        if (id === "fr3") return getFractalDecay(lv) <= FRACTAL_CONFIG.minDecay + 1e-9;
+        if (id === "fr4") return getFractalMaxDepth(lv) >= FRACTAL_CONFIG.maxDepthCap;
+        if (id === "fr5") return getFractalDepthMult(lv) >= FRACTAL_CONFIG.maxDepthMult - 1e-9;
+        return false;
+      }
+
+      /** 超指数价格公式（缓存至单级对象，零重复大数分配）：base * growth^L * accel^(L*(L-1)/2) */
+      function getFractalUpgradeCost(id, lv = state.fractalLevels[id]) {
+        const count = Math.max(0, Math.floor(lv || 0));
+        const cached = fractalCostCache[id];
+        if (cached && cached.lv === count) return cached.val;
+        const cfg = FRACTAL_CONFIG.costs[id];
+        let val = Decimal.fromValue(cfg.base).mul(Decimal.pow(cfg.growth, count));
+        if (cfg.accel > 1.0000001 && count > 1) {
+          val = val.mul(Decimal.pow(cfg.accel, (count * (count - 1)) * 0.5));
+        }
+        fractalCostCache[id] = { lv: count, val };
+        return val;
+      }
+
+      function getFractalCrossFoldMult() {
+        if (!state || !state.layer10Unlocked) return Decimal.dOne;
+        const fp = state.fractalPoints;
+        if (!fp || fp.sign <= 0) return Decimal.dOne;
+        if (fractalCrossFoldCache && fractalCrossFoldCache.src === fp) return fractalCrossFoldCache.value;
+        const value = Decimal.dOne.add(fp.pow(FRACTAL_CONFIG.crossFoldExp));
+        fractalCrossFoldCache = { src: fp, value };
+        return value;
+      }
+
+      function getFractalCrossPolarityMult() {
+        if (!state || !state.layer10Unlocked) return Decimal.dOne;
+        const fp = state.fractalPoints;
+        if (!fp || fp.sign <= 0) return Decimal.dOne;
+        if (fractalCrossPolarityCache && fractalCrossPolarityCache.src === fp) return fractalCrossPolarityCache.value;
+        const value = Decimal.dOne.add(fp.pow(FRACTAL_CONFIG.crossPolarityExp));
+        fractalCrossPolarityCache = { src: fp, value };
+        return value;
+      }
+
+      function getFractalCrossCTMult() {
+        if (!state || !state.layer10Unlocked) return Decimal.dOne;
+        const fp = state.fractalPoints;
+        if (!fp || fp.sign <= 0) return Decimal.dOne;
+        if (fractalCrossCTCache && fractalCrossCTCache.src === fp) return fractalCrossCTCache.value;
+        const value = Decimal.dOne.add(fp.pow(FRACTAL_CONFIG.crossCTExp));
+        fractalCrossCTCache = { src: fp, value };
+        return value;
+      }
+
+      function getFractalDepthProfile(lv) {
+        const c = fractalDepthProfileCache;
+        if (c && c.fr2 === lv.fr2 && c.fr3 === lv.fr3 && c.fr4 === lv.fr4 && c.fr5 === lv.fr5) {
+          return c;
+        }
+        const r0 = getFractalSplitRate(lv.fr2);
+        const decay = getFractalDecay(lv.fr3);
+        const maxDepth = getFractalMaxDepth(lv.fr4);
+        const depthMult = getFractalDepthMult(lv.fr5);
+        const depthMultDec = Decimal.fromValue(depthMult);
+        const nodeYieldExp = FRACTAL_CONFIG.nodeYieldExp;
+        const splitRates = new Float64Array(maxDepth + 1);
+        const depthPowers = new Array(maxDepth + 1);
+
+        let expNodesAtD = Decimal.dOne;
+        let expTotalNodes = Decimal.dOne;
+        let expPowerSum = Decimal.dOne;
+        let curDepthPow = Decimal.dOne;
+        let expReachedDepth = 1;
+
+        for (let d = 2; d <= maxDepth; d++) {
+          const r = r0 / (1 + decay * (d - 2));
+          expNodesAtD = expNodesAtD.mul(r);
+          curDepthPow = curDepthPow.mul(depthMultDec);
+          splitRates[d] = r;
+          depthPowers[d] = curDepthPow;
+          expTotalNodes = expTotalNodes.add(expNodesAtD);
+          const effNodes = expNodesAtD.gte(Decimal.dOne) ? expNodesAtD.pow(nodeYieldExp) : expNodesAtD;
+          expPowerSum = expPowerSum.add(effNodes.mul(curDepthPow));
+          const reachProb = expNodesAtD.gte(Decimal.dOne) ? 1 : expNodesAtD.toNumber();
+          expReachedDepth += reachProb;
+        }
+
+        const pFull = expNodesAtD.gte(Decimal.dOne) ? 1 : Math.min(1, Math.max(0, expNodesAtD.toNumber()));
+        const fullBurst = FRACTAL_CONFIG.fullDepthBurst;
+        const burstFactor = 1 + pFull * (fullBurst - 1);
+        fractalDepthProfileCache = {
+          fr2: lv.fr2, fr3: lv.fr3, fr4: lv.fr4, fr5: lv.fr5,
+          r0, decay, maxDepth, nodeYieldExp, bottomLayerMult: curDepthPow,
+          splitRates, depthPowers, expTotalNodes, expPowerSum, pFull, expReachedDepth, fullBurst, burstFactor
+        };
+        return fractalDepthProfileCache;
+      }
+
+      function getFractalExpectedTreeInfo() {
+        const lv = state.fractalLevels;
+        const mastery = getMasteryBonus("fractal");
+        const profile = getFractalDepthProfile(lv);
+        const c = fractalExpectedTreeCache;
+        if (c && c.profile === profile && c.fr1 === lv.fr1 && c.fr7 === lv.fr7 && c.mastery === mastery) return c;
+        const baseVal = Decimal.fromValue(1 + lv.fr1);
+        const fr7Mult = lv.fr7 > 0 ? Decimal.pow(FRACTAL_CONFIG.fr7Mult, lv.fr7) : Decimal.dOne;
+        const staticBase = baseVal.mul(fr7Mult).mul(mastery);
+        const staticExpYield = staticBase.mul(profile.expPowerSum).mul(profile.burstFactor);
+
+        fractalExpectedTreeCache = {
+          ...profile, profile, fr1: lv.fr1, fr7: lv.fr7, mastery, fr7Mult, staticBase, staticExpYield
+        };
+        return fractalExpectedTreeCache;
+      }
+
+      function getFractalBreakdown() {
+        const tree = getFractalExpectedTreeInfo();
+        const lv = state.fractalLevels;
+        const autoRate = (state.autoFractalClickEnabled && lv.fr6 > 0) ? lv.fr6 * getMasteryBonus("autoClickSpeed").toNumber() : 0;
+        const isSteady = autoRate >= 4 || fractalClickRate >= 8;
+        const hits = state.fractalFullHits;
+        const c = fractalBreakdownCache;
+        if (c && c.tree === tree && c.hits === hits && c.autoRate === autoRate && c.isSteady === isSteady) {
+          return c;
+        }
+        const permNum = getFractalFullHitPermNum(hits, lv.fr7);
+        const permDec = permNum === 1 ? Decimal.dOne : Decimal.fromValue(permNum);
+        const expYieldPerClick = tree.staticExpYield.mul(permDec);
+        const dps = autoRate > 0 ? expYieldPerClick.mul(autoRate) : Decimal.dZero;
+        fractalBreakdownCache = { tree, hits, autoRate, isSteady, permNum, permDec, expYieldPerClick, dps };
+        return fractalBreakdownCache;
+      }
+
       function getTimeMultiplier() {
         const t1 = state.timeUpgrades[0].level;
         const t2 = state.timeUpgrades[1].level;
@@ -8866,18 +9835,20 @@
         const rebirth = state.rebirthUpg9Level;
         const polarity = getPolarityCrossTimeMult();
         const fold = getFoldCrossCTMult();
+        const fractal = getFractalCrossCTMult();
         if (timeMultiplierCache?.t1 === t1 && timeMultiplierCache.t2 === t2 && timeMultiplierCache.geometry === geometry &&
             timeMultiplierCache.mastery === mastery && timeMultiplierCache.collapse === collapse &&
             timeMultiplierCache.rebirth === rebirth && timeMultiplierCache.polarity === polarity &&
-            timeMultiplierCache.fold === fold) {
+            timeMultiplierCache.fold === fold && timeMultiplierCache.fractal === fractal) {
           return timeMultiplierCache.value;
         }
         const base = Decimal.fromValue(t1).add(1).mul(Decimal.pow(2, t2)).mul(getGeometryTimeMult(geometry)).mul(mastery);
         const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost(collapse)) : base;
         const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
         const withPolarity = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
-        const value = fold === Decimal.dOne ? withPolarity : withPolarity.mul(fold);
-        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, polarity, fold, value };
+        const withFold = fold === Decimal.dOne ? withPolarity : withPolarity.mul(fold);
+        const value = fractal === Decimal.dOne ? withFold : withFold.mul(fractal);
+        timeMultiplierCache = { t1, t2, geometry, mastery, collapse, rebirth, polarity, fold, fractal, value };
         return value;
       }
 
@@ -8891,18 +9862,21 @@
         const polarity = getPolarityCrossTimeMult();
         const production = getPolarityProductionMult();
         const fold = getFoldCrossCTMult();
+        const fractal = getFractalCrossCTMult();
         const cache = timeClickGainCache;
         if (cache?.t6 === t6 && cache.t7 === t7 && cache.t8 === t8 && cache.stars === stars &&
             cache.collapse === collapse && cache.rebirth === rebirth && cache.mastery === mastery &&
-            cache.polarity === polarity && cache.production === production && cache.fold === fold) return cache.value;
+            cache.polarity === polarity && cache.production === production && cache.fold === fold &&
+            cache.fractal === fractal) return cache.value;
         const base = Decimal.fromValue(t6).add(1).mul(Decimal.fromValue(t7).add(1)).mul(Decimal.pow(2, t8))
           .mul(getStarTimeCollectionMult()).mul(mastery);
         const baseWithCollapse = collapse > 0 ? base.mul(getCollapseTimeBoost()) : base;
         const baseWithRebirth = rebirth > 0 ? baseWithCollapse.mul(Decimal.pow(2, rebirth)) : baseWithCollapse;
         const withPolarity = polarity === Decimal.dOne ? baseWithRebirth : baseWithRebirth.mul(polarity);
         const withProduction = production === Decimal.dOne ? withPolarity : withPolarity.mul(production);
-        const value = fold === Decimal.dOne ? withProduction : withProduction.mul(fold);
-        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, production, fold, value };
+        const withFold = fold === Decimal.dOne ? withProduction : withProduction.mul(fold);
+        const value = fractal === Decimal.dOne ? withFold : withFold.mul(fractal);
+        timeClickGainCache = { t6, t7, t8, stars, collapse, rebirth, mastery, polarity, production, fold, fractal, value };
         return value;
       }
 
@@ -8913,6 +9887,7 @@
         collapseEnergy: "发动机生产倍率", timeMultiplier: "时间倍率", timeCollection: "时间收集倍率",
         polarity: "极性获取",
         fold: "折度获取",
+        fractal: "分形点获取",
         autoClickSpeed: "全局自动点击速度"
       });
       const MASTERY_KEYS = Object.keys(MASTERY_ATTRIBUTES);
@@ -8922,7 +9897,8 @@
         geometryPoints: "geometryUnlocked", collapsePoints: "collapseUnlocked", collapseEnergy: "collapseEngineUnlocked",
         timeMultiplier: "timeUnlocked", timeCollection: "timeUnlocked",
         polarity: "polarityUnlocked",
-        fold: "layer09Unlocked"
+        fold: "layer09Unlocked",
+        fractal: "layer10Unlocked"
       });
       // The total click counter is a Number. Exact decimal thresholds avoid log rounding at powers of ten.
       const MASTERY_THRESHOLDS = Array.from({ length: 304 }, (_, i) => Number(`1e${i + 5}`));
@@ -9112,6 +10088,18 @@
           foldUnfolds: 0,
           foldLevels: createDefaultFoldLevels(),
           autoFoldClickEnabled: true,
+          foldAutoBuyUnlocked: false,
+          autoFoldBuyEnabled: true,
+          layer10Unlocked: false,
+          fractalPoints: Decimal.dZero,
+          fractalFullHits: 0,
+          fractalFullHitCarry: 0,
+          fractalLastDepth: 0,
+          fractalLastNodes: Decimal.dZero,
+          fractalLastYield: Decimal.dZero,
+          fractalLastWasFull: false,
+          fractalLevels: createDefaultFractalLevels(),
+          autoFractalClickEnabled: true,
           polarityWhite: Decimal.dZero,
           polarityBlack: Decimal.dZero,
           polarityPhase: "white",
@@ -9188,12 +10176,15 @@
         const mastery = getMasteryBonus("collapseEnergy");
         const polarity = getPolarityCrossCollapseMult();
         const fold = getFoldCrossCTMult();
+        const fractal = getFractalCrossCTMult();
         if (collapseEngineGlobalCache?.level !== level || collapseEngineGlobalCache.mastery !== mastery ||
-            collapseEngineGlobalCache.polarity !== polarity || collapseEngineGlobalCache.fold !== fold) {
+            collapseEngineGlobalCache.polarity !== polarity || collapseEngineGlobalCache.fold !== fold ||
+            collapseEngineGlobalCache.fractal !== fractal) {
           const boost = Decimal.pow(2, level);
           const withMastery = mastery === Decimal.dOne ? boost : boost.mul(mastery);
           const withPolarity = polarity === Decimal.dOne ? withMastery : withMastery.mul(polarity);
-          collapseEngineGlobalCache = { level, mastery, polarity, fold, value: fold === Decimal.dOne ? withPolarity : withPolarity.mul(fold) };
+          const withFold = fold === Decimal.dOne ? withPolarity : withPolarity.mul(fold);
+          collapseEngineGlobalCache = { level, mastery, polarity, fold, fractal, value: fractal === Decimal.dOne ? withFold : withFold.mul(fractal) };
         }
         return collapseEngineGlobalCache.value;
       }
@@ -9233,14 +10224,16 @@
         const masteryMult = getMasteryBonus("collapsePoints");
         const polarityMult = getPolarityCrossCollapseMult();
         const foldMult = getFoldCrossCTMult();
+        const fractalMult = getFractalCrossCTMult();
         const pointMult = state.upg10Level > 0 ? Decimal.pow(2, state.upg10Level) : Decimal.dOne;
         const baseTotal = base.mul(mult2).mul(energyMult).mul(selfMult).mul(timeMult).mul(masteryMult);
         const withPoint = pointMult === Decimal.dOne ? baseTotal : baseTotal.mul(pointMult);
         const withPolarity = polarityMult === Decimal.dOne ? withPoint : withPoint.mul(polarityMult);
         const withFold = foldMult === Decimal.dOne ? withPolarity : withPolarity.mul(foldMult);
+        const withFractal = fractalMult === Decimal.dOne ? withFold : withFold.mul(fractalMult);
         const production = getPolarityProductionMult();
-        const total = production === Decimal.dOne ? withFold : withFold.mul(production);
-        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, foldMult, pointMult, production, total };
+        const total = production === Decimal.dOne ? withFractal : withFractal.mul(production);
+        return { base, mult2, energyMult, selfMult, timeMult, masteryMult, polarityMult, foldMult, fractalMult, pointMult, production, total };
       }
 
       function getGainBreakdown() {
@@ -9478,7 +10471,7 @@
       const GEOMETRY_TAIL = 2 ** -GEOMETRY_TAIL_BITS;
       const GEOMETRY_TAIL_SCALE = 2 ** GEOMETRY_TAIL_BITS;
       const GEOMETRY_HALF_POWERS = Array.from({ length: GEOMETRY_TAIL_BITS }, (_, i) => 2 ** -i);
-      let geometryPayoutMultiplier;
+      let geometryPayoutCache;
       let geometrySeenSource;
       let geometrySeen = new Set();
 
@@ -9534,18 +10527,30 @@
         return String(BigInt(firstTier) + BigInt(offset));
       }
 
+      function getGeometryPayoutMultiplier() {
+        const gainLevel = state.geometryGainMultLevel + getStarConstellationLevel("inner-7");
+        const shapeLevel = state.geometryShapeGainLevel;
+        const stars = getStarBonus("geometryPoints");
+        const milestone = getStarDustMilestoneMultiplier("geometryPoints");
+        const collapse = getCollapseBaseCurrencyMult();
+        const mastery = getMasteryBonus("geometryPoints");
+        const c = geometryPayoutCache;
+        if (c && c.gainLevel === gainLevel && c.shapeLevel === shapeLevel && c.stars === stars &&
+            c.milestone === milestone && c.collapse === collapse && c.mastery === mastery) return c.value;
+        const value = Decimal.pow(2, gainLevel).mul(Decimal.pow(1.5, shapeLevel))
+          .mul(stars).mul(milestone).mul(collapse).mul(mastery);
+        if (!c?.value.eq(value)) geometryPayoutByTier.clear();
+        geometryPayoutCache = { gainLevel, shapeLevel, stars, milestone, collapse, mastery, value };
+        return value;
+      }
+
       function drawGeometryShapeBatch(clicks) {
         if (!state.geometryUnlocked) return;
         const triggerCount = Math.floor(Number(clicks));
         if (!Number.isFinite(triggerCount) || triggerCount <= 0) return;
         const count = 1 + state.geometryMultiLevel;
         const luck = MathEngine.getGeometryLuck(state.geometryLuckLevel, state.geometryLuckMultLevel, state.collapseUpg5Level);
-        const multiplier = Decimal.pow(2, state.geometryGainMultLevel + getStarConstellationLevel("inner-7"))
-          .mul(Decimal.pow(1.5, state.geometryShapeGainLevel))
-          .mul(getStarBonus("geometryPoints"))
-          .mul(getStarDustMilestoneMultiplier("geometryPoints"))
-          .mul(getCollapseBaseCurrencyMult())
-          .mul(getMasteryBonus("geometryPoints"));
+        const multiplier = getGeometryPayoutMultiplier();
         const distribution = getGeometryDistribution(luck);
         const draws = new Array(count);
         const received = new Map();
@@ -9561,10 +10566,6 @@
         }
         // Keep every independent roll, but settle the identical rewards for a tier together.
         let totalReward = Decimal.dZero;
-        if (!geometryPayoutMultiplier?.eq(multiplier)) {
-          geometryPayoutMultiplier = multiplier;
-          geometryPayoutByTier.clear();
-        }
         for (const [tier, times] of received) {
           if (!seen.has(tier)) {
             seen.add(tier);
@@ -10047,6 +11048,9 @@
         if (state.activeTab === "layer09" && !state.layer09Unlocked) {
           state.activeTab = "normal";
         }
+        if (state.activeTab === "layer10" && !state.layer10Unlocked) {
+          state.activeTab = "normal";
+        }
         if (state.activeTab === "mastery" && state.totalClicks < MASTERY_THRESHOLDS[0]) {
           state.activeTab = "normal";
         }
@@ -10338,6 +11342,8 @@
           base.foldPoints = migrateLateResource(raw.foldPoints, Decimal.dZero);
           base.foldUnfolds = Math.max(0, Math.floor(safeNum(raw.foldUnfolds, 0)));
           base.autoFoldClickEnabled = raw.autoFoldClickEnabled !== false;
+          base.foldAutoBuyUnlocked = Boolean(raw.foldAutoBuyUnlocked);
+          base.autoFoldBuyEnabled = raw.autoFoldBuyEnabled !== false;
           for (const key of FOLD_UPGRADE_KEYS) {
             base.foldLevels[key] = Math.max(0, Math.floor(safeNum(raw.foldLevels?.[key], 0)));
           }
@@ -10351,6 +11357,29 @@
           if (base.foldLevels.f4 > maxF - 1) base.foldLevels.f4 = Math.max(0, maxF - 1);
           const rawCur = Math.floor(safeNum(raw.foldCurrent, ret));
           base.foldCurrent = Math.max(ret, Math.min(maxF - 1, rawCur));
+        }
+        base.layer10Unlocked = Boolean(raw.layer10Unlocked);
+        if (base.layer10Unlocked) {
+          base.fractalPoints = migrateLateResource(raw.fractalPoints, Decimal.dZero);
+          base.fractalFullHits = Math.max(0, Math.floor(safeNum(raw.fractalFullHits, 0)));
+          const carry = safeNum(raw.fractalFullHitCarry, 0);
+          base.fractalFullHitCarry = carry >= 0 && carry < 1 ? carry : 0;
+          base.fractalLastDepth = Math.max(0, Math.floor(safeNum(raw.fractalLastDepth, 0)));
+          base.fractalLastNodes = MathEngine.toSafeBig(raw.fractalLastNodes, Decimal.dZero);
+          base.fractalLastYield = MathEngine.toSafeBig(raw.fractalLastYield, Decimal.dZero);
+          base.fractalLastWasFull = Boolean(raw.fractalLastWasFull);
+          base.autoFractalClickEnabled = raw.autoFractalClickEnabled !== false;
+          for (const key of FRACTAL_UPGRADE_KEYS) {
+            base.fractalLevels[key] = Math.max(0, Math.floor(safeNum(raw.fractalLevels?.[key], 0)));
+          }
+          const maxFr2 = Math.ceil((FRACTAL_CONFIG.maxSplitRate - FRACTAL_CONFIG.initialSplitRate) / FRACTAL_CONFIG.splitRateStep);
+          if (base.fractalLevels.fr2 > maxFr2) base.fractalLevels.fr2 = maxFr2;
+          const maxFr3 = Math.ceil(Math.log(FRACTAL_CONFIG.minDecay / FRACTAL_CONFIG.initialDecay) / Math.log(FRACTAL_CONFIG.decayMultPerLv));
+          if (base.fractalLevels.fr3 > maxFr3) base.fractalLevels.fr3 = maxFr3;
+          const maxFr4 = FRACTAL_CONFIG.maxDepthCap - FRACTAL_CONFIG.initialMaxDepth;
+          if (base.fractalLevels.fr4 > maxFr4) base.fractalLevels.fr4 = maxFr4;
+          const maxFr5 = Math.ceil((FRACTAL_CONFIG.maxDepthMult - FRACTAL_CONFIG.initialDepthMult) / FRACTAL_CONFIG.depthMultStep);
+          if (base.fractalLevels.fr5 > maxFr5) base.fractalLevels.fr5 = maxFr5;
         }
         if (base.polarityUnlocked) {
           base.polarityWhite = migrateLateResource(raw.polarityWhite, Decimal.dZero);
@@ -10387,6 +11416,8 @@
           base.activeTab = "polarity";
         } else if (raw.activeTab === "layer09" && base.layer09Unlocked) {
           base.activeTab = "layer09";
+        } else if (raw.activeTab === "layer10" && base.layer10Unlocked) {
+          base.activeTab = "layer10";
         } else {
           base.activeTab = "normal";
         }
@@ -10457,6 +11488,10 @@
           polarityLevels: { ...source.polarityLevels },
           foldPoints: MathEngine.serializeBig(source.foldPoints),
           foldLevels: { ...source.foldLevels },
+          fractalPoints: MathEngine.serializeBig(source.fractalPoints),
+          fractalLastNodes: MathEngine.serializeBig(source.fractalLastNodes),
+          fractalLastYield: MathEngine.serializeBig(source.fractalLastYield),
+          fractalLevels: { ...source.fractalLevels },
           collapseEngines: Array.isArray(source.collapseEngines)
             ? source.collapseEngines.map((eng) => ({
                 unlocked: Boolean(eng && eng.unlocked),
@@ -10813,6 +11848,28 @@
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 0.048);
+        },
+
+        /** 10 分形专属递增谐波折击声（共享点击防过载节流） */
+        playFractalClick(ratio = 0) {
+          const perfNow = performance.now();
+          if (perfNow - this.lastClickSoundAt < 28) return;
+          this.lastClickSoundAt = perfNow;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const baseFreq = 320 + Math.min(1, Math.max(0, ratio)) * 520;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.045);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
         },
 
         /** 暴击打击音效：清脆瞬态叠加高频双音金属共鸣 */
@@ -11730,6 +12787,7 @@
         collapse: { x: 0, y: 0, valid: false, time: 0 },
         polarity: { x: 0, y: 0, valid: false, time: 0 },
         layer09: { x: 0, y: 0, valid: false, time: 0 },
+        layer10: { x: 0, y: 0, valid: false, time: 0 },
         level: { x: 0, y: 0, valid: false, time: 0 },
         merge: { x: 0, y: 0, valid: false, time: 0 }
       };
@@ -11830,6 +12888,8 @@
         dom.tabPolaritySub = document.getElementById("tab-polarity-sub");
         dom.tabLayer09 = document.getElementById("tab-layer09");
         dom.tabLayer09Sub = document.getElementById("tab-layer09-sub");
+        dom.tabLayer10 = document.getElementById("tab-layer10");
+        dom.tabLayer10Sub = document.getElementById("tab-layer10-sub");
         dom.layerTabs = dom.tabTime.parentElement;
         dom.panelNormal = document.getElementById("panel-normal");
         dom.panelRebirth = document.getElementById("panel-rebirth");
@@ -11840,6 +12900,7 @@
         dom.panelTime = document.getElementById("panel-time");
         dom.panelPolarity = document.getElementById("panel-polarity");
         dom.panelLayer09 = document.getElementById("panel-layer09");
+        dom.panelLayer10 = document.getElementById("panel-layer10");
         dom.cardPoleWhite = document.getElementById("card-pole-white");
         dom.cardPoleBlack = document.getElementById("card-pole-black");
         dom.polarityWhitePill = document.getElementById("polarity-white-pill");
@@ -11894,6 +12955,35 @@
         dom.foldCrossPolarity = document.getElementById("fold-cross-polarity");
         dom.foldCrossCT = document.getElementById("fold-cross-ct");
         dom.foldCrossSoftcap = document.getElementById("fold-cross-softcap");
+        dom.fractalPointsDisplay = document.getElementById("fractal-points-display");
+        dom.fractalExpYield = document.getElementById("fractal-exp-yield");
+        dom.fractalMaxDepth = document.getElementById("fractal-max-depth");
+        dom.fractalFullHits = document.getElementById("fractal-full-hits");
+        dom.fractalPFull = document.getElementById("fractal-pfull");
+        dom.fractalObsDepthChip = document.getElementById("fractal-obs-depth-chip");
+        dom.fractalObsNodesText = document.getElementById("fractal-obs-nodes-text");
+        dom.fractalObsChamber = document.getElementById("fractal-obs-chamber");
+        dom.fractalObsSvg = document.getElementById("fractal-obs-svg");
+        dom.fractalCornerTr = document.getElementById("fractal-corner-tr");
+        dom.fractalCornerBl = document.getElementById("fractal-corner-bl");
+        dom.fractalCornerBr = document.getElementById("fractal-corner-br");
+        dom.fractalClickBtn = document.getElementById("fractal-click-btn");
+        dom.fractalBtnTitle = document.getElementById("fractal-btn-title");
+        dom.fractalBtnSub = document.getElementById("fractal-btn-sub");
+        dom.fractalStrataLabel = document.getElementById("fractal-strata-label");
+        dom.fractalStrataYield = document.getElementById("fractal-strata-yield");
+        dom.fractalStrataPips = document.getElementById("fractal-strata-pips");
+        dom.fractalTeleSplit = document.getElementById("fractal-tele-split");
+        dom.fractalTeleDamp = document.getElementById("fractal-tele-damp");
+        dom.fractalTelePerm = document.getElementById("fractal-tele-perm");
+        dom.fractalTeleDps = document.getElementById("fractal-tele-dps");
+        dom.fractalAutoPillWrap = document.getElementById("fractal-auto-pill-wrap");
+        dom.fractalAutoPill = document.getElementById("fractal-auto-pill");
+        dom.fractalAutoPillText = document.getElementById("fractal-auto-pill-text");
+        dom.fractalUpgradesList = document.getElementById("fractal-upgrades-list");
+        dom.fractalCrossFold = document.getElementById("fractal-cross-fold");
+        dom.fractalCrossPolarity = document.getElementById("fractal-cross-polarity");
+        dom.fractalCrossCT = document.getElementById("fractal-cross-ct");
         dom.timeClick = document.getElementById("time-click");
         dom.timeAutoControls = document.getElementById("time-auto-controls");
         dom.timeAutoToggle = document.getElementById("time-auto-toggle");
@@ -11926,6 +13016,8 @@
         dom.collapseFreeUpgrades = initPostCapBoostCard("slot-c14", "card-c14");
         dom.collapsePolarityBoost = initPostCapBoostCard("slot-c15", "card-c15");
         dom.layer09Unlock = initPostCapBoostCard("slot-c16", "card-c16");
+        dom.layer10Unlock = initPostCapBoostCard("slot-c17", "card-c17");
+        dom.foldAutoBuy = initPostCapBoostCard("slot-c18", "card-c18");
         initTimeTracks();
         initPolarityUpgrades();
         initFoldSheets();
@@ -12507,15 +13599,16 @@
         const unlockMask = (masteryUnlocked ? 1 : 0) | (state.rebirthUnlocked ? 2 : 0) |
           (state.dimUnlocked ? 4 : 0) | (state.starSystemUnlocked ? 8 : 0) | (state.geometryUnlocked ? 16 : 0) |
           (state.collapseUnlocked ? 32 : 0) | (state.timeUnlocked ? 64 : 0) | (state.polarityUnlocked ? 128 : 0) |
-          (state.layer09Unlocked ? 256 : 0);
+          (state.layer09Unlocked ? 256 : 0) | (state.layer10Unlocked ? 512 : 0);
         if (renderedUnlockMask === unlockMask && renderedTab === activeTab) return;
         renderedUnlockMask = unlockMask;
         renderedTab = activeTab;
-        setClass(dom.layerTabsWrap, "is-visible", (unlockMask & 191) !== 0);
+        setClass(dom.layerTabsWrap, "is-visible", unlockMask !== 0);
         setClass(dom.layerTabs, "has-mastery", masteryUnlocked);
         setClass(dom.layerTabs, "has-time", state.timeUnlocked);
         setClass(dom.layerTabs, "has-polarity", state.polarityUnlocked);
         setClass(dom.layerTabs, "has-layer09", state.layer09Unlocked);
+        setClass(dom.layerTabs, "has-layer10", state.layer10Unlocked);
         for (const [key, tab, panel, unlocked] of [
           ["normal", dom.tabNormal, dom.panelNormal, true],
           ["mastery", dom.tabMastery, dom.panelMastery, masteryUnlocked],
@@ -12526,7 +13619,8 @@
           ["collapse", dom.tabCollapse, dom.panelCollapse, state.collapseUnlocked],
           ["time", dom.tabTime, dom.panelTime, state.timeUnlocked],
           ["polarity", dom.tabPolarity, dom.panelPolarity, state.polarityUnlocked],
-          ["layer09", dom.tabLayer09, dom.panelLayer09, state.layer09Unlocked]
+          ["layer09", dom.tabLayer09, dom.panelLayer09, state.layer09Unlocked],
+          ["layer10", dom.tabLayer10, dom.panelLayer10, state.layer10Unlocked]
         ]) {
           const selected = unlocked && key === activeTab;
           if (key !== "normal") setClass(tab, "is-unlocked", unlocked);
@@ -12705,7 +13799,11 @@
         guidePurchase("购买 F5：开启自动对折", () => state.foldLevels.f5 > 0, "foldPoints", getFoldUpgradeCost("f5", 0), "折度", "layer09", "#card-fold-f5"),
         guidePurchase("购买 F3：提升对折底数", () => state.foldLevels.f3 > 0, "foldPoints", getFoldUpgradeCost("f3", 0), "折度", "layer09", "#card-fold-f3"),
         guidePurchase("购买 F6：展开共鸣", () => state.foldLevels.f6 > 0, "foldPoints", getFoldUpgradeCost("f6", 0), "折度", "layer09", "#card-fold-f6"),
-        guidePurchase("购买 F7：叠折倍增 ×2", () => state.foldLevels.f7 > 0, "foldPoints", getFoldUpgradeCost("f7", 0), "折度", "layer09", "#card-fold-f7")
+        guidePurchase("购买 F7：叠折倍增 ×2", () => state.foldLevels.f7 > 0, "foldPoints", getFoldUpgradeCost("f7", 0), "折度", "layer09", "#card-fold-f7"),
+        guidePurchase("购买 C18，开启叠折自动购买", () => state.foldAutoBuyUnlocked, "collapsePoints", FOLD_AUTO_BUY_COST,
+          "坍缩点", "collapse", "#card-c18"),
+        guidePurchase("购买 C17，解锁 10 分形", () => state.layer10Unlocked, "collapsePoints", LAYER10_UNLOCK_COST,
+          "坍缩点", "collapse", "#card-c17")
       ];
 
       const PROGRESSION_GUIDE = [...PRE_COLLAPSE_GUIDE, ...POST_COLLAPSE_GUIDE];
@@ -12787,7 +13885,7 @@
         lastRenderTime = performance.now();
         const canRebirthNow = MathEngine.canAfford(state.points, MathEngine.REBIRTH_THRESHOLD);
         const masteryUnlocked = state.totalClicks >= MASTERY_THRESHOLDS[0];
-        const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked || state.layer09Unlocked;
+        const hasMultiLayer = masteryUnlocked || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked || state.layer09Unlocked || state.layer10Unlocked;
 
         setText(dom.btnSound, state.soundEnabled ? "音效：开" : "音效：关");
         if (dom.backgroundRun.checked !== state.backgroundRunEnabled) dom.backgroundRun.checked = state.backgroundRunEnabled;
@@ -12810,6 +13908,7 @@
         const isTimeTab = state.timeUnlocked && activeTab === "time";
         const isPolarityTab = state.polarityUnlocked && activeTab === "polarity";
         const isLayer09Tab = state.layer09Unlocked && activeTab === "layer09";
+        const isLayer10Tab = state.layer10Unlocked && activeTab === "layer10";
 
         if (hasMultiLayer) {
           setTabCurrency(dom.tabNormalSub, state.points, 1, "点数");
@@ -12855,8 +13954,12 @@
         if (state.layer09Unlocked) {
           setTabCurrency(dom.tabLayer09Sub, state.foldPoints, 1, "折度");
         }
+        if (state.layer10Unlocked) {
+          setTabCurrency(dom.tabLayer10Sub, state.fractalPoints, 1, "分形点");
+        }
         if (isPolarityTab) renderPolarityPanel();
         if (isLayer09Tab) renderFoldPanel();
+        if (isLayer10Tab) renderFractalPanel();
 
         // 仅在多层级解锁状态变化时更新按键提示 DOM，杜绝每次点击重建 HTML 子树
         if (lastHintRebirthState !== hasMultiLayer) {
@@ -15382,6 +16485,38 @@
         return true;
       }
 
+      function buyLayer10Unlock(silent = false) {
+        if (!state.collapseUnlocked || state.layer10Unlocked || !spendCollapseUpgrade(LAYER10_UNLOCK_COST)) return false;
+        state.layer10Unlocked = true;
+        if (!silent) {
+          switchTab("layer10");
+          SoundEngine.playUpgrade(6);
+          showToast("C17 · 10 分形已解锁");
+        }
+        return true;
+      }
+
+      function buyOrToggleFoldAutoBuy(silent = false) {
+        if (!state.collapseUnlocked || !state.layer09Unlocked || CollapseEngine.isPlaying) return false;
+        if (state.foldAutoBuyUnlocked) {
+          if (silent) return false;
+          state.autoFoldBuyEnabled = !state.autoFoldBuyEnabled;
+          SoundEngine.playClick();
+        } else {
+          if (!spendCollapseUpgrade(FOLD_AUTO_BUY_COST)) return false;
+          state.foldAutoBuyUnlocked = true;
+          state.autoFoldBuyEnabled = true;
+          if (!silent) SoundEngine.playUpgrade(6);
+        }
+        autoFoldBuyAccum = 0;
+        foldAutoBuyIdle = null;
+        if (!silent) {
+          flushRender();
+          saveGame();
+        }
+        return true;
+      }
+
       function buyCollapseFreeUpgrades(silent = false) {
         if (!state.collapseUnlocked || state.collapseFreeUpgradesUnlocked || !spendCollapseUpgrade(COLLAPSE_FREE_UPGRADES_COST)) return;
         state.collapseFreeUpgradesUnlocked = true;
@@ -15395,7 +16530,7 @@
 
       const collapseAutoBuyCards = [buyCollapseFreeUpgrades, buyCollapseEngineUnlock, buyCollapseAutoSpeed,
         buyOrToggleCollapseAutoBuyLayers, buyCollapseFreePre5Upgrades, buyCollapsePointSelfBonus,
-        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock, buyLayer09Unlock];
+        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock, buyLayer09Unlock, buyOrToggleFoldAutoBuy, buyLayer10Unlock];
       const collapseAutoBuyRepeatables = [buyCollapseUpgrade1, buyCollapseUpgrade2, buyCollapseUpgrade3,
         buyCollapseUpgrade5, buyCollapseEngineBoost, buyCollapseTimeBoost, buyCollapsePolarityBoost];
 
@@ -16176,6 +17311,8 @@
 
       function resetFoldRuntimeState() {
         autoFoldClickAccum = 0;
+        autoFoldBuyAccum = 0;
+        foldAutoBuyIdle = null;
         foldRecentUnfolds = 0;
         foldUnfoldWindowSec = 0;
         foldUnfoldRate = 0;
@@ -16283,10 +17420,9 @@
         scheduleSave();
       }
 
-      function buyFoldUpgrade(id) {
-        if (!state.layer09Unlocked || CollapseEngine.isPlaying) return false;
+      function purchaseFoldUpgrade(id) {
         const lv = state.foldLevels[id] || 0;
-        if (isFoldUpgradeMaxed(id, lv)) return false;
+        if (!Number.isSafeInteger(lv + 1) || isFoldUpgradeMaxed(id, lv)) return false;
         const cost = getFoldUpgradeCost(id, lv);
         if (!MathEngine.canAfford(state.foldPoints, cost)) return false;
 
@@ -16297,6 +17433,12 @@
           const ret = getFoldRetention(state.foldLevels.f4, maxF);
           if (state.foldCurrent < ret) state.foldCurrent = ret;
         }
+        return true;
+      }
+
+      function buyFoldUpgrade(id) {
+        if (!state.layer09Unlocked || CollapseEngine.isPlaying || !purchaseFoldUpgrade(id)) return false;
+        foldAutoBuyIdle = null;
         SoundEngine.playUpgrade(Math.min(5, FOLD_UPGRADE_KEYS.indexOf(id) + 1));
         const ui = foldUpgDom[id];
         if (ui) {
@@ -16307,6 +17449,26 @@
         flushRender();
         saveGame();
         return true;
+      }
+
+      function hasFoldAutoBuyWork() {
+        if (!state.layer09Unlocked || !state.foldAutoBuyUnlocked || !state.autoFoldBuyEnabled) return false;
+        return foldAutoBuyIdle?.levels !== state.foldLevels || foldAutoBuyIdle.balance !== state.foldPoints;
+      }
+
+      function advanceFoldAutoBuy(dt) {
+        if (!hasFoldAutoBuyWork()) return;
+        autoFoldBuyAccum += dt;
+        if (autoFoldBuyAccum + EPS < 0.1) return;
+        autoFoldBuyAccum = 0;
+        let bought = false;
+        for (const id of FOLD_UPGRADE_KEYS) if (purchaseFoldUpgrade(id)) bought = true;
+        if (bought) {
+          scheduleRender();
+          scheduleSave(1200);
+        } else {
+          foldAutoBuyIdle = { levels: state.foldLevels, balance: state.foldPoints };
+        }
       }
 
       function toggleFoldAutoClick() {
@@ -16530,6 +17692,533 @@
         rc.fmt = fmt;
       }
 
+
+      /* ========================================================================
+         10 分形核心交互、O(1) 封闭形式批量结算与黑曜石观测室高性能渲染器
+         ======================================================================== */
+      let fractalFlashTimer = null;
+      let fractalWaveParity = false;
+      const fractalUpgDom = Object.create(null);
+      const fractalRenderCache = Object.create(null);
+      const fractalStratumGroups = [];
+      const fractalPipNodes = [];
+      const FRACTAL_VISUAL_STRATA = 6;
+      const FRACTAL_PIP_COUNT = 12;
+      let fractalPanelInitialized = false;
+
+      function resetFractalRuntimeState() {
+        autoFractalClickAccum = 0;
+        fractalRecentClicks = 0;
+        fractalClickWindowSec = 0;
+        fractalClickRate = 0;
+        fractalCrossFoldCache = null;
+        fractalCrossPolarityCache = null;
+        fractalCrossCTCache = null;
+        fractalDepthProfileCache = null;
+        fractalExpectedTreeCache = null;
+        fractalBreakdownCache = null;
+        for (const k of FRACTAL_UPGRADE_KEYS) fractalCostCache[k] = null;
+        for (const k in fractalRenderCache) delete fractalRenderCache[k];
+        for (const id of FRACTAL_UPGRADE_KEYS) {
+          const ui = fractalUpgDom[id];
+          if (ui) ui.cache = null;
+        }
+      }
+
+      function triggerFractalChamberFlash() {
+        if (!dom.fractalObsChamber) return;
+        dom.fractalObsChamber.classList.add("is-full-flash");
+        clearTimeout(fractalFlashTimer);
+        fractalFlashTimer = setTimeout(() => {
+          dom.fractalObsChamber?.classList.remove("is-full-flash");
+        }, 115);
+      }
+
+      /** O(1) 封闭形式批量分裂结算：使用缓存逐代期望 + Simpson 均值积分，亿级点击零循环卡顿 */
+      function performFractalAutoBatch(count) {
+        if (!state.layer10Unlocked || CollapseEngine.isPlaying) return false;
+        const clicks = Math.floor(Number(count));
+        if (!Number.isFinite(clicks) || clicks <= 0) return false;
+
+        const tree = getFractalExpectedTreeInfo();
+        const lv = state.fractalLevels;
+        addTotalClicks(clicks);
+        fractalRecentClicks += clicks;
+
+        state.fractalFullHitCarry += clicks * tree.pFull;
+        const newFullHits = Math.floor(state.fractalFullHitCarry);
+        state.fractalFullHitCarry -= newFullHits;
+
+        let avgPerm;
+        if (newFullHits <= 0) {
+          avgPerm = getFractalFullHitPermNum(state.fractalFullHits, lv.fr7);
+        } else if (newFullHits === 1) {
+          avgPerm = getFractalFullHitPermNum(state.fractalFullHits + 1, lv.fr7);
+        } else {
+          const u1 = state.fractalFullHits + 1;
+          const u2 = state.fractalFullHits + newFullHits;
+          const m1 = getFractalFullHitPermNum(u1, lv.fr7);
+          const mMid = getFractalFullHitPermNum((u1 + u2) * 0.5, lv.fr7);
+          const m2 = getFractalFullHitPermNum(u2, lv.fr7);
+          avgPerm = (m1 + 4 * mMid + m2) / 6;
+        }
+
+        state.fractalFullHits += newFullHits;
+        const singleExpGain = avgPerm === 1 ? tree.staticExpYield : tree.staticExpYield.mul(avgPerm);
+        const totalGain = clicks === 1 ? singleExpGain : singleExpGain.mul(clicks);
+        state.fractalPoints = MathEngine.addLateResource(state.fractalPoints, totalGain);
+
+        state.fractalLastDepth = Math.min(tree.maxDepth, Math.max(1, Math.round(tree.expReachedDepth)));
+        state.fractalLastNodes = tree.expTotalNodes;
+        state.fractalLastYield = singleExpGain;
+        state.fractalLastWasFull = tree.pFull >= 0.99;
+        return true;
+      }
+
+      function performFractalClick(clientX, clientY) {
+        if (!state.layer10Unlocked || CollapseEngine.isPlaying) return;
+        const tree = getFractalExpectedTreeInfo();
+        const lv = state.fractalLevels;
+        addTotalClicks(1);
+        fractalRecentClicks += 1;
+
+        let n = Decimal.dOne;
+        let totalNodes = Decimal.dOne;
+        let powerSum = Decimal.dOne;
+        let reachedDepth = 1;
+
+        for (let d = 2; d <= tree.maxDepth; d++) {
+          const r = tree.splitRates[d];
+          if (r <= 1e-9) break;
+          let nextN;
+          if (n.layer === 0 && n.mag <= 24) {
+            const countInt = Math.round(n.mag);
+            const floorR = Math.floor(r);
+            const fracR = r - floorR;
+            let spawned = 0;
+            for (let k = 0; k < countInt; k++) spawned += floorR + (Math.random() < fracR ? 1 : 0);
+            if (spawned <= 0) break;
+            nextN = Decimal.fromValue(spawned);
+          } else {
+            const expected = n.mul(r);
+            if (expected.layer === 0 && expected.mag < 1) {
+              if (Math.random() < expected.mag) nextN = Decimal.dOne;
+              else break;
+            } else if (expected.layer === 0 && expected.mag < 1e6) {
+              const jitter = 1 + (Math.random() - 0.5) * (0.14 / Math.sqrt(expected.mag));
+              nextN = Decimal.fromValue(Math.max(1, Math.round(expected.mag * jitter)));
+            } else {
+              nextN = expected;
+            }
+          }
+          n = nextN;
+          reachedDepth = d;
+          totalNodes = totalNodes.add(n);
+          const effN = n.gte(Decimal.dOne) ? n.pow(tree.nodeYieldExp) : n;
+          powerSum = powerSum.add(effN.mul(tree.depthPowers[d]));
+        }
+
+        const hitFull = reachedDepth >= tree.maxDepth;
+        if (hitFull) state.fractalFullHits += 1;
+
+        const permNum = getFractalFullHitPermNum(state.fractalFullHits, lv.fr7);
+        let gain = tree.staticBase.mul(permNum).mul(powerSum);
+        if (hitFull) gain = gain.mul(tree.fullBurst);
+
+        state.fractalPoints = MathEngine.addLateResource(state.fractalPoints, gain);
+        state.fractalLastDepth = reachedDepth;
+        state.fractalLastNodes = totalNodes;
+        state.fractalLastYield = gain;
+        state.fractalLastWasFull = hitFull;
+
+        const bd = getFractalBreakdown();
+        if (!bd.isSteady && dom.fractalObsSvg) {
+          fractalWaveParity = !fractalWaveParity;
+          dom.fractalObsSvg.dataset.wave = fractalWaveParity ? "a" : "b";
+        }
+        if (hitFull) {
+          if (!bd.isSteady) {
+            SoundEngine.playCrit();
+            triggerFractalChamberFlash();
+          } else {
+            SoundEngine.playFractalClick(1);
+          }
+        } else {
+          SoundEngine.playFractalClick(reachedDepth / tree.maxDepth);
+        }
+
+        let fxX = clientX;
+        let fxY = clientY;
+        if (typeof fxX !== "number" || typeof fxY !== "number") {
+          const center = getCachedBtnCenter(dom.fractalClickBtn, "layer10");
+          if (center) { fxX = center.x; fxY = center.y; }
+        }
+        if (typeof fxX === "number" && typeof fxY === "number" && canShowSimulationEffects()) {
+          if (hitFull) {
+            FXEngine.spawnCrit(fxX, fxY, `满深 Lv.${reachedDepth} · +${MathEngine.format(gain, 2)}`);
+          } else {
+            FXEngine.spawnClick(fxX, fxY, `D${reachedDepth}/${tree.maxDepth} · +${MathEngine.format(gain, 2)}`);
+          }
+        }
+        scheduleRender(true);
+        scheduleSave();
+      }
+
+      function buyFractalUpgrade(id) {
+        if (!state.layer10Unlocked || CollapseEngine.isPlaying) return false;
+        const lv = state.fractalLevels[id] || 0;
+        if (isFractalUpgradeMaxed(id, lv)) return false;
+        const cost = getFractalUpgradeCost(id, lv);
+        if (!MathEngine.canAfford(state.fractalPoints, cost)) return false;
+
+        state.fractalPoints = MathEngine.subBig(state.fractalPoints, cost);
+        state.fractalLevels[id] = lv + 1;
+        SoundEngine.playUpgrade(Math.min(5, FRACTAL_UPGRADE_KEYS.indexOf(id) + 1));
+        const ui = fractalUpgDom[id];
+        if (ui) {
+          ui.btn.classList.remove("just-bought");
+          void ui.btn.offsetWidth;
+          ui.btn.classList.add("just-bought");
+        }
+        flushRender();
+        saveGame();
+        return true;
+      }
+
+      function toggleFractalAutoClick() {
+        if (!state.layer10Unlocked || state.fractalLevels.fr6 <= 0) return;
+        state.autoFractalClickEnabled = !state.autoFractalClickEnabled;
+        autoFractalClickAccum = 0;
+        SoundEngine.playClick();
+        flushRender();
+        saveGame();
+      }
+
+      /** 一次性构建对称双翼精密分形观测室 SVG（6 个分组，运行时零节点重建） */
+      function initFractalObservatorySVG() {
+        if (!dom.fractalObsSvg || !dom.fractalStrataPips) return;
+        const cx = 340, cy = 124;
+        const tiers = Array.from({ length: FRACTAL_VISUAL_STRATA }, () => []);
+        const bgGuide = `
+          <g stroke="currentColor" fill="none" opacity="0.11" stroke-width="0.8">
+            <line x1="16" y1="${cy}" x2="664" y2="${cy}" stroke-dasharray="3 4"/>
+            <line x1="${cx}" y1="14" x2="${cx}" y2="234" stroke-dasharray="3 4"/>
+            <circle cx="${cx}" cy="${cy}" r="74" stroke-dasharray="2 4"/>
+            <circle cx="${cx}" cy="${cy}" r="144" stroke-dasharray="2 5"/>
+            <circle cx="${cx}" cy="${cy}" r="224" stroke-dasharray="2 6"/>
+            <circle cx="${cx}" cy="${cy}" r="304" stroke-dasharray="2 7"/>
+          </g>`;
+
+        tiers[0].push(
+          `<polygon points="${cx},${cy - 68} ${cx + 108},${cy} ${cx},${cy + 68} ${cx - 108},${cy}"/>`,
+          `<line x1="${cx - 92}" y1="${cy}" x2="${cx - 120}" y2="${cy}"/>`,
+          `<line x1="${cx + 92}" y1="${cy}" x2="${cx + 120}" y2="${cy}"/>`,
+          `<line x1="${cx}" y1="${cy - 48}" x2="${cx}" y2="${cy - 76}"/>`,
+          `<line x1="${cx}" y1="${cy + 48}" x2="${cx}" y2="${cy + 76}"/>`,
+          `<circle cx="${cx - 120}" cy="${cy}" r="3.4"/>`,
+          `<circle cx="${cx + 120}" cy="${cy}" r="3.4"/>`,
+          `<circle cx="${cx}" cy="${cy - 76}" r="3"/>`,
+          `<circle cx="${cx}" cy="${cy + 76}" r="3"/>`
+        );
+
+        const wingLevelsX = [120, 174, 224, 270, 308];
+        const wingSpreadsY = [
+          [0], [-48, 48], [-82, -22, 22, 82],
+          [-100, -64, -36, -10, 10, 36, 64, 100],
+          [-108, -90, -72, -52, -40, -26, -16, -4, 4, 16, 26, 40, 52, 72, 90, 108]
+        ];
+        for (const dir of [-1, 1]) {
+          for (let lv = 1; lv <= 4; lv++) {
+            const prevX = cx + dir * wingLevelsX[lv - 1];
+            const curX = cx + dir * wingLevelsX[lv];
+            const prevYs = wingSpreadsY[lv - 1];
+            const curYs = wingSpreadsY[lv];
+            const rNode = lv === 1 ? 3.2 : (lv === 2 ? 2.6 : (lv === 3 ? 2.1 : 1.7));
+            for (let i = 0; i < curYs.length; i++) {
+              const pY = cy + prevYs[i >> 1];
+              const cY = cy + curYs[i];
+              tiers[lv].push(`<line x1="${prevX}" y1="${pY}" x2="${curX}" y2="${cY}"/>`);
+              if ((lv === 2 || lv === 3) && (i % 2 === 1)) {
+                tiers[lv].push(`<line x1="${curX}" y1="${cy + curYs[i - 1]}" x2="${curX}" y2="${cY}" stroke-dasharray="2 2"/>`);
+              }
+              tiers[lv].push(`<circle cx="${curX}" cy="${cY}" r="${rNode}"/>`);
+            }
+          }
+        }
+        for (const vDir of [-1, 1]) {
+          const y1 = cy + vDir * 76;
+          const y2 = cy + vDir * 102;
+          tiers[1].push(
+            `<line x1="${cx}" y1="${y1}" x2="${cx - 42}" y2="${y2}"/>`,
+            `<line x1="${cx}" y1="${y1}" x2="${cx + 42}" y2="${y2}"/>`,
+            `<circle cx="${cx - 42}" cy="${y2}" r="2.4"/>`,
+            `<circle cx="${cx + 42}" cy="${y2}" r="2.4"/>`
+          );
+          tiers[2].push(
+            `<line x1="${cx - 42}" y1="${y2}" x2="${cx - 86}" y2="${y2}"/>`,
+            `<line x1="${cx + 42}" y1="${y2}" x2="${cx + 86}" y2="${y2}"/>`,
+            `<circle cx="${cx - 86}" cy="${y2}" r="2"/>`,
+            `<circle cx="${cx + 86}" cy="${y2}" r="2"/>`
+          );
+        }
+        tiers[5].push(
+          `<path d="M 16 40 L 16 14 L 54 14 M 626 14 L 664 14 L 664 40 M 16 208 L 16 234 L 54 234 M 626 234 L 664 234 L 664 208"/>`,
+          `<line x1="20" y1="${cy}" x2="32" y2="${cy}"/>`,
+          `<line x1="648" y1="${cy}" x2="660" y2="${cy}"/>`,
+          `<polygon points="16,${cy - 8} 24,${cy} 16,${cy + 8} 8,${cy}"/>`,
+          `<polygon points="664,${cy - 8} 672,${cy} 664,${cy + 8} 656,${cy}"/>`,
+          `<line x1="90" y1="14" x2="590" y2="14" stroke-dasharray="4 6"/>`,
+          `<line x1="90" y1="234" x2="590" y2="234" stroke-dasharray="4 6"/>`
+        );
+
+        let html = bgGuide;
+        for (let t = 0; t < FRACTAL_VISUAL_STRATA; t++) {
+          const outerCls = t === FRACTAL_VISUAL_STRATA - 1 ? " f-stratum--outer" : "";
+          html += `<g class="f-stratum${outerCls}" style="--tier:${t}" data-fstratum="${t}">${tiers[t].join("")}</g>`;
+        }
+        dom.fractalObsSvg.innerHTML = html;
+        fractalStratumGroups.length = 0;
+        for (let t = 0; t < FRACTAL_VISUAL_STRATA; t++) {
+          fractalStratumGroups.push(dom.fractalObsSvg.querySelector(`[data-fstratum="${t}"]`));
+        }
+
+        dom.fractalStrataPips.innerHTML = Array.from({ length: FRACTAL_PIP_COUNT }, (_, i) => `<span class="fractal-strata-pip" data-fpip="${i}"></span>`).join("");
+        fractalPipNodes.length = 0;
+        for (let i = 0; i < FRACTAL_PIP_COUNT; i++) {
+          fractalPipNodes.push(dom.fractalStrataPips.querySelector(`[data-fpip="${i}"]`));
+        }
+      }
+
+      function initFractalUpgrades() {
+        if (!dom.fractalUpgradesList) return;
+        dom.fractalUpgradesList.innerHTML = FRACTAL_UPGRADE_DEFS.map((def) => {
+          const cls = `fr-card${def.wide ? " fr-card--wide" : ""}${def.accent ? " fr-card--accent" : ""}`;
+          return `
+            <button id="card-fractal-${def.id}" class="${cls}" type="button" data-fractal-upg="${def.id}" disabled>
+              <div class="fr-head">
+                <div class="fr-head-left">
+                  <span class="fr-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">${def.icon}</svg>
+                  </span>
+                  <div class="fr-title-group">
+                    <span class="fr-code">${def.code}</span>
+                    <span class="fr-title">${def.title}</span>
+                  </div>
+                </div>
+                <span class="fr-lv" data-frlv>Lv.0</span>
+              </div>
+              <div class="fr-body">
+                <div class="fr-desc">${def.desc}</div>
+                <div class="fr-meta" data-frmeta></div>
+              </div>
+              <div class="fr-foot">
+                <span class="fr-cost-label" data-frlabel>FRACTAL COST</span>
+                <span class="fr-cost-val" data-frcost>0</span>
+              </div>
+              <div class="fr-bar"><div class="fr-bar-fill" data-frbar></div></div>
+            </button>`;
+        }).join("");
+        for (const def of FRACTAL_UPGRADE_DEFS) {
+          const btn = document.getElementById(`card-fractal-${def.id}`);
+          fractalUpgDom[def.id] = {
+            def, btn,
+            lv: btn.querySelector("[data-frlv]"),
+            meta: btn.querySelector("[data-frmeta]"),
+            label: btn.querySelector("[data-frlabel]"),
+            cost: btn.querySelector("[data-frcost]"),
+            bar: btn.querySelector("[data-frbar]"),
+            cache: null
+          };
+        }
+      }
+
+      function getFractalUpgradeMetaText(id, lv) {
+        if (id === "fr1") return `节点基数：${1 + lv} → ${2 + lv}`;
+        if (id === "fr2") {
+          const cur = getFractalSplitRate(lv);
+          if (isFractalUpgradeMaxed("fr2", lv)) return `已达上限：${Math.round(cur * 100)}%`;
+          return `初始分裂率：${Math.round(cur * 100)}% → ${Math.round(getFractalSplitRate(lv + 1) * 100)}%`;
+        }
+        if (id === "fr3") {
+          const cur = getFractalDecay(lv);
+          if (isFractalUpgradeMaxed("fr3", lv)) return `已达下限：阻尼 k = ${cur.toFixed(3)}`;
+          return `深度阻尼 k：${cur.toFixed(3)} → ${getFractalDecay(lv + 1).toFixed(3)}`;
+        }
+        if (id === "fr4") {
+          const cur = getFractalMaxDepth(lv);
+          if (isFractalUpgradeMaxed("fr4", lv)) return `已达上限：${cur} 层`;
+          return `最大深度：${cur} 层 → ${cur + 1} 层`;
+        }
+        if (id === "fr5") {
+          const cur = getFractalDepthMult(lv);
+          if (isFractalUpgradeMaxed("fr5", lv)) return `已达上限：×${cur.toFixed(2)} / 层`;
+          return `每层倍率：×${cur.toFixed(2)} → ×${getFractalDepthMult(lv + 1).toFixed(2)}`;
+        }
+        if (id === "fr6") return `当前自动：${lv} 次/秒 → ${lv + 1} 次/秒`;
+        const cur7 = Decimal.pow(FRACTAL_CONFIG.fr7Mult, lv);
+        return `独立倍率：×${MathEngine.formatMult(cur7, 0)} → ×${MathEngine.formatMult(cur7.mul(FRACTAL_CONFIG.fr7Mult), 0)} · 触底共鸣系数 +${Math.round(FRACTAL_CONFIG.fr7FullBoost * 100)}%`;
+      }
+
+      /** 超级性能优化版 10 分形渲染：全字段脏检查 + 单卡余额短路 + 0.1% 进度量化 */
+      function renderFractalPanel() {
+        if (!dom.fractalPointsDisplay) return;
+        if (!fractalPanelInitialized) {
+          initFractalObservatorySVG();
+          initFractalUpgrades();
+          fractalPanelInitialized = true;
+        }
+        const fmt = state.numberFormat;
+        const bd = getFractalBreakdown();
+        const tree = bd.tree;
+        const rc = fractalRenderCache;
+        const fmtChanged = rc.fmt !== fmt;
+
+        // 1. 分形点主计数与跨层反哺（仅在引用或格式变化时更新）
+        if (rc.fp !== state.fractalPoints || fmtChanged) {
+          rc.fp = state.fractalPoints;
+          setText(dom.fractalPointsDisplay, MathEngine.format(state.fractalPoints, 2));
+          setText(dom.fractalCrossFold, `×${MathEngine.formatMult(getFractalCrossFoldMult(), 2)}`);
+          setText(dom.fractalCrossPolarity, `×${MathEngine.formatMult(getFractalCrossPolarityMult(), 2)}`);
+          setText(dom.fractalCrossCT, `×${MathEngine.formatMult(getFractalCrossCTMult(), 2)}`);
+        }
+
+        if (rc.profile !== tree.profile || fmtChanged) {
+          rc.profile = tree.profile;
+          const split = `${Math.round(tree.r0 * 100)}%`;
+          const decay = tree.decay.toFixed(3);
+          setText(dom.fractalMaxDepth, `${tree.maxDepth} 层`);
+          setText(dom.fractalPFull, `${(tree.pFull * 100).toFixed(tree.pFull >= 0.999 ? 0 : 1)}%`);
+          setText(dom.fractalCornerTr, `BOTTOM ×${MathEngine.formatMult(tree.bottomLayerMult, 1)}`);
+          setText(dom.fractalCornerBl, `SPLIT ${split} · DAMP ${decay}`);
+          setText(dom.fractalCornerBr, `α=${tree.nodeYieldExp.toFixed(2)} · BURST ×${tree.fullBurst}`);
+          setText(dom.fractalTeleSplit, split);
+          setText(dom.fractalTeleDamp, decay);
+        }
+
+        // 2. Breakdown 与观测室状态
+        const reached = bd.isSteady ? Math.min(tree.maxDepth, Math.max(1, Math.round(tree.expReachedDepth))) : state.fractalLastDepth;
+        if (rc.bd !== bd || rc.reached !== reached || rc.lastYield !== state.fractalLastYield ||
+            rc.lastNodes !== state.fractalLastNodes || rc.lastWasFull !== state.fractalLastWasFull || fmtChanged) {
+          rc.bd = bd;
+          rc.reached = reached;
+          rc.lastYield = state.fractalLastYield;
+          rc.lastNodes = state.fractalLastNodes;
+          rc.lastWasFull = state.fractalLastWasFull;
+
+          const expText = MathEngine.format(bd.expYieldPerClick, 2);
+          setText(dom.fractalExpYield, `+${expText}`);
+          setText(dom.fractalFullHits, `${integerFormatter.format(state.fractalFullHits)} 次`);
+
+          const permTotal = bd.permDec.mul(tree.fr7Mult);
+          setText(dom.fractalTelePerm, `×${MathEngine.formatMult(permTotal, 2)}`);
+          setText(dom.fractalTeleDps, `${MathEngine.format(bd.dps, 2)} / 秒`);
+
+          let litStrata = 0;
+          if (reached > 0) {
+            litStrata = reached >= tree.maxDepth
+              ? FRACTAL_VISUAL_STRATA
+              : Math.max(1, Math.min(FRACTAL_VISUAL_STRATA - 1, Math.ceil((reached / tree.maxDepth) * (FRACTAL_VISUAL_STRATA - 1))));
+          }
+          if (rc.litStrata !== litStrata) {
+            rc.litStrata = litStrata;
+            for (let t = 0; t < FRACTAL_VISUAL_STRATA; t++) {
+              const g = fractalStratumGroups[t];
+              if (g) setClass(g, "is-lit", t < litStrata);
+            }
+          }
+
+          const litPips = reached <= 0 ? 0 : (reached >= tree.maxDepth ? FRACTAL_PIP_COUNT : Math.max(1, Math.round((reached / tree.maxDepth) * FRACTAL_PIP_COUNT)));
+          const isPeakPip = litPips === FRACTAL_PIP_COUNT && reached >= tree.maxDepth;
+          if (rc.litPips !== litPips || rc.isPeakPip !== isPeakPip) {
+            rc.litPips = litPips;
+            rc.isPeakPip = isPeakPip;
+            for (let i = 0; i < FRACTAL_PIP_COUNT; i++) {
+              const pip = fractalPipNodes[i];
+              if (!pip) continue;
+              setClass(pip, "is-active", i < litPips);
+              setClass(pip, "is-peak", isPeakPip && i === FRACTAL_PIP_COUNT - 1);
+            }
+          }
+
+          setClass(dom.fractalObsChamber, "is-steady", bd.isSteady);
+          setClass(dom.fractalClickBtn, "is-steady", bd.isSteady);
+
+          const pad2 = (n) => String(n).padStart(2, "0");
+          if (bd.isSteady) {
+            setText(dom.fractalObsDepthChip, `STEADY ${tree.expReachedDepth.toFixed(1)} / ${pad2(tree.maxDepth)}`);
+            setText(dom.fractalObsNodesText, `单次期望级联 ${MathEngine.format(tree.expTotalNodes, 1)} 节点`);
+            setText(dom.fractalStrataLabel, "STEADY CASCADE · 高频自动稳态运行中");
+            setText(dom.fractalStrataYield, `+${expText} / 击`);
+            setText(dom.fractalBtnTitle, "分形稳态");
+          } else {
+            setText(dom.fractalObsDepthChip, `DEPTH ${pad2(reached)} / ${pad2(tree.maxDepth)}`);
+            setText(dom.fractalObsNodesText, reached === 0
+              ? "点击观测室或核心激发分形"
+              : (state.fractalLastWasFull
+                ? `满深触底！级联 ${MathEngine.format(state.fractalLastNodes, 1)} 节点（爆发 ×${tree.fullBurst}）`
+                : `上次递归触达第 ${reached} 层 · 级联 ${MathEngine.format(state.fractalLastNodes, 1)} 节点`));
+            setText(dom.fractalStrataLabel, reached === 0
+              ? "LAST CASCADE · 等待首次递归级联"
+              : (state.fractalLastWasFull
+                ? `FULL BREAKTHROUGH · Lv.${reached}/${tree.maxDepth} · ${MathEngine.format(state.fractalLastNodes, 1)} NODES`
+                : `LAST CASCADE · Lv.${reached}/${tree.maxDepth} · ${MathEngine.format(state.fractalLastNodes, 1)} NODES`));
+            setText(dom.fractalStrataYield, `+${MathEngine.format(state.fractalLastYield, 2)}`);
+            setText(dom.fractalBtnTitle, "分裂激发");
+          }
+          setText(dom.fractalBtnSub, `期望 +${expText}`);
+        }
+
+        // 3. 自动分裂胶囊
+        const autoRate = state.fractalLevels.fr6 * getMasteryBonus("autoClickSpeed").toNumber();
+        const autoOn = state.autoFractalClickEnabled;
+        if (rc.autoRate !== autoRate || rc.autoOn !== autoOn || fmtChanged) {
+          rc.autoRate = autoRate;
+          rc.autoOn = autoOn;
+          setClass(dom.fractalAutoPillWrap, "is-visible", autoRate > 0);
+          if (autoRate > 0) {
+            setClass(dom.fractalAutoPill, "is-paused", !autoOn);
+            setAttribute(dom.fractalAutoPill, "aria-pressed", String(autoOn));
+            setText(dom.fractalAutoPillText, `AUTO · ${MathEngine.format(autoRate, 0)} 次/秒（${autoOn ? "运行中" : "已暂停"}）`);
+          }
+        }
+
+        // 4. FR1 ~ FR7 单卡独立脏检查 + 余额引用短路
+        const balance = state.fractalPoints;
+        for (let i = 0; i < FRACTAL_UPGRADE_KEYS.length; i++) {
+          const id = FRACTAL_UPGRADE_KEYS[i];
+          const ui = fractalUpgDom[id];
+          const lv = state.fractalLevels[id] || 0;
+          const prev = ui.cache;
+          if (prev && (prev.balance === balance || prev.isMax) && prev.lv === lv && prev.fmt === fmt) continue;
+          const isMax = isFractalUpgradeMaxed(id, lv);
+          const cost = isMax ? Decimal.dZero : getFractalUpgradeCost(id, lv);
+          const affordable = !isMax && MathEngine.canAfford(balance, cost);
+          const barPm = isMax ? 1000 : (affordable ? 1000 : Math.round(MathEngine.progressRatio(balance, cost) * 1000));
+          if (prev && prev.lv === lv && prev.isMax === isMax && prev.affordable === affordable &&
+              prev.barPm === barPm && prev.fmt === fmt) {
+            prev.balance = balance;
+            continue;
+          }
+          const structChanged = !prev || prev.lv !== lv || prev.isMax !== isMax || prev.fmt !== fmt;
+          if (structChanged) {
+            setClass(ui.btn, "is-purchased", isMax);
+            setText(ui.lv, isMax ? `MAX · Lv.${lv}` : `Lv.${lv}`);
+            setText(ui.meta, getFractalUpgradeMetaText(id, lv));
+            setText(ui.label, isMax ? "STATUS" : "FRACTAL COST");
+            setText(ui.cost, isMax ? "MAX" : MathEngine.format(cost, 2));
+          }
+          if (!prev || prev.affordable !== affordable) {
+            setClass(ui.btn, "is-affordable", affordable);
+            setDisabled(ui.btn, !affordable);
+          }
+          if (!prev || prev.barPm !== barPm) {
+            ui.bar.style.transform = `scaleX(${barPm / 1000})`;
+          }
+          ui.cache = { lv, isMax, affordable, barPm, fmt, balance };
+        }
+        rc.fmt = fmt;
+      }
+
       function renderCollapsePanel() {
         if (!dom.collapsePointsDisplay) return;
         const cp = MathEngine.toSafeBig(state.collapsePoints, Decimal.dZero);
@@ -16541,13 +18230,14 @@
         setText(dom.collapseBtnSubGain, `+${gainStr} COLLAPSE PT`);
 
         const fParts = [];
-        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1) || gain.polarityMult.gt(1) || gain.foldMult.gt(1)) {
+        if (state.collapseUpg1Level > 0 || state.collapseUpg2Level > 0 || gain.energyMult.gt(1) || gain.timeMult.gt(1) || gain.polarityMult.gt(1) || gain.foldMult.gt(1) || gain.fractalMult.gt(1)) {
           fParts.push(`基础 ${MathEngine.format(gain.base, 0)}`);
           if (state.collapseUpg2Level > 0) fParts.push(`×${MathEngine.formatMult(gain.mult2, 0)}`);
           if (gain.energyMult.gt(1)) fParts.push(`×能量${MathEngine.formatMult(gain.energyMult, 2)}`);
           if (gain.timeMult.gt(1)) fParts.push(`×时间${MathEngine.formatMult(gain.timeMult, 2)}`);
           if (gain.polarityMult.gt(1)) fParts.push(`×极性${MathEngine.formatMult(gain.polarityMult, 2)}`);
           if (gain.foldMult.gt(1)) fParts.push(`×叠折${MathEngine.formatMult(gain.foldMult, 2)}`);
+          if (gain.fractalMult.gt(1)) fParts.push(`×分形${MathEngine.formatMult(gain.fractalMult, 2)}`);
         }
         setText(dom.collapseFormulaLine, fParts.join(" "));
         setClass(dom.collapseCapBadge, "is-visible", state.collapseBreakCapUnlocked);
@@ -16723,23 +18413,8 @@
         setText(dom.t0Cost, state.timeUnlocked ? "ACTIVE" : MathEngine.format(TIME_UNLOCK_COST, 0));
         setProgressFill(dom.t0Progress, state.timeUnlocked ? "100%" : `${(MathEngine.progressRatio(cp, TIME_UNLOCK_COST) * 100).toFixed(1)}%`);
         renderUnlockCard(dom.polarityUnlock, state.polarityUnlocked, cp, POLARITY_UNLOCK_COST, "COLLAPSE PT", true);
-        const autoCard = dom.collapseAutoBuyUpgrades;
-        const autoUpgrades = state.collapseAutoBuyUpgradesEnabled;
-        if (state.collapseAutoBuyUpgradesUnlocked) {
-          setDisabled(autoCard.button, false);
-          setClass(autoCard.button, "is-affordable", false);
-          setClass(autoCard.button, "is-purchased", !autoUpgrades);
-          setClass(autoCard.button, "is-toggle-on", autoUpgrades);
-          setAttribute(autoCard.button, "aria-pressed", String(autoUpgrades));
-          setText(autoCard.level, autoUpgrades ? "运行中" : "已暂停");
-          setText(autoCard.costLabel, "STATUS");
-          setText(autoCard.price, autoUpgrades ? "ON" : "OFF");
-          setProgressFill(autoCard.progress, "100%");
-        } else {
-          setClass(autoCard.button, "is-toggle-on", false);
-          if (autoCard.button.hasAttribute("aria-pressed")) autoCard.button.removeAttribute("aria-pressed");
-          renderUnlockCard(autoCard, false, cp, COLLAPSE_AUTO_BUY_COST, "COLLAPSE PT", true);
-        }
+        renderCollapseAutoBuyCard(dom.collapseAutoBuyUpgrades, state.collapseAutoBuyUpgradesUnlocked,
+          state.collapseAutoBuyUpgradesEnabled, cp, COLLAPSE_AUTO_BUY_COST);
         renderUnlockCard(dom.collapseFreeUpgrades, state.collapseFreeUpgradesUnlocked, cp, COLLAPSE_FREE_UPGRADES_COST, "COLLAPSE PT", true);
         const polarityCard = dom.collapsePolarityBoost;
         const polarityLevel = state.collapsePolarityBoostLevel;
@@ -16753,6 +18428,10 @@
         setText(polarityCard.price, MathEngine.format(polarityCost, 2));
         setProgressFill(polarityCard.progress, `${(MathEngine.progressRatio(cp, polarityCost) * 100).toFixed(1)}%`);
         renderUnlockCard(dom.layer09Unlock, state.layer09Unlocked, cp, LAYER09_UNLOCK_COST, "COLLAPSE PT", true);
+        renderUnlockCard(dom.layer10Unlock, state.layer10Unlocked, cp, LAYER10_UNLOCK_COST, "COLLAPSE PT", true);
+        setClass(dom.foldAutoBuy.slot, "is-visible", state.layer09Unlocked);
+        if (state.layer09Unlocked) renderCollapseAutoBuyCard(dom.foldAutoBuy, state.foldAutoBuyUnlocked,
+          state.autoFoldBuyEnabled, cp, FOLD_AUTO_BUY_COST);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -16873,6 +18552,7 @@
         else if (tabName === "time" && state.timeUnlocked) next = "time";
         else if (tabName === "polarity" && state.polarityUnlocked) next = "polarity";
         else if (tabName === "layer09" && state.layer09Unlocked) next = "layer09";
+        else if (tabName === "layer10" && state.layer10Unlocked) next = "layer10";
 
         if (state.activeTab === next) return;
         state.activeTab = next;
@@ -16899,6 +18579,7 @@
         if (state.timeUnlocked) tabs.push("time");
         if (state.polarityUnlocked) tabs.push("polarity");
         if (state.layer09Unlocked) tabs.push("layer09");
+        if (state.layer10Unlocked) tabs.push("layer10");
         if (tabs.length <= 1) return;
         const curIdx = tabs.indexOf(state.activeTab);
         const nextTab = tabs[(curIdx + 1) % tabs.length];
@@ -17792,6 +19473,23 @@
         FXEngine.spawnUpgradeBurst(dom.upg11.button, 6);
       }
 
+      function renderCollapseAutoBuyCard(card, unlocked, on, balance, cost) {
+        setClass(card.button, "is-toggle-on", unlocked && on);
+        if (!unlocked) {
+          if (card.button.hasAttribute("aria-pressed")) card.button.removeAttribute("aria-pressed");
+          renderUnlockCard(card, false, balance, cost, "COLLAPSE PT", true);
+          return;
+        }
+        setDisabled(card.button, false);
+        setClass(card.button, "is-affordable", false);
+        setClass(card.button, "is-purchased", !on);
+        setAttribute(card.button, "aria-pressed", String(on));
+        setText(card.level, on ? "运行中" : "已暂停");
+        setText(card.costLabel, "STATUS");
+        setText(card.price, on ? "ON" : "OFF");
+        setProgressFill(card.progress, "100%");
+      }
+
       function renderUnlockCard(card, bought, balance, cost, label, unlock = false) {
         const affordable = !bought && MathEngine.canAfford(balance, cost);
         setDisabled(card.button, !affordable);
@@ -18189,6 +19887,9 @@
       let autoTimeClickSource;
       let autoPolarityClickAccum = 0;
       let autoFoldClickAccum = 0;
+      let autoFoldBuyAccum = 0;
+      let foldAutoBuyIdle = null;
+      let autoFractalClickAccum = 0;
       let autoPolarityBuyAccum = 0;
       let polarityAutoBuyIdle = null;
       let autoRebirthBuyAccum = 0;
@@ -18233,7 +19934,8 @@
           (state.timeUnlocked && ((state.timeAutoClickLevel > 0 && state.timeAutoClickEnabled) ||
             ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && (state.collapseFreeUpgradesUnlocked || state.timeSeconds.sign > 0)))) ||
           (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0) || hasPolarityAutoBuyWork() ||
-          (state.layer09Unlocked && state.autoFoldClickEnabled && state.foldLevels.f5 > 0);
+          (state.layer09Unlocked && state.autoFoldClickEnabled && state.foldLevels.f5 > 0) || hasFoldAutoBuyWork() ||
+          (state.layer10Unlocked && state.autoFractalClickEnabled && state.fractalLevels.fr6 > 0);
       }
 
       function advanceAutoCollapseClicks(dt) {
@@ -18332,8 +20034,31 @@
           } else {
             autoFoldClickAccum = 0;
           }
+          advanceFoldAutoBuy(dt);
         } else {
           autoFoldClickAccum = 0;
+        }
+        if (state.layer10Unlocked) {
+          fractalClickWindowSec += dt;
+          if (fractalClickWindowSec >= 0.5) {
+            fractalClickRate = fractalRecentClicks / fractalClickWindowSec;
+            fractalRecentClicks = 0;
+            fractalClickWindowSec = 0;
+          }
+          if (state.autoFractalClickEnabled && state.fractalLevels.fr6 > 0) {
+            autoFractalClickAccum += dt * (state.fractalLevels.fr6 * getMasteryBonus("autoClickSpeed").toNumber());
+            const frDue = Math.floor(autoFractalClickAccum);
+            if (frDue > 0) {
+              autoFractalClickAccum -= frDue;
+              performFractalAutoBatch(frDue);
+              scheduleRender();
+              scheduleSave(1800);
+            }
+          } else {
+            autoFractalClickAccum = 0;
+          }
+        } else {
+          autoFractalClickAccum = 0;
         }
 
         const autoSpeedMult = getAutoClickSpeedMult(true);
@@ -18652,6 +20377,7 @@
           autoCollapseClickAccum = 0;
           resetPolarityRuntimeState();
           resetFoldRuntimeState();
+          resetFractalRuntimeState();
           dimSelectedIndex = -1;
           dimGridDirty = true;
           dimCodexDirty = true;
@@ -18692,6 +20418,7 @@
         autoCollapseClickAccum = 0;
         resetPolarityRuntimeState();
         resetFoldRuntimeState();
+          resetFractalRuntimeState();
         state.soundEnabled = keepSound;
         state.backgroundRunEnabled = keepBackgroundRun;
         state.numberFormat = keepNumberFormat;
@@ -20334,6 +22061,30 @@
           const card = event.target.closest("[data-fold-upg]");
           if (card) buyFoldUpgrade(card.dataset.foldUpg);
         });
+        dom.tabLayer10.addEventListener("click", () => {
+          switchTab("layer10");
+          dom.tabLayer10.blur();
+        });
+        dom.fractalObsChamber.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          dom.fractalClickBtn.classList.add("is-pressed");
+          performFractalClick(e.clientX, e.clientY);
+        });
+        const releaseFractalBtn = () => {
+          if (!isKeyboardPressed) dom.fractalClickBtn.classList.remove("is-pressed");
+        };
+        dom.fractalObsChamber.addEventListener("pointerup", releaseFractalBtn);
+        dom.fractalObsChamber.addEventListener("pointercancel", releaseFractalBtn);
+        dom.fractalObsChamber.addEventListener("pointerleave", releaseFractalBtn);
+        dom.fractalAutoPill.addEventListener("click", () => {
+          toggleFractalAutoClick();
+          dom.fractalAutoPill.blur();
+        });
+        dom.fractalUpgradesList.addEventListener("click", (event) => {
+          const card = event.target.closest("[data-fractal-upg]");
+          if (card) buyFractalUpgrade(card.dataset.fractalUpg);
+        });
         dom.polarityClickBtn.addEventListener("pointerdown", (e) => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
           e.preventDefault();
@@ -20550,6 +22301,8 @@
         bindCard(dom.collapseFreeUpgrades.button, buyCollapseFreeUpgrades);
         bindCard(dom.collapsePolarityBoost.button, buyCollapsePolarityBoost);
         bindCard(dom.layer09Unlock.button, buyLayer09Unlock);
+        bindCard(dom.layer10Unlock.button, buyLayer10Unlock);
+        bindCard(dom.foldAutoBuy.button, buyOrToggleFoldAutoBuy);
 
         dom.collapseEngineList.addEventListener("click", (event) => {
           const btn = event.target.closest("[data-engine-action]");
@@ -20655,7 +22408,7 @@
           // 解锁多层级后按 Tab 键快速循环切换
           const onTimeTab = state.timeUnlocked && state.activeTab === "time";
           const onMasteryTab = state.activeTab === "mastery";
-          if (!onTimeTab && !onMasteryTab && e.key === "Tab" && (state.totalClicks >= MASTERY_THRESHOLDS[0] || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked || state.layer09Unlocked)) {
+          if (!onTimeTab && !onMasteryTab && e.key === "Tab" && (state.totalClicks >= MASTERY_THRESHOLDS[0] || state.rebirthUnlocked || state.dimUnlocked || state.starSystemUnlocked || state.geometryUnlocked || state.collapseUnlocked || state.polarityUnlocked || state.layer09Unlocked || state.layer10Unlocked)) {
             e.preventDefault();
             if (e.repeat) return;
             cycleUnlockedTab();
@@ -20698,6 +22451,9 @@
           } else if (state.layer09Unlocked && state.activeTab === "layer09") {
             dom.foldClickBtn.classList.add("is-pressed");
             performFoldClick();
+          } else if (state.layer10Unlocked && state.activeTab === "layer10") {
+            dom.fractalClickBtn.classList.add("is-pressed");
+            performFractalClick();
           } else if (state.collapseUnlocked && state.activeTab === "collapse") {
             dom.collapseClickBtn.classList.add("is-pressed");
             performCollapseClick();
@@ -20726,6 +22482,7 @@
           dom.timeClick.classList.remove("is-pressed");
           dom.polarityClickBtn.classList.remove("is-pressed");
           dom.foldClickBtn.classList.remove("is-pressed");
+          dom.fractalClickBtn.classList.remove("is-pressed");
         });
 
         window.addEventListener("blur", () => {
@@ -20737,6 +22494,7 @@
           dom.timeClick.classList.remove("is-pressed");
           dom.polarityClickBtn.classList.remove("is-pressed");
           dom.foldClickBtn.classList.remove("is-pressed");
+          dom.fractalClickBtn.classList.remove("is-pressed");
           flushPendingSave();
         });
 
@@ -20768,6 +22526,7 @@
             case "time": return state.timeUnlocked;
             case "polarity": return state.polarityUnlocked;
             case "layer09": return state.layer09Unlocked;
+            case "layer10": return state.layer10Unlocked;
             default: return false;
           }
         };
@@ -20817,6 +22576,9 @@
                 case "layer09":
                   if (!performFoldClickBatch(count, true)) return 0;
                   break;
+                case "layer10":
+                  if (!performFractalAutoBatch(count)) return 0;
+                  break;
                 default: return 0;
               }
               scheduleRender();
@@ -20835,6 +22597,7 @@
                 case "time": collectTimeSecond(); return true;
                 case "polarity": performPolarityClick(); return true;
                 case "layer09": performFoldClick(); return true;
+                case "layer10": performFractalClick(); return true;
                 default: return false;
               }
             }
