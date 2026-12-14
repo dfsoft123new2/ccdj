@@ -7149,6 +7149,17 @@
               </button>
             </div>
           </div>
+          <div id="slot-c19" class="upgrade-slot">
+            <div class="upgrade-slot-inner">
+              <button id="card-c19" class="upgrade-card" type="button" disabled>
+                <div class="upg-row">
+                  <div class="upg-main"><div class="upg-header"><span class="upg-index">C19</span><span class="upg-title">自动购买分形升级</span><span class="upg-level-badge">未解锁</span></div></div>
+                  <div class="upg-cost-box"><div class="upg-cost-label">COLLAPSE PT</div><div class="upg-cost-val"></div></div>
+                </div>
+                <div class="upg-progress-bar"><div class="upg-progress-fill"></div></div>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -9067,6 +9078,7 @@
       const LAYER09_UNLOCK_COST = Decimal.fromString("1e600");
       const LAYER10_UNLOCK_COST = Decimal.fromString("1e2400");
       const FOLD_AUTO_BUY_COST = Decimal.fromString("1e1200");
+      const FRACTAL_AUTO_BUY_COST = Decimal.fromString("1e3600");
       const COLLAPSE_AUTO_BUY_COST = Decimal.fromValue("1e100");
       const COLLAPSE_FREE_UPGRADES_COST = Decimal.fromValue("1e150");
       const TIME_DAY = 86400;
@@ -10100,6 +10112,8 @@
           fractalLastWasFull: false,
           fractalLevels: createDefaultFractalLevels(),
           autoFractalClickEnabled: true,
+          fractalAutoBuyUnlocked: false,
+          autoFractalBuyEnabled: true,
           polarityWhite: Decimal.dZero,
           polarityBlack: Decimal.dZero,
           polarityPhase: "white",
@@ -11369,6 +11383,8 @@
           base.fractalLastYield = MathEngine.toSafeBig(raw.fractalLastYield, Decimal.dZero);
           base.fractalLastWasFull = Boolean(raw.fractalLastWasFull);
           base.autoFractalClickEnabled = raw.autoFractalClickEnabled !== false;
+          base.fractalAutoBuyUnlocked = Boolean(raw.fractalAutoBuyUnlocked);
+          base.autoFractalBuyEnabled = raw.autoFractalBuyEnabled !== false;
           for (const key of FRACTAL_UPGRADE_KEYS) {
             base.fractalLevels[key] = Math.max(0, Math.floor(safeNum(raw.fractalLevels?.[key], 0)));
           }
@@ -13018,6 +13034,7 @@
         dom.layer09Unlock = initPostCapBoostCard("slot-c16", "card-c16");
         dom.layer10Unlock = initPostCapBoostCard("slot-c17", "card-c17");
         dom.foldAutoBuy = initPostCapBoostCard("slot-c18", "card-c18");
+        dom.fractalAutoBuy = initPostCapBoostCard("slot-c19", "card-c19");
         initTimeTracks();
         initPolarityUpgrades();
         initFoldSheets();
@@ -13803,7 +13820,9 @@
         guidePurchase("购买 C18，开启叠折自动购买", () => state.foldAutoBuyUnlocked, "collapsePoints", FOLD_AUTO_BUY_COST,
           "坍缩点", "collapse", "#card-c18"),
         guidePurchase("购买 C17，解锁 10 分形", () => state.layer10Unlocked, "collapsePoints", LAYER10_UNLOCK_COST,
-          "坍缩点", "collapse", "#card-c17")
+          "坍缩点", "collapse", "#card-c17"),
+        guidePurchase("购买 C19，开启分形自动购买", () => state.fractalAutoBuyUnlocked, "collapsePoints", FRACTAL_AUTO_BUY_COST,
+          "坍缩点", "collapse", "#card-c19")
       ];
 
       const PROGRESSION_GUIDE = [...PRE_COLLAPSE_GUIDE, ...POST_COLLAPSE_GUIDE];
@@ -16517,6 +16536,27 @@
         return true;
       }
 
+      function buyOrToggleFractalAutoBuy(silent = false) {
+        if (!state.collapseUnlocked || !state.layer10Unlocked || CollapseEngine.isPlaying) return false;
+        if (state.fractalAutoBuyUnlocked) {
+          if (silent) return false;
+          state.autoFractalBuyEnabled = !state.autoFractalBuyEnabled;
+          SoundEngine.playClick();
+        } else {
+          if (!spendCollapseUpgrade(FRACTAL_AUTO_BUY_COST)) return false;
+          state.fractalAutoBuyUnlocked = true;
+          state.autoFractalBuyEnabled = true;
+          if (!silent) SoundEngine.playUpgrade(6);
+        }
+        autoFractalBuyAccum = 0;
+        fractalAutoBuyIdle = null;
+        if (!silent) {
+          flushRender();
+          saveGame();
+        }
+        return true;
+      }
+
       function buyCollapseFreeUpgrades(silent = false) {
         if (!state.collapseUnlocked || state.collapseFreeUpgradesUnlocked || !spendCollapseUpgrade(COLLAPSE_FREE_UPGRADES_COST)) return;
         state.collapseFreeUpgradesUnlocked = true;
@@ -16530,7 +16570,8 @@
 
       const collapseAutoBuyCards = [buyCollapseFreeUpgrades, buyCollapseEngineUnlock, buyCollapseAutoSpeed,
         buyOrToggleCollapseAutoBuyLayers, buyCollapseFreePre5Upgrades, buyCollapsePointSelfBonus,
-        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock, buyLayer09Unlock, buyOrToggleFoldAutoBuy, buyLayer10Unlock];
+        buyCollapseBreakCap, buyTimeUnlock, buyPolarityUnlock, buyLayer09Unlock, buyOrToggleFoldAutoBuy,
+        buyLayer10Unlock, buyOrToggleFractalAutoBuy];
       const collapseAutoBuyRepeatables = [buyCollapseUpgrade1, buyCollapseUpgrade2, buyCollapseUpgrade3,
         buyCollapseUpgrade5, buyCollapseEngineBoost, buyCollapseTimeBoost, buyCollapsePolarityBoost];
 
@@ -17708,6 +17749,8 @@
 
       function resetFractalRuntimeState() {
         autoFractalClickAccum = 0;
+        autoFractalBuyAccum = 0;
+        fractalAutoBuyIdle = null;
         fractalRecentClicks = 0;
         fractalClickWindowSec = 0;
         fractalClickRate = 0;
@@ -17864,15 +17907,20 @@
         scheduleSave();
       }
 
-      function buyFractalUpgrade(id) {
-        if (!state.layer10Unlocked || CollapseEngine.isPlaying) return false;
+      function purchaseFractalUpgrade(id) {
         const lv = state.fractalLevels[id] || 0;
-        if (isFractalUpgradeMaxed(id, lv)) return false;
+        if (!Number.isSafeInteger(lv + 1) || isFractalUpgradeMaxed(id, lv)) return false;
         const cost = getFractalUpgradeCost(id, lv);
         if (!MathEngine.canAfford(state.fractalPoints, cost)) return false;
 
         state.fractalPoints = MathEngine.subBig(state.fractalPoints, cost);
         state.fractalLevels[id] = lv + 1;
+        return true;
+      }
+
+      function buyFractalUpgrade(id) {
+        if (!state.layer10Unlocked || CollapseEngine.isPlaying || !purchaseFractalUpgrade(id)) return false;
+        fractalAutoBuyIdle = null;
         SoundEngine.playUpgrade(Math.min(5, FRACTAL_UPGRADE_KEYS.indexOf(id) + 1));
         const ui = fractalUpgDom[id];
         if (ui) {
@@ -17883,6 +17931,26 @@
         flushRender();
         saveGame();
         return true;
+      }
+
+      function hasFractalAutoBuyWork() {
+        if (!state.layer10Unlocked || !state.fractalAutoBuyUnlocked || !state.autoFractalBuyEnabled) return false;
+        return fractalAutoBuyIdle?.levels !== state.fractalLevels || fractalAutoBuyIdle.balance !== state.fractalPoints;
+      }
+
+      function advanceFractalAutoBuy(dt) {
+        if (!hasFractalAutoBuyWork()) return;
+        autoFractalBuyAccum += dt;
+        if (autoFractalBuyAccum + 1e-12 < 0.1) return;
+        autoFractalBuyAccum = 0;
+        let bought = false;
+        for (const id of FRACTAL_UPGRADE_KEYS) if (purchaseFractalUpgrade(id)) bought = true;
+        if (bought) {
+          scheduleRender();
+          scheduleSave(1200);
+        } else {
+          fractalAutoBuyIdle = { levels: state.fractalLevels, balance: state.fractalPoints };
+        }
       }
 
       function toggleFractalAutoClick() {
@@ -18432,6 +18500,9 @@
         setClass(dom.foldAutoBuy.slot, "is-visible", state.layer09Unlocked);
         if (state.layer09Unlocked) renderCollapseAutoBuyCard(dom.foldAutoBuy, state.foldAutoBuyUnlocked,
           state.autoFoldBuyEnabled, cp, FOLD_AUTO_BUY_COST);
+        setClass(dom.fractalAutoBuy.slot, "is-visible", state.layer10Unlocked);
+        if (state.layer10Unlocked) renderCollapseAutoBuyCard(dom.fractalAutoBuy, state.fractalAutoBuyUnlocked,
+          state.autoFractalBuyEnabled, cp, FRACTAL_AUTO_BUY_COST);
 
         // 坍缩发动机区块渲染
         dom.collapseEnginesSection.hidden = !state.collapseEngineUnlocked;
@@ -19890,6 +19961,8 @@
       let autoFoldBuyAccum = 0;
       let foldAutoBuyIdle = null;
       let autoFractalClickAccum = 0;
+      let autoFractalBuyAccum = 0;
+      let fractalAutoBuyIdle = null;
       let autoPolarityBuyAccum = 0;
       let polarityAutoBuyIdle = null;
       let autoRebirthBuyAccum = 0;
@@ -19935,7 +20008,7 @@
             ((state.timeActiveMask || state.timeActiveUpgrade >= 0) && (state.collapseFreeUpgradesUnlocked || state.timeSeconds.sign > 0)))) ||
           (state.polarityUnlocked && state.autoPolarityClickEnabled && state.polarityLevels.p6 > 0) || hasPolarityAutoBuyWork() ||
           (state.layer09Unlocked && state.autoFoldClickEnabled && state.foldLevels.f5 > 0) || hasFoldAutoBuyWork() ||
-          (state.layer10Unlocked && state.autoFractalClickEnabled && state.fractalLevels.fr6 > 0);
+          (state.layer10Unlocked && state.autoFractalClickEnabled && state.fractalLevels.fr6 > 0) || hasFractalAutoBuyWork();
       }
 
       function advanceAutoCollapseClicks(dt) {
@@ -20057,6 +20130,7 @@
           } else {
             autoFractalClickAccum = 0;
           }
+          advanceFractalAutoBuy(dt);
         } else {
           autoFractalClickAccum = 0;
         }
@@ -22303,6 +22377,7 @@
         bindCard(dom.layer09Unlock.button, buyLayer09Unlock);
         bindCard(dom.layer10Unlock.button, buyLayer10Unlock);
         bindCard(dom.foldAutoBuy.button, buyOrToggleFoldAutoBuy);
+        bindCard(dom.fractalAutoBuy.button, buyOrToggleFractalAutoBuy);
 
         dom.collapseEngineList.addEventListener("click", (event) => {
           const btn = event.target.closest("[data-engine-action]");
