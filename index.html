@@ -17087,7 +17087,7 @@
       })();
 
       function buyLayer11Unlock(silent = false) {
-        if (!state.collapseUnlocked || state.layer11Unlocked || !spendCollapseUpgrade(LAYER11_UNLOCK_COST)) return false;
+        if (!state.collapseUnlocked || !state.layer10Unlocked || state.layer11Unlocked || !spendCollapseUpgrade(LAYER11_UNLOCK_COST)) return false;
         state.layer11Unlocked = true;
         if (!silent) {
           switchTab("layer11");
@@ -19080,7 +19080,9 @@
         setProgressFill(polarityCard.progress, `${(MathEngine.progressRatio(cp, polarityCost) * 100).toFixed(1)}%`);
         renderUnlockCard(dom.layer09Unlock, state.layer09Unlocked, cp, LAYER09_UNLOCK_COST, "COLLAPSE PT", true);
         renderUnlockCard(dom.layer10Unlock, state.layer10Unlocked, cp, LAYER10_UNLOCK_COST, "COLLAPSE PT", true);
-        renderUnlockCard(dom.layer11Unlock, state.layer11Unlocked, cp, LAYER11_UNLOCK_COST, "COLLAPSE PT", true);
+        setClass(dom.layer11Unlock.slot, "is-visible", state.layer10Unlocked);
+        if (state.layer10Unlocked) renderUnlockCard(dom.layer11Unlock, state.layer11Unlocked, cp, LAYER11_UNLOCK_COST, "COLLAPSE PT", true);
+        else setDisabled(dom.layer11Unlock.button, true);
         setClass(dom.foldAutoBuy.slot, "is-visible", state.layer09Unlocked);
         if (state.layer09Unlocked) renderCollapseAutoBuyCard(dom.foldAutoBuy, state.foldAutoBuyUnlocked,
           state.autoFoldBuyEnabled, cp, FOLD_AUTO_BUY_COST);
